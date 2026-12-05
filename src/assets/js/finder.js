@@ -1,68 +1,61 @@
-// Product finder: client-side filtering over server-rendered rows.
-// Filters are OR within a facet and AND across facets. State syncs to the URL
-// (?category=tires&brand=maxam&q=ms4) so filtered views can be shared and bookmarked.
+// Product finder: category buttons, brand and industry selects, search.
+// State lives in the URL (?category=tires&brand=maxam&industry=mining&q=ms4) so a view can be shared.
+// A #model hash opens that row.
 (function () {
   'use strict';
-  var root = document.querySelector('[data-finder]');
-  if (!root) return;
-  var rows = Array.prototype.slice.call(root.querySelectorAll('.finder-row'));
-  var q = root.querySelector('[data-q]');
-  var countEl = root.querySelector('[data-count]');
-  var empty = root.querySelector('[data-empty]');
-  var activeEl = root.querySelector('[data-active-count]');
-  var facets = ['category', 'brand', 'type', 'industry', 'tag'];
-  var attr = { category: 'category', brand: 'brand', type: 'type', industry: 'industries', tag: 'tags' };
-
-  function selected(name) {
-    return Array.prototype.map.call(root.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; });
-  }
+  var ctl = document.querySelector('[data-finder-controls]');
+  if (!ctl) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pf-item'));
+  var cats = Array.prototype.slice.call(ctl.querySelectorAll('[data-cat]'));
+  var q = ctl.querySelector('[data-q]');
+  var brand = ctl.querySelector('[data-brand-select]');
+  var ind = ctl.querySelector('[data-ind-select]');
+  var countEl = document.querySelector('[data-count]');
+  var empty = document.querySelector('[data-empty]');
+  var cat = '';
 
   function apply(push) {
-    var sel = {}; var active = 0;
-    facets.forEach(function (f) { sel[f] = selected(f); active += sel[f].length; });
     var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var shown = 0;
-    rows.forEach(function (r) {
-      var ok = facets.every(function (f) {
-        if (!sel[f].length) return true;
-        var vals = (r.dataset[attr[f]] || '').split('|');
-        return sel[f].some(function (v) { return vals.indexOf(v) !== -1; });
-      }) && terms.every(function (t) { return r.dataset.text.indexOf(t) !== -1; });
-      r.hidden = !ok;
-      if (ok) shown++;
+    var n = 0;
+    items.forEach(function (it) {
+      var d = it.dataset;
+      var ok = (!cat || d.category === cat) && (!brand.value || d.brand === brand.value) &&
+        (!ind.value || d.industries.split('|').indexOf(ind.value) !== -1) &&
+        terms.every(function (t) { return d.text.indexOf(t) !== -1; });
+      it.hidden = !ok; if (ok) n++;
     });
-    countEl.textContent = shown + (shown === 1 ? ' product' : ' products');
-    empty.hidden = shown !== 0;
-    activeEl.textContent = active ? '(' + active + ')' : '';
+    cats.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === cat)); });
+    countEl.textContent = n + (n === 1 ? ' model' : ' models');
+    empty.hidden = n !== 0;
     if (push) {
       var p = new URLSearchParams();
-      facets.forEach(function (f) { sel[f].forEach(function (v) { p.append(f, v); }); });
+      if (cat) p.set('category', cat);
+      if (brand.value) p.set('brand', brand.value);
+      if (ind.value) p.set('industry', ind.value);
       if (q.value.trim()) p.set('q', q.value.trim());
       var s = p.toString();
       history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
     }
   }
 
-  // Initial state from URL
   var params = new URLSearchParams(location.search);
-  facets.forEach(function (f) {
-    params.getAll(f).forEach(function (v) {
-      var i = root.querySelector('input[name="' + f + '"][value="' + CSS.escape(v) + '"]');
-      if (i) i.checked = true;
-    });
-  });
-  if (params.get('q')) q.value = params.get('q');
-  if (window.matchMedia('(max-width: 860px)').matches) {
-    var det = root.querySelector('[data-rail]');
-    if (det) det.open = false;
-  }
+  cat = params.get('category') || '';
+  if (!cats.some(function (b) { return b.dataset.cat === cat; })) cat = '';
+  brand.value = params.get('brand') || '';
+  ind.value = params.get('industry') || '';
+  q.value = params.get('q') || '';
 
-  root.addEventListener('change', function (e) { if (e.target.matches('input[type="checkbox"]')) apply(true); });
+  cats.forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; apply(true); }); });
+  brand.addEventListener('change', function () { apply(true); });
+  ind.addEventListener('change', function () { apply(true); });
   var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { apply(true); }, 120); });
-  root.querySelector('[data-clear]').addEventListener('click', function () {
-    root.querySelectorAll('input[type="checkbox"]:checked').forEach(function (i) { i.checked = false; });
-    q.value = '';
-    apply(true);
-  });
   apply(false);
+
+  function openHash() {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.classList.contains('pf-item')) { el.hidden = false; el.querySelector('details').open = true; el.scrollIntoView({ block: 'center' }); }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
 })();

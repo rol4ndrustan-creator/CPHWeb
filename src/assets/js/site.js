@@ -22,7 +22,7 @@
     var hidden = sessionStorage.getItem('cph-hide-review') === '1';
     var apply = function () {
       document.body.classList.toggle('hide-review', hidden);
-      rt.textContent = hidden ? 'Show markers' : 'Hide markers';
+      rt.textContent = hidden ? 'Show review tags' : 'Hide review tags';
       rt.setAttribute('aria-pressed', String(!hidden));
     };
     apply();

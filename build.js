@@ -13,7 +13,7 @@ ctx.lang = 'en'; // 'id' and 'zh-cn' after design approval
 const OUT = path.join(__dirname, 'dist');
 fs.rmSync(OUT, { recursive: true, force: true });
 
-const generators = ['home', 'products', 'industries', 'support', 'distribution', 'about', 'rfq'].map((n) => require(`./src/pages/${n}`));
+const generators = ['home', 'products', 'rfq'].map((n) => require(`./src/pages/${n}`));
 const pages = generators.flatMap((g) => g());
 
 const paths = new Set();
@@ -33,7 +33,8 @@ const { page } = require('./src/lib/layout');
 const { h } = require('./src/lib/html');
 fs.writeFileSync(path.join(OUT, '404.html'), page({
   title: 'Page not found', description: 'The page you asked for does not exist.', path: '404', section: '',
-  body: h`<section class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lede">The address may have changed. Use the product finder or send us your requirement directly.</p><div class="actions"><a class="btn btn-primary" href="${ctx.url('products/')}"><span>Product finder</span></a><a class="btn btn-secondary" href="${ctx.url('request-a-quote/')}"><span>Request a quote</span></a></div></div></section>`,
+  close: false,
+  body: h`<section class="section"><div class="wrap"><div class="section-head"><h1>Page not found</h1><p>The address may have changed. Search the product finder or send us your requirement.</p></div><div class="btn-row"><a class="btn btn--primary" href="${ctx.url('request-a-quote/')}">Request a quote</a><a class="btn btn--secondary" href="${ctx.url('products/')}">Find a product</a></div></div></section>`,
 }));
 
 fs.cpSync(path.join(__dirname, 'src/assets'), path.join(OUT, 'assets'), { recursive: true });

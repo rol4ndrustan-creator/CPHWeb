@@ -1,6 +1,6 @@
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
-const { page } = require('../lib/layout');
+const { page, ARROW } = require('../lib/layout');
 const C = require('../lib/components');
 const site = require('../data/site');
 const categories = require('../data/categories');
@@ -9,141 +9,84 @@ const industries = require('../data/industries');
 const services = require('../data/services');
 const branches = require('../data/branches');
 
-function rfq() {
-  const catalog = products.filter(C.visible).map((p) => ({ id: p.id, model: p.model, brand: C.brandName(p.brand), category: p.category }));
+module.exports = function rfq() {
   const config = {
-    catalog,
-    categories: categories.map((c) => ({ slug: c.slug, name: c.name, fields: c.rfqFields })),
-    industries: industries.map((i) => ({ slug: i.slug, name: i.name })),
-    services: services.items.map((s) => ({ slug: s.slug, name: s.name })),
-    branches: branches.map((b) => ({ slug: b.slug, city: b.city })),
+    catalog: products.filter(C.visible).map((p) => ({ id: p.id, model: p.model, brand: C.brandName(p.brand), category: p.category })),
+    categories: categories.map((c) => ({ slug: c.slug, name: c.name })),
     email: site.company.email.value,
   };
-  const opt = (v, l) => h`<option value="${v}">${l}</option>`;
+  const field = (id, label, input, err, opts = {}) => h`<div class="field${opts.cls ? ' ' + opts.cls : ''}"><label for="${id}">${label}${opts.optional ? h` <span class="muted">optional</span>` : ''}</label>${input}${err ? h`<p class="field__error" id="${id}-err" hidden>${err}</p>` : ''}</div>`;
 
   const body = h`
-${C.pageHead({ crumbs: [{ label: 'Request a Quote', href: 'request-a-quote/' }], h1: 'Request a quotation', intro: 'Prices are quoted per request, based on product, quantity, delivery point and commercial terms. Fill in what you know; our team will ask for anything missing.', cls: 'rfq-head' })}
+<section class="section rfq-head" aria-labelledby="rfq-h">
+  <div class="wrap grid grid--top">
+    <div class="span-7">
+      <h1 id="rfq-h">Request a quote</h1>
+      <p class="t-lead">Prices are quoted per request: product, quantity, delivery point and terms. Fill in what you know and we will ask for the rest.</p>
+    </div>
+    <dl class="rfq-facts span-4 start-9">
+      <div><dt>Reply</dt><dd>A CPH sales team member reviews each request and answers by email.</dd></div>
+      <div><dt>Documents</dt><dd>Data sheets and safety data sheets for quoted products, where the maker provides them. Send your vendor registration list with the request. ${C.review('Confirm which company documents (NIB, NPWP, distributor letters) can be shared and how.')}</dd></div>
+      <div><dt>Email</dt><dd><a class="link" href="mailto:${site.company.email.value}">${site.company.email.value}</a> ${C.review(site.company.phone.note)}</dd></div>
+    </dl>
+  </div>
+</section>
 
-<section class="section rfq-section">
-  <div class="wrap rfq-grid">
-    <form class="rfq-form" data-rfq-form novalidate>
-      <fieldset>
-        <legend><span class="mono">1</span> Your company</legend>
-        <div class="field-row">
-          <label class="field"><span>Company name <em>required</em></span><input name="company" autocomplete="organization" required></label>
-          <label class="field"><span>Your name <em>required</em></span><input name="name" autocomplete="name" required></label>
+<section class="section rfq-body" aria-label="Quote request form">
+  <div class="wrap">
+    <form class="rfq" data-rfq-form novalidate>
+      <div class="rfq-part">
+        <h2>Your company</h2>
+        <div class="rfq-fields">
+          ${field('f-company', 'Company', raw('<input id="f-company" name="company" autocomplete="organization" required aria-describedby="f-company-err">'), 'Write the company name for the quotation.')}
+          ${field('f-name', 'Your name', raw('<input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">'), 'Write who the quotation goes to.')}
+          ${field('f-email', 'Business email', raw('<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">'), 'Write an email address with an @, like name@company.co.id.')}
+          ${field('f-phone', 'Phone or WhatsApp', raw('<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">'), null, { optional: true })}
+          ${field('f-site', 'Site or delivery point', raw('<input id="f-site" name="site" required aria-describedby="f-site-err">'), 'Write where the goods go, for example Bungku Tengah, Morowali.')}
+          ${field('f-lang', 'Reply in', raw('<select id="f-lang" name="language"><option value="English">English</option><option value="Bahasa Indonesia">Bahasa Indonesia</option><option value="Simplified Chinese" lang="zh-Hans">简体中文</option></select>'))}
         </div>
-        <div class="field-row">
-          <label class="field"><span>Business email <em>required</em></span><input name="email" type="email" autocomplete="email" required></label>
-          <label class="field"><span>Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
-        </div>
-        <div class="field-row">
-          <label class="field"><span>Site or delivery location <em>required</em></span><input name="site" placeholder="e.g. Bungku Tengah, Morowali" required></label>
-          <label class="field"><span>Industry</span><select name="industry">${opt('', 'Select')}${industries.map((i) => opt(i.slug, i.name))}${opt('other', 'Other')}</select></label>
-        </div>
-        <div class="field-row">
-          <label class="field"><span>Preferred CPH location</span><select name="branch">${opt('', 'No preference')}${branches.map((b) => opt(b.slug, b.city))}</select></label>
-          <label class="field"><span>Reply in</span><select name="language">${opt('en', 'English')}${opt('id', 'Bahasa Indonesia')}${raw('<option value="zh" lang="zh-Hans">简体中文 (Simplified Chinese)</option>')}</select></label>
-        </div>
-        <p class="field-help" data-zh-note hidden>Chinese-language requests go to our Mandarin-speaking sales contact. ${C.review(site.company.mandarinContact.note)}</p>
-      </fieldset>
+      </div>
 
-      <fieldset>
-        <legend><span class="mono">2</span> What you need</legend>
-        <div class="seg" role="radiogroup" aria-label="Request type">
-          <label><input type="radio" name="type" value="products" checked><span>Products</span></label>
-          <label><input type="radio" name="type" value="support"><span>Technical support</span></label>
-          <label><input type="radio" name="type" value="both"><span>Both</span></label>
+      <div class="rfq-part">
+        <h2>What you need</h2>
+        <p class="t-small muted">One line per product. Type a model or a size; catalog models fill in as you type.</p>
+        <div class="rfq-lines" data-lines aria-describedby="f-lines-err"></div>
+        <p class="field__error" id="f-lines-err" hidden>Add at least one line with a model, a size or a specification.</p>
+        <button type="button" class="link rfq-addline" data-add-line>Add a line</button>
+        <div class="rfq-fields">
+          ${field('f-service', 'Technical support', raw(`<select id="f-service" name="service"><option value="">None</option>${services.items.map((s) => `<option value="${s.slug}">${s.name}</option>`).join('')}</select>`), null, { optional: true })}
+          ${field('f-industry', 'Industry', raw(`<select id="f-industry" name="industry"><option value="">Select</option>${industries.map((i) => `<option value="${i.slug}">${i.name}</option>`).join('')}</select>`), null, { optional: true })}
+          ${field('f-date', 'Needed by', raw('<input id="f-date" name="required_date" type="date">'), null, { optional: true })}
+          ${field('f-branch', 'Nearest CPH warehouse', raw(`<select id="f-branch" name="branch"><option value="">No preference</option>${branches.map((b) => `<option value="${b.city}">${b.city}</option>`).join('')}</select>`), null, { optional: true })}
+          ${field('f-notes', 'Notes', raw('<textarea id="f-notes" name="notes" rows="4" placeholder="Current product, OEM requirement, delivery terms"></textarea>'), null, { optional: true, cls: 'field--wide' })}
         </div>
+      </div>
 
-        <div data-part="products">
-          <p class="field-help">One line per product. Add catalog models from any product page with “Add to RFQ list”, or type them in.</p>
-          <div class="lines" data-lines></div>
-          <button type="button" class="btn btn-ghost" data-add-line>${C.icon('plus')}<span>Add a line</span></button>
-          <div class="cat-fields" data-cat-fields></div>
-        </div>
-
-        <div data-part="support" hidden>
-          <label class="field"><span>Program</span><select name="service">${opt('', 'Select a program')}${services.items.map((s) => opt(s.slug, s.name))}</select></label>
-          <label class="field"><span>Equipment and site</span><textarea name="support_scope" rows="3" placeholder="Unit types and counts, site, what you want to look at"></textarea></label>
-        </div>
-
-        <div class="field-row">
-          <label class="field"><span>Intended application</span><input name="application" placeholder="e.g. haul trucks on laterite haul road"></label>
-          <label class="field"><span>Required by</span><input name="required_date" type="date"></label>
-        </div>
-        <label class="field"><span>Notes</span><textarea name="notes" rows="4" placeholder="Current product, OEM requirement, delivery terms, vendor registration needs"></textarea></label>
-        <label class="field file-field"><span>Attachment: RFQ list, photos of sidewall or label</span><input name="attachment" type="file" accept=".pdf,.xlsx,.xls,.csv,.jpg,.jpeg,.png" data-file><small>PDF, Excel, CSV, JPG or PNG, up to 10 MB.</small></label>
-      </fieldset>
-
-      <fieldset>
-        <legend><span class="mono">3</span> Send</legend>
-        <label class="check consent"><input type="checkbox" name="consent" required><span>CPH may use these details to respond to this request and contact me about it. ${C.review('Privacy notice, retention period and lead handling to be approved before go-live.')}</span></label>
-        <div class="form-errors" role="alert" data-errors hidden></div>
-        <button class="btn btn-primary btn-lg" type="submit"><span>Review request</span>${C.icon('arrow')}</button>
-      </fieldset>
+      <div class="rfq-part">
+        <h2>Send</h2>
+        <label class="rfq-consent"><input type="checkbox" name="consent" required aria-describedby="f-consent-err"> <span>CPH may use these details to answer this request. ${C.review('Privacy notice and data retention to be approved before launch.')}</span></label>
+        <p class="field__error" id="f-consent-err" hidden>Tick the box so we may reply to you.</p>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Prepare the request${ARROW}</button></div>
+        <p class="form__status t-small" role="status" data-status></p>
+      </div>
 
       <div class="rfq-result" data-result hidden tabindex="-1">
-        <h2>Your request has not been sent yet</h2>
-        <p>This website is not connected to CPH’s enquiry system yet. Send the request by email: the button opens your email program with the summary below filled in. Attach any files there.</p>
-        <pre class="rfq-summary mono" data-summary></pre>
-        <div class="actions">
-          <a class="btn btn-primary" data-mailto href="#"><span>Send by email</span>${C.icon('mail')}</a>
-          <button type="button" class="btn btn-secondary" data-copy><span>Copy summary</span></button>
-          <button type="button" class="btn btn-ghost" data-edit><span>Edit request</span></button>
+        <h2>Your request is ready to send</h2>
+        <p>The online form is not connected to our sales inbox yet, so nothing has been sent. Send it by email: the button opens your mail app with the request filled in. Attach photos or an RFQ list there.</p>
+        <pre class="rfq-summary" data-summary></pre>
+        <div class="btn-row">
+          <a class="btn btn--primary" data-mailto href="mailto:${site.company.email.value}">Send by email</a>
+          <button type="button" class="btn btn--secondary" data-edit>Edit the request</button>
         </div>
-        ${C.reviewBlock('Connect the lead endpoint (routing by location and category, acknowledgement email, RFQ ID) once the owner approves routing. Until then the form only prepares an email.', 'Integration')}
+        ${C.review('Connect the form to the sales inbox once routing by location and category is approved.', 'Integration')}
       </div>
     </form>
-
-    <aside class="rfq-aside">
-      <section>
-        <h2>For procurement teams</h2>
-        <dl class="covers compact">
-          <div><dt>Pricing</dt><dd>By quotation only. Commercial terms and delivery are agreed per quotation.</dd></div>
-          <div><dt>Technical documents</dt><dd>TDS and SDS for quoted products, where available from the manufacturer.</dd></div>
-          <div><dt>Vendor registration</dt><dd>Send your vendor registration requirements with the request. ${C.review('Confirm which company documents (NIB, NPWP, distributor letters, certificates) can be provided and in what form.')}</dd></div>
-          <div><dt>Delivery</dt><dd>Fulfilling location and estimated date confirmed in the quotation.</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h2>What happens next</h2>
-        <ol class="workflow compact" role="list">
-          <li><strong>Review</strong><span>A sales team member checks the request and asks for anything missing.</span></li>
-          <li><strong>Product confirmation</strong><span>Options and availability are confirmed against your specification.</span></li>
-          <li><strong>Quotation</strong><span>Price, pack or size, delivery point and terms in writing.</span></li>
-        </ol>
-      </section>
-      <section>
-        <h2>Prefer email?</h2>
-        <p class="mono"><a href="mailto:${site.company.email.value}">${site.company.email.value}</a></p>
-        ${C.review(site.company.phone.note)}
-      </section>
-    </aside>
   </div>
 </section>
 <script type="application/json" id="rfq-config">${raw(JSON.stringify(config).replace(/</g, '\\u003c'))}</script>
 `;
-  return { path: 'request-a-quote/', html: page({ title: 'Request a quotation', description: 'Send a request for quotation for tires, lubricants, grease, batteries or technical support to PT Catur Putraharmonis.', path: 'request-a-quote/', section: 'rfq', body, scripts: ['rfq.js'], bodyClass: 'page-rfq' }) };
-}
-
-function contact() {
-  const body = h`
-${C.pageHead({ crumbs: [{ label: 'Contact', href: 'contact/' }], h1: 'Contact the CPH team', intro: 'For quotations, use the request form so the right team receives your details. For anything else, email us or contact the nearest location.' })}
-<section class="section">
-  <div class="wrap split">
-    <div class="section-head">
-      <h2>Head office</h2>
-      <p class="mono">Jl. Prof. Ir. Sutami No. 12 (Tol)<br>Makassar 90212, South Sulawesi</p>
-      <p class="mono"><a href="mailto:${site.company.email.value}">${site.company.email.value}</a></p>
-      ${C.review(site.company.phone.note)}
-      <div class="actions">${C.btn('Request a quote', ctx.url('request-a-quote/'))}</div>
-    </div>
-    <ul class="branch-lines" role="list">${branches.map((b) => h`<li><a href="${ctx.url(`distribution/${b.slug}/`)}"><strong>${b.city}</strong><span class="mono">${b.address.join(', ')}</span>${C.icon('arrow')}</a></li>`)}</ul>
-  </div>
-</section>
-`;
-  return { path: 'contact/', html: page({ title: 'Contact', description: 'Contact PT Catur Putraharmonis in Makassar, Kendari, Palu, Morowali or Jakarta.', path: 'contact/', section: 'contact', body }) };
-}
-
-module.exports = () => [rfq(), contact()];
+  return [{
+    path: 'request-a-quote/',
+    html: page({ title: 'Request a quote | PT Catur Putraharmonis', description: 'Send a request for quotation for tires, lubricants, grease, batteries or technical support to CPH in Makassar.', path: 'request-a-quote/', section: 'rfq', body, scripts: ['rfq.js'], close: false }),
+  }];
+};

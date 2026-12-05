@@ -4,67 +4,34 @@ Mockup phase, English only. Indonesian (`/id/`) and Simplified Chinese (`/zh-cn/
 
 Source of truth: `CPH_Claude_Master_Knowledge_Base_v2.md`, with the owner decision record of 5 December 2026 overriding everything older in it.
 
-## 1. Sitemap
+## 1. Sitemap (v2, compact)
+
+Three pages. Procurement teams should not have to move between many pages.
 
 ```
-/en/                                   Home
-/en/products/                          Product finder (all records, filterable)
-  /en/products/tires/                  Category: tires
-  /en/products/lubricants/             Category: lubricants
-  /en/products/grease/                 Category: grease
-  /en/products/batteries/              Category: batteries
-  /en/products/<category>/<model>/     Product detail (one per catalog record, ~60)
-  /en/products/brands/                 Brand roster (owner list, 15 brands)
-/en/industries/                        Industries overview
-  /en/industries/mining/               Mining and hauling
-  /en/industries/smelters/             Smelters and industrial parks
-  /en/industries/logistics/            Transport and logistics
-  /en/industries/construction/         Construction and stone crushing
-  /en/industries/manufacturing/        Plants and manufacturing
-  /en/industries/power/                Power generation and utilities
-  /en/industries/plantation/           Plantation and forestry
-  /en/industries/ports/                Ports and terminals
-  /en/industries/rental/               Vehicle and equipment rental
-/en/technical-support/                 Technical support overview + workflow
-  /en/technical-support/tire-management/          Tire monitoring, inspection, cost comparison tool
-  /en/technical-support/lubricant-analysis/       Mobil Lubricant Analysis (MLA) coordination
-  /en/technical-support/lubricant-selection/      Lubricant consultation and selection
-  /en/technical-support/lubrication-management/   Total Lubrication Management (TLM)
-  /en/technical-support/training/                 Lubrication clinic and training
-  /en/technical-support/engineering-services/     Planned Engineering Services (PES) and inspection
-  /en/technical-support/plant-study/              Plant study and reliability audit
-  /en/technical-support/field-support/            Technical field support
-/en/distribution/                      Distribution network
-  /en/distribution/makassar/           Head office and warehouse
-  /en/distribution/kendari/
-  /en/distribution/palu/
-  /en/distribution/morowali/
-  /en/distribution/jakarta/
-/en/about/                             About CPH (history, vision, mission, C.A.T.U.R values)
-  /en/about/customers/                 Selected customer references
-  /en/about/awards/                    Recognition (historical, curated)
-/en/request-a-quote/                   RFQ center (procurement)
-/en/contact/                           Contact (footer)
+/en/                    Home: hero, what CPH supplies, industries, five warehouses,
+                        technical support, about (since 1972), customers, request a quote
+/en/products/           Product finder: every catalog model, filter by category, brand,
+                        industry and search; each row opens in place with uses, spec and RFQ actions
+/en/request-a-quote/    Quote request form with product lines, prefilled from the RFQ list
 ```
 
-Deferred to after design approval: `/en/resources/` (articles need technical review and sources), `/en/about/careers/` (no source content), `/en/industries/food-processing/` (publish only once NSF H1 or equivalent documents are verified).
+Nav (order fixed by the brief): Products | Industries | Technical Support | Distribution | About CPH | Request a quote.
+Industries, Technical Support, Distribution and About are sections of the home page (#industries, #support,
+#distribution, #about). Industry links open the product finder filtered to that industry
+(/en/products/?industry=mining). Product rows deep-link with #model (/en/products/#ms401).
 
-Not built at all: Ternate branch (owner confirmed it does not exist), public prices, cart, checkout, stock status.
+Dropped from v1: one page per product, per industry, per program and per branch; the brands page;
+the cost calculator; the contact page (the quote page holds the email). The data for all of them is
+still in src/data and can be turned back into pages if needed.
 
-## 2. Page hierarchy and templates
+## 2. Page structure
 
-| Template | Used by | Sections in order |
-|---|---|---|
-| Home | `/en/` | Photo-led opening with the plain offer and RFQ; facts strip; product categories as a stock list; industries index; technical support workflow; network with real warehouse photos; selected references; RFQ footer |
-| Product finder | `/en/products/` | Search + filters (category, brand, application, industry, construction/type); result ledger; empty state; "send a spec instead" |
-| Category | 4 pages | What to send us for this category; sub-groups with model rows; related industries; RFQ |
-| Product detail | ~60 records | Model, brand, group, applications from catalog, catalog features, specification table (verified fields only, rest "on request"), documents, source page, add to RFQ list |
-| Brands | 1 | Owner roster, linked to catalog records where they exist, RFQ-only otherwise |
-| Industry | 9 pages | Operating problem; what to send in an RFQ (intake questions); relevant product records; relevant technical support; nearest branches; RFQ prefilled with industry |
-| Technical service | 8 pages | What the service covers; data we record or collect; proposed deliverable; scope limits; specific enquiry |
-| Branch | 5 pages | Real warehouse photos; address exactly as profile; stated area; coverage note; enquiry |
-| About / Customers / Awards | 3 pages | Timeline (1972 confirmed only), vision, mission, values; curated references by sector; award list by issuer |
-| RFQ center | 1 | Procurement checklist; RFQ form with line items, dynamic fields by category, attachment, consent; what happens next; documents available on request |
+| Page | Sections in order |
+|---|---|
+| Home | Full-bleed warehouse photo with the headline in a white box; four product lines set large; nine industries on the dark band; five warehouses as a scroll sequence of photographs; technical support programs; the 1972 statement; customers by sector; request a quote with "Since 1972" set large |
+| Product finder | Category tabs with counts, search, brand and industry filters; one ruled row per model that opens in place |
+| Request a quote | Facts for procurement (reply, documents, email); the form in three parts |
 
 ## 3. Content structure (data, not pages)
 
@@ -111,16 +78,12 @@ The mockup build (`npm run build`) shows pending and proposal items with a yello
 | Branch phone, WhatsApp, Mandarin PIC | pending | Not supplied |
 | Email support@catur-putraharmonis.com | confirmed | Profile |
 
-## 5. Design direction
+## 5. Design direction (v2)
 
-Pinned by the brief: CPH red, black and white; the original elliptical CP logo unchanged; real warehouse photography; square corners; no gradients, glass, glow or decorative badges; red only for action, active state and emphasis.
+Built on the taste-skill system (src/assets/kit, copied unchanged) with the client's own palette.
 
-World: **the warehouse floor and its paperwork.** The people reading this site work from delivery orders, stock cards, drum labels and tire sidewall markings. The site borrows that order rather than marketing-site habits:
-
-- Photography from CPH's own warehouses carries every large image. No stock or generated imagery. Where a real photo does not exist yet (industry sites), a clearly marked photo slot states what picture is needed.
-- Products read like a stock list: model code set large in a monospaced face, brand and group beside it, hairline rules between rows. No uniform card grids.
-- Specifications read like a drum label: a ruled two-column table, units preserved, unknown values shown as "on request" rather than invented.
-- Headings in Archivo Narrow (condensed, close to the wordmark), body in Archivo, model codes, sizes and addresses in IBM Plex Mono. Noto Sans SC will be added for Chinese.
-- The RFQ list is the one persistent interactive element: models added from any page collect in a header tray and carry into the quote form. It replaces a cart without suggesting price or stock.
-
-Palette: red `#BD1026`, ink `#181818`, white, stone `#F5F5F3`, body text `#444444`, rules `#D9D8D4`. Red is never used as a large background fill except the primary RFQ band.
+- Type: Archivo only. Headings at 68% width and weight 700, close to the condensed CPH wordmark; body text at normal width.
+- Colour: white ground, concrete grey #E9E9E7 for the support section, ink #1A1A1A for the industries band, CPH red #BD1026 for actions only. Square corners.
+- The bold moment is the opening: the red drum aisle in Makassar, full bleed, with a large condensed headline.
+- Motion: the hero enters once; the five warehouses play as a photo sequence while you scroll; the 1972 statement darkens word by word. Nothing else moves on its own.
+- No video. A video built only from still photographs would add weight on slow site connections without showing anything new; a real warehouse or site film can take the hero's place later.
