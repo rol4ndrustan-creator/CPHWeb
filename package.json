@@ -1,0 +1,12 @@
+{
+  "name": "cph-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PT Catur Putraharmonis corporate website (static, data-driven)",
+  "scripts": {
+    "build": "node build.js",
+    "build:prod": "node build.js --prod",
+    "serve": "node serve.js",
+    "dev": "node build.js && node serve.js"
+  }
+}
