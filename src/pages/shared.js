@@ -1,44 +1,55 @@
-// Pieces shared by several page generators.
+// Shared visual pieces: the network map, the inspection record format, equipment category labels.
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
+const { L } = require('../lib/i18n');
 
-// Network diagram: branch positions plotted from city latitude/longitude
-// (equirectangular). No coastline is drawn, so nothing is approximated.
-function networkDiagram(branches, current) {
-  const W = 520; const H = 250; const pad = 36;
-  const lngMin = 105.8; const lngMax = 123.4; const latMin = -6.8; const latMax = -0.2;
-  const sx = (W - pad * 2) / (lngMax - lngMin);
-  const sy = (H - pad * 2) / (latMax - latMin);
-  const s = Math.min(sx, sy);
-  const x = (lng) => pad + (lng - lngMin) * s;
-  const y = (lat) => pad + (latMax - lat) * s;
+const EQ_CATS = {
+  'passenger-car': { en: 'Passenger cars', id: 'Mobil penumpang', zh: '乘用车' },
+  pickup: { en: 'Pickup trucks', id: 'Pikap', zh: '皮卡' },
+  'light-truck': { en: 'Light trucks', id: 'Truk ringan', zh: '轻型卡车' },
+  'heavy-truck': { en: 'Heavy trucks', id: 'Truk berat', zh: '重型卡车' },
+  'dump-truck': { en: 'Dump trucks', id: 'Dump truck', zh: '自卸车' },
+  'tractor-head': { en: 'Tractor heads', id: 'Tractor head', zh: '牵引车' },
+  excavator: { en: 'Excavators', id: 'Ekskavator', zh: '挖掘机' },
+  'wheel-loader': { en: 'Wheel loaders', id: 'Wheel loader', zh: '轮式装载机' },
+  bulldozer: { en: 'Bulldozers', id: 'Bulldozer', zh: '推土机' },
+  'motor-grader': { en: 'Motor graders', id: 'Motor grader', zh: '平地机' },
+  forklift: { en: 'Forklifts', id: 'Forklift', zh: '叉车' },
+  crane: { en: 'Cranes', id: 'Crane', zh: '起重机' },
+  generator: { en: 'Generators', id: 'Genset', zh: '发电机组' },
+  industrial: { en: 'Industrial machinery', id: 'Mesin industri', zh: '工业设备' },
+};
+
+// Branch positions plotted from city coordinates (no coastline drawn, nothing approximated).
+function networkMap(branches) {
+  const W = 560; const H = 300; const pad = 40;
+  const lngMin = 105.8; const lngMax = 123.4; const latMax = -0.2; const latMin = -6.8;
+  const s = Math.min((W - pad * 2) / (lngMax - lngMin), (H - pad * 2) / (latMax - latMin));
+  const x = (v) => (pad + (v - lngMin) * s).toFixed(1);
+  const y = (v) => (pad + (latMax - v) * s).toFixed(1);
   const hub = branches.find((b) => b.slug === 'makassar');
-  const labelPos = { makassar: [10, 16], kendari: [10, 4], palu: [10, 4], morowali: [10, 4], jakarta: [-6, -14] };
-  const anchor = { jakarta: 'start' };
-  return h`<figure class="network">
-  <svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="net-title net-desc">
-    <title id="net-title">CPH locations</title>
-    <desc id="net-desc">Relative positions of Makassar, Kendari, Palu, Morowali and Jakarta, plotted by latitude and longitude.</desc>
-    <g class="net-grid">
-      ${[106, 110, 114, 118, 122].map((l) => raw(`<line x1="${x(l)}" y1="${pad - 12}" x2="${x(l)}" y2="${H - pad + 12}"/><text x="${x(l) + 3}" y="${H - pad + 22}">${l}°E</text>`))}
-      ${[-1, -3, -5].map((l) => raw(`<line x1="${pad - 12}" y1="${y(l)}" x2="${W - pad + 12}" y2="${y(l)}"/><text x="${pad - 10}" y="${y(l) - 4}">${Math.abs(l)}°S</text>`))}
-    </g>
-    <g class="net-links">
-      ${branches.filter((b) => b !== hub).map((b) => raw(`<line x1="${x(hub.lng)}" y1="${y(hub.lat)}" x2="${x(b.lng)}" y2="${y(b.lat)}"/>`))}
-    </g>
-    ${branches.map((b) => {
-      const [dx, dy] = labelPos[b.slug] || [10, 4];
-      const cls = `net-node${b.slug === 'makassar' ? ' is-hub' : ''}${b.slug === current ? ' is-current' : ''}`;
-      return raw(`<a href="${ctx.url(`distribution/${b.slug}/`)}" class="${cls}"><circle cx="${x(b.lng)}" cy="${y(b.lat)}" r="${b.slug === 'makassar' ? 7 : 5}"/><text x="${x(b.lng) + dx}" y="${y(b.lat) + dy}" text-anchor="${anchor[b.slug] || 'start'}">${b.city}</text></a>`);
-    })}
+  const lab = { makassar: [12, 18], kendari: [12, 5], palu: [12, 5], morowali: [12, 5], jakarta: [-4, -14] };
+  const t = { en: 'CPH locations plotted by latitude and longitude. Lines show supply from the Makassar head office.', id: 'Lokasi CPH berdasarkan lintang dan bujur. Garis menunjukkan pasokan dari kantor pusat Makassar.', zh: '按经纬度标注的 CPH 网点，连线表示由望加锡总部供货。' };
+  return h`<figure class="netmap">
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L(t)}">
+    ${[106, 110, 114, 118, 122].map((l) => raw(`<line class="g" x1="${x(l)}" y1="${pad - 14}" x2="${x(l)}" y2="${H - pad + 14}"/><text class="gt" x="${+x(l) + 3}" y="${H - pad + 26}">${l}°E</text>`))}
+    ${[-1, -3, -5].map((l) => raw(`<line class="g" x1="${pad - 14}" y1="${y(l)}" x2="${W - pad + 14}" y2="${y(l)}"/><text class="gt" x="${pad - 12}" y="${+y(l) - 5}">${Math.abs(l)}°S</text>`))}
+    ${branches.filter((b) => b !== hub).map((b) => raw(`<line class="ln" x1="${x(hub.lng)}" y1="${y(hub.lat)}" x2="${x(b.lng)}" y2="${y(b.lat)}"/>`))}
+    ${branches.map((b) => { const [dx, dy] = lab[b.slug]; return raw(`<g class="nd${b === hub ? ' hub' : ''}"><circle cx="${x(b.lng)}" cy="${y(b.lat)}" r="${b === hub ? 7 : 5}"/><text x="${+x(b.lng) + dx}" y="${+y(b.lat) + dy}">${b.city}</text></g>`); })}
   </svg>
-  <figcaption>Positions plotted from coordinates. Lines show supply from the Makassar head office, not delivery routes or times.</figcaption>
+  <figcaption>${L(t)}</figcaption>
 </figure>`;
 }
 
-const breadcrumbLd = (items) => ({
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [{ label: 'Home', href: '' }, ...items].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: ctx.abs(c.href) })),
-});
+// Illustrative report format with blank rows; never customer data.
+function inspectionSheet() {
+  const P = require('../../data/content/pages.json').solutions;
+  const cols = { en: ['Unit', 'Position', 'Serial', 'Tread (mm)', 'Pressure (psi)', 'Observation'], id: ['Unit', 'Posisi', 'No. seri', 'Tapak (mm)', 'Tekanan (psi)', 'Temuan'], zh: ['设备', '轮位', '序列号', '花纹深度(mm)', '气压(psi)', '观察'] };
+  return h`<figure class="sheet">
+  <figcaption><strong>${L(P.sampleH)}</strong><span>${L(P.sampleNote)}</span></figcaption>
+  <table><thead><tr>${L(cols).map((c) => h`<th scope="col">${c}</th>`)}</tr></thead>
+  <tbody>${[1, 2, 3, 4, 5].map(() => h`<tr>${L(cols).map(() => h`<td></td>`)}</tr>`)}</tbody></table>
+</figure>`;
+}
 
-module.exports = { networkDiagram, breadcrumbLd };
+module.exports = { networkMap, inspectionSheet, EQ_CATS };

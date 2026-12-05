@@ -1,0 +1,245 @@
+[
+ {
+  "slug": "makassar",
+  "city": "Makassar",
+  "role": {
+   "en": "Head office and warehouse",
+   "id": "Kantor pusat dan gudang",
+   "zh": "总部及仓库"
+  },
+  "province": {
+   "en": "South Sulawesi",
+   "id": "Sulawesi Selatan",
+   "zh": "南苏拉威西"
+  },
+  "address": [
+   "Jl. Prof. Ir. Sutami No. 12 (Tol)",
+   "Makassar 90212",
+   "South Sulawesi"
+  ],
+  "area": {
+   "value": 20000,
+   "status": "confirmed"
+  },
+  "lat": -5.14,
+  "lng": 119.42,
+  "photos": [
+   {
+    "src": "makassar-drum-aisle.webp",
+    "alt": "Red lubricant drums racked three levels high along a central aisle, Makassar warehouse"
+   },
+   {
+    "src": "makassar-branch-frontage.webp",
+    "alt": "Makassar branch frontage with Dunlop and Mobil signage and delivery trucks in the yard"
+   },
+   {
+    "src": "makassar-tire-aisle.webp",
+    "alt": "Aisle between stacked truck tires, Makassar warehouse"
+   },
+   {
+    "src": "makassar-tire-stacks.webp",
+    "alt": "Truck tires stacked on pallets, Makassar warehouse"
+   }
+  ],
+  "summary": {
+   "en": "CPH began here in 1972 as Bengkel Mahaputra. Head office and the largest stated warehouse.",
+   "id": "CPH berawal di sini tahun 1972 sebagai Bengkel Mahaputra. Kantor pusat dan gudang terbesar.",
+   "zh": "CPH 于1972年在此以 Mahaputra 汽修厂起步，现为总部及最大仓库。"
+  },
+  "pinStatus": "pending"
+ },
+ {
+  "slug": "kendari",
+  "city": "Kendari",
+  "role": {
+   "en": "Branch and warehouse",
+   "id": "Cabang dan gudang",
+   "zh": "分公司及仓库"
+  },
+  "province": {
+   "en": "Southeast Sulawesi",
+   "id": "Sulawesi Tenggara",
+   "zh": "东南苏拉威西"
+  },
+  "address": [
+   "Jl. Y Wayong No. 9 (Bypass)",
+   "Kendari 93117",
+   "Southeast Sulawesi"
+  ],
+  "area": {
+   "value": 20000,
+   "status": "confirmed"
+  },
+  "lat": -3.97,
+  "lng": 122.51,
+  "photos": [
+   {
+    "src": "kendari-drum-hall.webp",
+    "alt": "Hall of red lubricant drums on pallets under a steel roof, Kendari warehouse"
+   },
+   {
+    "src": "kendari-tire-yard.webp",
+    "alt": "Truck tires stacked in rows in the yard outside the Kendari branch building"
+   },
+   {
+    "src": "kendari-tire-racks.webp",
+    "alt": "Truck tires on high racks, Kendari warehouse"
+   },
+   {
+    "src": "kendari-drum-stock.webp",
+    "alt": "Silver Mobil drums stacked on pallets, Kendari warehouse"
+   },
+   {
+    "src": "kendari-pail-stock.webp",
+    "alt": "Red Mobil grease pails stacked on pallets, Kendari warehouse"
+   }
+  ],
+  "summary": {
+   "en": "Serves Southeast Sulawesi mining and hauling operations.",
+   "id": "Melayani operasi tambang dan hauling di Sulawesi Tenggara.",
+   "zh": "服务东南苏拉威西的矿山及运输作业。"
+  },
+  "pinStatus": "pending"
+ },
+ {
+  "slug": "palu",
+  "city": "Palu",
+  "role": {
+   "en": "Branch and warehouse",
+   "id": "Cabang dan gudang",
+   "zh": "分公司及仓库"
+  },
+  "province": {
+   "en": "Central Sulawesi",
+   "id": "Sulawesi Tengah",
+   "zh": "中苏拉威西"
+  },
+  "address": [
+   "Jl. I Gusti Ngurah Rai No. 39C",
+   "Tawanjuka, Palu 94116",
+   "Central Sulawesi"
+  ],
+  "area": {
+   "value": null,
+   "status": "pending",
+   "note": "Warehouse area not stated in the profile."
+  },
+  "lat": -0.9,
+  "lng": 119.87,
+  "photos": [
+   {
+    "src": "palu-warehouse-hall.webp",
+    "alt": "Cartons and tires on pallets inside the Palu warehouse"
+   },
+   {
+    "src": "palu-office-entrance.webp",
+    "alt": "Entrance to the Palu branch office"
+   },
+   {
+    "src": "palu-tire-handling.webp",
+    "alt": "Truck tires stacked beside a pallet jack, Palu warehouse"
+   },
+   {
+    "src": "palu-carton-pallets.webp",
+    "alt": "Lubricant cartons stacked on pallets, Palu warehouse"
+   }
+  ],
+  "summary": {
+   "en": "Branch for Central Sulawesi, between Makassar and Morowali.",
+   "id": "Cabang untuk Sulawesi Tengah, di antara Makassar dan Morowali.",
+   "zh": "中苏拉威西分公司，位于望加锡与莫罗瓦利之间。"
+  },
+  "pinStatus": "pending"
+ },
+ {
+  "slug": "morowali",
+  "city": "Morowali",
+  "role": {
+   "en": "Office and warehouse",
+   "id": "Kantor dan gudang",
+   "zh": "办事处及仓库"
+  },
+  "province": {
+   "en": "Central Sulawesi",
+   "id": "Sulawesi Tengah",
+   "zh": "中苏拉威西"
+  },
+  "address": [
+   "Jalan Trans Sulawesi, Desa Bahomoleo",
+   "Bungku Tengah, Morowali",
+   "Central Sulawesi 94973"
+  ],
+  "area": {
+   "value": 8000,
+   "status": "confirmed",
+   "note": "Owner confirmed 0.8 ha (8,000 m²) at Bahomoleo. Supersedes the 9,000 m² figure in the profile map."
+  },
+  "lat": -2.55,
+  "lng": 121.97,
+  "photos": [
+   {
+    "src": "morowali-office-exterior.webp",
+    "alt": "Morowali office building with Mobil signage at dusk"
+   },
+   {
+    "src": "morowali-warehouse-interior.webp",
+    "alt": "Empty steel-framed warehouse hall with tires on the floor, Morowali"
+   }
+  ],
+  "summary": {
+   "en": "The closest CPH site to the Morowali nickel processing area.",
+   "id": "Lokasi CPH terdekat dengan kawasan pengolahan nikel Morowali.",
+   "zh": "距莫罗瓦利镍加工区最近的 CPH 网点。"
+  },
+  "pinStatus": "pending"
+ },
+ {
+  "slug": "jakarta",
+  "city": "Jakarta",
+  "role": {
+   "en": "Branch and warehouse",
+   "id": "Cabang dan gudang",
+   "zh": "分公司及仓库"
+  },
+  "province": {
+   "en": "DKI Jakarta",
+   "id": "DKI Jakarta",
+   "zh": "雅加达首都特区"
+  },
+  "address": [
+   "Jl. Yos Sudarso North No. 14, RT.6/RW.14",
+   "Rawabadak Utara, Koja",
+   "Jakarta Utara 14230"
+  ],
+  "area": {
+   "value": 2000,
+   "status": "confirmed"
+  },
+  "lat": -6.12,
+  "lng": 106.88,
+  "photos": [
+   {
+    "src": "jakarta-racking-aisle.webp",
+    "alt": "Tall pallet racking with drums and cartons along a narrow aisle, Jakarta warehouse"
+   },
+   {
+    "src": "jakarta-warehouse-exterior.webp",
+    "alt": "Jakarta warehouse exterior with red drums and pallets at the loading dock"
+   },
+   {
+    "src": "jakarta-warehouse-yard.webp",
+    "alt": "Trucks loading drums at the Jakarta warehouse"
+   },
+   {
+    "src": "jakarta-racking-pallets.webp",
+    "alt": "Pallet racking with lubricant stock, Jakarta warehouse"
+   }
+  ],
+  "summary": {
+   "en": "Supports supply into the Sulawesi network and customers who buy through Jakarta.",
+   "id": "Mendukung pasokan ke jaringan Sulawesi dan pelanggan yang membeli melalui Jakarta.",
+   "zh": "为苏拉威西网络供货，并服务通过雅加达采购的客户。"
+  },
+  "pinStatus": "pending"
+ }
+]

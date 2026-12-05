@@ -1,154 +1,165 @@
-// Page shell on the taste-skill system (assets/kit): fixed nav, main, footer.closing.
+// Page shell: utility bar, main navigation with mega menus, footer, mobile WhatsApp bar.
 const { h, raw } = require('./html');
 const ctx = require('./ctx');
-const site = require('../data/site');
-const branches = require('../data/branches');
-const categories = require('../data/categories');
-const { review, visible } = require('./components');
-const references = require('../data/references');
+const { L, t } = require('./i18n');
+const wa = require('./wa');
+const C = require('./components');
+const categories = require('../../data/categories.json');
+const industries = require('../../data/industries.json');
+const services = require('../../data/services.json');
+const branches = require('../../data/branches.json');
+const company = require('../../data/company.json');
+const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 
-const ARROW = raw('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>');
+const u = (p) => ctx.url(p);
+const count = (slug) => products.filter((p) => p.category === slug).length;
 
-// Nav order is fixed by the brief. Industries, support, distribution and about live on the home page.
-const NAV = [
-  { key: 'products', label: 'Products', href: 'products/' },
-  { key: 'industries', label: 'Industries', href: '#industries' },
-  { key: 'support', label: 'Technical Support', href: '#support' },
-  { key: 'distribution', label: 'Distribution', href: '#distribution' },
-  { key: 'about', label: 'About CPH', href: '#about' },
-];
-const homeLink = (hash, isHome) => (isHome ? hash : ctx.url('') + hash);
-const navHref = (n, isHome) => (n.href.startsWith('#') ? homeLink(n.href, isHome) : ctx.url(n.href));
-
-const header = (section) => {
-  const isHome = section === 'home';
-  return h`<header class="nav nav--split">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="${ctx.url('')}" aria-label="PT Catur Putraharmonis, home"><img class="cph-logo" src="${ctx.asset('img/cph-logo.png')}" alt="" width="380" height="223"></a>
-    <nav class="nav__links" aria-label="Main">
-      ${NAV.map((n) => h`<div class="nav__item"><a class="nav__link" href="${navHref(n, isHome)}"${raw(n.key === section ? ' aria-current="page"' : '')}>${n.label}</a></div>`)}
-    </nav>
-    <div class="nav__actions">
-      <a class="nav__link rfq-tray" href="${ctx.url('request-a-quote/')}" data-rfq-tray>RFQ list <span class="rfq-count" data-rfq-count>0</span></a>
-      <a class="btn btn--primary" href="${ctx.url('request-a-quote/')}">Request a quote</a>
+const mega = {
+  products: () => h`<div class="mega-grid">
+    <div class="mega-col mega-wide">
+      <p class="mega-h">${t('mega.byCategory')}</p>
+      <ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/?category=${c.slug}`)}"><span>${L(c.name)}</span><small>${t('common.models', { n: count(c.slug) })}</small></a></li>`)}</ul>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="mega-col">
+      <p class="mega-h">${t('mega.tools')}</p>
+      <ul>
+        <li><a href="${u('products/')}">${t('cat.all')}</a></li>
+        <li><a href="${u('tools/advisor/')}">${t('adv.title')}</a></li>
+        <li><a href="${u('tools/compare/')}">${t('cmp.title')}</a></li>
+      </ul>
+    </div>
+    <a class="mega-card" href="${u('products/?category=tires')}">${C.img('kendari-tire-racks', '')}<span>${L(categories[0].name)}</span></a>
+  </div>`,
+  industries: () => h`<div class="mega-grid">
+    <ul class="mega-cols3">${industries.map((i) => h`<li><a href="${u(`industries/${i.slug}/`)}">${L(i.name)}</a></li>`)}</ul>
+    <a class="mega-card" href="${u('industries/mining/')}">${C.img('kendari-tire-yard', '')}<span>${L(industries[0].name)}</span></a>
+  </div>`,
+  solutions: () => h`<div class="mega-grid">
+    <ul class="mega-cols2">${services.map((s) => h`<li><a href="${u(`solutions/${s.slug}/`)}"><span>${L(s.name)}</span></a></li>`)}</ul>
+    <a class="mega-card" href="${u('solutions/')}">${C.img('kendari-drum-hall', '')}<span>${t('nav.solutions')}</span></a>
+  </div>`,
+  tools: () => h`<div class="mega-grid">
+    <div class="mega-col"><p class="mega-h">${t('mega.tools')}</p><ul>
+      <li><a href="${u('tools/advisor/')}">${t('adv.title')}</a></li>
+      <li><a href="${u('tools/compare/')}">${t('cmp.title')}</a></li>
+    </ul></div>
+    <div class="mega-col"><p class="mega-h">${t('mega.calculators')}</p><ul>
+      <li><a href="${u('tools/tire-cost/')}">${L(require('../../data/content/pages.json').calc.tire.title)}</a></li>
+      <li><a href="${u('tools/lubricant-cost/')}">${L(require('../../data/content/pages.json').calc.lube.title)}</a></li>
+      <li><a href="${u('tools/battery-cost/')}">${L(require('../../data/content/pages.json').calc.battery.title)}</a></li>
+    </ul></div>
+    <div class="mega-col"><p class="mega-h">${t('mega.knowledge')}</p><ul>
+      <li><a href="${u('resources/')}">${t('mega.knowledge')}</a></li>
+    </ul></div>
+  </div>`,
+};
+
+const NAV = [
+  { key: 'products', href: 'products/', label: 'nav.products', mega: true },
+  { key: 'industries', href: 'industries/', label: 'nav.industries', mega: true },
+  { key: 'solutions', href: 'solutions/', label: 'nav.solutions', mega: true },
+  { key: 'tools', href: 'tools/', label: 'nav.tools', mega: true },
+  { key: 'about', href: 'about/', label: 'nav.about' },
+];
+
+const langSwitch = (path) => h`<ul class="lang" aria-label="Language">
+  ${Object.keys(ctx.LANGS).map((l) => h`<li><a href="${ctx.url(path, l)}" hreflang="${ctx.LANGS[l].html}" lang="${ctx.LANGS[l].html}" data-lang-link${l === ctx.lang ? raw(' aria-current="true"') : ''}>${t('lang.short', {}, l)}</a></li>`)}
+</ul>`;
+
+const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')}</a>
+<div class="util"><div class="wrap util-in">
+  <p class="util-pos"><strong>Industrial &amp; Fleet Solutions</strong><span>${t('util.hq')}</span></p>
+  <div class="util-r">
+    <a class="util-wa" href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${C.icon('chat')}${wa.display}</a>
+    ${langSwitch(path)}
+  </div>
+</div></div>
+<header class="hdr" data-hdr>
+  <div class="wrap hdr-in">
+    <a class="logo" href="${u('')}"><img src="${ctx.asset('img/cph-logo.png')}" alt="PT Catur Putraharmonis" width="380" height="223"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav-list">
+        ${NAV.map((n) => h`<li class="nav-item${n.mega ? ' has-mega' : ''}">
+          <a class="nav-link" href="${u(n.href)}"${n.key === section ? raw(' aria-current="page"') : ''}>${t(n.label)}</a>
+          ${n.mega ? h`<button class="nav-exp" type="button" aria-expanded="false" aria-controls="mega-${n.key}"><span class="sr-only">${t(n.label)}</span>${C.icon('chev')}</button>
+          <div class="mega" id="mega-${n.key}"><div class="wrap">${mega[n.key]()}</div></div>` : ''}
+        </li>`)}
+        <li class="nav-item nav-contact-m"><a class="nav-link" href="${u('contact/')}">${t('nav.contact')}</a></li>
+      </ul>
+      <div class="nav-m-foot">${langSwitch(path)}</div>
+    </nav>
+    <div class="hdr-act">
+      <a class="btn btn-primary hdr-cta" href="${u('contact/')}"${section === 'contact' ? raw(' aria-current="page"') : ''}>${C.icon('chat')}<span>${t('nav.contact')}</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-burger><span class="sr-only">${t('nav.menu')}</span>${C.icon('menu', 'i-open')}${C.icon('close', 'i-close')}</button>
+    </div>
   </div>
 </header>`;
-};
 
-const footer = (section, close) => {
-  const isHome = section === 'home';
-  return h`<footer class="footer closing${close === false ? ' closing--plain' : ''}" id="contact" aria-label="Contact and links">
-  <div class="wrap">
-    ${close === false ? '' : h`<div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Request a quote</h2><p class="t-lead">Send sizes, specifications and quantities. A CPH sales team member replies with a quotation or with questions.</p></div>
-        <a class="btn btn--primary" href="${ctx.url('request-a-quote/')}">Request a quote${ARROW}</a>
-      </div>
-      <p class="close__word" aria-hidden="true">Since 1972</p>
-    </div>`}
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <img class="cph-logo cph-logo--foot" src="${ctx.asset('img/cph-logo.png')}" alt="PT Catur Putraharmonis" width="380" height="223" loading="lazy">
-          <p class="footer__lede">Tires, lubricants, grease and batteries for Sulawesi and Eastern Indonesia.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Products</h3><ul>
-          ${categories.map((c) => h`<li><a href="${ctx.url(`products/?category=${c.slug}`)}">${c.name}</a></li>`)}
-        </ul></div>
-        <div class="span-2 footer__col"><h3>Warehouses</h3><ul>
-          ${branches.map((b) => h`<li><a href="${homeLink('#distribution', isHome)}">${b.city}</a></li>`)}
-        </ul></div>
-        <div class="span-2 footer__col"><h3>Company</h3><ul>
-          <li><a href="${homeLink('#about', isHome)}">About CPH</a></li>
-          ${visible(references) ? h`<li><a href="${homeLink('#customers', isHome)}">Customers</a></li>` : ''}
-          <li><a href="${homeLink('#support', isHome)}">Technical support</a></li>
-        </ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul>
-          <li><a href="${ctx.url('request-a-quote/')}">Request a quote</a></li>
-          <li><a href="mailto:${site.company.email.value}">Email the sales team</a></li>
-        </ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; ${new Date().getFullYear()} PT Catur Putraharmonis ${review(site.company.legalNameNote)}</span>
-        ${ctx.review ? h`<button type="button" class="link review-toggle" data-review-toggle aria-pressed="true">Hide review tags</button>` : ''}
-      </div>
-    </div>
+const footer = (path) => h`<footer class="ftr">
+  <div class="wrap ftr-cta">
+    <div><h2>${L(require('../../data/content/pages.json').home.ctaH)}</h2><p>${L(require('../../data/content/pages.json').home.ctaLead)}</p></div>
+    ${C.waBtn(t('wa.contact') + '  ' + wa.display, wa.msg.general(path), 'wa-light')}
   </div>
-</footer>`;
-};
+  <div class="wrap ftr-grid">
+    <div class="ftr-id">
+      <span class="ftr-logo"><img src="${ctx.asset('img/cph-logo.png')}" alt="PT Catur Putraharmonis" width="380" height="223" loading="lazy"></span>
+      <p>${t('foot.about')}</p>
+      <p><a href="mailto:${company.email.value}">${company.email.value}</a></p>
+    </div>
+    <nav aria-label="${t('nav.products')}"><h3>${t('nav.products')}</h3><ul>
+      ${categories.map((c) => h`<li><a href="${u(`products/?category=${c.slug}`)}">${L(c.name)}</a></li>`)}
+      <li><a href="${u('tools/compare/')}">${t('cmp.title')}</a></li>
+    </ul></nav>
+    <nav aria-label="${t('nav.industries')}"><h3>${t('nav.industries')}</h3><ul>
+      ${industries.map((i) => h`<li><a href="${u(`industries/${i.slug}/`)}">${L(i.name)}</a></li>`)}
+    </ul></nav>
+    <nav aria-label="${t('nav.solutions')}"><h3>${t('nav.solutions')}</h3><ul>
+      ${services.map((s) => h`<li><a href="${u(`solutions/${s.slug}/`)}">${L(s.name)}</a></li>`)}
+    </ul></nav>
+    <nav aria-label="${t('foot.network')}"><h3>${t('foot.network')}</h3><ul>
+      ${branches.map((b) => h`<li><a href="${u('about/#network')}">${b.city}</a></li>`)}
+      <li><a href="${u('about/')}">${t('nav.about')}</a></li>
+      <li><a href="${u('resources/')}">${t('mega.knowledge')}</a></li>
+    </ul></nav>
+  </div>
+  <div class="wrap ftr-legal">
+    <p>&copy; ${new Date().getFullYear()} PT Catur Putraharmonis. ${t('foot.rights')} ${t('foot.brands')}</p>
+    ${langSwitch(path)}
+  </div>
+</footer>
+<div class="wa-bar" data-wa-bar><a class="btn btn-wa" href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${C.icon('chat')}<span>${t('wa.contact')}</span></a></div>`;
 
-const reviewBar = () => (ctx.review ? h`<div class="review-bar" data-review-bar><p><strong>Review build.</strong><span class="review-bar-more"> Yellow tags mark facts waiting for owner confirmation.</span></p><button type="button" data-review-toggle aria-pressed="true">Hide tags</button></div>` : '');
-
-function page({ title, description, path, section, body, scripts = [], moments = [], close, kind = 'product' }) {
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'Organization', name: 'PT Catur Putraharmonis', alternateName: 'CPH',
-    url: 'https://www.catur-putraharmonis.com/', email: site.company.email.value,
-    address: { '@type': 'PostalAddress', streetAddress: 'Jl. Prof. Ir. Sutami', addressLocality: 'Makassar', addressRegion: 'South Sulawesi', addressCountry: 'ID' },
-  };
+function page({ title, description, path, section, body, scripts = [], jsonld = [], bundle = false }) {
+  const full = path === '' ? title : `${title} | CPH`;
+  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'PT Catur Putraharmonis', alternateName: 'CPH', url: ctx.abs(''), email: company.email.value, telephone: company.whatsapp.number, address: { '@type': 'PostalAddress', streetAddress: 'Jl. Prof. Ir. Sutami No. 12', addressLocality: 'Makassar', addressRegion: 'Sulawesi Selatan', postalCode: '90212', addressCountry: 'ID' } };
   return `<!doctype html>
-<html lang="${ctx.lang}" data-type="${kind}" data-radius="sharp" data-buttons="block" data-motion>
+<html lang="${ctx.LANGS[ctx.lang].html}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${h`${title}`}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${h`${full}`}</title>
 <meta name="description" content="${h`${description}`}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${h`${title}`}">
+<link rel="canonical" href="${ctx.abs(path)}">
+${Object.keys(ctx.LANGS).map((l) => `<link rel="alternate" hreflang="${ctx.LANGS[l].html}" href="${ctx.abs(path, l)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${ctx.abs(path, 'id')}">
+<meta property="og:title" content="${h`${full}`}">
 <meta property="og:description" content="${h`${description}`}">
-<meta property="og:image" content="${ctx.asset('img/share.jpg')}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="${ctx.LANGS[ctx.lang].og}">
+<meta property="og:image" content="${ctx.site}${ctx.asset('img/makassar-drum-aisle.jpg')}">
+<meta name="theme-color" content="#181818">
 <link rel="icon" href="${ctx.asset('img/cph-mark.png')}" type="image/png">
-<meta name="theme-color" content="#ffffff">
-<!-- canonical: ${ctx.abs(path)} once the domain points here -->
-${ctx.review ? '<meta name="robots" content="noindex, nofollow">' : ''}
-<meta name="site-kind" content="other">
-<meta name="page-type" content="${kind}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${ctx.asset('kit/system.css')}">
-<link rel="stylesheet" href="${ctx.asset('kit/ui/cards.css')}">
-<link rel="stylesheet" href="${ctx.asset('kit/motion/motion.css')}">
-<link rel="stylesheet" href="${ctx.asset('kit/layout/layout.css')}">
-<link rel="stylesheet" href="${ctx.asset('kit/icons/icon.css')}">
-<style>
-:root {
-  --p-bg: #ffffff; --p-surface: #e9e9e7; --p-ink: #1a1a1a; --p-muted: #5c5b57;
-  --p-accent: #bd1026; --p-accent-ink: #ffffff; --p-action: #bd1026; --p-action-ink: #ffffff;
-  --p-inv-bg: #1a1a1a; --p-inv-surface: #262626; --p-inv-ink: #f5f5f3; --p-inv-muted: #a3a29e;
-  --p-inv-accent: #f5f5f3; --p-inv-accent-ink: #1a1a1a; --p-inv-action: #f5f5f3; --p-inv-action-ink: #1a1a1a;
-  --font-display: "Archivo", system-ui, sans-serif;
-  --font-text: "Archivo", system-ui, sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.005em;
-  --display-tracking-xl: -0.01em;
-  --display-stretch: 68%;
-  --ly-scale: 1.08;
-}
-</style>
-<link rel="stylesheet" href="${ctx.asset('css/cph.css')}">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-${moments.length ? `<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="${ctx.asset('kit/moments/moments.js')}"><link rel="modulepreload" href="${ctx.asset('kit/moments/lib.js')}">
-${moments.map((m) => `<link rel="modulepreload" href="${ctx.asset(`kit/moments/${m}/moment.js`)}">`).join('')}` : ''}
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800${ctx.lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500;700' : ''}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${ctx.asset('css/site.css')}">
+<script type="application/ld+json">${JSON.stringify([org, ...jsonld]).replace(/</g, '\\u003c')}</script>
 </head>
-<body class="${ctx.review ? 'is-review' : ''}">
-<!-- type: product (a distributor of physical goods, site-kind other)
-     deal: hero photo (data-calm left), nav split, close word, footer columns, rhythm dark-band, buttons block, logo: the client's own
-     palette: the client's own (CPH red #BD1026 on white, concrete #E9E9E7, ink #1A1A1A); type: archivo at 68% width, 700
-     moments: photo-chapters (#distribution), word-highlight (#about) -->
-${header(section)}
-<main id="top">
+<body data-lang="${ctx.lang}" data-base="${ctx.base}" data-lang-path="${ctx.LANGS[ctx.lang].path}"${bundle ? ` data-bundle="${ctx.asset(`data/${ctx.lang}.json`)}"` : ''}>
+${header(section, path)}
+<main id="main" tabindex="-1">
 ${body}
 </main>
-${footer(section, close)}
-<script type="module" src="${ctx.asset('kit/system.js')}"></script>
-<script type="module" src="${ctx.asset('kit/motion/motion.js')}"></script>
-<script type="module" src="${ctx.asset('kit/layout/layout.js')}"></script>
+${footer(path)}
 <script src="${ctx.asset('js/site.js')}" defer></script>
 ${scripts.map((s) => `<script src="${ctx.asset('js/' + s)}" defer></script>`).join('\n')}
 </body>
@@ -156,4 +167,4 @@ ${scripts.map((s) => `<script src="${ctx.asset('js/' + s)}" defer></script>`).jo
 `;
 }
 
-module.exports = { page, ARROW };
+module.exports = { page };

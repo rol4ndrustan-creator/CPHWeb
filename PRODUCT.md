@@ -1,24 +1,23 @@
-# PRODUCT.md — PT Catur Putraharmonis (CPH) corporate website
+# PRODUCT.md — PT Catur Putraharmonis (CPH) website, V2
 
-## Product
-Procurement-first B2B website for CPH, an Industrial & Fleet Solutions provider based in Makassar (origins 1972, Bengkel Mahaputra) supplying tires and lubricants (lead categories), grease, batteries and related supplies, plus technical support (tire monitoring and inspection, lubricant analysis coordination, technical consultation).
+## Positioning
+Industrial & Fleet Solutions. A Makassar distributor (origins 1972, Bengkel Mahaputra) of tires and lubricants first, grease and batteries second, with technical support: tire monitoring and inspection, Mobil Lubricant Analysis, product selection, PES, TLM, plant studies, training, field support.
 
-## Audience
-Corporate procurement, maintenance managers, engineering teams and decision-makers at mining, smelting, logistics, construction, power, plantation, port and rental operations across Eastern Indonesia and Sulawesi, supported from Jakarta. Chinese-speaking purchasing and technical teams at nickel industrial parks are a priority.
+## Market and audience
+Eastern Indonesia and Sulawesi, supported from Jakarta. Mining, smelters and industrial parks, logistics, construction, manufacturing, power, plantations, ports, equipment rental. Procurement managers, purchasing teams, maintenance engineers, fleet managers and owners, including Chinese-speaking companies in the nickel parks.
 
-## Job of the site
-1. Turn visits into qualified RFQs (no public prices, cart, checkout or stock status).
-2. Pass vendor evaluation: real facilities, approved references, catalog depth, technical capability.
-3. Make product information easy to find by category, brand, model, specification and application.
+## Jobs of the site
+1. Start a sales conversation on WhatsApp (+62 811-4150-3957) with the context already written: product, URL, size or spec, equipment, comparison or calculation.
+2. Make products easy to find by category, brand, construction, type, application and industry; compare them side by side.
+3. Help buyers check fit by equipment, with every result labelled verified, potential or insufficient data.
+4. Show credibility: since 1972, five warehouses with real photographs, brand roster, customers by sector, technical services.
 
-## Voice
-Plain, specific, written for a purchasing manager or maintenance superintendent. Evidence before claims. No superlatives, slogans or generic AI phrasing. No promised savings, uptime or guaranteed outcomes.
-
-## Brand commitments
-Original CP elliptical logo unchanged; red #BD1026, charcoal #181818, white; real CPH photography only; square corners; no gradients or decorative graphics.
-
-## Languages
-English (mockup), then Indonesian (default in production) and Simplified Chinese with human review.
+## Rules that do not bend
+- No public prices, no cart, no checkout, no stock claims.
+- Nothing invented: products, specs, approvals, compatibility, customers, savings. Unknown values are confirmed with the quotation.
+- Internal verification notes stay in data/ and docs/, never on the page.
+- Calculators are scenario estimates from the user's inputs.
+- Bahasa Indonesia (default), English and Simplified Chinese on every page.
 
 ## Surface modes
-Home and industry pages: Persuade. Product finder, RFQ center: Operate. Technical and about pages: Read.
+Home, industry and service pages: Persuade. Catalog, product, compare, advisor, calculators: Operate. Knowledge center: Read.

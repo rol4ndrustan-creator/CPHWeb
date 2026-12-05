@@ -1,15 +1,12 @@
-// Build context shared by templates. Set once by build.js.
-// lang: route prefix ('en' now; 'id' and 'zh-cn' later)
-// base: deployment base path, e.g. '/' or '/cph/'
-// review: true for the mockup/review build (shows "To confirm" markers and pending items)
-
+// Build context shared by templates. build.js sets lang and base for each pass.
+const LANGS = { id: { path: 'id', html: 'id', og: 'id_ID' }, en: { path: 'en', html: 'en', og: 'en_US' }, zh: { path: 'zh-cn', html: 'zh-Hans', og: 'zh_CN' } };
 const ctx = {
-  lang: 'en',
+  LANGS,
+  lang: 'id',
   base: '/',
-  review: true,
-  url(path = '') { return `${this.base}${this.lang}/${path}`; },
+  site: 'https://rol4ndrustan-creator.github.io',
+  url(path = '', lang = this.lang) { return `${this.base}${LANGS[lang].path}/${path}`; },
   asset(path) { return `${this.base}assets/${path}`; },
-  abs(path = '') { return `https://www.catur-putraharmonis.com${this.url(path)}`; },
+  abs(path = '', lang = this.lang) { return `${this.site}${this.url(path, lang)}`; },
 };
-
 module.exports = ctx;

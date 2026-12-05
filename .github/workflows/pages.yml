@@ -1,8 +1,10 @@
-name: Deploy site to GitHub Pages
+name: Deploy site and V2 preview to GitHub Pages
 
+# Production (the approved v1 site) is rebuilt from the default branch and stays at /CPHWeb/.
+# The V2 redesign from this branch is published beside it at /CPHWeb/v2/ for review.
 on:
   push:
-    branches: [claude/sharp-dijkstra-ago4fe]
+    branches: [claude/cph-v2]
   workflow_dispatch:
 
 permissions:
@@ -18,19 +20,37 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out V2 (this branch)
+        uses: actions/checkout@v4
+      - name: Check out production (default branch)
+        uses: actions/checkout@v4
+        with:
+          ref: claude/sharp-dijkstra-ago4fe
+          path: prod
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Review build (noindex, "To confirm" markers) served under /<repo>/
-      - name: Build
+      - name: Build production at /CPHWeb/
+        working-directory: prod
         run: node build.js
         env:
           BASE: /${{ github.event.repository.name }}/
-      - run: touch dist/.nojekyll
+      - name: Build V2 at /CPHWeb/v2/
+        run: |
+          npm ci --ignore-scripts
+          node build.js
+        env:
+          BASE: /${{ github.event.repository.name }}/v2/
+      - name: Assemble
+        run: |
+          mkdir -p site
+          cp -r prod/dist/. site/
+          mkdir -p site/v2
+          cp -r dist/. site/v2/
+          touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build

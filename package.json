@@ -1,12 +1,19 @@
 {
   "name": "cph-website",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "PT Catur Putraharmonis corporate website (static, data-driven)",
+  "description": "PT Catur Putraharmonis website V2: static, data-driven, three languages",
   "scripts": {
+    "validate": "node scripts/validate.js",
     "build": "node build.js",
-    "build:prod": "node build.js --prod",
+    "build:preview": "BASE=/CPHWeb/v2/ node build.js",
     "serve": "node serve.js",
-    "dev": "node build.js && node serve.js"
+    "test": "playwright test",
+    "test:visual": "playwright test -g @visual"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "ajv": "^8.20.0"
   }
 }
