@@ -40,4 +40,6 @@ node scripts/report.js    # regenerate docs/data-report.md
 
 ## Deployment
 
-`.github/workflows/pages.yml` on this branch builds the approved site from the default branch at `/CPHWeb/` and this V2 at `/CPHWeb/v2/`, then deploys both. A push to the default branch with its own workflow deploys only the v1 site and removes the preview until this branch is pushed again.
+`.github/workflows/pages.yml` on branch `claude/cph-v2` builds the approved v1 site from the default branch at `/CPHWeb/` and this V2 at `/CPHWeb/v2/`, then deploys both. The `github-pages` environment allows deployments from `claude/sharp-dijkstra-ago4fe` and `claude/cph-v2` (Settings, Environments, github-pages, Deployment branches).
+
+A push to the default branch runs its own workflow, which deploys only v1 and removes `/v2/` until `claude/cph-v2` is pushed again. When V2 is approved, merge it into the default branch and switch its base path from `/CPHWeb/v2/` to `/CPHWeb/`.
