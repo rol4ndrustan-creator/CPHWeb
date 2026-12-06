@@ -1,0 +1,107 @@
+[
+ {
+  "slug": "tires",
+  "icon": "gauge",
+  "tool": "tire",
+  "services": [
+   "tire-management",
+   "cost-analysis"
+  ],
+  "name": {
+   "id": "Ban: manajemen dan biaya per km",
+   "en": "Tires: management and cost per km",
+   "zh": "轮胎：管理与每公里成本"
+  },
+  "short": {
+   "id": "Ban",
+   "en": "Tires",
+   "zh": "轮胎"
+  },
+  "lead": {
+   "id": "Catat setiap ban, pantau kondisinya, dan bandingkan pilihan ban dari biaya per km, bukan harga beli saja.",
+   "en": "Record every tire, track its condition, and compare tire options on cost per km, not the purchase price alone.",
+   "zh": "记录每条轮胎、跟踪状况，并按每公里成本而非采购价比较轮胎。"
+  },
+  "toolH": {
+   "id": "Hitung biaya ban per km dengan angka Anda",
+   "en": "Work out tire cost per km with your own numbers",
+   "zh": "用您的数据计算轮胎每公里成本"
+  },
+  "toolLead": {
+   "id": "Masukkan harga, biaya pasang dan umur dua pilihan ban. Hasilnya langsung dihitung untuk armada Anda.",
+   "en": "Enter the price, fitting cost and life of two tire options. The result is worked out for your fleet straight away.",
+   "zh": "输入两款轮胎的价格、安装费和寿命，立即得出车队结果。"
+  }
+ },
+ {
+  "slug": "lubrication",
+  "icon": "drop",
+  "tool": "oil",
+  "services": [
+   "lubricant-selection",
+   "lubricant-analysis",
+   "lubrication-management"
+  ],
+  "name": {
+   "id": "Pelumasan: pilih, pantau, kelola",
+   "en": "Lubrication: select, monitor, manage",
+   "zh": "润滑：选型、监测、管理"
+  },
+  "short": {
+   "id": "Pelumasan",
+   "en": "Lubrication",
+   "zh": "润滑"
+  },
+  "lead": {
+   "id": "Produk yang sesuai manual OEM, kondisi oli yang terpantau lewat analisis MLA, dan praktik pelumasan site yang tertata.",
+   "en": "Products matched to the OEM manual, oil condition tracked through MLA analysis, and lubrication practice on site put in order.",
+   "zh": "符合OEM手册的产品、通过MLA分析跟踪油况、规范现场润滑做法。"
+  },
+  "toolH": {
+   "id": "Hitung biaya oli per tahun dengan angka Anda",
+   "en": "Work out your yearly oil cost with your own numbers",
+   "zh": "用您的数据计算每年油品成本"
+  },
+  "toolLead": {
+   "id": "Masukkan jumlah unit, jam operasi, kapasitas dan interval ganti. Lihat dampaknya bila interval bisa diperpanjang.",
+   "en": "Enter units, operating hours, capacity and drain interval. See the effect if the interval can be extended.",
+   "zh": "输入设备数量、运行小时、加油量和换油周期，查看延长周期的效果。"
+  }
+ },
+ {
+  "slug": "site-support",
+  "icon": "wrench",
+  "tool": "request",
+  "services": [
+   "engineering-services",
+   "plant-study",
+   "training",
+   "field-support"
+  ],
+  "name": {
+   "id": "Dukungan di site: inspeksi, studi, pelatihan",
+   "en": "On-site support: inspections, studies, training",
+   "zh": "现场支持：检查、研究、培训"
+  },
+  "short": {
+   "id": "Dukungan di site",
+   "en": "On-site support",
+   "zh": "现场支持"
+  },
+  "lead": {
+   "id": "Inspeksi terjadwal, studi pabrik, klinik pelumasan dan dukungan lapangan, disepakati per site.",
+   "en": "Scheduled inspections, plant studies, lubrication clinics and field support, agreed per site.",
+   "zh": "定期检查、工厂研究、润滑讲座和现场支持，按现场商定。"
+  },
+  "toolH": {
+   "id": "Susun permintaan Anda",
+   "en": "Put your request together",
+   "zh": "整理您的需求"
+  },
+  "toolLead": {
+   "id": "Pilih dukungan yang Anda perlukan. Pesan WhatsApp tersusun otomatis; Anda yang mengirim.",
+   "en": "Choose the support you need. The WhatsApp message is written for you; you send it.",
+   "zh": "选择所需支持，系统自动生成WhatsApp消息，由您发送。"
+  }
+ }
+]

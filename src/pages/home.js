@@ -8,6 +8,7 @@ const { page, catImg, catDims } = require('../lib/layout');
 const { networkMap } = require('./shared');
 const categories = require('../../data/categories.json');
 const industries = require('../../data/industries.json');
+const SG = require('../lib/svcgroups');
 const services = require('../../data/services.json');
 const branches = require('../../data/branches.json');
 const brands = require('../../data/brands.json');
@@ -105,7 +106,7 @@ function support() {
     <p class="idx rv">04 · ${s('nav.services')}</p>
     <h2 id="sup-h" class="h-l rv" style="margin:20px 0 24px;max-width:15ch">${s('home.supportH')}</h2>
     <p class="lede rv rv-d1">${s('home.supportLead')}</p>
-    <ol class="svc-rows" style="margin-top:40px">${lead.map((x, n) => h`<li class="rv"><a href="${u(`services/${x.slug}/`)}"><span class="n">0${n + 1}</span><h3>${L(x.name)}</h3><p>${L(x.summary)}</p></a></li>`)}</ol>
+    <ol class="svc-rows" style="margin-top:40px">${lead.map((x, n) => h`<li class="rv"><a href="${SG.href(x.slug)}"><span class="n">0${n + 1}</span><h3>${L(x.name)}</h3><p>${L(x.summary)}</p></a></li>`)}</ol>
     <p style="margin-top:32px" class="rv"><a class="link" href="${u('services/')}">${s('nav.allServices')}${C.icon('arrow')}</a></p>
   </div>
   <figure class="support-fig rv-img">${C.img('kendari-drum-stock', 'Mobil lubricant drums on pallets, CPH Kendari warehouse')}<figcaption>Kendari · Mobil lubricants</figcaption></figure>

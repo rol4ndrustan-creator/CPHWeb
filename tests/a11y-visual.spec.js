@@ -19,7 +19,7 @@ test.describe('accessibility', () => {
 });
 
 test.describe('screenshots @visual', () => {
-  const shots = [['', 'home'], ['products/', 'catalog'], ['products/tires/', 'category'], ['products/tires/ms401/', 'product'], ['industries/', 'industry'], ['services/cost-analysis/', 'service'], ['resources/', 'resources'], ['about/', 'about'], ['about/history/', 'history'], ['about/network/', 'network'], ['about/customers/', 'customers'], ['contact/', 'contact']];
+  const shots = [['', 'home'], ['products/', 'catalog'], ['products/tires/', 'category'], ['products/tires/ms401/', 'product'], ['industries/', 'industry'], ['services/tires/', 'service'], ['resources/', 'resources'], ['about/', 'about'], ['about/history/', 'history'], ['about/network/', 'network'], ['about/customers/', 'customers'], ['contact/', 'contact']];
   for (const w of [1920, 1440, 1280, 768, 390, 360]) {
     test(`capture templates at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: w > 500 ? 900 : 844 });

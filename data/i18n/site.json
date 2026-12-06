@@ -1049,6 +1049,41 @@
    "id": "Contoh tampilan dengan data ilustrasi. Isi sebenarnya dari unit dan catatan Anda.",
    "en": "A sample view with illustrative data. The real one is filled from your units and records.",
    "zh": "示例界面，数据仅作示意。实际内容来自您的设备和记录。"
+  },
+  "inGroup": {
+   "id": "Layanan di halaman ini",
+   "en": "Services on this page",
+   "zh": "本页服务"
+  },
+  "toolIdx": {
+   "id": "Coba dengan data Anda",
+   "en": "Try it with your data",
+   "zh": "用您的数据试试"
+  },
+  "toolBtn": {
+   "id": "Coba kalkulator",
+   "en": "Try the calculator",
+   "zh": "试用计算器"
+  },
+  "reqBtn": {
+   "id": "Susun permintaan",
+   "en": "Build a request",
+   "zh": "整理需求"
+  },
+  "limitsH": {
+   "id": "Batasan",
+   "en": "Limits",
+   "zh": "说明"
+  },
+  "nextGroup": {
+   "id": "Kelompok layanan berikutnya",
+   "en": "Next service group",
+   "zh": "下一服务类别"
+  },
+  "hubIdx": {
+   "id": "Tiga kelompok layanan",
+   "en": "Three service groups",
+   "zh": "三类服务"
   }
  },
  "res": {
@@ -1096,6 +1131,243 @@
    "id": "Foto industri dan layanan dari Wikimedia Commons, dipakai sesuai lisensinya dan diperkecil untuk web. Foto gudang dan stok adalah milik CPH.",
    "en": "Industry and service photos are from Wikimedia Commons, used under the licences shown and resized for the web. Warehouse and stock photos are CPH's own.",
    "zh": "行业和服务图片来自维基共享资源，按所示许可使用并为网页缩小尺寸。仓库和库存照片为CPH自有。"
+  }
+ },
+ "calc2": {
+  "tireA": {
+   "id": "Ban saat ini",
+   "en": "Current tire",
+   "zh": "现用轮胎"
+  },
+  "tireB": {
+   "id": "Ban pembanding",
+   "en": "Alternative tire",
+   "zh": "备选轮胎"
+  },
+  "price": {
+   "id": "Harga per ban (Rp)",
+   "en": "Price per tire (Rp)",
+   "zh": "单条价格（印尼盾）"
+  },
+  "fit": {
+   "id": "Pasang dan servis per ban (Rp)",
+   "en": "Fitting and service per tire (Rp)",
+   "zh": "单条安装与服务（印尼盾）"
+  },
+  "life": {
+   "id": "Umur per ban",
+   "en": "Life per tire",
+   "zh": "单条寿命"
+  },
+  "unit": {
+   "id": "Satuan",
+   "en": "Unit",
+   "zh": "单位"
+  },
+  "km": {
+   "id": "km",
+   "en": "km",
+   "zh": "公里"
+  },
+  "hr": {
+   "id": "jam",
+   "en": "hours",
+   "zh": "小时"
+  },
+  "pos": {
+   "id": "Posisi ban per unit",
+   "en": "Tire positions per unit",
+   "zh": "每台轮位数"
+  },
+  "units": {
+   "id": "Jumlah unit",
+   "en": "Number of units",
+   "zh": "设备数量"
+  },
+  "annual": {
+   "id": "Jarak atau jam per unit per tahun",
+   "en": "Distance or hours per unit per year",
+   "zh": "每台每年里程或小时"
+  },
+  "fleet": {
+   "id": "Armada",
+   "en": "Fleet",
+   "zh": "车队"
+  },
+  "perA": {
+   "id": "Ban saat ini, per {u}",
+   "en": "Current tire, per {u}",
+   "zh": "现用轮胎，每{u}"
+  },
+  "perB": {
+   "id": "Ban pembanding, per {u}",
+   "en": "Alternative tire, per {u}",
+   "zh": "备选轮胎，每{u}"
+  },
+  "yearA": {
+   "id": "Biaya ban per tahun, saat ini",
+   "en": "Tire cost per year, current",
+   "zh": "每年轮胎成本（现用）"
+  },
+  "yearB": {
+   "id": "Biaya ban per tahun, pembanding",
+   "en": "Tire cost per year, alternative",
+   "zh": "每年轮胎成本（备选）"
+  },
+  "save": {
+   "id": "Selisih per tahun",
+   "en": "Difference per year",
+   "zh": "每年差额"
+  },
+  "saveUp": {
+   "id": "lebih hemat",
+   "en": "cheaper",
+   "zh": "更省"
+  },
+  "saveDown": {
+   "id": "lebih mahal",
+   "en": "dearer",
+   "zh": "更贵"
+  },
+  "oUnits": {
+   "id": "Jumlah unit",
+   "en": "Number of units",
+   "zh": "设备数量"
+  },
+  "oHours": {
+   "id": "Jam operasi per unit per tahun",
+   "en": "Operating hours per unit per year",
+   "zh": "每台每年运行小时"
+  },
+  "oCap": {
+   "id": "Kapasitas oli mesin (liter)",
+   "en": "Engine oil capacity (litres)",
+   "zh": "机油加注量（升）"
+  },
+  "oPrice": {
+   "id": "Harga oli per liter (Rp)",
+   "en": "Oil price per litre (Rp)",
+   "zh": "每升油价（印尼盾）"
+  },
+  "oSvc": {
+   "id": "Filter dan tenaga kerja per ganti (Rp)",
+   "en": "Filter and labour per change (Rp)",
+   "zh": "每次更换滤芯及人工（印尼盾）"
+  },
+  "oNow": {
+   "id": "Interval ganti sekarang (jam)",
+   "en": "Current drain interval (hours)",
+   "zh": "当前换油周期（小时）"
+  },
+  "oNew": {
+   "id": "Interval yang ingin dicek (jam)",
+   "en": "Interval to check (hours)",
+   "zh": "拟评估周期（小时）"
+  },
+  "chg": {
+   "id": "Ganti oli per tahun (armada)",
+   "en": "Oil changes per year (fleet)",
+   "zh": "每年换油次数（车队）"
+  },
+  "ltr": {
+   "id": "Liter oli per tahun",
+   "en": "Litres of oil per year",
+   "zh": "每年用油量（升）"
+  },
+  "cost": {
+   "id": "Biaya oli dan servis per tahun",
+   "en": "Oil and service cost per year",
+   "zh": "每年油品与保养成本"
+  },
+  "now": {
+   "id": "Sekarang",
+   "en": "Now",
+   "zh": "当前"
+  },
+  "new": {
+   "id": "Interval baru",
+   "en": "New interval",
+   "zh": "新周期"
+  },
+  "oNote": {
+   "id": "Interval hanya diperpanjang berdasarkan hasil analisis oli (MLA) dan rekomendasi OEM.",
+   "en": "Intervals are only extended on oil analysis (MLA) results and the OEM recommendation.",
+   "zh": "仅依据油品分析（MLA）结果和OEM建议延长周期。"
+  },
+  "est": {
+   "id": "Perkiraan dari angka yang Anda masukkan, bukan penawaran atau janji hasil.",
+   "en": "An estimate from the numbers you entered, not a quotation or a promised result.",
+   "zh": "基于您输入数据的估算，并非报价或结果承诺。"
+  },
+  "send": {
+   "id": "Kirim hasil ini ke CPH",
+   "en": "Send this result to CPH",
+   "zh": "将结果发送给CPH"
+  },
+  "rNeed": {
+   "id": "Dukungan yang diperlukan",
+   "en": "Support needed",
+   "zh": "所需支持"
+  },
+  "rSite": {
+   "id": "Lokasi site",
+   "en": "Site location",
+   "zh": "现场位置"
+  },
+  "rOther": {
+   "id": "Lainnya",
+   "en": "Other",
+   "zh": "其他"
+  },
+  "rUnits": {
+   "id": "Perkiraan jumlah unit atau aset",
+   "en": "Approximate number of units or assets",
+   "zh": "设备或资产大约数量"
+  },
+  "rCompany": {
+   "id": "Perusahaan",
+   "en": "Company",
+   "zh": "公司"
+  },
+  "rNotes": {
+   "id": "Catatan singkat",
+   "en": "Short note",
+   "zh": "简要说明"
+  },
+  "rNotesPh": {
+   "id": "Contoh: 12 dump truck, ban depan cepat aus",
+   "en": "For example: 12 dump trucks, front tires wearing fast",
+   "zh": "例如：12台自卸车，前轮磨损快"
+  },
+  "rPreview": {
+   "id": "Pesan Anda",
+   "en": "Your message",
+   "zh": "您的消息"
+  },
+  "rOpen": {
+   "id": "Buka di WhatsApp",
+   "en": "Open in WhatsApp",
+   "zh": "在WhatsApp中打开"
+  },
+  "rPick": {
+   "id": "Pilih minimal satu dukungan.",
+   "en": "Choose at least one kind of support.",
+   "zh": "请至少选择一项支持。"
+  },
+  "msgHead": {
+   "id": "Halo CPH, saya ingin diskusi:",
+   "en": "Hello CPH, I would like to discuss:",
+   "zh": "您好CPH，我想咨询："
+  },
+  "msgTire": {
+   "id": "Perbandingan biaya ban (dari kalkulator di website)",
+   "en": "Tire cost comparison (from the website calculator)",
+   "zh": "轮胎成本比较（来自网站计算器）"
+  },
+  "msgOil": {
+   "id": "Biaya oli dan interval ganti (dari kalkulator di website)",
+   "en": "Oil cost and drain interval (from the website calculator)",
+   "zh": "油品成本与换油周期（来自网站计算器）"
   }
  }
 }
