@@ -7,6 +7,9 @@ const R = require('../../data/content/field.json');
 const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 
 const ALT = {
+  'dual-sidewall-cut': { en: 'Cut in the sidewall of a dual truck tire', id: 'Luka sobek di sidewall ban dual truk', zh: '卡车双胎胎侧的割伤' },
+  'dual-valve': { en: 'Inner dual valve behind a small rim vent hole', id: 'Valve ban dual dalam di balik lubang ventilasi rim yang kecil', zh: '位于轮辋小通风孔后方的内侧双胎气门嘴' },
+  'dual-pressure': { en: 'Checking tire pressure with a gauge', id: 'Mengecek tekanan angin ban dengan pressure gauge', zh: '用胎压表检查胎压' },
   'tyre-haul-road': { en: 'Loaded dump truck on a dusty mining haul road', id: 'Dump truck bermuatan di jalan hauling tambang yang berdebu', zh: '满载自卸车行驶在扬尘的矿区运输道路上' },
   'tyre-tread-depth': { en: 'Measuring remaining tread depth with a digital gauge', id: 'Mengukur sisa kedalaman tapak dengan tread depth gauge digital', zh: '用数显花纹深度尺测量剩余花纹深度' },
   'tyre-chipping': { en: 'Chipping on a truck tire tread from sharp rock', id: 'Chipping pada tapak ban truk akibat batu tajam', zh: '尖锐碎石造成的卡车胎面崩块' },

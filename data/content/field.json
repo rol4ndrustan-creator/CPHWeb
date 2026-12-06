@@ -54,6 +54,58 @@
   ]
  },
  {
+  "slug": "dual-tire-cuts",
+  "kind": {
+   "en": "Site survey",
+   "id": "Survei lapangan",
+   "zh": "现场考察"
+  },
+  "date": "2026-10",
+  "where": {
+   "en": "Mining truck fleet · Southeast Sulawesi",
+   "id": "Armada truk tambang · Sulawesi Tenggara",
+   "zh": "矿用卡车车队 · 东南苏拉威西"
+  },
+  "title": {
+   "en": "Sidewall cuts on dual tires: tracing the cause back to pressure and valves",
+   "id": "Sidewall cut pada ban dual: menelusuri penyebabnya hingga tekanan angin dan valve",
+   "zh": "双胎胎侧割伤：追溯到胎压与气门嘴问题"
+  },
+  "facts": [
+   {
+    "en": "Sample check of 5 trucks in the workshop; the same sidewall cuts on Westlake and other brands",
+    "id": "Pengecekan sampel 5 truk di workshop; sidewall cut yang sama pada Westlake dan merek lain",
+    "zh": "在车间抽检5台卡车；西湖及其他品牌轮胎均出现相同的胎侧割伤"
+   },
+   {
+    "en": "Pressures measured at 140–160 psi against a 170 psi steer and 180 psi drive standard: 6–22% low",
+    "id": "Tekanan angin terukur 140–160 psi dari standar 170 psi (steer) dan 180 psi (drive): kurang 6–22%",
+    "zh": "实测胎压140–160 psi，标准为转向轴170 psi、驱动轴180 psi：低6–22%"
+   },
+   {
+    "en": "Inner dual valves out of reach through the small rim vent holes; bent valves and missing valve caps",
+    "id": "Valve ban dual dalam tidak terjangkau lewat lubang ventilasi rim yang kecil; valve bengkok dan tutup pentil hilang",
+    "zh": "轮辋通风孔小，内侧双胎气门嘴无法操作；气门嘴弯曲、气门帽缺失"
+   }
+  ],
+  "finding": {
+   "en": "Low pressure lets the sidewalls bulge and closes the gap between the dual tires, so stones get trapped and cut the sidewall before the tread is worn out.",
+   "id": "Tekanan rendah membuat sidewall melendut dan celah ban dual menyempit, sehingga batu terjepit dan merobek sidewall sebelum tapak habis.",
+   "zh": "胎压不足使胎侧下沉、双胎间隙变窄，石块被卡住并在胎面磨完之前割伤胎侧。"
+  },
+  "action": {
+   "en": "Caps on every valve, bent valves replaced and extensions fitted to inner duals; pressure checked cold every day, with no more than 5 psi between duals; stones cleared from the duals at the pre-start check.",
+   "id": "Tutup pentil di semua valve, ganti valve yang bengkok dan pasang extension di ban dual dalam; cek tekanan setiap hari saat ban dingin, selisih ban dual maks. 5 psi; buang batu di sela ban dual saat P2H.",
+   "zh": "所有气门嘴装帽，更换弯曲气门嘴并为内侧双胎加装延长管；每日冷胎检查胎压，双胎差值不超过5 psi；出车前检查时清除双胎间石块。"
+  },
+  "photos": [
+   "dual-sidewall-cut",
+   "dual-valve",
+   "dual-pressure"
+  ],
+  "products": []
+ },
+ {
   "slug": "mini-hydro",
   "kind": {
    "en": "Plant study",
