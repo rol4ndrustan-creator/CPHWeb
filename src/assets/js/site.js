@@ -419,7 +419,7 @@ window.CPHpub = function (href) {
   fromHash(!!location.hash);
   var box = panels[0].parentNode;
   if (!('IntersectionObserver' in window)) { seen = true; panels[cur].classList.add('show-in'); return; }
-  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { seen = true; panels[cur].classList.add('show-in'); io.disconnect(); } }, { threshold: 0.15 });
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { seen = true; panels[cur].classList.add('show-in'); io.disconnect(); } }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
   io.observe(box);
 })();
 
