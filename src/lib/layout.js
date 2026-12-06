@@ -133,7 +133,7 @@ ${Object.keys(ctx.LANGS).map((l) => `<link rel="alternate" hreflang="${ctx.LANGS
 <meta property="og:locale" content="${ctx.LANGS[ctx.lang].og}">
 <meta property="og:image" content="${ogImage || ctx.site + ctx.asset('img/share.jpg')}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0C0D0F">
+<meta name="theme-color" content="#0C0D0F">${process.env.INDEX === '1' ? '' : '\n<meta name="robots" content="noindex">'}
 <link rel="icon" href="${ctx.asset('img/cph-mark.png')}" type="image/png">
 <link rel="preload" href="${ctx.asset('fonts/plex-sans-400.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${ctx.asset('fonts/saira-wdth.woff2')}" as="font" type="font/woff2" crossorigin>

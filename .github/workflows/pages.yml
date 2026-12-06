@@ -1,10 +1,8 @@
-name: Deploy site and previews to GitHub Pages
+name: Build check
 
-# GitHub Pages serves one site per repository, so every deploy rebuilds all three:
-#   /CPHWeb/     production (approved v1), from claude/sharp-dijkstra-ago4fe
-#   /CPHWeb/v2/  the earlier V2 preview, from claude/cph-v2
-#   /CPHWeb/v3/  this redesign (Phase 1), from the branch that triggered the run
-# Previews ship with robots "Disallow: /" until the owner approves them.
+# The live site is deployed by the workflow on claude/cph-v2, the branch the
+# github-pages environment accepts. It builds this branch at /CPHWeb/ with
+# INDEX=1. This workflow only checks that this branch builds.
 on:
   push:
     branches: [claude/bold-keller-gf3rop]
@@ -12,67 +10,18 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out V3 (this branch)
-        uses: actions/checkout@v4
-      - name: Check out production
-        uses: actions/checkout@v4
-        with:
-          ref: claude/sharp-dijkstra-ago4fe
-          path: prod
-      - name: Check out V2 preview
-        uses: actions/checkout@v4
-        with:
-          ref: claude/cph-v2
-          path: v2
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build production at /CPHWeb/
-        working-directory: prod
-        run: node build.js
+      - run: |
+          npm ci --ignore-scripts
+          node build.js
         env:
           BASE: /${{ github.event.repository.name }}/
-      - name: Build V2 at /CPHWeb/v2/
-        working-directory: v2
-        run: |
-          npm ci --ignore-scripts
-          node build.js
-        env:
-          BASE: /${{ github.event.repository.name }}/v2/
-      - name: Build V3 at /CPHWeb/v3/
-        run: |
-          npm ci --ignore-scripts
-          node build.js
-        env:
-          BASE: /${{ github.event.repository.name }}/v3/
-      - name: Assemble
-        run: |
-          mkdir -p site/v2 site/v3
-          cp -r prod/dist/. site/
-          cp -r v2/dist/. site/v2/
-          cp -r dist/. site/v3/
-          touch site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          INDEX: "1"

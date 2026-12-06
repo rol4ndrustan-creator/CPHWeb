@@ -2,44 +2,23 @@
 
 The site is static HTML, CSS, JS and images in `dist/`. It needs no server code, database or paid service, and it is hosted on GitHub Pages.
 
-## Current setup (review)
+## Current setup (live)
 
-`.github/workflows/pages.yml` runs on every push to `claude/bold-keller-gf3rop`, or by hand from the Actions tab. GitHub Pages serves one site per repository, so the workflow rebuilds all three versions together:
+Live site: https://rol4ndrustan-creator.github.io/CPHWeb/id/
 
-| URL | Built from | Status |
-|---|---|---|
-| `/CPHWeb/` | `claude/sharp-dijkstra-ago4fe` | Production (approved v1), unchanged |
-| `/CPHWeb/v2/` | `claude/cph-v2` | Earlier V2 preview, unchanged |
-| `/CPHWeb/v3/` | `claude/bold-keller-gf3rop` | This Phase 1 redesign |
+The `github-pages` environment only accepts deploys from `claude/cph-v2`, so the deploy workflow lives on that branch (`.github/workflows/pages.yml` there). On every push to `claude/cph-v2`, or when run by hand from the Actions tab, it:
 
-The preview build writes `robots.txt` with `Disallow: /`, so search engines do not index it.
+1. checks out `claude/bold-keller-gf3rop` (this redesign);
+2. builds it with `BASE=/CPHWeb/` and `INDEX=1` (robots.txt allows crawling and lists the sitemap; no `noindex` tag);
+3. publishes the result at the site root.
 
-Requirements in the repository settings:
+**To publish a content change:** push it to `claude/bold-keller-gf3rop`, then open Actions → "Deploy site to GitHub Pages" → choose branch `claude/cph-v2` → Run workflow. Pushing to this branch alone does not update the live site; its own workflow only checks that the build passes.
 
-- **Settings → Pages → Source:** "GitHub Actions".
-- **Settings → Environments → github-pages:** if deployment branches are restricted, add `claude/bold-keller-gf3rop`. Otherwise the deploy job is refused, and the Actions log says so.
+The earlier versions are no longer served, so they do not compete in search. They are kept in git and can be rebuilt from their branches: v1 in `claude/sharp-dijkstra-ago4fe`, V2 in `claude/cph-v2` (its site sources, commit before the live switch).
 
-Pushing to `claude/cph-v2` runs that branch's own older workflow, which publishes only production and V2 and so removes `/v3/` until the next V3 deploy. Avoid pushing there, or run this workflow again afterwards.
+Builds without `INDEX=1` (local and preview builds) add `<meta name="robots" content="noindex">` to every page and write `Disallow: /` to robots.txt.
 
-## Promote V3 to production
-
-When the owner approves V3:
-
-1. Merge this branch into the production branch (or point the workflow's production checkout at it).
-2. Build production at the root with indexing on:
-
-   ```yaml
-   - name: Build production
-     run: |
-       npm ci --ignore-scripts
-       node build.js
-     env:
-       BASE: /${{ github.event.repository.name }}/
-       INDEX: "1"
-   ```
-
-3. Remove the V2 and V3 preview steps, or keep V3 for staging under `/v3/`.
-4. Check the live site with the commands in "Verify" below, then submit the sitemap (SEO_IMPLEMENTATION.md).
+Requirement: **Settings → Pages → Source** must stay on "GitHub Actions".
 
 ## Custom domain (optional)
 
@@ -56,7 +35,8 @@ Canonicals, hreflang, the sitemap and structured data all follow.
 
 ```bash
 npm ci
-BASE=/CPHWeb/v3/ node build.js            # validates data first; fails on any data error
+INDEX=1 BASE=/CPHWeb/ node build.js        # the live build; validates data first
+BASE=/CPHWeb/v3/ node build.js            # preview build (noindex), used by the tests
 PREFIX=/CPHWeb/v3 PORT=4173 node serve.js # http://localhost:4173/CPHWeb/v3/id/
 ```
 

@@ -2,7 +2,7 @@
 
 A static, data-driven website in Bahasa Indonesia (default), English and Simplified Chinese. It is built with plain Node, needs no framework and runs on GitHub Pages. Every call to action opens WhatsApp (+62 811-4150-3957) with a prepared message for the visitor to review and send.
 
-Preview: https://rol4ndrustan-creator.github.io/CPHWeb/v3/id/ (not indexed until approved)
+Live: https://rol4ndrustan-creator.github.io/CPHWeb/id/ (deployed from `claude/cph-v2`; see DEPLOYMENT_GUIDE.md)
 
 ```bash
 npm ci                    # build, validation and test dependencies
