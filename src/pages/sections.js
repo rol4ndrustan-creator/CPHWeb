@@ -11,6 +11,9 @@ const services = require('../../data/services.json');
 const branches = require('../../data/branches.json');
 const company = require('../../data/company.json');
 const SITE = require('../../data/i18n/site.json');
+const illus = require('../lib/illus');
+const BEN_BY_SVC = { 'tire-management': 'data', 'cost-analysis': 'data', 'lubricant-analysis': 'oil', 'field-support': 'field', 'lubricant-selection': 'oem', 'lubrication-management': 'oem', 'engineering-services': 'plan', 'plant-study': 'plan', training: 'field' };
+const nf = (n) => new Intl.NumberFormat(ctx.LANGS[ctx.lang].html).format(n);
 const svcIcon = { 'tire-management': 'gauge', 'lubricant-analysis': 'flask', 'lubricant-selection': 'drop', 'cost-analysis': 'gauge', 'engineering-services': 'cog', 'lubrication-management': 'drop', 'plant-study': 'factory', training: 'users', 'field-support': 'wrench' };
 // Icon for an operating challenge, chosen from its English wording.
 const chIcon = (en) => [[/heat|temperature|hot/i, 'thermo'], [/dust|water|moisture|contamin|ingress|humid|salt|corros/i, 'drop'], [/cut|impact|rock|puncture|damage/i, 'shield'],
@@ -55,6 +58,7 @@ function industry(i, n) {
   <p class="idx rv">02 · ${s('ind.chH')}</p>
   <ol class="ch-cards">${i.challenges.map((c, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="ch-ic">${C.icon(chIcon(c.en))}</span><p>${L(c)}</p></li>`)}</ol>
 </div></section>
+${benefits(i, items, br, svc)}
 <section class="sec dark grain"><div class="wrap">
   ${C.sectionHead(s('ind.appsH'), s('ind.appsLead'), null, '03')}
   <div class="apps">
@@ -92,6 +96,37 @@ function industry(i, n) {
   return { path, html: page({ title: L(i.h1), description: L(i.intro), path, section: 'industries', body, ctaMsg: msg }) };
 }
 
+
+// Benefits: sourced counts that count up, three benefit cards, and a savings simulator (pure arithmetic, labelled as such).
+function benefits(i, items, br, svc) {
+  const B = SITE.ind.ben;
+  const keys = [...new Set(['stock', ...i.services.map((x) => BEN_BY_SVC[x]).filter(Boolean)])].slice(0, 3);
+  const cities = br.map((b) => b.city).join(', ');
+  const stats = [[new Date().getFullYear() - company.origin.year, 'ind.stYears'], [items.length, 'ind.stProducts'], [br.length, 'ind.stBranches'], [svc.length, 'ind.stServices']];
+  const sim = (kind, def, max, head, res, note) => h`<div class="sim rv" data-sim data-def="${def}">
+      <p class="sim-q">${s(head)} <output class="sim-in">${def}%</output></p>
+      <input type="range" min="0" max="${max}" step="5" value="${def}" aria-label="${s(head)}">
+      <div class="sim-bars" aria-hidden="true"><span class="sim-b now"><i style="height:100%"></i><em>${s('ind.simNow')}</em></span><span class="sim-b after"><i></i><em>${s('ind.simAfter')}</em></span></div>
+      <p class="sim-r">${s(res)}</p>
+      <p class="sim-out" aria-live="polite">−<b>0</b>%</p>
+      ${note ? h`<p class="small muted" style="margin:0">${s(note)}</p>` : ''}
+    </div>`;
+  const tires = i.services.includes('tire-management');
+  return h`<section class="sec light2"><div class="wrap">
+  ${C.sectionHead(s('ind.benH'), null, null, s('ind.benIdx'))}
+  <ul class="stat-row">${stats.map(([n, k]) => h`<li class="rv"><b data-countup>${nf(n)}</b><span>${s(k)}</span></li>`)}</ul>
+  <ul class="ben-cards">${keys.map((k, n) => h`<li class="rv rv-d${n + 1}"><span class="ch-ic">${C.icon(B[k].icon)}</span><h3>${L(B[k].t)}</h3><p>${L(B[k].d).replace('{cities}', cities)}</p></li>`)}</ul>
+  <div class="sim-wrap">
+    <div class="sim-head"><p class="idx rv">${s('ind.simIdx')}</p><h2 class="h-m rv" style="margin:14px 0 0">${s('ind.simH')}</h2></div>
+    <div class="sims${tires ? '' : ' one'}">
+      ${tires ? sim('tire', 15, 40, 'ind.simTire', 'ind.simTireR') : ''}
+      ${sim('oil', 50, 100, 'ind.simOil', 'ind.simOilR', 'ind.simOilNote')}
+    </div>
+    <p class="small muted rv">${s('ind.simNote')}</p>
+  </div>
+</div></section>`;
+}
+
 // ---------------- Technical services ----------------
 function servicesHub() {
   const path = 'services/';
@@ -124,6 +159,14 @@ function service(x, n) {
   </div></section>` : '';
   const ph = C.stock(`svc-${x.slug}`);
   const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: 'services/' }, { label: L(x.name), href: path }], h1: L(x.name), lead: L(x.summary), photo: ph ? ph.src : x.photo, photoCredit: ph, actions: C.waBtn(s('common.waTech'), msg, 'red') })}
+<section class="sec light2"><div class="wrap svc-what">
+  <div>
+    <p class="idx rv">${s('svc.whatIdx')}</p>
+    <h2 class="h-l rv" style="margin:18px 0 28px">${s('svc.whatH')}</h2>
+    <ul class="svc-facts">${[[L(x.inputs).length, 'svc.fIn'], [L(x.expect).length, 'svc.fWork'], [L(x.outputs).length, 'svc.fOut'], [rel.length, 'svc.fInd']].filter(([n]) => n).map(([n, k]) => h`<li class="rv"><b data-countup>${n}</b><span>${s(k)}</span></li>`)}</ul>
+  </div>
+  <figure class="ill-fig rv-img">${raw(illus(x.slug, L(x.name)))}</figure>
+</div></section>
 <section class="sec"><div class="wrap">
   <p class="idx rv">${s('svc.flowIdx')}</p>
   <ol class="flow flow-3" data-flow style="margin-top:28px">

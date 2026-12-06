@@ -677,6 +677,166 @@
    "id": "Stok di gudang CPH",
    "en": "Stock at a CPH warehouse",
    "zh": "CPH仓库库存"
+  },
+  "benIdx": {
+   "id": "Manfaat",
+   "en": "Benefits",
+   "zh": "价值"
+  },
+  "benH": {
+   "id": "Apa yang Anda dapat dari CPH",
+   "en": "What you get from CPH",
+   "zh": "CPH 为您带来什么"
+  },
+  "ben": {
+   "stock": {
+    "icon": "box",
+    "t": {
+     "id": "Stok dekat site",
+     "en": "Stock close to site",
+     "zh": "库存靠近现场"
+    },
+    "d": {
+     "id": "Dikirim dari {cities}.",
+     "en": "Delivered from {cities}.",
+     "zh": "从{cities}发货。"
+    }
+   },
+   "oem": {
+    "icon": "clipboard",
+    "t": {
+     "id": "Sesuai spesifikasi OEM",
+     "en": "Matched to the OEM specification",
+     "zh": "符合OEM规格"
+    },
+    "d": {
+     "id": "Rekomendasi berangkat dari manual alat dan kondisi kerja, lengkap dengan dokumen teknis.",
+     "en": "Recommendations start from the equipment manual and operating conditions, with technical documents.",
+     "zh": "推荐以设备手册和工况为起点，并附技术文件。"
+    }
+   },
+   "data": {
+    "icon": "gauge",
+    "t": {
+     "id": "Keputusan dari data",
+     "en": "Decisions from data",
+     "zh": "以数据做决定"
+    },
+    "d": {
+     "id": "Biaya per km atau per jam dihitung dari catatan unit Anda, bukan dari harga beli saja.",
+     "en": "Cost per km or per hour is worked out from your unit records, not the purchase price alone.",
+     "zh": "根据您的设备记录计算每公里或每小时成本，而不只看采购价。"
+    }
+   },
+   "oil": {
+    "icon": "flask",
+    "t": {
+     "id": "Kondisi oli terpantau",
+     "en": "Oil condition on record",
+     "zh": "油品状态有据可查"
+    },
+    "d": {
+     "id": "Analisis oli MLA membantu melihat keausan dan kontaminasi lebih awal.",
+     "en": "Mobil Lubricant Analysis helps spot wear and contamination early.",
+     "zh": "美孚油品分析有助于及早发现磨损和污染。"
+    }
+   },
+   "field": {
+    "icon": "wrench",
+    "t": {
+     "id": "Tim di lapangan",
+     "en": "People on site",
+     "zh": "现场支持"
+    },
+    "d": {
+     "id": "Dukungan aplikasi produk dan penelusuran masalah bersama tim Anda.",
+     "en": "Product application support and troubleshooting with your team.",
+     "zh": "与您的团队一起处理产品应用和问题排查。"
+    }
+   },
+   "plan": {
+    "icon": "factory",
+    "t": {
+     "id": "Perbaikan yang terukur",
+     "en": "Improvements you can measure",
+     "zh": "可衡量的改进"
+    },
+    "d": {
+     "id": "Setiap peluang perbaikan punya baseline dan cara ukur yang disepakati.",
+     "en": "Each improvement has an agreed baseline and way to measure it.",
+     "zh": "每项改进都有商定的基线和衡量方法。"
+    }
+   }
+  },
+  "stYears": {
+   "id": "tahun sejak 1972",
+   "en": "years since 1972",
+   "zh": "年（自1972年）"
+  },
+  "stProducts": {
+   "id": "produk untuk industri ini",
+   "en": "products for this industry",
+   "zh": "款适用本行业的产品"
+  },
+  "stBranches": {
+   "id": "cabang terdekat yang melayani",
+   "en": "nearby branches serving it",
+   "zh": "个就近服务网点"
+  },
+  "stServices": {
+   "id": "layanan teknis terkait",
+   "en": "related technical services",
+   "zh": "项相关技术服务"
+  },
+  "simIdx": {
+   "id": "Simulasi penghematan",
+   "en": "Savings simulator",
+   "zh": "节省模拟"
+  },
+  "simH": {
+   "id": "Geser dan lihat dampaknya",
+   "en": "Slide to see the effect",
+   "zh": "拖动查看效果"
+  },
+  "simTire": {
+   "id": "Jika umur ban naik",
+   "en": "If tire life increases by",
+   "zh": "如果轮胎寿命提高"
+  },
+  "simTireR": {
+   "id": "biaya ban per km atau jam turun",
+   "en": "tire cost per km or hour falls by",
+   "zh": "每公里或每小时轮胎成本降低"
+  },
+  "simOil": {
+   "id": "Jika interval ganti oli diperpanjang",
+   "en": "If the oil drain interval is extended by",
+   "zh": "如果换油周期延长"
+  },
+  "simOilR": {
+   "id": "jumlah ganti oli per tahun turun",
+   "en": "oil changes per year fall by",
+   "zh": "每年换油次数减少"
+  },
+  "simOilNote": {
+   "id": "Perpanjangan interval hanya berdasarkan hasil analisis oli dan rekomendasi OEM.",
+   "en": "Intervals are only extended on oil analysis results and the OEM recommendation.",
+   "zh": "仅依据油品分析结果和OEM建议延长换油周期。"
+  },
+  "simNow": {
+   "id": "Sekarang",
+   "en": "Now",
+   "zh": "当前"
+  },
+  "simAfter": {
+   "id": "Sesudah",
+   "en": "After",
+   "zh": "之后"
+  },
+  "simNote": {
+   "id": "Simulasi matematis untuk ilustrasi, bukan janji hasil. Angka nyata dihitung dari data unit Anda.",
+   "en": "A mathematical illustration, not a promised result. Real figures are worked out from your unit data.",
+   "zh": "数学示意，并非结果承诺。实际数字需根据您的设备数据计算。"
   }
  },
  "svc": {
@@ -769,6 +929,36 @@
    "id": "Alur layanan",
    "en": "How the service runs",
    "zh": "服务流程"
+  },
+  "whatIdx": {
+   "id": "Cara kerjanya",
+   "en": "How it works",
+   "zh": "工作方式"
+  },
+  "whatH": {
+   "id": "Yang kami kerjakan, dalam satu gambar",
+   "en": "What we do, in one picture",
+   "zh": "一图看懂我们的工作"
+  },
+  "fIn": {
+   "id": "data yang kami perlukan dari Anda",
+   "en": "items we need from you",
+   "zh": "项需要您提供的资料"
+  },
+  "fWork": {
+   "id": "pekerjaan yang kami lakukan",
+   "en": "things we do",
+   "zh": "项工作内容"
+  },
+  "fOut": {
+   "id": "hasil yang Anda terima",
+   "en": "deliverables you receive",
+   "zh": "项交付成果"
+  },
+  "fInd": {
+   "id": "industri yang memakai layanan ini",
+   "en": "industries that use this service",
+   "zh": "个行业使用此服务"
   }
  },
  "res": {

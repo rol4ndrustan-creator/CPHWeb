@@ -340,3 +340,33 @@
     w.addEventListener('load', function () { ST.refresh(); });
   }
 })();
+
+/* =====================================================================
+   Service diagrams and industry savings simulator
+   ===================================================================== */
+(function () {
+  var d = document, all = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
+  var io = 'IntersectionObserver' in window;
+  all('.ill').forEach(function (s) {
+    if (!io) { s.classList.add('ill-in'); return; }
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { s.classList.add('ill-in'); o.disconnect(); } }, { threshold: 0.3 });
+    o.observe(s);
+  });
+  // Saving = 1 - 1 / (1 + x): a longer life or interval spreads the same cost over more km, hours or months.
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  all('[data-sim]').forEach(function (el) {
+    var r = el.querySelector('input'), inp = el.querySelector('.sim-in'), out = el.querySelector('.sim-out b'), bar = el.querySelector('.after i'), shown = 0, raf;
+    var pct = function (x) { return Math.round((1 - 1 / (1 + x / 100)) * 100); };
+    var paint = function (to, animate) {
+      cancelAnimationFrame(raf);
+      var from = shown, t0 = performance.now(), dur = animate && !calm ? 900 : 0;
+      (function f(t) { var p = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3); shown = from + (to - from) * e; out.textContent = Math.round(shown); if (p < 1) raf = requestAnimationFrame(f); })(t0);
+      bar.style.height = (100 - to) + '%';
+    };
+    var set = function (animate) { var v = +r.value; inp.textContent = v + '%'; paint(pct(v), animate); };
+    r.addEventListener('input', function () { set(false); });
+    if (!io) return set(false);
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); set(true); } }, { threshold: 0.4 });
+    o.observe(el);
+  });
+})();
