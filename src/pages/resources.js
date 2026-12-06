@@ -1,4 +1,5 @@
 // Resources: catalogue on request, manufacturer data sheets and practical guides.
+const PHOTOS = require('../../data/photos.json');
 const { h } = require('../lib/html');
 const ctx = require('../lib/ctx');
 const { L, t, s } = require('../lib/i18n');
@@ -42,6 +43,11 @@ function resources() {
 ${docs.length ? h`<section class="sec"><div class="wrap">
   ${C.sectionHead(L(T.docsH), L(T.docsNote), null, '02')}
   <ul class="addr doc-list">${docs.map((d) => h`<li class="rv"><a class="doc-row" href="${d.url}" target="_blank" rel="noopener">${C.icon('doc')}<span><strong>${d.title}</strong><span class="muted small">${d.manufacturer}</span></span>${C.icon('ext')}</a></li>`)}</ul>
+</div></section>` : ''}
+${Object.keys(PHOTOS).length ? h`<section class="sec-tight" id="photo-credits"><div class="wrap">
+  <h2 class="h-s" style="margin-bottom:12px">${s('common.photoCredits')}</h2>
+  <p class="small muted" style="max-width:70ch">${s('res.creditsNote')}</p>
+  <ul class="credits-list">${Object.values(PHOTOS).map((p) => h`<li><a href="${p.page}" target="_blank" rel="noopener">${p.title}</a> · ${p.author} · ${p.licenseUrl ? h`<a href="${p.licenseUrl}" target="_blank" rel="noopener license">${p.license}</a>` : p.license}</li>`)}</ul>
 </div></section>` : ''}`;
   return { path, html: page({ title: s('res.h1'), description: s('res.lead'), path, section: 'resources', body }) };
 }

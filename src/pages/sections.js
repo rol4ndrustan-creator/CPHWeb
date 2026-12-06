@@ -10,6 +10,12 @@ const industries = require('../../data/industries.json');
 const services = require('../../data/services.json');
 const branches = require('../../data/branches.json');
 const company = require('../../data/company.json');
+const SITE = require('../../data/i18n/site.json');
+const svcIcon = { 'tire-management': 'gauge', 'lubricant-analysis': 'flask', 'lubricant-selection': 'drop', 'cost-analysis': 'gauge', 'engineering-services': 'cog', 'lubrication-management': 'drop', 'plant-study': 'factory', training: 'users', 'field-support': 'wrench' };
+// Icon for an operating challenge, chosen from its English wording.
+const chIcon = (en) => [[/heat|temperature|hot/i, 'thermo'], [/dust|water|moisture|contamin|ingress|humid|salt|corros/i, 'drop'], [/cut|impact|rock|puncture|damage/i, 'shield'],
+  [/load|overload|weight|heavy/i, 'mountain'], [/downtime|stop|outage|continuous|24/i, 'gauge'], [/stock|supply|lead time|delivery|availability/i, 'box'], [/fuel|cost|budget/i, 'gauge'], [/road|distance|route|haul/i, 'route']]
+  .reduce((r, [re, ic]) => r || (re.test(en) ? ic : null), null) || 'cog';
 const categories = require('../../data/categories.json');
 const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 const u = (p) => ctx.url(p);
@@ -20,7 +26,7 @@ function industriesHub() {
   const path = 'industries/';
   const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: path }], h1: s('home.industriesH'), lead: s('home.industriesLead'), photo: 'kendari-tire-yard' })}
 <section class="dark"><div class="ind-grid">
-  ${industries.map((i, n) => h`<a class="ind-card rv" href="${u(`industries/${i.slug}/`)}">${C.img(i.photo, '')}<div><span class="n">${pad(n + 1)}</span><h2>${L(i.name)}</h2><p>${L(i.equipment).slice(0, 4).join(' · ')}</p></div></a>`)}
+  ${industries.map((i, n) => h`<a class="ind-card rv" href="${u(`industries/${i.slug}/`)}">${C.img((C.stock(`ind-${i.slug}`) || { src: i.photo }).src, '')}<div><span class="n">${pad(n + 1)}</span><h2>${L(i.name)}</h2><p>${L(i.equipment).slice(0, 4).join(' · ')}</p></div></a>`)}
 </div></section>`;
   return { path, html: page({ title: s('nav.industries'), description: s('home.industriesLead'), path, section: 'industries', body }) };
 }
@@ -34,18 +40,20 @@ function industry(i, n) {
   const cut = (cat) => { const p = items.find((x) => x.category === cat && x.image); return p ? C.img(p.image.src, '') : ''; };
   const msg = wa.msg.industry(L(i.name), path);
   const next = industries[(n + 1) % industries.length];
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: 'industries/' }, { label: L(i.name), href: path }], h1: L(i.h1), lead: L(i.intro), photo: i.photo, actions: h`${C.waBtn(s('common.waTech'), msg, 'red')}${C.btn(s('ind.seeProducts'), '#products', 'line', 'arrow')}` })}
-<section class="sec"><div class="wrap ind-intro">
-  <div>
+  const ph = C.stock(`ind-${i.slug}`);
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: 'industries/' }, { label: L(i.name), href: path }], h1: L(i.h1), lead: L(i.intro), photo: ph ? ph.src : i.photo, photoCredit: ph, actions: h`${C.waBtn(s('common.waTech'), msg, 'red')}${C.btn(s('ind.seeProducts'), '#products', 'line', 'arrow')}` })}
+<section class="sec"><div class="wrap ind-intro2">
+  <div class="ind-env">
     <p class="idx rv">01 · ${s('ind.envH')}</p>
-    <p class="ind-big rv" style="margin-top:24px">${L(i.environment)}</p>
-    <h2 class="h-s rv" style="margin:40px 0 16px">${s('ind.eqH')}</h2>
-    <ul class="eq-tags rv">${L(i.equipment).map((e) => h`<li>${e}</li>`)}</ul>
+    <p class="ind-lead rv" style="margin-top:20px">${L(i.environment)}</p>
+    <h2 class="h-s rv" style="margin:32px 0 14px">${s('ind.eqH')}</h2>
+    <ul class="eq-chips rv">${L(i.equipment).map((e) => h`<li>${C.icon('truck')}<span>${e}</span></li>`)}</ul>
   </div>
-  <div>
-    <p class="idx rv">02 · ${s('ind.chH')}</p>
-    <ol class="ch-list" style="margin-top:24px">${i.challenges.map((c) => h`<li class="rv">${L(c)}</li>`)}</ol>
-  </div>
+  <figure class="ind-photo rv-img">${C.img(i.photo, '')}<figcaption>${s('ind.ownStock')}</figcaption></figure>
+</div>
+<div class="wrap" style="margin-top:clamp(48px,6vw,88px)">
+  <p class="idx rv">02 · ${s('ind.chH')}</p>
+  <ol class="ch-cards">${i.challenges.map((c, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="ch-ic">${C.icon(chIcon(c.en))}</span><p>${L(c)}</p></li>`)}</ol>
 </div></section>
 <section class="sec dark grain"><div class="wrap">
   ${C.sectionHead(s('ind.appsH'), s('ind.appsLead'), null, '03')}
@@ -61,6 +69,10 @@ function industry(i, n) {
     <div class="pgrid">${x.items.slice(0, 4).map((p) => C.productCard(p))}</div>
     <p class="tab-more"><a class="link" href="${`${u(`products/${x.c.slug}/`)}?industry=${i.slug}`}">${t('btn.viewAll')} (${x.items.length})${C.icon('arrow')}</a></p>
   </div>`)}</div>
+</div></section>
+<section class="sec light2"><div class="wrap">
+  ${C.sectionHead(s('ind.flowH'), null, null, s('ind.flowIdx'))}
+  <ol class="flow flow-4" data-flow>${SITE.ind.flow.map((f, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="flow-ic">${C.icon(f.icon)}</span><span class="flow-n">${String(k + 1).padStart(2, '0')}</span><h3>${L(f.t)}</h3><p>${L(f.d)}</p></li>`)}</ol>
 </div></section>
 <section class="sec graphite"><div class="wrap two">
   <div>
@@ -110,11 +122,17 @@ function service(x, n) {
       <p style="margin:0">= (${s('svc.fOil')} + ${s('svc.fFilter')} + ${s('svc.fLabour')} + ${s('svc.fDown')}) ÷ ${s('svc.fHours')}</p>
     </div>
   </div></section>` : '';
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: 'services/' }, { label: L(x.name), href: path }], h1: L(x.name), lead: L(x.summary), photo: x.photo, actions: C.waBtn(s('common.waTech'), msg, 'red') })}
-<section class="sec"><div class="wrap three">
-  <div><p class="idx rv">01</p><h2 class="rv" style="margin-top:16px">${L(S.expectH)}</h2><ul class="ticks">${L(x.expect).map((y) => h`<li class="rv">${y}</li>`)}</ul></div>
-  <div><p class="idx rv">02</p><h2 class="rv" style="margin-top:16px">${L(S.inputsH)}</h2><ul class="ticks">${L(x.inputs).map((y) => h`<li class="rv">${y}</li>`)}</ul></div>
-  <div><p class="idx rv">03</p><h2 class="rv" style="margin-top:16px">${L(S.outputsH)}</h2><ul class="ticks">${L(x.outputs).map((y) => h`<li class="rv">${y}</li>`)}</ul></div>
+  const ph = C.stock(`svc-${x.slug}`);
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: 'services/' }, { label: L(x.name), href: path }], h1: L(x.name), lead: L(x.summary), photo: ph ? ph.src : x.photo, photoCredit: ph, actions: C.waBtn(s('common.waTech'), msg, 'red') })}
+<section class="sec"><div class="wrap">
+  <p class="idx rv">${s('svc.flowIdx')}</p>
+  <ol class="flow flow-3" data-flow style="margin-top:28px">
+    ${[['clipboard', S.inputsH, x.inputs], [svcIcon[x.slug] || 'wrench', S.expectH, x.expect], ['doc', S.outputsH, x.outputs]].map(([ic, head, items], k) => h`<li class="rv rv-d${k + 1}">
+      <span class="flow-ic">${C.icon(ic)}</span><span class="flow-n">${String(k + 1).padStart(2, '0')}</span>
+      <h2 class="h-s">${L(head)}</h2>
+      <ul class="flow-list">${L(items).map((y) => h`<li>${C.icon('check')}<span>${y}</span></li>`)}</ul>
+    </li>`)}
+  </ol>
 </div></section>
 ${formula}
 <section class="sec dark"><div class="wrap two">

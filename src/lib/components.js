@@ -1,7 +1,7 @@
 // Reusable view pieces. All return Raw HTML via h``.
 const { h, raw } = require('./html');
 const ctx = require('./ctx');
-const { L, t } = require('./i18n');
+const { L, t, s } = require('./i18n');
 const wa = require('./wa');
 const brands = require('../../data/brands.json');
 const categories = require('../../data/categories.json');
@@ -15,6 +15,27 @@ const groupName = (p) => {
 
 // ---- Icons: one stroke family, 24px grid ----
 const P = {
+  truck: '<path d="M2.5 7h11v9h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+  factory: '<path d="M3 20V10l5 3V10l5 3V6h3l1 14z"/><path d="M3 20h18"/>',
+  flame: '<path d="M12 21c4 0 6.5-2.6 6.5-6.2 0-3.4-2.5-5.4-3.6-8.8-1.6 1.7-2.4 3.2-2.5 5-1.3-.8-2-2.2-2.1-4C7.6 9 5.5 11.6 5.5 14.8 5.5 18.4 8 21 12 21z"/>',
+  bolt: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  drop: '<path d="M12 3.5s6 6.4 6 10.8a6 6 0 01-12 0C6 9.9 12 3.5 12 3.5z"/>',
+  shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/>',
+  thermo: '<path d="M10 4.5a2 2 0 014 0v9.3a4 4 0 11-4 0z"/><path d="M12 9v7"/>',
+  gauge: '<path d="M4 16a8 8 0 1116 0"/><path d="M12 16l4-5"/><path d="M4 16h2M18 16h2"/>',
+  flask: '<path d="M9.5 3.5h5M10.5 3.5v6L5 19.5h14l-5.5-10v-6"/><path d="M7.5 15h9"/>',
+  wrench: '<path d="M14.5 6.5a4 4 0 005 5L13 18a2.1 2.1 0 01-3-3l6.5-6.5a4 4 0 00-2-2z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/>',
+  users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 5.5a3.2 3.2 0 010 6M18 14.4c1.8.8 3 2.6 3 5.6"/>',
+  clipboard: '<path d="M8 4.5H6v16h12v-16h-2"/><path d="M8.5 3h7v3h-7z"/><path d="M9 11h6M9 15h4"/>',
+  box: '<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
+  route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 000-6H9a3 3 0 010-6h6.8"/>',
+  leaf: '<path d="M5 19c0-8.5 5.5-14 15-14 0 9.5-5.5 15-14 15"/><path d="M5 19l7-7"/>',
+  anchor: '<circle cx="12" cy="5.5" r="2"/><path d="M12 7.5V21M8 11h8M4.5 14.5a7.5 7.5 0 0015 0"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/>',
+  mountain: '<path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.5 6 8z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  camera: '<path d="M4 7.5h3.5L9 5h6l1.5 2.5H20v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -88,7 +109,12 @@ const crumbs = (items) => h`<nav class="crumbs" aria-label="Breadcrumb"><ol>
   ${items.map((c, i) => (i === items.length - 1 ? h`<li aria-current="page">${c.label}</li>` : h`<li><a href="${ctx.url(c.href)}">${c.label}</a></li>`))}
 </ol></nav>`;
 
-const pageHead = ({ crumbs: cr, h1, lead, photo, actions, cls = '' }) => h`<header class="ph ${cls}">
+// ---- Freely licensed photos (data/photos.json): source, author and licence travel with the image ----
+const PHOTOS = require('../../data/photos.json');
+const stock = (key) => PHOTOS[key] || null;
+const credit = (ph, cls = '') => ph ? h`<a class="credit ${cls}" href="${ph.page}" target="_blank" rel="noopener license">${s('common.photoBy')}: ${ph.author} · ${ph.license}</a>` : '';
+
+const pageHead = ({ crumbs: cr, h1, lead, photo, actions, cls = '', photoCredit = null }) => h`<header class="ph ${cls}">
   ${photo ? h`<div class="ph-bg" data-parallax>${img(photo, '', { eager: true, sizes: '100vw' })}</div>` : ''}
   <div class="wrap">
     ${cr ? crumbs(cr) : ''}
@@ -96,6 +122,7 @@ const pageHead = ({ crumbs: cr, h1, lead, photo, actions, cls = '' }) => h`<head
     ${lead ? h`<p class="lede rise rise-d1">${lead}</p>` : ''}
     ${actions ? h`<div class="actions rise rise-d2">${actions}</div>` : ''}
   </div>
+  ${credit(photoCredit, 'credit-ph')}
 </header>`;
 
 const sectionHead = (title, lead, link, idx) => h`<div class="sh sh-split">
@@ -104,7 +131,7 @@ const sectionHead = (title, lead, link, idx) => h`<div class="sh sh-split">
   ${link ? h`<p style="margin:20px 0 0"><a class="link" href="${link.href}">${link.label}${icon('arrow')}</a></p>` : ''}</div>
 </div>`;
 
-module.exports = { brandName, groupName, icon, btn, waBtn, img, productVisual, productAlt, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
+module.exports = { stock, credit, brandName, groupName, icon, btn, waBtn, img, productVisual, productAlt, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
 
 // Intrinsic size of a WebP (VP8, VP8L or VP8X), so width/height attributes match the file.
 function webpSize(rel) {

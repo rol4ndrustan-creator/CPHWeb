@@ -1,0 +1,42 @@
+{
+ "ind-mining": {
+  "src": "stock/ind-mining",
+  "alt": "Haul truck on a red laterite road in an open-pit mine",
+  "title": "Truck hauling ore from Karta Pit, SMD Crew Gold - panoramio.jpg",
+  "author": "darrylkeith",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Truck_hauling_ore_from_Karta_Pit,_SMD_Crew_Gold_-_panoramio.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-smelters": {
+  "src": "stock/ind-smelters",
+  "alt": "Molten metal poured from a ladle at a metallurgical furnace",
+  "title": "Metallurgical Furnace in Guwahati, Assam.jpg",
+  "author": "Donvikro",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metallurgical_Furnace_in_Guwahati,_Assam.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "svc-cost-analysis": {
+  "src": "stock/svc-cost-analysis",
+  "alt": "Truck tractor in a fleet maintenance workshop",
+  "title": "Truck Repair - panoramio.jpg",
+  "author": "BEAR RV",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Truck_Repair_-_panoramio.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-construction": {
+  "src": "stock/ind-construction",
+  "alt": "Excavator loading a mobile crusher at a stone quarry",
+  "title": "Excavator, Callow Rock Quarry - geograph.org.uk - 5964712.jpg",
+  "author": "Derek Harper",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Excavator,_Callow_Rock_Quarry_-_geograph.org.uk_-_5964712.jpg",
+  "source": "Wikimedia Commons"
+ }
+}

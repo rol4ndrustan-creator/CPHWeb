@@ -214,6 +214,12 @@
   var tick = false;
   w.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { var m = d.documentElement.scrollHeight - w.innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? w.scrollY / m : 0) + ')'; tick = false; }); }, { passive: true });
 
+  /* ---------- Flows: the connector draws once the steps arrive ---------- */
+  $$('[data-flow]').forEach(function (f) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('flow-in'); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(f);
+  });
+
   /* ---------- Split headings: words rise out of a mask ---------- */
   $$('.sh h2, h2.h-l, h2.h-xl, .cta h2').forEach(function (h) {
     if (h.closest('.hero') || h.getBoundingClientRect().top < w.innerHeight) return;

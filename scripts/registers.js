@@ -45,6 +45,7 @@ const used = (rel) => {
   if (br) return `Facility photo: ${br.city}`;
   return '';
 };
+const PHOTOS = require(path.join(ROOT, 'data/photos.json'));
 const A = [['file', 'type', 'source', 'used_for', 'permission_status', 'notes']];
 const walk = (dir) => fs.readdirSync(dir).flatMap((f) => { const p = path.join(dir, f); return fs.statSync(p).isDirectory() ? walk(p) : [p]; });
 for (const f of walk(path.join(ROOT, 'src/assets/img')).sort()) {
@@ -54,13 +55,18 @@ for (const f of walk(path.join(ROOT, 'src/assets/img')).sort()) {
   if (rel.startsWith('products/')) { type = 'product cut-out'; source = 'CPH product catalogue (PDF), embedded image'; perm = 'CPH material; manufacturer imagery as supplied in the catalogue'; notes = 'Source resolution 300-400 px; request high-resolution files from principals'; }
   else if (rel.startsWith('clients/')) { type = 'customer logo'; source = 'COMPANY PROFILE CPH 2025 v3, customer slides'; perm = 'NOT CONFIRMED: owner to confirm each customer agrees to logo use'; }
   else if (rel.startsWith('brands/')) { type = 'brand logo'; source = 'CPH company profile / product catalogue'; perm = 'Trademark of each brand owner; shown to identify supplied products'; }
+  else if (rel.startsWith('stock/')) {
+    const key = rel.replace(/^stock\//, '').replace(/(-800)?\.webp$/, ''); const ph = PHOTOS[key] || {};
+    type = rel.includes('-800.') ? 'stock photo (800 px variant)' : 'stock photo'; source = `Wikimedia Commons: ${ph.title || '?'} (${ph.page || ''})`;
+    perm = `${ph.license || 'UNKNOWN'} by ${ph.author || '?'}; credited on the page and in Resources > Photo credits`; notes = 'Resized for web';
+  }
   else if (rel.startsWith('cph-')) { type = 'CPH brand / photo'; source = 'Owner-supplied'; perm = 'CPH owned'; }
   else if (rel === 'share.jpg') { type = 'social share image'; source = 'Built from owner photo'; perm = 'CPH owned'; }
   else if (rel === 'network-map.webp') { type = 'legacy map image'; source = 'Earlier site'; perm = 'CPH owned'; notes = 'Not used by V3 (map is generated SVG)'; }
   else { type = rel.includes('-800.') ? 'facility photo (800 px variant)' : 'facility photo'; source = 'Owner-supplied site photos'; perm = 'CPH owned'; }
   A.push([`src/assets/img/${rel}`, type, source, used(rel), perm, notes]);
 }
-for (const f of walk(path.join(ROOT, 'src/assets/fonts')).sort()) A.push([path.relative(ROOT, f), 'font', /saira/.test(f) ? 'Saira (Fontsource), latin subset' : 'IBM Plex (Fontsource), latin', 'Typography', 'SIL Open Font License 1.1', '']);
+for (const f of walk(path.join(ROOT, 'src/assets/fonts')).sort()) A.push([path.relative(ROOT, f), 'font', /jakarta/.test(f) ? 'Plus Jakarta Sans (Fontsource), latin' : 'Inter (Fontsource), latin', 'Typography', 'SIL Open Font License 1.1', '']);
 A.push(['(generated) network map SVG', 'map', 'Natural Earth coastlines via world-atlas (npm)', 'About / network and home', 'Public domain (Natural Earth)', 'Built at build time in src/lib/geo.js']);
 A.push(['src/assets/vendor/gsap.min.js, ScrollTrigger.min.js', 'script', 'GSAP 3 (npm)', 'Scroll motion', 'GSAP standard "no charge" licence', '']);
 A.push(['src/assets/vendor/lenis.min.js', 'script', 'Lenis 1 (npm)', 'Smooth scrolling on desktop pointers', 'MIT', '']);

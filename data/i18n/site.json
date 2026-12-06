@@ -507,6 +507,16 @@
    "en": "Logos from the CPH company profile.",
    "id": "Logo dari profil perusahaan CPH.",
    "zh": "标志取自 CPH 公司简介。"
+  },
+  "photoBy": {
+   "id": "Foto",
+   "en": "Photo",
+   "zh": "图片"
+  },
+  "photoCredits": {
+   "id": "Kredit foto",
+   "en": "Photo credits",
+   "zh": "图片来源"
   }
  },
  "catIntro": {
@@ -598,6 +608,75 @@
    "en": "Next",
    "id": "Berikutnya",
    "zh": "下一个"
+  },
+  "flowIdx": {
+   "id": "Alur kerja",
+   "en": "How it works",
+   "zh": "合作流程"
+  },
+  "flowH": {
+   "id": "Dari site Anda ke unit yang jalan",
+   "en": "From your site to running units",
+   "zh": "从您的现场到设备运转"
+  },
+  "flow": [
+   {
+    "icon": "clipboard",
+    "t": {
+     "id": "Ceritakan unit dan site",
+     "en": "Tell us your units and site",
+     "zh": "告诉我们设备和现场"
+    },
+    "d": {
+     "id": "Daftar unit, ukuran ban dan oli saat ini, kondisi jalan.",
+     "en": "Unit list, current tire sizes and oils, road conditions.",
+     "zh": "设备清单、现用轮胎尺寸和油品、路况。"
+    }
+   },
+   {
+    "icon": "gauge",
+    "t": {
+     "id": "Kami cocokkan dengan spesifikasi",
+     "en": "We match the specification",
+     "zh": "按规格匹配"
+    },
+    "d": {
+     "id": "Rekomendasi dari spesifikasi OEM dan kondisi operasi.",
+     "en": "Recommendation from the OEM specification and operating conditions.",
+     "zh": "依据OEM规格和工况给出建议。"
+    }
+   },
+   {
+    "icon": "box",
+    "t": {
+     "id": "Penawaran dan pengiriman",
+     "en": "Quotation and delivery",
+     "zh": "报价与交付"
+    },
+    "d": {
+     "id": "Stok dan tanggal kirim dikonfirmasi dari gudang terdekat.",
+     "en": "Stock and delivery date confirmed from the nearest warehouse.",
+     "zh": "由最近的仓库确认库存和交货日期。"
+    }
+   },
+   {
+    "icon": "wrench",
+    "t": {
+     "id": "Tindak lanjut di lapangan",
+     "en": "Follow-up in the field",
+     "zh": "现场跟进"
+    },
+    "d": {
+     "id": "Inspeksi ban dan analisis oli bila disepakati.",
+     "en": "Tire inspections and oil analysis where agreed.",
+     "zh": "按约定进行轮胎巡检和油液分析。"
+    }
+   }
+  ],
+  "ownStock": {
+   "id": "Stok di gudang CPH",
+   "en": "Stock at a CPH warehouse",
+   "zh": "CPH仓库库存"
   }
  },
  "svc": {
@@ -685,6 +764,11 @@
    "en": "operating hours",
    "id": "jam operasi",
    "zh": "运行小时"
+  },
+  "flowIdx": {
+   "id": "Alur layanan",
+   "en": "How the service runs",
+   "zh": "服务流程"
   }
  },
  "res": {
@@ -727,6 +811,11 @@
    "en": "More guides",
    "id": "Panduan lainnya",
    "zh": "更多指南"
+  },
+  "creditsNote": {
+   "id": "Foto industri dan layanan dari Wikimedia Commons, dipakai sesuai lisensinya dan diperkecil untuk web. Foto gudang dan stok adalah milik CPH.",
+   "en": "Industry and service photos are from Wikimedia Commons, used under the licences shown and resized for the web. Warehouse and stock photos are CPH's own.",
+   "zh": "行业和服务图片来自维基共享资源，按所示许可使用并为网页缩小尺寸。仓库和库存照片为CPH自有。"
   }
  }
 }
