@@ -120,9 +120,9 @@
    "Central Sulawesi"
   ],
   "area": {
-   "value": null,
-   "status": "pending",
-   "note": "Warehouse area not stated in the profile."
+   "value": 300,
+   "status": "confirmed",
+   "note": "Supplied by CPH."
   },
   "lat": -0.9,
   "lng": 119.87,
