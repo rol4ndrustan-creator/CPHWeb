@@ -26,85 +26,72 @@ const u = (p) => ctx.url(p);
 const pad = (n) => String(n).padStart(2, '0');
 
 // ---------------- Industries ----------------
-function industriesHub() {
-  const path = 'industries/';
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: path }], h1: s('home.industriesH'), lead: s('home.industriesLead'), photo: 'kendari-tire-yard' })}
-<section class="dark"><div class="ind-grid">
-  ${industries.map((i, n) => h`<a class="ind-card rv" href="${u(`industries/${i.slug}/`)}">${C.img((C.stock(`ind-${i.slug}`) || { src: i.photo }).src, '')}<div><span class="n">${pad(n + 1)}</span><h2>${L(i.name)}</h2><p>${L(i.equipment).slice(0, 4).join(' · ')}</p></div></a>`)}
-</div></section>`;
-  return { path, html: page({ title: s('nav.industries'), description: s('home.industriesLead'), path, section: 'industries', body }) };
-}
+// One page for all industries: a selector shows only what differs per industry
+// (problem, equipment, products, services, branches); what is shared appears once.
+const IND_ICON = { mining: 'mountain', smelters: 'flame', logistics: 'truck', construction: 'cog', manufacturing: 'factory', power: 'bolt', plantation: 'leaf', ports: 'anchor', rental: 'key' };
 
-function industry(i, n) {
-  const path = `industries/${i.slug}/`;
+function indPanel(i, n) {
   const items = products.filter((p) => p.industries.includes(i.slug));
-  const byCat = categories.map((c) => ({ c, items: items.filter((p) => p.category === c.slug) })).filter((x) => x.items.length);
+  const pick = ['tires', 'lubricants', 'grease', 'batteries'].map((c) => items.find((p) => p.category === c && p.image)).filter(Boolean)
+    .concat(items.filter((p) => p.image)).filter((p, k, arr) => arr.indexOf(p) === k).slice(0, 4);
   const svc = services.filter((x) => i.services.includes(x.slug));
   const br = i.branches.map((x) => branches.find((b) => b.slug === x)).filter(Boolean);
-  const cut = (cat) => { const p = items.find((x) => x.category === cat && x.image); return p ? C.img(p.image.src, '') : ''; };
-  const msg = wa.msg.industry(L(i.name), path);
-  const next = industries[(n + 1) % industries.length];
-  const ph = C.stock(`ind-${i.slug}`);
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: 'industries/' }, { label: L(i.name), href: path }], h1: L(i.h1), lead: L(i.intro), photo: ph ? ph.src : i.photo, photoCredit: ph, actions: h`${C.waBtn(s('common.waTech'), msg, 'red')}${C.btn(s('ind.seeProducts'), '#products', 'line', 'arrow')}` })}
-<section class="sec"><div class="wrap ind-intro2">
-  <div class="ind-env">
-    <p class="idx rv">01 · ${s('ind.envH')}</p>
-    <p class="ind-lead rv" style="margin-top:20px">${L(i.environment)}</p>
-    <h2 class="h-s rv" style="margin:32px 0 14px">${s('ind.eqH')}</h2>
-    <ul class="eq-chips rv">${L(i.equipment).map((e) => h`<li>${C.icon('truck')}<span>${e}</span></li>`)}</ul>
+  const msg = wa.msg.industry(L(i.name), 'industries/');
+  return h`<div class="ind-panel svc-show" id="${i.slug}" role="tabpanel" aria-labelledby="tab-${i.slug}" data-ind-panel${n ? '' : raw(' data-first')}>
+  <div class="svc-show-copy">
+    <p class="idx">${String(n + 1).padStart(2, '0')} · ${L(i.name)}</p>
+    <h2 class="h-l" style="margin:18px 0 28px">${L(i.h1)}</h2>
+    <div class="svc-prob"><p class="k">${s('svc.probH')}</p><p>${L(i.environment)}</p></div>
+    <ul class="ch-mini">${i.challenges.map((c) => h`<li><span class="ch-ic sm">${C.icon(chIcon(c.en))}</span><span>${L(c)}</span></li>`)}</ul>
+    <p class="k" style="margin:24px 0 10px">${s('ind.eqH')}</p>
+    <ul class="eq-chips">${L(i.equipment).map((e) => h`<li>${C.icon(IND_ICON[i.slug] || 'truck')}<span>${e}</span></li>`)}</ul>
   </div>
-  <figure class="ind-photo rv-img">${C.img(i.photo, '')}<figcaption>${s('ind.ownStock')}</figcaption></figure>
-</div>
-<div class="wrap" style="margin-top:clamp(48px,6vw,88px)">
-  <p class="idx rv">02 · ${s('ind.chH')}</p>
-  <ol class="ch-cards">${i.challenges.map((c, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="ch-ic">${C.icon(chIcon(c.en))}</span><p>${L(c)}</p></li>`)}</ol>
-</div></section>
-${benefits(i, items, br, svc)}
-<section class="sec dark grain"><div class="wrap">
-  ${C.sectionHead(s('ind.appsH'), s('ind.appsLead'), null, '03')}
-  <div class="apps">
-    <div class="rv">${cut('tires')}<p class="idx">${L(categories[0].name)}</p><h3>${s('ind.tireApps')}</h3><p>${L(i.tireApps)}</p></div>
-    <div class="rv rv-d1">${cut('lubricants') || cut('grease')}<p class="idx">${L(categories[1].name)} · ${L(categories[2].name)}</p><h3>${s('ind.lubeApps')}</h3><p>${L(i.lubeApps)}</p></div>
+  <div class="mock-stage pkg-stage">
+    <div class="mock pkg">
+      <div class="mk-head" data-a style="--i:0"><div><p class="mk-t">${s('ind.pkgH', { name: L(i.name) })}</p><p class="mk-s">${L(i.equipment).slice(0, 3).join(' · ')}</p></div></div>
+      <p class="mk-l" data-a style="--i:1">${s('ind.prodH')}</p>
+      <ul class="pkg-prods">${pick.map((p, k) => h`<li data-a style="--i:${k + 2}"><a href="${u(`products/${p.category}/${p.slug}/`)}"><span class="pkg-img">${C.img(p.image.src, '')}</span><span class="pkg-b">${C.brandName ? C.brandName(p.brand) : p.brand}</span><strong>${p.model}</strong></a></li>`)}</ul>
+      <p class="pkg-all" data-a style="--i:6"><a class="link" href="${`${u('products/')}?industry=${i.slug}`}">${s('ind.seeAll', { n: items.length })}${C.icon('arrow')}</a></p>
+      <p class="mk-l" data-a style="--i:7">${s('ind.svcPkg')}</p>
+      <ul class="pkg-svc">${svc.map((x, k) => h`<li data-a style="--i:${k + 8}"><a href="${u(`services/${x.slug}/`)}"><span class="ch-ic sm">${C.icon(svcIcon[x.slug] || 'wrench')}</span><span><strong>${L(x.name)}</strong><small>${L(SHOW[x.slug] ? SHOW[x.slug].h : x.summary)}</small></span>${C.icon('arrow')}</a></li>`)}</ul>
+      <div class="pkg-foot" data-a style="--i:12">
+        <div><p class="mk-l">${s('ind.servedFrom')}</p><p class="pkg-br">${br.map((b) => h`<span>${C.icon('pin')}${b.city}</span>`)}</p></div>
+        ${C.waBtn(s('ind.discuss'), msg, 'red')}
+      </div>
+    </div>
   </div>
+</div>`;
+}
+
+function industriesHub() {
+  const path = 'industries/';
+  const B = SITE.ind.ben;
+  const cities = branches.map((b) => b.city).join(', ');
+  const stats = [[nf(new Date().getFullYear() - company.origin.year), 'ind.stYears'], [nf(products.length), 'ind.stTotal'], [nf(branches.length), 'ind.stLoc'], [nf(industries.length), 'ind.stInd']];
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: path }], h1: s('home.industriesH'), lead: s('home.industriesLead'), photo: 'kendari-tire-yard', actions: C.waBtn(s('common.waTech'), wa.msg.general(path), 'red') })}
+<section class="sec light2"><div class="wrap">
+  ${C.sectionHead(s('ind.pickH'), null, null, s('ind.pickIdx'))}
+  <div class="ind-tabs" role="tablist" aria-label="${s('ind.pickIdx')}" data-ind-tabs>${industries.map((i, n) => h`<a class="ind-tab" role="tab" id="tab-${i.slug}" href="#${i.slug}" aria-controls="${i.slug}" aria-selected="${n ? 'false' : 'true'}">${C.icon(IND_ICON[i.slug] || 'truck')}<span>${L(i.name)}</span></a>`)}</div>
+  <div class="ind-panels">${industries.map(indPanel)}</div>
 </div></section>
-<section class="sec" id="products"><div class="wrap">
-  ${C.sectionHead(s('nav.products'), null, null, '04')}
-  <div class="tabs" data-tabs>${byCat.map((x, k) => h`<div class="tab-panel" id="tp-${x.c.slug}" data-tab="${L(x.c.name)}" data-tab-count="${x.items.length}">
-    <h3 class="tab-h h-s">${L(x.c.name)}</h3>
-    <div class="pgrid">${x.items.slice(0, 4).map((p) => C.productCard(p))}</div>
-    <p class="tab-more"><a class="link" href="${`${u(`products/${x.c.slug}/`)}?industry=${i.slug}`}">${t('btn.viewAll')} (${x.items.length})${C.icon('arrow')}</a></p>
-  </div>`)}</div>
+<section class="sec"><div class="wrap">
+  ${C.sectionHead(s('ind.benH'), null, null, s('ind.sameH'))}
+  <ul class="stat-row four">${stats.map(([n, k]) => h`<li class="rv"><b data-countup>${n}</b><span>${s(k)}</span></li>`)}</ul>
+  <ul class="ben-cards">${['stock', 'oem', 'data', 'oil'].map((k, n) => h`<li class="rv rv-d${n % 3 + 1}"><span class="ch-ic">${C.icon(B[k].icon)}</span><h3>${L(B[k].t)}</h3><p>${L(B[k].d).replace('{cities}', cities)}</p></li>`)}</ul>
+  <div class="sim-wrap">
+    <div class="sim-head"><p class="idx rv">${s('ind.simIdx')}</p><h2 class="h-m rv" style="margin:14px 0 0">${s('ind.simH')}</h2></div>
+    <div class="sims">${sim(15, 40, 'ind.simTire', 'ind.simTireR')}${sim(50, 100, 'ind.simOil', 'ind.simOilR', 'ind.simOilNote')}</div>
+    <p class="small muted rv">${s('ind.simNote')}</p>
+  </div>
 </div></section>
 <section class="sec light2"><div class="wrap">
   ${C.sectionHead(s('ind.flowH'), null, null, s('ind.flowIdx'))}
   <ol class="flow flow-4" data-flow>${SITE.ind.flow.map((f, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="flow-ic">${C.icon(f.icon)}</span><span class="flow-n">${String(k + 1).padStart(2, '0')}</span><h3>${L(f.t)}</h3><p>${L(f.d)}</p></li>`)}</ol>
-</div></section>
-<section class="sec graphite"><div class="wrap two">
-  <div>
-    <p class="idx rv">${s('nav.services')}</p>
-    <h2 class="h-l rv" style="margin:20px 0 32px">${s('ind.svcH')}</h2>
-    <ol class="svc-rows">${svc.map((x, k) => h`<li class="rv"><a href="${u(`services/${x.slug}/`)}"><span class="n">${pad(k + 1)}</span><h3>${L(x.name)}</h3><p>${L(x.summary)}</p></a></li>`)}</ol>
-  </div>
-  <div class="panel" style="background:var(--ink);border-color:var(--line-d)">
-    <h2 class="h-s" style="margin-bottom:20px">${s('ind.needsH')}</h2>
-    <ul class="ticks" style="margin-bottom:28px">${L(i.needs).map((e) => h`<li>${e}</li>`)}</ul>
-    ${C.waBtn(s('common.waTech'), msg, 'red')}
-    <p class="small muted" style="margin-top:14px">${s('common.waNote')}</p>
-    ${br.length ? h`<h3 class="h-s" style="margin:32px 0 12px">${s('ind.nearH')}</h3><ul class="addr">${br.map((b) => h`<li><strong>${b.city}</strong><span class="muted">${L(b.role)}</span></li>`)}</ul>` : ''}
-  </div>
-</div></section>
-<section class="sec-tight"><div class="wrap"><a class="next-link" href="${u(`industries/${next.slug}/`)}"><span class="idx">${s('ind.next')}</span><strong>${L(next.name)}</strong>${C.icon('arrow')}</a></div></section>`;
-  return { path, html: page({ title: L(i.h1), description: L(i.intro), path, section: 'industries', body, ctaMsg: msg }) };
+</div></section>`;
+  return { path, html: page({ title: s('nav.industries'), description: s('home.industriesLead'), path, section: 'industries', body }) };
 }
 
-
-// Benefits: sourced counts that count up, three benefit cards, and a savings simulator (pure arithmetic, labelled as such).
-function benefits(i, items, br, svc) {
-  const B = SITE.ind.ben;
-  const keys = [...new Set(['stock', ...i.services.map((x) => BEN_BY_SVC[x]).filter(Boolean)])].slice(0, 3);
-  const cities = br.map((b) => b.city).join(', ');
-  const stats = [[nf(new Date().getFullYear() - company.origin.year), 'ind.stYears', true], [nf(items.length), 'ind.stProductsFor', true], [cities, 'ind.stBranchesT', false]];
-  const sim = (kind, def, max, head, res, note) => h`<div class="sim rv" data-sim data-def="${def}">
+const sim = (def, max, head, res, note) => h`<div class="sim rv" data-sim data-def="${def}">
       <p class="sim-q">${s(head)} <output class="sim-in">${def}%</output></p>
       <input type="range" min="0" max="${max}" step="5" value="${def}" aria-label="${s(head)}">
       <div class="sim-bars" aria-hidden="true"><span class="sim-b now"><i style="height:100%"></i><em>${s('ind.simNow')}</em></span><span class="sim-b after"><i></i><em>${s('ind.simAfter')}</em></span></div>
@@ -112,20 +99,12 @@ function benefits(i, items, br, svc) {
       <p class="sim-out" aria-live="polite">−<b>0</b>%</p>
       ${note ? h`<p class="small muted" style="margin:0">${s(note)}</p>` : ''}
     </div>`;
-  const tires = i.services.includes('tire-management');
-  return h`<section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('ind.benH'), null, null, s('ind.benIdx'))}
-  <ul class="stat-row">${stats.map(([n, k, num]) => h`<li class="rv${num ? '' : ' txt'}"><b ${num ? raw('data-countup') : ''}>${n}</b><span>${s(k)}</span></li>`)}</ul>
-  <ul class="ben-cards">${keys.map((k, n) => h`<li class="rv rv-d${n + 1}"><span class="ch-ic">${C.icon(B[k].icon)}</span><h3>${L(B[k].t)}</h3><p>${L(B[k].d).replace('{cities}', cities)}</p></li>`)}</ul>
-  <div class="sim-wrap">
-    <div class="sim-head"><p class="idx rv">${s('ind.simIdx')}</p><h2 class="h-m rv" style="margin:14px 0 0">${s('ind.simH')}</h2></div>
-    <div class="sims${tires ? '' : ' one'}">
-      ${tires ? sim('tire', 15, 40, 'ind.simTire', 'ind.simTireR') : ''}
-      ${sim('oil', 50, 100, 'ind.simOil', 'ind.simOilR', 'ind.simOilNote')}
-    </div>
-    <p class="small muted rv">${s('ind.simNote')}</p>
-  </div>
-</div></section>`;
+
+// Old per-industry addresses: a small page that forwards to the industry's section.
+function industryStub(i) {
+  const path = `industries/${i.slug}/`;
+  const to = `${u('industries/')}#${i.slug}`;
+  return { path, stub: true, html: `<!doctype html><html lang="${ctx.LANGS[ctx.lang].html}"><head><meta charset="utf-8"><title>${L(i.name)} | CPH</title><meta name="robots" content="noindex"><link rel="canonical" href="${ctx.abs('industries/')}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">${L(i.name)}</a></p></body></html>` };
 }
 
 // ---------------- Technical services ----------------
@@ -187,7 +166,7 @@ ${formula}
 <section class="sec dark"><div class="wrap two">
   <div><p class="idx rv">${L(S.limitsH)}</p><p class="ind-big rv" style="margin-top:24px">${L(x.limits)}</p><p class="muted rv">${L(S.scope)}</p></div>
   <div>
-    ${rel.length ? h`<h2 class="h-s" style="margin-bottom:16px">${s('svc.forInd')}</h2><ul class="chips chips-d" style="margin-bottom:32px">${rel.map((i) => h`<li><a href="${u(`industries/${i.slug}/`)}">${L(i.name)}</a></li>`)}</ul>` : ''}
+    ${rel.length ? h`<h2 class="h-s" style="margin-bottom:16px">${s('svc.forInd')}</h2><ul class="chips chips-d" style="margin-bottom:32px">${rel.map((i) => h`<li><a href="${u('industries/')}#${i.slug}">${L(i.name)}</a></li>`)}</ul>` : ''}
     ${C.waBtn(s('common.waTech'), msg, 'red')}
     <p class="small muted" style="margin-top:14px">${s('common.waNote')}</p>
   </div>
@@ -230,4 +209,4 @@ function contact() {
   return { path, html: page({ title: L(K.title), description: L(K.lead), path, section: 'contact', body, noCta: true }) };
 }
 
-module.exports = () => [industriesHub(), ...industries.map(industry), servicesHub(), ...services.map(service), contact()];
+module.exports = () => [industriesHub(), ...industries.map(industryStub), servicesHub(), ...services.map(service), contact()];

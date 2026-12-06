@@ -27,7 +27,7 @@ const NAV = [
 const SUB = {
   about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]],
   products: () => [['products/', s('nav.allProducts'), products.length], ...categories.map((c) => [`products/${c.slug}/`, L(c.name), count(c.slug)])],
-  industries: () => [...industries.map((i) => [`industries/${i.slug}/`, L(i.name)]), ['industries/', s('nav.allIndustries')]],
+  industries: () => [...industries.map((i) => [`industries/#${i.slug}`, L(i.name)]), ['industries/', s('nav.allIndustries')]],
   services: () => [...services.map((x) => [`services/${x.slug}/`, L(x.name)]), ['services/', s('nav.allServices')]],
 };
 
@@ -41,7 +41,7 @@ const MEGA = {
     <div><h3>${s('nav.allProducts')}</h3>${list([['products/', s('nav.allProducts'), products.length], ...categories.map((c) => [`products/${c.slug}/`, L(c.name), count(c.slug)])])}</div>
     <a class="mega-feat" href="${u('products/tires/')}">${C.img('kendari-tire-racks', '')}<span>${L(categories[0].name)}</span></a>`,
   industries: () => h`<div><h3>${s('nav.industries')}</h3>${list(SUB.industries().slice(0, 5))}</div><div><p class="mega-gap" aria-hidden="true"></p>${list(SUB.industries().slice(5))}</div>
-    <a class="mega-feat" href="${u('industries/mining/')}">${C.img('kendari-tire-yard', '')}<span>${L(industries[0].name)}</span></a>`,
+    <a class="mega-feat" href="${u('industries/')}#mining">${C.img('kendari-tire-yard', '')}<span>${L(industries[0].name)}</span></a>`,
   services: () => h`<div><h3>${s('nav.services')}</h3>${list(SUB.services().slice(0, 5))}</div><div><p class="mega-gap" aria-hidden="true"></p>${list(SUB.services().slice(5))}</div>
     <a class="mega-feat" href="${u('services/tire-management/')}">${C.img('makassar-tire-aisle', '')}<span>${L(services[0].name)}</span></a>`,
 };
@@ -99,7 +99,7 @@ const footer = (path) => h`<footer class="ftr">
         <p><a href="mailto:${company.email.value}">${company.email.value}</a><br><a href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>WhatsApp ${wa.display}</a></p>
       </div>
       <nav aria-label="${s('nav.products')}"><h3>${s('nav.products')}</h3><ul>${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}">${L(c.name)}</a></li>`)}<li><a href="${u('products/')}">${s('nav.allProducts')}</a></li></ul></nav>
-      <nav aria-label="${s('nav.industries')}"><h3>${s('nav.industries')}</h3><ul>${industries.slice(0, 6).map((i) => h`<li><a href="${u(`industries/${i.slug}/`)}">${L(i.name)}</a></li>`)}<li><a href="${u('industries/')}">${s('nav.allIndustries')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.industries')}"><h3>${s('nav.industries')}</h3><ul>${industries.slice(0, 6).map((i) => h`<li><a href="${u('industries/')}#${i.slug}">${L(i.name)}</a></li>`)}<li><a href="${u('industries/')}">${s('nav.allIndustries')}</a></li></ul></nav>
       <nav aria-label="${s('nav.services')}"><h3>${s('nav.services')}</h3><ul>${services.slice(0, 5).map((x) => h`<li><a href="${u(`services/${x.slug}/`)}">${L(x.name)}</a></li>`)}<li><a href="${u('resources/')}">${s('nav.resources')}</a></li></ul></nav>
       <nav aria-label="${s('nav.about')}"><h3>${s('nav.about')}</h3><ul>${SUB.about().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}<li><a href="${u('contact/')}">${s('nav.contact')}</a></li></ul></nav>
     </div>

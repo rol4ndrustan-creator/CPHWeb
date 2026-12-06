@@ -92,7 +92,7 @@ function industriesSwitch() {
   return h`<section class="sec" aria-labelledby="ind-h"><div class="wrap">
   ${C.sectionHead(s('home.industriesH'), s('home.industriesLead'), null, '03 · ' + s('nav.industries'))}
   <div class="ind-switch" data-ind>
-    <ul class="ind-list">${industries.map((i, n) => h`<li><a href="${u(`industries/${i.slug}/`)}" data-ind-key="${n}"${n === 0 ? raw(' class="on"') : ''}><strong>${L(i.name)}</strong>${C.icon('arrow')}</a></li>`)}</ul>
+    <ul class="ind-list">${industries.map((i, n) => h`<li><a href="${u('industries/')}#${i.slug}" data-ind-key="${n}"${n === 0 ? raw(' class="on"') : ''}><strong>${L(i.name)}</strong>${C.icon('arrow')}</a></li>`)}</ul>
     <div class="ind-stage" data-grow aria-hidden="true">${industries.map((i, n) => h`<figure class="${n === 0 ? 'on' : ''}" data-ind-fig="${n}">${C.img((C.stock(`ind-${i.slug}`) || { src: i.photo }).src, '')}<figcaption><b>${L(i.equipment).slice(0, 4).join(' · ')}</b><p>${L(i.environment)}</p></figcaption></figure>`)}</div>
   </div>
 </div></section>`;

@@ -377,3 +377,40 @@
     o.observe(el);
   });
 })();
+
+/* =====================================================================
+   Industries: one page, a selector shows one industry at a time.
+   The address keeps #slug, so old links and shared links open the right one.
+   ===================================================================== */
+(function () {
+  var bar = document.querySelector('[data-ind-tabs]'); if (!bar) return;
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll('[role=tab]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var seen = false, cur = 0;
+  var show = function (k, focus, scroll) {
+    cur = k;
+    tabs.forEach(function (t, j) { var on = j === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; panels[j].classList.toggle('show-in', false); });
+    var p = panels[k]; void p.offsetWidth; if (seen) p.classList.add('show-in');
+    bar.scrollTo({ left: tabs[k].offsetLeft - bar.clientWidth / 2 + tabs[k].offsetWidth / 2, behavior: 'smooth' });
+    if (focus) tabs[k].focus();
+    if (scroll) bar.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+  var fromHash = function (scroll) {
+    var id = decodeURIComponent(location.hash.slice(1)), k = tabs.findIndex(function (t) { return t.getAttribute('aria-controls') === id; });
+    show(k < 0 ? 0 : k, false, scroll && k >= 0);
+  };
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); show(k); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (n === null) return; e.preventDefault(); n = (n + tabs.length) % tabs.length;
+      history.replaceState(null, '', '#' + tabs[n].getAttribute('aria-controls')); show(n, true);
+    });
+  });
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  fromHash(!!location.hash);
+  var box = panels[0].parentNode;
+  if (!('IntersectionObserver' in window)) { seen = true; panels[cur].classList.add('show-in'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { seen = true; panels[cur].classList.add('show-in'); io.disconnect(); } }, { threshold: 0.15 });
+  io.observe(box);
+})();

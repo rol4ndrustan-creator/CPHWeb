@@ -144,7 +144,7 @@ test.describe('catalogue', () => {
 
 test.describe('WhatsApp', () => {
   test('every WhatsApp link uses the official number and a decodable message', async ({ page }) => {
-    for (const p of ['', 'products/tires/ms401/', 'industries/mining/', 'services/tire-management/', 'about/network/']) {
+    for (const p of ['', 'products/tires/ms401/', 'industries/', 'services/tire-management/', 'about/network/']) {
       await page.goto(`en/${p}`);
       const hrefs = await page.locator('a[href*="wa.me"]').evaluateAll((a) => a.map((x) => x.href));
       expect(hrefs.length, p).toBeGreaterThan(0);

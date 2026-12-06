@@ -847,6 +847,66 @@
    "id": "produk di katalog untuk industri ini",
    "en": "products in the catalogue for this industry",
    "zh": "款本行业适用产品"
+  },
+  "pickIdx": {
+   "id": "Pilih industri Anda",
+   "en": "Choose your industry",
+   "zh": "选择您的行业"
+  },
+  "pickH": {
+   "id": "Apa yang berbeda di industri Anda",
+   "en": "What is different in your industry",
+   "zh": "您所在行业的不同之处"
+  },
+  "pkgH": {
+   "id": "Paket CPH untuk {name}",
+   "en": "CPH package for {name}",
+   "zh": "CPH {name}方案"
+  },
+  "prodH": {
+   "id": "Produk yang cocok",
+   "en": "Matching products",
+   "zh": "适用产品"
+  },
+  "seeAll": {
+   "id": "Lihat semua {n} produk",
+   "en": "See all {n} products",
+   "zh": "查看全部{n}款产品"
+  },
+  "svcPkg": {
+   "id": "Layanan teknis",
+   "en": "Technical services",
+   "zh": "技术服务"
+  },
+  "servedFrom": {
+   "id": "Dilayani dari",
+   "en": "Served from",
+   "zh": "服务网点"
+  },
+  "discuss": {
+   "id": "Diskusikan kebutuhan Anda",
+   "en": "Discuss your needs",
+   "zh": "咨询您的需求"
+  },
+  "stTotal": {
+   "id": "produk di katalog",
+   "en": "products in the catalogue",
+   "zh": "款目录产品"
+  },
+  "stLoc": {
+   "id": "lokasi di Sulawesi",
+   "en": "locations in Sulawesi",
+   "zh": "个苏拉威西网点"
+  },
+  "stInd": {
+   "id": "industri yang kami layani",
+   "en": "industries we serve",
+   "zh": "个服务行业"
+  },
+  "sameH": {
+   "id": "Sama untuk semua industri",
+   "en": "The same for every industry",
+   "zh": "所有行业通用"
   }
  },
  "svc": {

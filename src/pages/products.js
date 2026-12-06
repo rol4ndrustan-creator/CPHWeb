@@ -163,7 +163,7 @@ function detail(p) {
       <li><span>${t('pd.docsRequest')}</span><a class="link" href="${wa.link([t('msg.hello'), t('pd.docsRequest'), `- ${brand} ${p.model}`, `- ${ctx.abs(path)}`])}" target="_blank" rel="noopener" data-wa>WhatsApp${C.icon('arrow')}</a></li>
     </ul>
     <p class="small muted" style="margin-top:16px">${t('spec.source')}: ${t('spec.catalog', { p: p.source.page })}</p>
-    ${p.industries.length ? h`<h2 class="h-s" style="margin:40px 0 16px">${t('pd.industries')}</h2><ul class="chips">${p.industries.map((i) => h`<li><a href="${ctx.url(`industries/${i}/`)}">${L(industries.find((x) => x.slug === i).name)}</a></li>`)}</ul>` : ''}
+    ${p.industries.length ? h`<h2 class="h-s" style="margin:40px 0 16px">${t('pd.industries')}</h2><ul class="chips">${p.industries.map((i) => h`<li><a href="${ctx.url('industries/')}#${i}">${L(industries.find((x) => x.slug === i).name)}</a></li>`)}</ul>` : ''}
   </aside>
 </div></section>
 ${related.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHead(t('pd.related'), null, { href: ctx.url(`products/${cat.slug}/`), label: L(cat.name) })}<div class="pgrid">${related.map((r) => C.productCard(r))}</div></div></section>` : ''}`;

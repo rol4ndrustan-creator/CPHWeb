@@ -1,7 +1,7 @@
 const WA = '6281141503957';
 const LANGS = ['id', 'en', 'zh-cn'];
 // One page of every template.
-const TEMPLATES = ['', 'products/', 'products/tires/', 'products/lubricants/', 'products/tires/ms401/', 'products/lubricants/mobil-delvac-modern-15w-40-super-defense/', 'industries/', 'industries/mining/', 'services/', 'services/cost-analysis/', 'resources/', 'resources/reading-tire-sizes/', 'about/', 'about/history/', 'about/network/', 'about/customers/', 'contact/'];
+const TEMPLATES = ['', 'products/', 'products/tires/', 'products/lubricants/', 'products/tires/ms401/', 'products/lubricants/mobil-delvac-modern-15w-40-super-defense/', 'industries/', 'services/', 'services/cost-analysis/', 'resources/', 'resources/reading-tire-sizes/', 'about/', 'about/history/', 'about/network/', 'about/customers/', 'contact/'];
 function watchErrors(page) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));

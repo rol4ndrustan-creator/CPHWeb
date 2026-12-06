@@ -15,19 +15,20 @@ fs.rmSync(OUT, { recursive: true, force: true });
 // published until its data is verified. Build it locally with PHASE2=1.
 const PHASE2 = process.env.PHASE2 === '1';
 const gens = ['home', 'products', 'about', 'sections', 'resources', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
-let total = 0; let ROUTES = [];
+let total = 0; let ROUTES = []; const STUBS = new Set();
 for (const lang of Object.keys(ctx.LANGS)) {
   ctx.lang = lang;
   const seen = new Set();
   for (const p of gens.flatMap((g) => g())) {
     if (seen.has(p.path)) throw new Error(`Duplicate route ${lang}/${p.path}`);
     seen.add(p.path);
+    if (p.stub) STUBS.add(p.path);
     const file = path.join(OUT, ctx.LANGS[lang].path, p.path, 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, p.html);
     total++;
   }
-  ROUTES = [...seen];
+  ROUTES = [...seen].filter((r) => !STUBS.has(r));
 }
 
 // Root: pick the visitor's language, default Bahasa Indonesia.
