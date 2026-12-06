@@ -4,7 +4,8 @@ name: Deploy site to GitHub Pages
 # site root with indexing on. Earlier versions (v1 in claude/sharp-dijkstra-ago4fe,
 # V2 in this branch's sources) are kept in git but no longer served.
 # The github-pages environment only accepts this branch, so deploys run here:
-# after changing the redesign branch, run this workflow by hand (Actions tab).
+# to publish, write the redesign commit to deploy into DEPLOY_SOURCE and push here
+# (or run this workflow by hand from the Actions tab).
 on:
   push:
     branches: [claude/cph-v2]
@@ -23,10 +24,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: deploy
+      - name: Read the commit to publish
+        id: src
+        run: echo "sha=$(tr -d '[:space:]' < deploy/DEPLOY_SOURCE)" >> "$GITHUB_OUTPUT"
       - name: Check out the redesign
         uses: actions/checkout@v4
         with:
-          ref: claude/bold-keller-gf3rop
+          ref: ${{ steps.src.outputs.sha || 'claude/bold-keller-gf3rop' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
