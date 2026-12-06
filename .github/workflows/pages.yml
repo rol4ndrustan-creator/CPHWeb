@@ -1,18 +1,15 @@
-name: Deploy site to GitHub Pages
+name: Build check
 
+# The live site is deployed by the workflow on claude/cph-v2, the branch the
+# github-pages environment accepts. It builds this branch at /CPHWeb/ with
+# INDEX=1. This workflow only checks that this branch builds.
 on:
   push:
-    branches: [claude/sharp-dijkstra-ago4fe]
+    branches: [claude/bold-keller-gf3rop]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   build:
@@ -22,22 +19,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Review build (noindex, "To confirm" markers) served under /<repo>/
-      - name: Build
-        run: node build.js
+      - run: |
+          npm ci --ignore-scripts
+          node build.js
         env:
           BASE: /${{ github.event.repository.name }}/
-      - run: touch dist/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          INDEX: "1"

@@ -1,0 +1,69 @@
+// Catalogue filters: search, checkbox facets, URL state (?q=&brand=a,b), live count,
+// empty state and a slide-in drawer on small screens. Without JS every product is listed.
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-catalog]');
+  if (!root) return;
+  var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+  var cards = $$('.pc[data-f]');
+  cards.forEach(function (c) { c._f = JSON.parse(c.getAttribute('data-f')); c._t = c.getAttribute('data-text') || ''; });
+  var q = root.querySelector('[data-q]');
+  var countEl = root.querySelector('[data-cat-count]');
+  var tpl = countEl.getAttribute('data-tpl');
+  var empty = root.querySelector('[data-empty]');
+  var grid = root.querySelector('[data-grid]');
+  var active = root.querySelector('[data-active]');
+  var drawer = root.querySelector('[data-filters]');
+  var opener = root.querySelector('[data-filters-open]');
+  var boxes = $$('[data-filters] input[type=checkbox]');
+
+  function selected() {
+    var sel = {};
+    boxes.forEach(function (i) { if (i.checked) (sel[i.name] = sel[i.name] || []).push(i.value); });
+    return sel;
+  }
+  function apply(push) {
+    var sel = selected(); var keys = Object.keys(sel);
+    var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = keys.every(function (k) { var have = c._f[k] || []; return sel[k].some(function (v) { return have.indexOf(v) > -1; }); })
+        && terms.every(function (w) { return c._t.indexOf(w) > -1; });
+      c.hidden = !ok; if (ok) n++;
+    });
+    countEl.textContent = (keys.length || terms.length) ? tpl.replace('{n}', n) : '';
+    empty.hidden = n > 0; grid.hidden = n === 0;
+    var nSel = keys.reduce(function (a, k) { return a + sel[k].length; }, 0);
+    if (active) active.textContent = nSel ? '(' + nSel + ')' : '';
+    if (push !== false) {
+      var p = new URLSearchParams();
+      if (q.value.trim()) p.set('q', q.value.trim());
+      keys.forEach(function (k) { p.set(k, sel[k].join(',')); });
+      var s = p.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+      document.querySelectorAll('[data-lang-link]').forEach(function (a) { a.href = a.href.split('?')[0] + (s ? '?' + s : ''); });
+    }
+  }
+  // Restore from the URL.
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+  boxes.forEach(function (i) { var v = params.get(i.name); if (v && v.split(',').indexOf(i.value) > -1) i.checked = true; });
+
+  var timer;
+  q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 120); });
+  boxes.forEach(function (i) { i.addEventListener('change', apply); });
+  $$('[data-clear]').forEach(function (b) { b.addEventListener('click', function () { boxes.forEach(function (i) { i.checked = false; }); q.value = ''; apply(); }); });
+
+  function setDrawer(v) {
+    drawer.classList.toggle('open', v);
+    opener.setAttribute('aria-expanded', v ? 'true' : 'false');
+    document.body.style.overflow = v ? 'hidden' : '';
+    if (window.cphLenis) { if (v) window.cphLenis.stop(); else window.cphLenis.start(); }
+    if (v) { var f = drawer.querySelector('input,button'); if (f) f.focus(); } else opener.focus();
+  }
+  opener.addEventListener('click', function () { setDrawer(true); });
+  $$('[data-filters-close]').forEach(function (b) { b.addEventListener('click', function () { setDrawer(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
+
+  apply(false);
+})();

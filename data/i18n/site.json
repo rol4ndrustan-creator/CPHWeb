@@ -1,0 +1,2210 @@
+{
+ "nav": {
+  "home": {
+   "en": "Home",
+   "id": "Beranda",
+   "zh": "首页"
+  },
+  "about": {
+   "en": "About",
+   "id": "Tentang",
+   "zh": "关于我们"
+  },
+  "products": {
+   "en": "Products",
+   "id": "Produk",
+   "zh": "产品"
+  },
+  "industries": {
+   "en": "Industries",
+   "id": "Industri",
+   "zh": "行业"
+  },
+  "services": {
+   "en": "Technical Services",
+   "id": "Layanan Teknis",
+   "zh": "技术服务"
+  },
+  "resources": {
+   "en": "Resources",
+   "id": "Referensi",
+   "zh": "资料中心"
+  },
+  "contact": {
+   "en": "Contact",
+   "id": "Kontak",
+   "zh": "联系我们"
+  },
+  "overview": {
+   "en": "Company overview",
+   "id": "Profil perusahaan",
+   "zh": "公司概况"
+  },
+  "history": {
+   "en": "History",
+   "id": "Sejarah",
+   "zh": "发展历程"
+  },
+  "network": {
+   "en": "Network & facilities",
+   "id": "Jaringan & fasilitas",
+   "zh": "网络与设施"
+  },
+  "customers": {
+   "en": "Customers",
+   "id": "Pelanggan",
+   "zh": "客户"
+  },
+  "allProducts": {
+   "en": "All products",
+   "id": "Semua produk",
+   "zh": "全部产品"
+  },
+  "allIndustries": {
+   "en": "All industries",
+   "id": "Semua industri",
+   "zh": "全部行业"
+  },
+  "allServices": {
+   "en": "All services",
+   "id": "Semua layanan",
+   "zh": "全部服务"
+  },
+  "talk": {
+   "en": "Talk to CPH",
+   "id": "Hubungi CPH",
+   "zh": "联系 CPH"
+  },
+  "search": {
+   "en": "Search products",
+   "id": "Cari produk",
+   "zh": "搜索产品"
+  },
+  "menu": {
+   "en": "Menu",
+   "id": "Menu",
+   "zh": "菜单"
+  },
+  "close": {
+   "en": "Close",
+   "id": "Tutup",
+   "zh": "关闭"
+  },
+  "workshop": {
+   "en": "Bengkel Mahaputra",
+   "id": "Bengkel Mahaputra",
+   "zh": "Mahaputra 汽修厂"
+  },
+  "retail": {
+   "en": "Supply for shops",
+   "id": "Pasokan untuk toko",
+   "zh": "门店供货"
+  }
+ },
+ "home": {
+  "title": {
+   "en": "CPH | Tires and lubricants for mining, smelters and fleets in Eastern Indonesia",
+   "id": "CPH | Ban dan pelumas untuk tambang, smelter dan armada di Indonesia Timur",
+   "zh": "CPH | 印尼东部矿山、冶炼厂及车队的轮胎与润滑油"
+  },
+  "desc": {
+   "en": "Tires, lubricants, grease and batteries for mines, smelters and fleets across Sulawesi and Eastern Indonesia. Five warehouses from Makassar to Morowali, technical support on site.",
+   "id": "Ban, pelumas, gemuk dan aki untuk tambang, smelter dan armada di Sulawesi dan Indonesia Timur. Lima gudang dari Makassar sampai Morowali, dukungan teknis di lapangan.",
+   "zh": "为苏拉威西及印尼东部的矿山、冶炼厂和车队供应轮胎、润滑油、润滑脂和蓄电池。从望加锡到莫罗瓦利共五座仓库，提供现场技术支持。"
+  },
+  "h1a": {
+   "en": "Keep the trucks",
+   "id": "Unit tetap jalan,",
+   "zh": "车不停，"
+  },
+  "h1b": {
+   "en": "on the haul road.",
+   "id": "hauling tak berhenti.",
+   "zh": "运输不断。"
+  },
+  "lead": {
+   "en": "Tires, lubricants, grease and batteries for mines, smelters and fleets across Sulawesi and Eastern Indonesia. Stocked in five warehouses, backed by our own technical team.",
+   "id": "Ban, pelumas, gemuk dan aki untuk tambang, smelter dan armada di Sulawesi dan Indonesia Timur. Stok di lima gudang, didukung tim teknis kami sendiri.",
+   "zh": "为苏拉威西及印尼东部的矿山、冶炼厂和车队供应轮胎、润滑油、润滑脂和蓄电池。五座仓库备货，自有技术团队支持。"
+  },
+  "explore": {
+   "en": "Explore products",
+   "id": "Lihat produk",
+   "zh": "浏览产品"
+  },
+  "scroll": {
+   "en": "Scroll",
+   "id": "Gulir",
+   "zh": "向下滚动"
+  },
+  "f1": {
+   "en": "Founded in Makassar",
+   "id": "Berdiri di Makassar",
+   "zh": "创立于望加锡"
+  },
+  "f2": {
+   "en": "warehouses",
+   "id": "gudang",
+   "zh": "座仓库"
+  },
+  "f3": {
+   "en": "m² of warehouse space",
+   "id": "m² luas gudang",
+   "zh": "平方米仓储面积"
+  },
+  "f4": {
+   "en": "awards received",
+   "id": "penghargaan diraih",
+   "zh": "项荣誉"
+  },
+  "storyH": {
+   "en": "Fifty years of keeping vehicles on the road",
+   "id": "Lebih dari lima puluh tahun menjaga kendaraan tetap jalan",
+   "zh": "五十余年，让车辆跑得更久"
+  },
+  "storyP": {
+   "en": "CPH started in 1972 as Bengkel Mahaputra, a car workshop in Makassar. The workshop became a distributor, the distributor opened branches across Sulawesi, and the customers changed from car owners to mine operators, nickel smelters and logistics fleets. The workshop habit stayed: we look at the vehicle before we recommend what goes on it.",
+   "id": "CPH berawal tahun 1972 sebagai Bengkel Mahaputra, bengkel mobil di Makassar. Dari bengkel, kami menjadi distributor, lalu membuka cabang di berbagai kota di Sulawesi. Pelanggan kami pun berubah, dari pemilik mobil menjadi perusahaan tambang, smelter nikel dan armada logistik. Kebiasaan bengkel tetap kami bawa: lihat unitnya dulu, baru sarankan produknya.",
+   "zh": "CPH 于1972年在望加锡起家，前身是一家名为 Mahaputra 的汽修厂。此后由修理厂转型为经销商，并在苏拉威西各地开设分公司；客户也从私家车主扩展到矿山企业、镍冶炼厂和物流车队。修理厂的作风一直保留至今：先看车，再推荐产品。"
+  },
+  "storyLink": {
+   "en": "Our history",
+   "id": "Sejarah kami",
+   "zh": "发展历程"
+  },
+  "productsH": {
+   "en": "What we supply",
+   "id": "Yang kami pasok",
+   "zh": "供应产品"
+  },
+  "productsLead": {
+   "en": "Tires and lubricants make up most of what we ship. Grease and batteries go to the same fleets and plants.",
+   "id": "Sebagian besar kiriman kami adalah ban dan pelumas. Gemuk dan aki juga kami pasok ke armada dan pabrik yang sama.",
+   "zh": "我们的出货以轮胎和润滑油为主，润滑脂和蓄电池也供应给同样的车队和工厂。"
+  },
+  "models": {
+   "en": "{n} models",
+   "id": "{n} model",
+   "zh": "{n} 款"
+  },
+  "viewRange": {
+   "en": "View the range",
+   "id": "Lihat produknya",
+   "zh": "查看产品"
+  },
+  "industriesH": {
+   "en": "Built around how your site runs",
+   "id": "Disesuaikan dengan cara kerja site Anda",
+   "zh": "按您的现场工况来配置"
+  },
+  "industriesLead": {
+   "en": "Each sector wears tires and oil differently. Pick yours to see the equipment we supply for and what to send with an enquiry.",
+   "id": "Tiap sektor punya pola keausan ban dan oli sendiri. Pilih sektor Anda untuk melihat unit yang kami layani dan data yang perlu disiapkan saat bertanya.",
+   "zh": "行业不同，轮胎和油品的损耗方式也不同。选择您的行业，查看我们供货的设备类型，以及询价时需要提供的信息。"
+  },
+  "supportH": {
+   "en": "Technical support for tires and lubricants",
+   "id": "Dukungan teknis untuk ban dan pelumas",
+   "zh": "轮胎与润滑油技术支持"
+  },
+  "supportLead": {
+   "en": "Our technical team works with your maintenance and purchasing staff on site. Scope is agreed per site, in writing, with the quotation.",
+   "id": "Tim teknis kami turun ke site bersama tim maintenance dan purchasing Anda. Lingkup kerjanya disepakati per site secara tertulis, bersamaan dengan penawaran.",
+   "zh": "我们的技术团队会到现场，与贵司的维修和采购人员一起工作。服务范围按现场书面约定，随报价一并确认。"
+  },
+  "brandsH": {
+   "en": "Brands on our shelves",
+   "id": "Merek yang kami stok",
+   "zh": "我们经营的品牌"
+  },
+  "brandsLead": {
+   "en": "We supply selected product families from these brands. Ask us which sizes and grades are in stock for your site.",
+   "id": "Kami memasok seri produk tertentu dari merek-merek ini. Tanyakan ukuran dan grade yang tersedia untuk site Anda.",
+   "zh": "我们供应以下品牌的部分产品系列。适合您现场的规格和等级是否有货，欢迎咨询。"
+  },
+  "networkH": {
+   "en": "Stock close to the work",
+   "id": "Stok dekat dengan lokasi kerja",
+   "zh": "库存靠近作业现场"
+  },
+  "networkLead": {
+   "en": "Five warehouses, four of them in Sulawesi. Morowali sits next to the nickel parks; Kendari and Palu cover the southeast and the centre; Makassar is the head office and the largest stock.",
+   "id": "Lima gudang, empat di antaranya di Sulawesi. Morowali dekat kawasan industri nikel; Kendari dan Palu melayani Sulawesi Tenggara dan Tengah; Makassar adalah kantor pusat dengan stok terbesar.",
+   "zh": "五座仓库中有四座位于苏拉威西：莫罗瓦利紧邻镍工业园，肯达里和帕卢分别覆盖东南部和中部，望加锡是总部，库存也最多。"
+  },
+  "clientsH": {
+   "en": "Supplying mines, smelters and fleets",
+   "id": "Memasok tambang, smelter dan armada",
+   "zh": "服务矿山、冶炼厂和物流车队"
+  },
+  "clientsLead": {
+   "en": "From nickel parks in Morowali and Weda Bay to logistics fleets in Makassar. Listed in the CPH company profile.",
+   "id": "Dari kawasan nikel di Morowali dan Weda Bay sampai armada logistik di Makassar. Tercantum di profil perusahaan CPH.",
+   "zh": "从莫罗瓦利和韦达湾的镍工业园，到望加锡的物流车队。名单载于 CPH 公司简介。"
+  },
+  "clientsLink": {
+   "en": "Customers by sector",
+   "id": "Pelanggan per sektor",
+   "zh": "按行业查看客户"
+  },
+  "ctaH": {
+   "en": "Tell us the unit, the size and the site.",
+   "id": "Sebutkan unit, ukuran ban dan lokasi site Anda.",
+   "zh": "告诉我们设备型号、规格和现场位置。"
+  },
+  "ctaLead": {
+   "en": "Our sales team answers on WhatsApp in Bahasa Indonesia, English and Mandarin. Quotes confirm stock, warehouse and delivery date.",
+   "id": "Tim sales kami membalas WhatsApp dalam Bahasa Indonesia, Inggris dan Mandarin. Di penawaran, kami cantumkan stok, gudang asal dan tanggal kirim.",
+   "zh": "销售团队可用印尼语、英语和中文在 WhatsApp 上回复。报价会写明库存、发货仓库和交货日期。"
+  },
+  "awH": {
+   "en": "Recognised by the brands we carry",
+   "id": "Diakui merek-merek yang kami pasarkan",
+   "zh": "获合作品牌认可"
+  },
+  "awLead": {
+   "en": "Hankook, Dunlop, ExxonMobil, Michelin and Astra Otoparts have each awarded CPH for sales growth, market share or distributor performance.",
+   "id": "Hankook, Dunlop, ExxonMobil, Michelin dan Astra Otoparts masing-masing pernah memberi CPH penghargaan atas pertumbuhan penjualan, pangsa pasar atau kinerja distributor.",
+   "zh": "韩泰、邓禄普、埃克森美孚、米其林和 Astra Otoparts 均曾因销售增长、市场份额或经销表现向 CPH 颁奖。"
+  },
+  "awLink": {
+   "en": "All awards",
+   "id": "Semua penghargaan",
+   "zh": "全部奖项"
+  },
+  "awIdx": {
+   "en": "Awards",
+   "id": "Penghargaan",
+   "zh": "荣誉"
+  },
+  "fAw": {
+   "en": "awards from {n} companies and institutions",
+   "id": "penghargaan dari {n} perusahaan dan lembaga",
+   "zh": "项奖项，来自{n}家企业及机构"
+  }
+ },
+ "about": {
+  "title": {
+   "en": "About CPH",
+   "id": "Tentang CPH",
+   "zh": "关于 CPH"
+  },
+  "h1": {
+   "en": "A Makassar workshop that grew into an industrial supplier",
+   "id": "Dari bengkel di Makassar menjadi pemasok industri",
+   "zh": "从望加锡的一家修理厂，成长为工业供应商"
+  },
+  "lead": {
+   "en": "PT Catur Putraharmonis supplies tires, lubricants, grease and batteries to mines, nickel smelters and commercial fleets in Sulawesi and Eastern Indonesia, from five warehouses and with its own technical team.",
+   "id": "PT Catur Putraharmonis memasok ban, pelumas, gemuk dan aki untuk tambang, smelter nikel dan armada komersial di Sulawesi dan Indonesia Timur, dari lima gudang dan dengan tim teknis sendiri.",
+   "zh": "PT Catur Putraharmonis 依托五座仓库和自有技术团队，为苏拉威西及印尼东部的矿山、镍冶炼厂和商用车队供应轮胎、润滑油、润滑脂和蓄电池。"
+  },
+  "whatH": {
+   "en": "What we do",
+   "id": "Yang kami kerjakan",
+   "zh": "我们的业务"
+  },
+  "what": [
+   {
+    "en": "Supply tires for trucks, buses, loaders and haul trucks: radial, bias and off-the-road.",
+    "id": "Memasok ban truk, bus, loader dan dump truck tambang: radial, bias dan OTR (off-the-road).",
+    "zh": "供应卡车、客车、装载机和矿用自卸车轮胎，包括子午线胎、斜交胎和工程胎（OTR）。"
+   },
+   {
+    "en": "Supply Mobil lubricants and grease for engines, hydraulics, gears, turbines, gas engines and compressors.",
+    "id": "Memasok pelumas dan gemuk Mobil untuk mesin, hidrolik, gear, turbin, mesin gas dan kompresor.",
+    "zh": "供应美孚润滑油和润滑脂，用于发动机、液压系统、齿轮、涡轮机、燃气发动机和压缩机。"
+   },
+   {
+    "en": "Supply GS Astra and Incoe batteries for fleets and equipment.",
+    "id": "Memasok aki GS Astra dan Incoe untuk armada dan alat berat.",
+    "zh": "供应 GS Astra 和 Incoe 蓄电池，用于车队和设备。"
+   },
+   {
+    "en": "Run tire inspections, oil analysis programmes and product selection with site teams.",
+    "id": "Menjalankan inspeksi ban, program analisis oli dan pemilihan produk bersama tim site.",
+    "zh": "与现场团队开展轮胎检查、油液分析和产品选型。"
+   }
+  ],
+  "valuesLead": {
+   "en": "Our team works to five values we call C.A.T.U.R.",
+   "id": "Tim kami bekerja dengan lima nilai yang kami sebut C.A.T.U.R.",
+   "zh": "我们的团队秉持五项核心价值观，简称 C.A.T.U.R.。"
+  },
+  "recogH": {
+   "en": "Twenty years of awards from the brands we sell",
+   "id": "Dua puluh tahun penghargaan dari merek yang kami jual",
+   "zh": "二十年来合作品牌颁发的荣誉"
+  },
+  "recogLead": {
+   "en": "Tire, lubricant and battery principals have recognised CPH for sales growth, market share and distributor performance. Every award below is listed in the CPH company profile.",
+   "id": "Prinsipal ban, pelumas dan aki memberi CPH penghargaan atas pertumbuhan penjualan, pangsa pasar dan kinerja distributor. Semua penghargaan di bawah ini tercantum dalam profil perusahaan CPH.",
+   "zh": "轮胎、润滑油和蓄电池品牌方多次因销售增长、市场份额和经销表现向 CPH 颁奖。以下奖项均载于 CPH 公司简介。"
+  },
+  "more": {
+   "en": "More about CPH",
+   "id": "Lebih lanjut tentang CPH",
+   "zh": "了解更多"
+  },
+  "historyLead": {
+   "en": "From a single workshop in 1972 to five warehouses across Sulawesi and Jakarta.",
+   "id": "Dari satu bengkel tahun 1972 menjadi lima gudang di Sulawesi dan Jakarta.",
+   "zh": "从1972年的一家修理厂，到遍布苏拉威西和雅加达的五座仓库。"
+  },
+  "networkLead": {
+   "en": "Branches, warehouses and the regions we deliver to.",
+   "id": "Cabang, gudang dan wilayah pengiriman kami.",
+   "zh": "分公司、仓库及配送区域。"
+  },
+  "customersLead": {
+   "en": "Companies listed in our company profile, grouped by sector.",
+   "id": "Perusahaan yang tercantum di profil perusahaan kami, dikelompokkan per sektor.",
+   "zh": "公司简介所列客户，按行业分组。"
+  },
+  "historyH1": {
+   "en": "Since 1972",
+   "id": "Sejak 1972",
+   "zh": "始于1972年"
+  },
+  "historyIntro": {
+   "en": "CPH grew one branch at a time, following its customers into Southeast and Central Sulawesi and, most recently, into the nickel parks of Morowali.",
+   "id": "CPH tumbuh cabang demi cabang, mengikuti pelanggan ke Sulawesi Tenggara dan Sulawesi Tengah, dan yang terbaru ke kawasan nikel Morowali.",
+   "zh": "CPH 跟随客户的脚步逐一开设分公司，先后进入东南苏拉威西和中苏拉威西，最近又进驻莫罗瓦利镍工业园。"
+  },
+  "networkH1": {
+   "en": "Network and facilities",
+   "id": "Jaringan dan fasilitas",
+   "zh": "网络与设施"
+  },
+  "networkIntro": {
+   "en": "Four warehouses in Sulawesi and one in Jakarta. From them we deliver across Sulawesi and to North Maluku and Maluku.",
+   "id": "Empat gudang di Sulawesi dan satu di Jakarta. Dari sini kami mengirim ke seluruh Sulawesi hingga Maluku Utara dan Maluku.",
+   "zh": "苏拉威西四座仓库，雅加达一座，配送范围覆盖苏拉威西全境以及北马鲁古和马鲁古。"
+  },
+  "facilities": {
+   "en": "Facilities",
+   "id": "Fasilitas",
+   "zh": "设施"
+  },
+  "coverageH": {
+   "en": "Where we deliver",
+   "id": "Wilayah pengiriman",
+   "zh": "配送区域"
+  },
+  "coverageNote": {
+   "en": "Delivery is planned from the nearest warehouse. Lead time and freight are confirmed with each quotation.",
+   "id": "Pengiriman direncanakan dari gudang terdekat. Waktu kirim dan ongkos dikonfirmasi di setiap penawaran.",
+   "zh": "从最近的仓库安排发货。交货期和运费在每次报价中确认。"
+  },
+  "physical": {
+   "en": "Branch and warehouse",
+   "id": "Cabang dan gudang",
+   "zh": "分公司及仓库"
+  },
+  "served": {
+   "en": "Served by delivery",
+   "id": "Dilayani via pengiriman",
+   "zh": "配送覆盖地区"
+  },
+  "staff": {
+   "en": "staff",
+   "id": "staf",
+   "zh": "名员工"
+  },
+  "directions": {
+   "en": "Directions",
+   "id": "Petunjuk arah",
+   "zh": "路线"
+  },
+  "area": {
+   "en": "Warehouse",
+   "id": "Gudang",
+   "zh": "仓库"
+  },
+  "customersH1": {
+   "en": "Customers",
+   "id": "Pelanggan",
+   "zh": "客户"
+  },
+  "customersIntro": {
+   "en": "The companies below appear on the customer page of the CPH company profile. Some buy through contractors or site partners; ask us for a reference in your sector.",
+   "id": "Perusahaan di bawah tercantum di halaman pelanggan profil perusahaan CPH. Sebagian membeli melalui kontraktor atau mitra site; tanyakan referensi di sektor Anda.",
+   "zh": "以下企业载于 CPH 公司简介的客户页面。部分通过承包商或现场合作方采购；如需本行业的参考客户，请联系我们。"
+  },
+  "vmH": {
+   "en": "Vision and mission",
+   "id": "Visi dan misi",
+   "zh": "愿景与使命"
+  },
+  "vision": {
+   "en": "Vision",
+   "id": "Visi",
+   "zh": "愿景"
+  },
+  "mission": {
+   "en": "Mission",
+   "id": "Misi",
+   "zh": "使命"
+  },
+  "historySource": {
+   "en": "Milestones as listed in the CPH company profile (2025).",
+   "id": "Tonggak sejarah sesuai profil perusahaan CPH (2025).",
+   "zh": "里程碑取自 CPH 公司简介（2025）。"
+  },
+  "provinces": {
+   "en": "Provinces served",
+   "id": "Provinsi yang dilayani",
+   "zh": "服务省份"
+  },
+  "staffNote": {
+   "en": "Staff in Makassar and Kendari",
+   "id": "Karyawan di Makassar dan Kendari",
+   "zh": "望加锡和肯达里的员工人数"
+  },
+  "province": {
+   "en": "Province",
+   "id": "Provinsi",
+   "zh": "省份"
+  },
+  "contactBranch": {
+   "en": "Contact {city}",
+   "id": "Hubungi {city}",
+   "zh": "联系{city}"
+  },
+  "waBranch": {
+   "en": "I would like to contact the CPH {city} branch.",
+   "id": "Saya ingin menghubungi cabang CPH {city}.",
+   "zh": "我想联系 CPH {city} 分公司。"
+  },
+  "customersCount": {
+   "en": "{n} companies listed.",
+   "id": "{n} perusahaan tercantum.",
+   "zh": "共 {n} 家公司。"
+  },
+  "partnersH": {
+   "en": "Brands we supply",
+   "id": "Merek yang kami pasok",
+   "zh": "我们供应的品牌"
+  },
+  "partnersLead": {
+   "en": "Tire, lubricant and battery brands in the CPH catalog.",
+   "id": "Merek ban, pelumas dan aki dalam katalog CPH.",
+   "zh": "CPH 产品目录中的轮胎、润滑油和蓄电池品牌。"
+  },
+  "awStat1": {
+   "en": "awards from partners and institutions",
+   "id": "penghargaan dari mitra dan lembaga",
+   "zh": "项合作方及机构颁发的奖项"
+  },
+  "awStat2": {
+   "en": "companies and institutions that gave us awards",
+   "id": "perusahaan dan lembaga yang memberi penghargaan",
+   "zh": "家颁奖企业及机构"
+  },
+  "awStat3": {
+   "en": "years covered by the awards",
+   "id": "rentang tahun penghargaan",
+   "zh": "获奖年份跨度"
+  },
+  "awAll": {
+   "en": "See the full list of awards",
+   "id": "Lihat daftar lengkap penghargaan",
+   "zh": "查看完整获奖名单"
+  }
+ },
+ "common": {
+  "waQuote": {
+   "en": "Request a quotation",
+   "id": "Minta penawaran",
+   "zh": "获取报价"
+  },
+  "waStock": {
+   "en": "Check availability",
+   "id": "Cek ketersediaan",
+   "zh": "查询库存"
+  },
+  "waTech": {
+   "en": "Request technical consultation",
+   "id": "Minta konsultasi teknis",
+   "zh": "申请技术咨询"
+  },
+  "waDiscuss": {
+   "en": "Discuss your requirements",
+   "id": "Diskusikan kebutuhan Anda",
+   "zh": "咨询您的需求"
+  },
+  "waNote": {
+   "en": "Opens WhatsApp with a prepared message. Nothing is sent until you press send.",
+   "id": "Membuka WhatsApp dengan pesan yang sudah disiapkan. Pesan baru terkirim setelah Anda menekan tombol kirim.",
+   "zh": "将打开 WhatsApp 并预填好消息。您点击发送之前，消息不会发出。"
+  },
+  "learnMore": {
+   "en": "Learn more",
+   "id": "Selengkapnya",
+   "zh": "了解更多"
+  },
+  "readArticle": {
+   "en": "Read",
+   "id": "Baca",
+   "zh": "阅读"
+  },
+  "photoNote": {
+   "en": "Product image from the CPH catalog.",
+   "id": "Gambar produk dari katalog CPH.",
+   "zh": "产品图片来自 CPH 产品目录。"
+  },
+  "photoNoteMfr": {
+   "en": "Product image from the manufacturer.",
+   "id": "Gambar produk dari pabrikan.",
+   "zh": "产品图片来自制造商。"
+  },
+  "photoNoteCph": {
+   "en": "Product photo supplied by CPH.",
+   "id": "Foto produk dari CPH.",
+   "zh": "产品照片由 CPH 提供。"
+  },
+  "sizes": {
+   "en": "Sizes in the CPH catalog",
+   "id": "Ukuran di katalog CPH",
+   "zh": "CPH 目录中的规格"
+  },
+  "logoNote": {
+   "en": "Logos from the CPH company profile.",
+   "id": "Logo dari profil perusahaan CPH.",
+   "zh": "标志取自 CPH 公司简介。"
+  },
+  "photoBy": {
+   "id": "Foto",
+   "en": "Photo",
+   "zh": "图片"
+  },
+  "photoCredits": {
+   "id": "Kredit foto",
+   "en": "Photo credits",
+   "zh": "图片来源"
+  }
+ },
+ "catIntro": {
+  "tires": {
+   "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Hankook, Michelin, Dunlop, Westlake, MAXAM, Maxima, Apollo and MRF.",
+   "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pick-up dan van, serta ban off-the-road untuk dump truck, loader dan grader. Hankook, Michelin, Dunlop, Westlake, MAXAM, Maxima, Apollo dan MRF.",
+   "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括韩泰、米其林、邓禄普、西湖、MAXAM、Maxima、阿波罗和 MRF。"
+  },
+  "lubricants": {
+   "en": "Mobil engine, hydraulic, gear, turbine, gas engine, compressor and slideway oils for mobile fleets and fixed plant.",
+   "id": "Oli mesin, hidrolik, gear, turbin, mesin gas, kompresor dan slideway merek Mobil, untuk armada dan peralatan pabrik.",
+   "zh": "美孚发动机油、液压油、齿轮油、涡轮机油、燃气发动机油、压缩机油和导轨油，适用于移动车队和固定设备。"
+  },
+  "grease": {
+   "en": "Mobil and Champoil grease for pins, bushings, bearings and wheel hubs in wet, dusty and high-load work.",
+   "id": "Gemuk Mobil dan Champoil untuk pin, bushing, bearing dan hub roda di kondisi basah, berdebu dan beban tinggi.",
+   "zh": "美孚和 Champoil 润滑脂，用于潮湿、多尘和高负荷工况下的销轴、衬套、轴承和轮毂。"
+  },
+  "batteries": {
+   "en": "GS Astra and Incoe premium, maintenance-free and hybrid batteries for trucks, light vehicles and equipment.",
+   "id": "Aki GS Astra dan Incoe tipe premium, bebas perawatan (MF) dan hybrid untuk truk, kendaraan ringan dan alat berat.",
+   "zh": "GS Astra 和 Incoe 高端型、免维护型和混合型蓄电池，适用于卡车、轻型车辆和设备。"
+  }
+ },
+ "contact": {
+  "waLead": {
+   "en": "The fastest way to reach our sales team. Send the product, quantity and site, and we reply with availability and a quotation.",
+   "id": "Cara tercepat menghubungi tim penjualan kami. Kirim produk, jumlah dan lokasi, kami balas dengan ketersediaan dan penawaran.",
+   "zh": "联系销售团队最快的方式。发送产品、数量和地点，我们将回复库存和报价。"
+  }
+ },
+ "ind": {
+  "envH": {
+   "en": "Operating environment",
+   "id": "Kondisi operasi",
+   "zh": "作业环境"
+  },
+  "eqH": {
+   "en": "Equipment we supply for",
+   "id": "Unit yang kami pasok",
+   "zh": "我们供货的设备"
+  },
+  "chH": {
+   "en": "Common challenges",
+   "id": "Tantangan umum",
+   "zh": "常见难题"
+  },
+  "appsH": {
+   "en": "Tires and lubricants for this work",
+   "id": "Ban dan pelumas untuk pekerjaan ini",
+   "zh": "适用于该工况的轮胎和润滑油"
+  },
+  "appsLead": {
+   "en": "Typical product choices. Final selection depends on your equipment, duty and OEM requirements.",
+   "id": "Pilihan produk yang umum. Pilihan akhir tergantung unit, beban kerja dan persyaratan OEM Anda.",
+   "zh": "常见产品选择。最终选型取决于您的设备、工况和 OEM 要求。"
+  },
+  "tireApps": {
+   "en": "Tire applications",
+   "id": "Aplikasi ban",
+   "zh": "轮胎应用"
+  },
+  "lubeApps": {
+   "en": "Lubricant and grease applications",
+   "id": "Aplikasi pelumas dan gemuk",
+   "zh": "润滑油和润滑脂应用"
+  },
+  "seeProducts": {
+   "en": "See products",
+   "id": "Lihat produk",
+   "zh": "查看产品"
+  },
+  "svcH": {
+   "en": "Technical support for this sector",
+   "id": "Dukungan teknis untuk sektor ini",
+   "zh": "该行业的技术支持"
+  },
+  "needsH": {
+   "en": "What to send with your enquiry",
+   "id": "Data yang perlu dikirim",
+   "zh": "询价时请提供"
+  },
+  "nearH": {
+   "en": "Nearest branches",
+   "id": "Cabang terdekat",
+   "zh": "最近的分公司"
+  },
+  "next": {
+   "en": "Next",
+   "id": "Berikutnya",
+   "zh": "下一个"
+  },
+  "flowIdx": {
+   "id": "Alur kerja",
+   "en": "How it works",
+   "zh": "合作流程"
+  },
+  "flowH": {
+   "id": "Empat langkah, dari pertanyaan sampai tindak lanjut",
+   "en": "Four steps from enquiry to follow-up",
+   "zh": "从询价到跟进的四个步骤"
+  },
+  "flow": [
+   {
+    "icon": "clipboard",
+    "t": {
+     "id": "Ceritakan unit dan site Anda",
+     "en": "Tell us your units and site",
+     "zh": "告诉我们设备和现场"
+    },
+    "d": {
+     "id": "Daftar unit, ukuran ban dan oli saat ini, kondisi jalan.",
+     "en": "Unit list, current tire sizes and oils, road conditions.",
+     "zh": "设备清单、现用轮胎尺寸和油品、路况。"
+    }
+   },
+   {
+    "icon": "gauge",
+    "t": {
+     "id": "Kami sesuaikan dengan spesifikasi",
+     "en": "We match the specification",
+     "zh": "匹配规格"
+    },
+    "d": {
+     "id": "Rekomendasi dari spesifikasi OEM dan kondisi operasi.",
+     "en": "Recommendation from the OEM specification and operating conditions.",
+     "zh": "根据 OEM 规格和工况提出建议。"
+    }
+   },
+   {
+    "icon": "box",
+    "t": {
+     "id": "Penawaran dan pengiriman",
+     "en": "Quotation and delivery",
+     "zh": "报价与交付"
+    },
+    "d": {
+     "id": "Stok dan tanggal kirim dikonfirmasi dari gudang terdekat.",
+     "en": "Stock and delivery date confirmed from the nearest warehouse.",
+     "zh": "由最近的仓库确认库存和交货日期。"
+    }
+   },
+   {
+    "icon": "wrench",
+    "t": {
+     "id": "Tindak lanjut di lapangan",
+     "en": "Follow-up in the field",
+     "zh": "现场跟进"
+    },
+    "d": {
+     "id": "Inspeksi ban dan analisis oli bila disepakati.",
+     "en": "Tire inspections and oil analysis where agreed.",
+     "zh": "按约定进行轮胎巡检和油液分析。"
+    }
+   }
+  ],
+  "ownStock": {
+   "id": "Stok di gudang CPH",
+   "en": "Stock at a CPH warehouse",
+   "zh": "CPH仓库库存"
+  },
+  "benIdx": {
+   "id": "Manfaat",
+   "en": "Benefits",
+   "zh": "优势"
+  },
+  "benH": {
+   "id": "Yang Anda dapat dari CPH",
+   "en": "What you get from CPH",
+   "zh": "选择 CPH 的理由"
+  },
+  "ben": {
+   "stock": {
+    "icon": "box",
+    "t": {
+     "id": "Stok dekat site",
+     "en": "Stock close to site",
+     "zh": "库存靠近现场"
+    },
+    "d": {
+     "id": "Dikirim dari {cities}.",
+     "en": "Delivered from {cities}.",
+     "zh": "从{cities}发货。"
+    }
+   },
+   "oem": {
+    "icon": "clipboard",
+    "t": {
+     "id": "Sesuai spesifikasi OEM",
+     "en": "Matched to the OEM specification",
+     "zh": "符合OEM规格"
+    },
+    "d": {
+     "id": "Rekomendasi kami berawal dari manual unit dan kondisi kerja, disertai dokumen teknis.",
+     "en": "Recommendations start from the equipment manual and operating conditions, with technical documents.",
+     "zh": "建议以设备手册和工况为依据，并附技术资料。"
+    }
+   },
+   "data": {
+    "icon": "gauge",
+    "t": {
+     "id": "Keputusan dari data",
+     "en": "Decisions from data",
+     "zh": "用数据做决策"
+    },
+    "d": {
+     "id": "Biaya per km atau per jam dihitung dari catatan unit Anda.",
+     "en": "Cost per km or per hour is worked out from your unit records.",
+     "zh": "每公里或每小时成本根据您的设备记录计算。"
+    }
+   },
+   "oil": {
+    "icon": "flask",
+    "t": {
+     "id": "Kondisi oli terpantau",
+     "en": "Oil condition on record",
+     "zh": "油品状态有据可查"
+    },
+    "d": {
+     "id": "Mobil Lubricant Analysis (MLA) membantu mendeteksi keausan dan kontaminasi lebih awal.",
+     "en": "Mobil Lubricant Analysis helps spot wear and contamination early.",
+     "zh": "美孚油品分析（MLA）帮助及早发现磨损和污染。"
+    }
+   },
+   "field": {
+    "icon": "wrench",
+    "t": {
+     "id": "Tim di lapangan",
+     "en": "People on site",
+     "zh": "现场支持"
+    },
+    "d": {
+     "id": "Dukungan aplikasi produk dan penelusuran masalah bersama tim Anda.",
+     "en": "Product application support and troubleshooting with your team.",
+     "zh": "与您的团队一起处理产品应用和问题排查。"
+    }
+   },
+   "plan": {
+    "icon": "factory",
+    "t": {
+     "id": "Perbaikan yang terukur",
+     "en": "Improvements you can measure",
+     "zh": "可衡量的改进"
+    },
+    "d": {
+     "id": "Setiap perbaikan punya baseline dan cara ukur yang disepakati bersama.",
+     "en": "Each improvement has an agreed baseline and way to measure it.",
+     "zh": "每项改进都有商定的基线和衡量方法。"
+    }
+   }
+  },
+  "stYears": {
+   "id": "tahun sejak 1972",
+   "en": "years since 1972",
+   "zh": "年（始于1972年）"
+  },
+  "stProducts": {
+   "id": "produk untuk industri ini",
+   "en": "products for this industry",
+   "zh": "款适用本行业的产品"
+  },
+  "stBranches": {
+   "id": "cabang terdekat yang melayani",
+   "en": "nearby branches serving it",
+   "zh": "个就近服务网点"
+  },
+  "stServices": {
+   "id": "layanan teknis terkait",
+   "en": "related technical services",
+   "zh": "项相关技术服务"
+  },
+  "simIdx": {
+   "id": "Simulasi penghematan",
+   "en": "Savings simulator",
+   "zh": "节省模拟"
+  },
+  "simH": {
+   "id": "Geser untuk melihat dampaknya",
+   "en": "Slide to see the effect",
+   "zh": "拖动查看效果"
+  },
+  "simTire": {
+   "id": "Jika umur ban naik",
+   "en": "If tire life increases by",
+   "zh": "如果轮胎寿命提高"
+  },
+  "simTireR": {
+   "id": "biaya ban per km atau jam turun",
+   "en": "tire cost per km or hour falls by",
+   "zh": "每公里或每小时轮胎成本降低"
+  },
+  "simOil": {
+   "id": "Jika interval ganti oli diperpanjang",
+   "en": "If the oil drain interval is extended by",
+   "zh": "如果换油周期延长"
+  },
+  "simOilR": {
+   "id": "jumlah ganti oli per tahun turun",
+   "en": "oil changes per year fall by",
+   "zh": "每年换油次数减少"
+  },
+  "simOilNote": {
+   "id": "Perpanjangan interval hanya berdasarkan hasil analisis oli dan rekomendasi OEM.",
+   "en": "Intervals are only extended on oil analysis results and the OEM recommendation.",
+   "zh": "仅依据油品分析结果和OEM建议延长换油周期。"
+  },
+  "simNow": {
+   "id": "Sekarang",
+   "en": "Now",
+   "zh": "当前"
+  },
+  "simAfter": {
+   "id": "Sesudah",
+   "en": "After",
+   "zh": "之后"
+  },
+  "simNote": {
+   "id": "Simulasi matematis untuk ilustrasi, bukan janji hasil. Angka nyata dihitung dari data unit Anda.",
+   "en": "A mathematical illustration, not a promised result. Real figures are worked out from your unit data.",
+   "zh": "仅为数学示意，并非效果承诺。实际数字需根据您的设备数据测算。"
+  },
+  "stBranchesT": {
+   "id": "cabang yang melayani",
+   "en": "branches that serve it",
+   "zh": "服务网点"
+  },
+  "stProductsFor": {
+   "id": "produk di katalog untuk industri ini",
+   "en": "products in the catalog for this industry",
+   "zh": "款本行业适用产品"
+  },
+  "pickIdx": {
+   "id": "Pilih industri Anda",
+   "en": "Choose your industry",
+   "zh": "选择您的行业"
+  },
+  "pickH": {
+   "id": "Apa yang berbeda di industri Anda",
+   "en": "What is different in your industry",
+   "zh": "您的行业有何不同"
+  },
+  "pkgH": {
+   "id": "Paket CPH untuk {name}",
+   "en": "CPH package for {name}",
+   "zh": "CPH 为{name}提供的方案"
+  },
+  "prodH": {
+   "id": "Produk yang cocok",
+   "en": "Matching products",
+   "zh": "适用产品"
+  },
+  "seeAll": {
+   "id": "Lihat semua produk",
+   "en": "See all products",
+   "zh": "查看全部产品"
+  },
+  "svcPkg": {
+   "id": "Layanan teknis",
+   "en": "Technical services",
+   "zh": "技术服务"
+  },
+  "servedFrom": {
+   "id": "Dilayani dari",
+   "en": "Served from",
+   "zh": "服务网点"
+  },
+  "discuss": {
+   "id": "Diskusikan kebutuhan Anda",
+   "en": "Discuss your needs",
+   "zh": "咨询您的需求"
+  },
+  "stTotal": {
+   "id": "produk di katalog",
+   "en": "products in the catalog",
+   "zh": "款目录产品"
+  },
+  "stLoc": {
+   "id": "lokasi di Sulawesi",
+   "en": "locations in Sulawesi",
+   "zh": "个苏拉威西网点"
+  },
+  "stInd": {
+   "id": "industri yang kami layani",
+   "en": "industries we serve",
+   "zh": "个服务行业"
+  },
+  "sameH": {
+   "id": "Sama untuk semua industri",
+   "en": "The same for every industry",
+   "zh": "各行业通用"
+  },
+  "grpIdx": {
+   "id": "Tiga kelompok industri",
+   "en": "Three industry groups",
+   "zh": "三类行业"
+  },
+  "inGroup": {
+   "id": "Pilih industri Anda",
+   "en": "Choose your industry",
+   "zh": "选择您的行业"
+  },
+  "toolBtn": {
+   "id": "Susun kebutuhan armada",
+   "en": "Build your fleet request",
+   "zh": "填写车队需求"
+  },
+  "nextGroup": {
+   "id": "Kelompok industri berikutnya",
+   "en": "Next industry group",
+   "zh": "下一行业类别"
+  },
+  "models": {
+   "id": "model",
+   "en": "models",
+   "zh": "款"
+  },
+  "more": {
+   "id": "Lihat semua",
+   "en": "See all",
+   "zh": "查看全部"
+  }
+ },
+ "svc": {
+  "h1": {
+   "en": "Technical services",
+   "id": "Layanan teknis",
+   "zh": "技术服务"
+  },
+  "lead": {
+   "en": "Tire management, oil analysis, product selection and cost analysis, run with your maintenance team and based on your own fleet records.",
+   "id": "Manajemen ban, analisis oli, pemilihan produk dan analisis biaya, bersama tim maintenance Anda dan berdasarkan catatan armada Anda.",
+   "zh": "轮胎管理、油液分析、产品选型和成本分析，与您的维修团队一起开展，以贵司自己的车队记录为依据。"
+  },
+  "howH": {
+   "en": "How we work",
+   "id": "Cara kerja kami",
+   "zh": "工作方式"
+  },
+  "forInd": {
+   "en": "Used in",
+   "id": "Digunakan di",
+   "zh": "适用行业"
+  },
+  "formulaIdx": {
+   "en": "Method",
+   "id": "Metode",
+   "zh": "方法"
+  },
+  "formulaH": {
+   "en": "Cost per kilometre, cost per hour",
+   "id": "Biaya per kilometer, biaya per jam",
+   "zh": "每公里成本与每小时成本"
+  },
+  "formulaLead": {
+   "en": "We compare products on what they cost to run, using your fitment, removal and service records. The formulas are simple; the work is in collecting accurate data.",
+   "id": "Kami membandingkan produk dari biaya operasinya, memakai catatan pemasangan, pelepasan dan servis Anda. Rumusnya sederhana; yang sulit adalah mengumpulkan data yang akurat.",
+   "zh": "我们依据您的装胎、拆胎和保养记录，按运行成本比较产品。公式很简单，关键在于收集准确的数据。"
+  },
+  "fTire": {
+   "en": "Tire cost per km",
+   "id": "Biaya ban per km",
+   "zh": "每公里轮胎成本"
+  },
+  "fPrice": {
+   "en": "tire price",
+   "id": "harga ban",
+   "zh": "轮胎价格"
+  },
+  "fService": {
+   "en": "repairs and retreads",
+   "id": "perbaikan dan vulkanisir",
+   "zh": "修补和翻新"
+  },
+  "fKm": {
+   "en": "km run until removal",
+   "id": "km tempuh sampai dilepas",
+   "zh": "拆胎前行驶公里数"
+  },
+  "fLube": {
+   "en": "Lubrication cost per hour",
+   "id": "Biaya pelumasan per jam",
+   "zh": "每小时润滑成本"
+  },
+  "fOil": {
+   "en": "oil",
+   "id": "oli",
+   "zh": "油品"
+  },
+  "fFilter": {
+   "en": "filters",
+   "id": "filter",
+   "zh": "滤芯"
+  },
+  "fLabour": {
+   "en": "labour",
+   "id": "tenaga kerja",
+   "zh": "人工"
+  },
+  "fDown": {
+   "en": "downtime",
+   "id": "downtime",
+   "zh": "停机"
+  },
+  "fHours": {
+   "en": "operating hours",
+   "id": "jam operasi",
+   "zh": "运行小时"
+  },
+  "flowIdx": {
+   "id": "Alur layanan",
+   "en": "How the service runs",
+   "zh": "服务流程"
+  },
+  "whatIdx": {
+   "id": "Cara kerjanya",
+   "en": "How it works",
+   "zh": "工作方式"
+  },
+  "whatH": {
+   "id": "Cara layanan ini berjalan",
+   "en": "How the service works",
+   "zh": "服务如何开展"
+  },
+  "fIn": {
+   "id": "data yang kami perlukan dari Anda",
+   "en": "items we need from you",
+   "zh": "项需要您提供的资料"
+  },
+  "fWork": {
+   "id": "pekerjaan yang kami lakukan",
+   "en": "things we do",
+   "zh": "项工作内容"
+  },
+  "fOut": {
+   "id": "hasil yang Anda terima",
+   "en": "deliverables you receive",
+   "zh": "项交付成果"
+  },
+  "fInd": {
+   "id": "industri yang memakai layanan ini",
+   "en": "industries that use this service",
+   "zh": "个行业使用此服务"
+  },
+  "probH": {
+   "id": "Masalahnya",
+   "en": "The problem",
+   "zh": "问题"
+  },
+  "getH": {
+   "en": "What you receive",
+   "id": "Yang Anda terima",
+   "zh": "您会收到什么"
+  },
+  "sample": {
+   "id": "Contoh tampilan",
+   "en": "Sample view",
+   "zh": "示例"
+  },
+  "sampleNote": {
+   "id": "Contoh tampilan dengan data ilustrasi. Isi sebenarnya dari unit dan catatan Anda.",
+   "en": "A sample view with illustrative data. The real one is filled from your units and records.",
+   "zh": "示例界面，数据仅作示意。实际内容来自您的设备和记录。"
+  },
+  "inGroup": {
+   "id": "Layanan di halaman ini",
+   "en": "Services on this page",
+   "zh": "本页服务"
+  },
+  "toolIdx": {
+   "id": "Coba dengan data Anda",
+   "en": "Try it with your data",
+   "zh": "用您的数据试试"
+  },
+  "toolBtn": {
+   "id": "Coba kalkulator",
+   "en": "Try the calculator",
+   "zh": "试用计算器"
+  },
+  "reqBtn": {
+   "id": "Susun permintaan",
+   "en": "Build a request",
+   "zh": "填写需求"
+  },
+  "limitsH": {
+   "id": "Batasan",
+   "en": "Limits",
+   "zh": "适用范围与限制"
+  },
+  "nextGroup": {
+   "id": "Kelompok layanan berikutnya",
+   "en": "Next service group",
+   "zh": "下一服务类别"
+  },
+  "hubIdx": {
+   "id": "Tiga kelompok layanan",
+   "en": "Three service groups",
+   "zh": "三类服务"
+  },
+  "proofIdx": {
+   "en": "Published results",
+   "id": "Hasil yang dipublikasikan",
+   "zh": "已公布成果"
+  },
+  "proofNote": {
+   "en": "Results ExxonMobil Lubricants Indonesia published for Mobil lubricants at Indonesian mining sites. They are ExxonMobil's customer figures, not CPH projects. Savings depend on the equipment, maintenance and conditions of each operation.",
+   "id": "Hasil yang dipublikasikan ExxonMobil Lubricants Indonesia untuk pelumas Mobil di site tambang Indonesia. Angka ini milik pelanggan ExxonMobil, bukan proyek CPH. Penghematan bergantung pada unit, perawatan dan kondisi setiap operasi.",
+   "zh": "以下为埃克森美孚润滑油印尼公司公布的美孚润滑油在印尼矿区的应用成果，属于埃克森美孚客户数据，并非 CPH 项目。实际节省取决于各运营的设备、维护和工况。"
+  },
+  "actIdx": {
+   "en": "Key activities",
+   "id": "Aktivitas utama",
+   "zh": "主要工作"
+  },
+  "actH": {
+   "en": "What our team does on site",
+   "id": "Yang dikerjakan tim kami di site",
+   "zh": "我们的团队在现场做什么"
+  },
+  "actLead": {
+   "en": "Each service comes down to work you can check: measurements taken, samples sent, reports reviewed with your team.",
+   "id": "Setiap layanan berujung pada pekerjaan yang bisa Anda cek: pengukuran, sampel yang dikirim, dan laporan yang dibahas bersama tim Anda.",
+   "zh": "每项服务都落实为可核查的工作：现场测量、送检油样、与贵方团队共同审阅报告。"
+  },
+  "weDo": {
+   "en": "We do",
+   "id": "Kami kerjakan",
+   "zh": "我们做"
+  },
+  "youGet": {
+   "en": "You receive",
+   "id": "Anda terima",
+   "zh": "您收到"
+  },
+  "delivIdx": {
+   "en": "Deliverables",
+   "id": "Hasil kerja",
+   "zh": "交付成果"
+  },
+  "delivH": {
+   "en": "What lands on your desk",
+   "id": "Yang Anda terima di meja",
+   "zh": "交到您手上的成果"
+  },
+  "delivLead": {
+   "en": "The formats below show how findings are reported. Figures are illustrative; your reports use your own fleet data.",
+   "id": "Format di bawah menunjukkan cara temuan dilaporkan. Angkanya hanya contoh; laporan Anda memakai data armada Anda sendiri.",
+   "zh": "以下格式展示我们如何呈现结果。数字仅为示意，您的报告将使用贵司自己的车队数据。"
+  },
+  "saveH": {
+   "en": "What better lubrication has saved at Indonesian mines",
+   "id": "Penghematan dari pelumasan yang tepat di tambang Indonesia",
+   "zh": "正确润滑在印尼矿山带来的节省"
+  },
+  "calcH": {
+   "en": "Estimate your own numbers",
+   "id": "Hitung angka Anda sendiri",
+   "zh": "估算您自己的数字"
+  },
+  "calcLead": {
+   "en": "Enter your fleet size, tire prices and oil drain intervals to see a first estimate before we visit.",
+   "id": "Masukkan jumlah unit, harga ban dan interval ganti oli untuk melihat estimasi awal sebelum kami berkunjung.",
+   "zh": "输入车队规模、轮胎价格和换油周期，在我们到访前先看到初步估算。"
+  },
+  "calcTire": {
+   "en": "Tire cost calculator",
+   "id": "Kalkulator biaya ban",
+   "zh": "轮胎成本计算器"
+  },
+  "calcLube": {
+   "en": "Lubrication cost calculator",
+   "id": "Kalkulator biaya pelumasan",
+   "zh": "润滑成本计算器"
+  },
+  "doH": {
+   "en": "What we do on site",
+   "id": "Yang kami kerjakan di lokasi",
+   "zh": "我们在现场做什么"
+  },
+  "pfEbp": {
+   "en": "Estimated saving from a real proposal",
+   "id": "Estimasi penghematan dari proposal nyata",
+   "zh": "真实方案中的预估节省"
+  },
+  "pfField": {
+   "en": "Measured on site",
+   "id": "Hasil ukur di lokasi",
+   "zh": "现场实测"
+  },
+  "pfFind": {
+   "en": "Found on real sites",
+   "id": "Temuan di site nyata",
+   "zh": "真实现场的发现"
+  },
+  "pfYear": {
+   "en": "per year",
+   "id": "per tahun",
+   "zh": "每年"
+  },
+  "estH": {
+   "en": "Savings our engineers estimated for real customers",
+   "id": "Penghematan yang dihitung engineer kami untuk pelanggan nyata",
+   "zh": "我们的工程师为真实客户测算的节省"
+  },
+  "estLead": {
+   "en": "From our Engineering Benefit Proposals, 2024–2026, prepared with ExxonMobil Lubricants Indonesia. Each figure is a projection made before a trial, not a measured result. Customer names withheld.",
+   "id": "Dari Engineering Benefit Proposal kami, 2024–2026, disusun bersama ExxonMobil Lubricants Indonesia. Setiap angka adalah proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+   "zh": "摘自我们2024–2026年与埃克森美孚润滑油印尼公司共同编写的工程效益方案。各数字均为试用前的预估，并非实测结果。客户名称已隐去。"
+  },
+  "pubH": {
+   "en": "Results ExxonMobil has published",
+   "id": "Hasil yang dipublikasikan ExxonMobil",
+   "zh": "埃克森美孚公布的成果"
+  }
+ },
+ "res": {
+  "h1": {
+   "en": "Resources",
+   "id": "Referensi",
+   "zh": "资料中心"
+  },
+  "lead": {
+   "en": "The CPH product catalog, manufacturer data sheets and practical guides for buyers and maintenance teams.",
+   "id": "Katalog produk CPH, lembar data pabrikan dan panduan praktis untuk pembeli dan tim maintenance.",
+   "zh": "CPH 产品目录、制造商数据表，以及面向采购和维护团队的实用指南。"
+  },
+  "catIdx": {
+   "en": "Catalog",
+   "id": "Katalog",
+   "zh": "产品目录"
+  },
+  "catLead": {
+   "en": "Tires, lubricants, grease and batteries in one document. We send the current edition on WhatsApp so you always get the latest version.",
+   "id": "Ban, pelumas, gemuk dan aki dalam satu dokumen. Kami kirim edisi terbaru lewat WhatsApp agar Anda selalu mendapat versi terakhir.",
+   "zh": "轮胎、润滑油、润滑脂和蓄电池汇集于一份文件。我们通过 WhatsApp 发送最新版本。"
+  },
+  "catBtn": {
+   "en": "Request the catalog",
+   "id": "Minta katalog",
+   "zh": "索取产品目录"
+  },
+  "guidesH": {
+   "en": "Guides",
+   "id": "Panduan",
+   "zh": "指南"
+  },
+  "guidesLead": {
+   "en": "Short, practical notes on tire sizes, oil specifications and what to send with an enquiry.",
+   "id": "Catatan singkat dan praktis tentang ukuran ban, spesifikasi oli dan data yang perlu dikirim saat bertanya.",
+   "zh": "关于轮胎规格、油品规格以及询价需提供信息的简明实用说明。"
+  },
+  "moreH": {
+   "en": "More guides",
+   "id": "Panduan lainnya",
+   "zh": "更多指南"
+  },
+  "creditsNote": {
+   "id": "Foto industri dan layanan dari Wikimedia Commons, dipakai sesuai lisensinya dan diperkecil untuk web. Foto gudang dan stok adalah milik CPH.",
+   "en": "Industry and service photos are from Wikimedia Commons, used under the licences shown and resized for the web. Warehouse and stock photos are CPH's own.",
+   "zh": "行业和服务图片来自维基共享资源，按所示许可使用并为网页缩小尺寸。仓库和库存照片为CPH自有。"
+  }
+ },
+ "calc2": {
+  "tireA": {
+   "id": "Ban saat ini",
+   "en": "Current tire",
+   "zh": "现用轮胎"
+  },
+  "tireB": {
+   "id": "Ban pembanding",
+   "en": "Alternative tire",
+   "zh": "备选轮胎"
+  },
+  "price": {
+   "id": "Harga per ban (Rp)",
+   "en": "Price per tire (Rp)",
+   "zh": "单条价格（印尼盾）"
+  },
+  "fit": {
+   "id": "Pasang dan servis per ban (Rp)",
+   "en": "Fitting and service per tire (Rp)",
+   "zh": "单条安装与服务（印尼盾）"
+  },
+  "life": {
+   "id": "Umur per ban",
+   "en": "Life per tire",
+   "zh": "单条寿命"
+  },
+  "unit": {
+   "id": "Satuan",
+   "en": "Unit",
+   "zh": "单位"
+  },
+  "km": {
+   "id": "km",
+   "en": "km",
+   "zh": "公里"
+  },
+  "hr": {
+   "id": "jam",
+   "en": "hours",
+   "zh": "小时"
+  },
+  "pos": {
+   "id": "Posisi ban per unit",
+   "en": "Tire positions per unit",
+   "zh": "每台轮位数"
+  },
+  "units": {
+   "id": "Jumlah unit",
+   "en": "Number of units",
+   "zh": "设备数量"
+  },
+  "annual": {
+   "id": "Jarak atau jam per unit per tahun",
+   "en": "Distance or hours per unit per year",
+   "zh": "每台每年里程或小时"
+  },
+  "fleet": {
+   "id": "Armada",
+   "en": "Fleet",
+   "zh": "车队"
+  },
+  "perA": {
+   "id": "Ban saat ini, per {u}",
+   "en": "Current tire, per {u}",
+   "zh": "现用轮胎，每{u}"
+  },
+  "perB": {
+   "id": "Ban pembanding, per {u}",
+   "en": "Alternative tire, per {u}",
+   "zh": "备选轮胎，每{u}"
+  },
+  "yearA": {
+   "id": "Biaya ban per tahun, saat ini",
+   "en": "Tire cost per year, current",
+   "zh": "每年轮胎成本（现用）"
+  },
+  "yearB": {
+   "id": "Biaya ban per tahun, pembanding",
+   "en": "Tire cost per year, alternative",
+   "zh": "每年轮胎成本（备选）"
+  },
+  "save": {
+   "id": "Selisih per tahun",
+   "en": "Difference per year",
+   "zh": "每年差额"
+  },
+  "saveUp": {
+   "id": "lebih hemat",
+   "en": "cheaper",
+   "zh": "节省"
+  },
+  "saveDown": {
+   "id": "lebih mahal",
+   "en": "dearer",
+   "zh": "多支出"
+  },
+  "oUnits": {
+   "id": "Jumlah unit",
+   "en": "Number of units",
+   "zh": "设备数量"
+  },
+  "oHours": {
+   "id": "Jam operasi per unit per tahun",
+   "en": "Operating hours per unit per year",
+   "zh": "每台每年运行小时"
+  },
+  "oCap": {
+   "id": "Kapasitas oli mesin (liter)",
+   "en": "Engine oil capacity (litres)",
+   "zh": "机油加注量（升）"
+  },
+  "oPrice": {
+   "id": "Harga oli per liter (Rp)",
+   "en": "Oil price per litre (Rp)",
+   "zh": "每升油价（印尼盾）"
+  },
+  "oSvc": {
+   "id": "Filter dan tenaga kerja per ganti (Rp)",
+   "en": "Filter and labour per change (Rp)",
+   "zh": "每次更换滤芯及人工（印尼盾）"
+  },
+  "oNow": {
+   "id": "Interval ganti sekarang (jam)",
+   "en": "Current drain interval (hours)",
+   "zh": "当前换油周期（小时）"
+  },
+  "oNew": {
+   "id": "Interval yang ingin dihitung (jam)",
+   "en": "Interval to check (hours)",
+   "zh": "拟评估周期（小时）"
+  },
+  "chg": {
+   "id": "Ganti oli per tahun (armada)",
+   "en": "Oil changes per year (fleet)",
+   "zh": "每年换油次数（车队）"
+  },
+  "ltr": {
+   "id": "Liter oli per tahun",
+   "en": "Litres of oil per year",
+   "zh": "每年用油量（升）"
+  },
+  "cost": {
+   "id": "Biaya oli dan servis per tahun",
+   "en": "Oil and service cost per year",
+   "zh": "每年油品与保养成本"
+  },
+  "now": {
+   "id": "Sekarang",
+   "en": "Now",
+   "zh": "当前"
+  },
+  "new": {
+   "id": "Interval baru",
+   "en": "New interval",
+   "zh": "新周期"
+  },
+  "oNote": {
+   "id": "Interval hanya diperpanjang berdasarkan hasil analisis oli (MLA) dan rekomendasi OEM.",
+   "en": "Intervals are only extended on oil analysis (MLA) results and the OEM recommendation.",
+   "zh": "仅依据油品分析（MLA）结果和OEM建议延长周期。"
+  },
+  "est": {
+   "id": "Perkiraan dari angka yang Anda masukkan, bukan penawaran atau janji hasil.",
+   "en": "An estimate from the numbers you entered, not a quotation or a promised result.",
+   "zh": "基于您输入数据的估算，并非报价或结果承诺。"
+  },
+  "send": {
+   "id": "Kirim hasil ini ke CPH",
+   "en": "Send this result to CPH",
+   "zh": "将结果发送给CPH"
+  },
+  "rNeed": {
+   "id": "Dukungan yang diperlukan",
+   "en": "Support needed",
+   "zh": "所需支持"
+  },
+  "rSite": {
+   "id": "Lokasi site",
+   "en": "Site location",
+   "zh": "现场位置"
+  },
+  "rOther": {
+   "id": "Lainnya",
+   "en": "Other",
+   "zh": "其他"
+  },
+  "rUnits": {
+   "id": "Perkiraan jumlah unit atau aset",
+   "en": "Approximate number of units or assets",
+   "zh": "设备或资产大约数量"
+  },
+  "rCompany": {
+   "id": "Perusahaan",
+   "en": "Company",
+   "zh": "公司"
+  },
+  "rNotes": {
+   "id": "Catatan singkat",
+   "en": "Short note",
+   "zh": "简要说明"
+  },
+  "rNotesPh": {
+   "id": "Contoh: 12 dump truck, ban depan cepat aus",
+   "en": "For example: 12 dump trucks, front tires wearing fast",
+   "zh": "例如：12台自卸车，前轮磨损快"
+  },
+  "rPreview": {
+   "id": "Pesan Anda",
+   "en": "Your message",
+   "zh": "您的消息"
+  },
+  "rOpen": {
+   "id": "Buka di WhatsApp",
+   "en": "Open in WhatsApp",
+   "zh": "在WhatsApp中打开"
+  },
+  "rPick": {
+   "id": "Pilih minimal satu dukungan.",
+   "en": "Choose at least one kind of support.",
+   "zh": "请至少选择一项支持。"
+  },
+  "msgHead": {
+   "id": "Halo CPH, saya ingin berdiskusi tentang:",
+   "en": "Hello CPH, I would like to discuss:",
+   "zh": "您好，CPH！我想咨询以下内容："
+  },
+  "msgTire": {
+   "id": "Perbandingan biaya ban (dari kalkulator di website)",
+   "en": "Tire cost comparison (from the website calculator)",
+   "zh": "轮胎成本比较（来自网站计算器）"
+  },
+  "msgOil": {
+   "id": "Biaya oli dan interval ganti (dari kalkulator di website)",
+   "en": "Oil cost and drain interval (from the website calculator)",
+   "zh": "油品成本与换油周期（来自网站计算器）"
+  }
+ },
+ "calc3": {
+  "dVal": {
+   "id": "Nilai produksi yang hilang per jam unit berhenti (Rp)",
+   "en": "Production value lost per hour stopped (Rp)",
+   "zh": "每停机一小时的产值损失（印尼盾）"
+  },
+  "dHrs": {
+   "id": "Lama rata-rata sekali berhenti (jam)",
+   "en": "Average length of a stoppage (hours)",
+   "zh": "每次停机平均时长（小时）"
+  },
+  "dN": {
+   "id": "Jumlah berhenti tak terencana per tahun",
+   "en": "Unplanned stoppages per year",
+   "zh": "每年非计划停机次数"
+  },
+  "dCut": {
+   "id": "Jika frekuensi berhenti turun",
+   "en": "If stoppages fall by",
+   "zh": "如果停机次数减少"
+  },
+  "dPer": {
+   "id": "Biaya per kejadian",
+   "en": "Cost per stoppage",
+   "zh": "每次停机成本"
+  },
+  "dYear": {
+   "id": "Kerugian akibat berhenti per tahun",
+   "en": "Stoppage cost per year",
+   "zh": "每年停机成本"
+  },
+  "now": {
+   "id": "Sekarang",
+   "en": "Now",
+   "zh": "当前"
+  },
+  "after": {
+   "id": "Sesudah",
+   "en": "After",
+   "zh": "之后"
+  },
+  "dNote": {
+   "id": "Pelumasan hanya salah satu penyebab unit berhenti. Gunakan angka dari catatan perawatan Anda.",
+   "en": "Lubrication is only one cause of stoppages. Use the figures from your maintenance records.",
+   "zh": "润滑只是停机原因之一。请使用您维修记录中的数据。"
+  },
+  "bUnits": {
+   "id": "Jumlah unit",
+   "en": "Number of units",
+   "zh": "车辆数量"
+  },
+  "bTyres": {
+   "id": "Ban per unit",
+   "en": "Tires per unit",
+   "zh": "每车轮胎数"
+  },
+  "bKm": {
+   "id": "Km per unit per tahun",
+   "en": "Km per unit per year",
+   "zh": "每车每年公里数"
+  },
+  "bLife": {
+   "id": "Umur rata-rata ban (km)",
+   "en": "Average tire life (km)",
+   "zh": "轮胎平均寿命（公里）"
+  },
+  "bPrice": {
+   "id": "Harga per ban (Rp)",
+   "en": "Price per tire (Rp)",
+   "zh": "单条价格（印尼盾）"
+  },
+  "bUp": {
+   "id": "Jika umur ban naik",
+   "en": "If tire life increases by",
+   "zh": "如果轮胎寿命提高"
+  },
+  "bNeed": {
+   "id": "Ban dibutuhkan per tahun",
+   "en": "Tires needed per year",
+   "zh": "每年所需轮胎"
+  },
+  "bCost": {
+   "id": "Anggaran ban per tahun",
+   "en": "Tire budget per year",
+   "zh": "每年轮胎预算"
+  },
+  "nUnits": {
+   "id": "Unit di armada Anda",
+   "en": "Units in your fleet",
+   "zh": "您车队中的设备"
+  },
+  "nQty": {
+   "id": "Jumlah",
+   "en": "Qty",
+   "zh": "数量"
+  },
+  "nNeed": {
+   "id": "Yang Anda perlukan",
+   "en": "What you need",
+   "zh": "所需产品"
+  },
+  "nTech": {
+   "id": "Layanan teknis",
+   "en": "Technical services",
+   "zh": "技术服务"
+  },
+  "msgFleet": {
+   "id": "Halo CPH, kebutuhan armada kami:",
+   "en": "Hello CPH, our fleet needs:",
+   "zh": "您好，CPH！我们车队的需求如下："
+  },
+  "lUnits": {
+   "id": "Unit",
+   "en": "Units",
+   "zh": "设备"
+  },
+  "lNeed": {
+   "id": "Kebutuhan",
+   "en": "Needs",
+   "zh": "需求"
+  },
+  "msgDown": {
+   "id": "Biaya unit berhenti (dari kalkulator di website)",
+   "en": "Stoppage cost (from the website calculator)",
+   "zh": "停机成本（来自网站计算器）"
+  },
+  "msgBudget": {
+   "id": "Anggaran ban armada (dari kalkulator di website)",
+   "en": "Fleet tire budget (from the website calculator)",
+   "zh": "车队轮胎预算（来自网站计算器）"
+  }
+ },
+ "lm": {
+  "idx": {
+   "id": "Peta pelumasan tambang",
+   "en": "Mining lubrication map",
+   "zh": "矿山设备润滑图"
+  },
+  "h": {
+   "id": "Enam titik pelumasan pada dump truck tambang",
+   "en": "Six lubrication points on a haul truck",
+   "zh": "矿用自卸车的六个润滑点"
+  },
+  "lead": {
+   "id": "Pilih satu titik untuk melihat kebutuhannya dan produk Mobil yang kami pasok.",
+   "en": "Tap a point to see what it needs and the Mobil products we supply for it.",
+   "zh": "点击任一润滑点，查看其需求及我们供应的美孚产品。"
+  },
+  "note": {
+   "id": "Mengacu pada peta pelumasan di katalog pertambangan Mobil Indonesia. Selalu cek manual unit untuk grade yang disyaratkan.",
+   "en": "Based on the lubrication map in the Mobil Indonesia mining catalog. Always check the equipment manual for the required grade.",
+   "zh": "依据美孚印尼矿业目录中的润滑图。所需等级请以设备手册为准。"
+  },
+  "A": {
+   "id": "Pendingin mesin",
+   "en": "Engine coolant",
+   "zh": "发动机冷却液"
+  },
+  "Ad": {
+   "id": "Coolant siap pakai melindungi sistem pendingin dari overheat, pembekuan dan korosi.",
+   "en": "Ready-mixed coolant protects the cooling system against overheating, freezing and corrosion.",
+   "zh": "预混冷却液保护冷却系统，防止过热、冻结和腐蚀。"
+  },
+  "B": {
+   "id": "Mesin",
+   "en": "Engine",
+   "zh": "发动机"
+  },
+  "Bd": {
+   "id": "Oli mesin diesel tugas berat untuk dump truck, excavator dan alat pendukung.",
+   "en": "Heavy-duty diesel engine oils for haul trucks, excavators and support equipment.",
+   "zh": "用于自卸车、挖掘机及辅助设备的重负荷柴油机油。"
+  },
+  "C": {
+   "id": "Gemuk",
+   "en": "Grease",
+   "zh": "润滑脂"
+  },
+  "Cd": {
+   "id": "Pin, bushing dan bearing yang menerima beban kejut, air dan debu.",
+   "en": "Pins, bushings and bearings that take shock loads, water and dust.",
+   "zh": "承受冲击负荷、水和粉尘的销轴、衬套和轴承。"
+  },
+  "D": {
+   "id": "Hidrolik",
+   "en": "Hydraulics",
+   "zh": "液压系统"
+  },
+  "Dd": {
+   "id": "Hidrolik untuk hoist, kemudi dan attachment.",
+   "en": "Hoist, steering and implement hydraulics.",
+   "zh": "举升、转向及工作装置液压系统。"
+  },
+  "E": {
+   "id": "Gardan dan final drive",
+   "en": "Differential and final drive",
+   "zh": "差速器及终传动"
+  },
+  "Ed": {
+   "id": "Oli gear untuk gardan dan final drive dengan beban berat.",
+   "en": "Gear oils for axles and final drives under heavy load.",
+   "zh": "用于重载车桥及终传动的齿轮油。"
+  },
+  "F": {
+   "id": "Transmisi",
+   "en": "Transmission",
+   "zh": "变速箱"
+  },
+  "Fd": {
+   "id": "Oli untuk transmisi otomatis dan powershift.",
+   "en": "Fluids for automatic and powershift transmissions.",
+   "zh": "用于自动及动力换挡变速箱的油品。"
+  },
+  "ask": {
+   "id": "Minta jadwal pelumasan",
+   "en": "Ask for a lubrication schedule",
+   "zh": "索取润滑计划"
+  },
+  "msg": {
+   "id": "Saya ingin rekomendasi pelumasan untuk alat tambang kami.",
+   "en": "I would like a lubrication recommendation for our mining equipment.",
+   "zh": "我想获取我们矿山设备的润滑建议。"
+  }
+ },
+ "cs": {
+  "idx": {
+   "id": "Bukti kinerja",
+   "en": "Proof of performance",
+   "zh": "实际案例"
+  },
+  "h": {
+   "id": "Hasil di tambang Indonesia",
+   "en": "Results at Indonesian mines",
+   "zh": "印尼矿山的实际成果"
+  },
+  "lead": {
+   "id": "Dipublikasikan oleh ExxonMobil Lubricants Indonesia untuk pelumas Mobil di lokasi tambang Kalimantan.",
+   "en": "Published by ExxonMobil Lubricants Indonesia for Mobil lubricants at Kalimantan mining sites.",
+   "zh": "由 ExxonMobil Lubricants Indonesia 发布，涉及加里曼丹矿区使用的美孚润滑油。"
+  },
+  "sit": {
+   "id": "Situasi",
+   "en": "Situation",
+   "zh": "情况"
+  },
+  "act": {
+   "id": "Yang diubah",
+   "en": "What changed",
+   "zh": "采取的措施"
+  },
+  "more": {
+   "id": "Baca kasusnya",
+   "en": "Read the case",
+   "zh": "查看案例"
+  },
+  "disc": {
+   "id": "Setiap hasil didasarkan pada pengalaman satu pelanggan, sebagaimana dipublikasikan ExxonMobil. Hasil aktual dapat berbeda tergantung peralatan, perawatan, kondisi operasi dan pelumas sebelumnya.",
+   "en": "Each result is based on the experience of a single customer, as published by ExxonMobil. Actual results vary with equipment, maintenance, operating conditions and the lubricant used before.",
+   "zh": "每项结果均基于 ExxonMobil 发布的单一客户经验。实际结果因设备、维护、工况及此前所用润滑油而异。"
+  },
+  "pd": {
+   "id": "Bukti kinerja",
+   "en": "Proof of performance",
+   "zh": "实际案例"
+  }
+ },
+ "biz": {
+  "wsTitle": {
+   "en": "Bengkel Mahaputra: car and truck workshops in Makassar",
+   "id": "Bengkel Mahaputra: bengkel mobil dan truk di Makassar",
+   "zh": "Mahaputra 汽修厂：望加锡的轿车与卡车维修店"
+  },
+  "wsH1": {
+   "en": "Bengkel Mahaputra",
+   "id": "Bengkel Mahaputra",
+   "zh": "Mahaputra 汽修厂"
+  },
+  "wsLead": {
+   "en": "CPH began in 1972 as Bengkel Mahaputra. The workshops still run in Makassar, serving cars and trucks with tires, oil, batteries, AC and general repair.",
+   "id": "CPH berawal tahun 1972 sebagai Bengkel Mahaputra. Bengkelnya masih beroperasi di Makassar, melayani mobil dan truk: ban, oli, aki, AC dan perbaikan umum.",
+   "zh": "CPH 于1972年以 Mahaputra 汽修厂起步。汽修厂至今仍在望加锡营业，为轿车和卡车提供轮胎、机油、蓄电池、空调及综合维修服务。"
+  },
+  "fWs": {
+   "en": "Workshops in Makassar",
+   "id": "Bengkel di Makassar",
+   "zh": "望加锡门店"
+  },
+  "fTech": {
+   "en": "Technicians",
+   "id": "Teknisi",
+   "zh": "技师"
+  },
+  "fOpen": {
+   "en": "Opening time",
+   "id": "Jam buka",
+   "zh": "营业时间"
+  },
+  "fSince": {
+   "en": "Since",
+   "id": "Sejak",
+   "zh": "创立于"
+  },
+  "svcH": {
+   "en": "Services",
+   "id": "Layanan",
+   "zh": "服务项目"
+  },
+  "svcLead": {
+   "en": "Service for cars and trucks. Ask on WhatsApp which workshop handles your vehicle.",
+   "id": "Servis mobil dan truk. Tanyakan lewat WhatsApp bengkel mana yang bisa menangani kendaraan Anda.",
+   "zh": "轿车和卡车维修保养。请通过 WhatsApp 询问哪家门店适合您的车辆。"
+  },
+  "svc": [
+   {
+    "h": {
+     "en": "Tires and wheels",
+     "id": "Ban dan roda",
+     "zh": "轮胎及车轮"
+    },
+    "items": [
+     {
+      "en": "Car and truck tire fitting",
+      "id": "Pemasangan ban mobil dan truk",
+      "zh": "轿车及卡车轮胎安装"
+     },
+     {
+      "en": "Wheel alignment, including 3D alignment for trucks",
+      "id": "Spooring, termasuk spooring 3D untuk truk",
+      "zh": "四轮定位，含卡车3D定位"
+     },
+     {
+      "en": "Balancing and tire rotation",
+      "id": "Balancing dan rotasi ban",
+      "zh": "动平衡及轮胎换位"
+     },
+     {
+      "en": "Nitrogen filling",
+      "id": "Pengisian nitrogen",
+      "zh": "充氮气"
+     },
+     {
+      "en": "Puncture repair and wheel fitting",
+      "id": "Tambal ban dan pemasangan velg",
+      "zh": "补胎及轮圈安装"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Oil and batteries",
+     "id": "Oli dan aki",
+     "zh": "机油及蓄电池"
+    },
+    "items": [
+     {
+      "en": "Engine, gear and transmission oil change",
+      "id": "Ganti oli mesin, gardan dan transmisi",
+      "zh": "更换发动机油、齿轮油及变速箱油"
+     },
+     {
+      "en": "Oil flushing",
+      "id": "Flushing oli",
+      "zh": "机油系统清洗"
+     },
+     {
+      "en": "Battery replacement, delivery and trade-in",
+      "id": "Ganti aki, antar aki dan tukar tambah",
+      "zh": "蓄电池更换、送货及以旧换新"
+     },
+     {
+      "en": "Battery check and top-up",
+      "id": "Cek dan tambah air aki",
+      "zh": "蓄电池检测及补液"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Repair and maintenance",
+     "id": "Perbaikan dan perawatan",
+     "zh": "维修保养"
+    },
+    "items": [
+     {
+      "en": "General repair and tune-up",
+      "id": "Perbaikan umum dan tune-up",
+      "zh": "综合维修及发动机调校"
+     },
+     {
+      "en": "Engine scanning",
+      "id": "Scanning mesin",
+      "zh": "发动机电脑检测"
+     },
+     {
+      "en": "Brakes, clutch and under-car work",
+      "id": "Rem, kopling dan kaki-kaki",
+      "zh": "制动、离合器及底盘悬挂"
+     },
+     {
+      "en": "Electrical and AC service",
+      "id": "Kelistrikan dan servis AC",
+      "zh": "汽车电路及空调维修"
+     },
+     {
+      "en": "Spare parts sales",
+      "id": "Penjualan suku cadang",
+      "zh": "配件销售"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Care and accessories",
+     "id": "Perawatan dan aksesori",
+     "zh": "美容及配件"
+    },
+    "items": [
+     {
+      "en": "Car wash, engine wash and vacuum",
+      "id": "Cuci mobil, cuci mesin dan vakum interior",
+      "zh": "洗车、发动机清洗及吸尘"
+     },
+     {
+      "en": "Polishing",
+      "id": "Poles",
+      "zh": "抛光"
+     },
+     {
+      "en": "Window film installation",
+      "id": "Pemasangan kaca film",
+      "zh": "车窗贴膜"
+     },
+     {
+      "en": "GPS installation",
+      "id": "Pemasangan GPS",
+      "zh": "安装GPS"
+     }
+    ]
+   }
+  ],
+  "locH": {
+   "en": "Locations",
+   "id": "Lokasi",
+   "zh": "门店地址"
+  },
+  "locLead": {
+   "en": "Five workshops in Makassar. Customer waiting room and prayer room (musholla).",
+   "id": "Lima bengkel di Makassar. Tersedia ruang tunggu pelanggan dan musholla.",
+   "zh": "望加锡共五家门店，均设客户休息室和祈祷室（musholla）。"
+  },
+  "directions": {
+   "en": "Directions",
+   "id": "Petunjuk arah",
+   "zh": "路线"
+  },
+  "ctaH": {
+   "en": "Book a service",
+   "id": "Booking servis",
+   "zh": "预约服务"
+  },
+  "ctaLead": {
+   "en": "Send your vehicle, the service you need and your preferred location. We reply with a time.",
+   "id": "Kirim jenis kendaraan, servis yang dibutuhkan dan cabang pilihan Anda. Kami balas dengan jadwal yang tersedia.",
+   "zh": "请发送车型、所需服务及首选门店，我们会回复预约时间。"
+  },
+  "ctaBtn": {
+   "en": "Book on WhatsApp",
+   "id": "Booking lewat WhatsApp",
+   "zh": "通过 WhatsApp 预约"
+  },
+  "waWs": {
+   "en": "I would like to book a service at Bengkel Mahaputra.",
+   "id": "Saya ingin booking servis di Bengkel Mahaputra.",
+   "zh": "我想在 Mahaputra 汽修厂预约服务。"
+  },
+  "wsNote": {
+   "en": "Services, locations and hours are from the CPH company profile. Please confirm on WhatsApp before you visit.",
+   "id": "Layanan, lokasi dan jam buka diambil dari profil perusahaan CPH. Mohon konfirmasi lewat WhatsApp sebelum datang.",
+   "zh": "服务项目、门店及营业时间摘自 CPH 公司简介，到店前请通过 WhatsApp 确认。"
+  },
+  "rtTitle": {
+   "en": "Supply for tire, oil and battery shops",
+   "id": "Pasokan untuk toko ban, oli dan aki",
+   "zh": "轮胎、机油及蓄电池门店供货"
+  },
+  "rtH1": {
+   "en": "Stock for tire shops and workshops",
+   "id": "Stok untuk toko ban dan bengkel",
+   "zh": "为轮胎店和修理厂供货"
+  },
+  "rtLead": {
+   "en": "Tire, oil and battery shops and independent workshops in Sulawesi order from the same CPH warehouses that supply mines and fleets.",
+   "id": "Toko ban, oli dan aki serta bengkel umum di Sulawesi bisa order dari gudang CPH yang sama dengan yang memasok tambang dan armada.",
+   "zh": "苏拉威西的轮胎、机油、蓄电池门店和独立修理厂，可直接从为矿山和车队供货的 CPH 仓库订货。"
+  },
+  "whatH": {
+   "en": "What we supply",
+   "id": "Yang kami pasok",
+   "zh": "供货范围"
+  },
+  "what": [
+   {
+    "en": "Car, 4x4, SUV, pickup and van tires",
+    "id": "Ban mobil, 4x4, SUV, pick-up dan van",
+    "zh": "轿车、四驱车、SUV、皮卡及厢式车轮胎"
+   },
+   {
+    "en": "Light truck, truck and bus tires",
+    "id": "Ban truk ringan, truk dan bus",
+    "zh": "轻卡、卡车及客车轮胎"
+   },
+   {
+    "en": "Engine oils, lubricants and grease",
+    "id": "Oli mesin, pelumas dan gemuk",
+    "zh": "发动机油、润滑油及润滑脂"
+   },
+   {
+    "en": "Car and commercial vehicle batteries",
+    "id": "Aki mobil dan kendaraan niaga",
+    "zh": "轿车及商用车蓄电池"
+   }
+  ],
+  "howH": {
+   "en": "How to order",
+   "id": "Cara memesan",
+   "zh": "订购流程"
+  },
+  "how": [
+   {
+    "en": "Send your shop name, city and the brands, sizes and quantities you need on WhatsApp.",
+    "id": "Kirim nama toko, kota, serta merek, ukuran dan jumlah yang dibutuhkan lewat WhatsApp.",
+    "zh": "通过 WhatsApp 发送店名、城市及所需品牌、规格和数量。"
+   },
+   {
+    "en": "We confirm stock and prices from the nearest branch.",
+    "id": "Kami konfirmasi stok dan harga dari cabang terdekat.",
+    "zh": "由最近的分公司确认库存和价格。"
+   },
+   {
+    "en": "We agree delivery or pick-up, then confirm the order.",
+    "id": "Kami sepakati pengiriman atau pengambilan, lalu konfirmasi pesanan.",
+    "zh": "商定送货或自提后确认订单。"
+   }
+  ],
+  "rtCtaH": {
+   "en": "Become a CPH shop customer",
+   "id": "Belanja untuk toko Anda di CPH",
+   "zh": "成为 CPH 的门店客户"
+  },
+  "rtCtaLead": {
+   "en": "Prices and stock change often, so we quote per order.",
+   "id": "Harga dan stok sering berubah, jadi penawaran kami buat per pesanan.",
+   "zh": "价格和库存经常变动，我们按单报价。"
+  },
+  "rtBtn": {
+   "en": "Ask on WhatsApp",
+   "id": "Tanya lewat WhatsApp",
+   "zh": "通过 WhatsApp 咨询"
+  },
+  "waRt": {
+   "en": "I run a shop and would like to buy from CPH.",
+   "id": "Saya punya toko dan ingin membeli dari CPH.",
+   "zh": "我经营一家门店，想从 CPH 采购。"
+  },
+  "shopName": {
+   "en": "Shop name",
+   "id": "Nama toko",
+   "zh": "店名"
+  },
+  "city": {
+   "en": "City",
+   "id": "Kota",
+   "zh": "城市"
+  },
+  "items": {
+   "en": "Items needed",
+   "id": "Barang yang dibutuhkan",
+   "zh": "所需商品"
+  },
+  "seeCat": {
+   "en": "See the catalog",
+   "id": "Lihat katalog",
+   "zh": "查看产品目录"
+  }
+ },
+ "fr": {
+  "idx": {
+   "en": "Field reports",
+   "id": "Laporan lapangan",
+   "zh": "现场报告"
+  },
+  "h": {
+   "en": "Recent work from our field reports",
+   "id": "Pekerjaan terbaru dari laporan lapangan kami",
+   "zh": "近期现场报告摘录"
+  },
+  "lead": {
+   "en": "Our tire and lube engineers visit the site, inspect the equipment, take measurements and samples, and write up what they found with a recommendation for each finding. These are summaries of recent reports, with photos taken on the day.",
+   "id": "Engineer ban dan pelumas kami datang ke site, memeriksa unit, mengukur dan mengambil sampel, lalu menuliskan temuan beserta rekomendasi untuk setiap temuan. Berikut ringkasan laporan terbaru, dengan foto yang diambil saat kunjungan.",
+   "zh": "我们的轮胎与润滑工程师亲赴现场检查设备、测量取样，并针对每项发现给出书面建议。以下为近期报告摘要，照片均摄于现场。"
+  },
+  "finding": {
+   "en": "Key finding",
+   "id": "Temuan utama",
+   "zh": "主要发现"
+  },
+  "action": {
+   "en": "Recommendation",
+   "id": "Rekomendasi",
+   "zh": "建议"
+  },
+  "note": {
+   "en": "Summarised from CPH tire inspection reports, a tire site survey by the tire division of PT Lam Seng Hang Resin and Rubber Indonesia, and Engineering Service Notices written by CPH lube engineers together with ExxonMobil Lubricants Indonesia field engineers. Customer names are left out. Full reports go to the customer only.",
+   "id": "Diringkas dari laporan inspeksi ban CPH, survei lapangan ban oleh tire division PT Lam Seng Hang Resin and Rubber Indonesia, serta Engineering Service Notice yang disusun lube engineer CPH bersama field engineer ExxonMobil Lubricants Indonesia. Nama pelanggan tidak dicantumkan. Laporan lengkap hanya diberikan kepada pelanggan.",
+   "zh": "摘自 CPH 轮胎检查报告、PT Lam Seng Hang Resin and Rubber Indonesia 轮胎部门的轮胎现场考察报告，以及 CPH 润滑工程师与埃克森美孚润滑油印尼公司现场工程师共同撰写的工程服务通知（ESN）。客户名称已隐去，完整报告仅提供给客户本人。"
+  },
+  "stat1": {
+   "en": "field reports shown",
+   "id": "laporan lapangan",
+   "zh": "份现场报告"
+  },
+  "stat2": {
+   "en": "site photos from the visits",
+   "id": "foto lapangan dari kunjungan",
+   "zh": "张现场照片"
+  }
+ }
+}
