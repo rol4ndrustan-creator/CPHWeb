@@ -48,8 +48,8 @@ function facets(scope, items) {
 }
 
 const tabs = (current) => h`<nav class="cat-tabs" aria-label="${t('f.category')}">
-  <a href="${ctx.url('products/')}"${current === 'all' ? raw(' aria-current="page"') : ''}>${t('cat.all')}<small>${products.length}</small></a>
-  ${categories.map((c) => h`<a href="${ctx.url(`products/${c.slug}/`)}"${current === c.slug ? raw(' aria-current="page"') : ''}>${L(c.name)}<small>${products.filter((p) => p.category === c.slug).length}</small></a>`)}
+  <a href="${ctx.url('products/')}"${current === 'all' ? raw(' aria-current="page"') : ''}>${t('cat.all')}</a>
+  ${categories.map((c) => h`<a href="${ctx.url(`products/${c.slug}/`)}"${current === c.slug ? raw(' aria-current="page"') : ''}>${L(c.name)}</a>`)}
 </nav>`;
 
 // The filterable grid shared by the catalogue and each category page.
@@ -66,7 +66,7 @@ function browser(scope, items, path) {
       <div class="cat-bar">
         <div class="search"><label class="sr-only" for="cq">${t('catalog.search')}</label>${C.icon('search')}<input id="cq" type="search" placeholder="${t('catalog.search')}" autocomplete="off" data-q></div>
         <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
-        <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}">${t('catalog.count', { n: items.length })}</p>
+        <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
       </div>
       <div class="pgrid" data-grid>${items.map((p) => C.productCard(p, { filterData: true }))}</div>
       <div class="empty" data-empty hidden>
@@ -97,14 +97,13 @@ function category(c) {
   <div class="wrap cat-hero">
     <div>
       ${C.crumbs([{ label: s('nav.products'), href: 'products/' }, { label: L(c.name), href: path }])}
-      <p class="idx rise">${s('home.models', { n: items.length })} · ${brands.join(' · ')}</p>
+      <p class="idx rise">${brands.join(' · ')}</p>
       <h1 class="rise">${L(c.name)}</h1>
       <p class="lede rise rise-d1">${s('catIntro.' + c.slug)}</p>
       <div class="actions rise rise-d2">${C.waBtn(s('common.waStock'), wa.link([t('msg.hello'), t('msg.availability'), `- ${L(c.name)}`, '', `${t('msg.page')}: ${ctx.abs(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]), 'red')}</div>
     </div>
     <div class="cat-hero-img rise rise-d2"><img src="${catImg(c.slug)}" alt=""${catDims(c.slug)} fetchpriority="high"></div>
   </div>
-  ${groups.length > 1 ? h`<div class="wrap"><ul class="grp-strip">${groups.map((g) => h`<li><b>${items.filter((p) => p.group === g.key).length}</b><span>${L(g.name)}</span></li>`)}</ul></div>` : ''}
 </header>
 ${c.slug === 'lubricants' ? h`<section class="sec light2 lmap-sec"><div class="wrap">${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}</div></section>` : ''}
 ${browser(c.slug, items, path)}`;
@@ -118,15 +117,16 @@ const srcLine = (x) => {
   const src = sources.find((y) => y.id === x.id);
   return src && src.label ? L(src.label) + (x.page ? `, ${x.page}` : '') : '';
 };
+const cell = (v) => (v && typeof v === 'object' ? L(v) : v);
 const dataTable = (x, p) => {
   const src = sources.find((y) => y.id === x.source);
-  const notes = [x.title === 'props' ? t('tbl.typical') : '', x.title === 'sizes' && p.category === 'tires' && p.sizes ? t('tbl.sizesNote') : '', x.note === 'moly' ? t('tbl.moly') : '', x.note === 'fit' ? t('tbl.fitNote') : ''].filter(Boolean);
+  const notes = [x.title === 'props' && x.note !== 'limits' ? t('tbl.typical') : '', x.note === 'limits' ? t('tbl.limits') : '', x.title === 'sizes' && p.category === 'tires' && p.sizes ? t('tbl.sizesNote') : '', x.note === 'moly' ? t('tbl.moly') : '', x.note === 'fit' ? t('tbl.fitNote') : ''].filter(Boolean);
   return h`<div class="dtab rv">
   <h2 class="h-m">${t('tbl.' + x.title)}</h2>
   <div class="dtab-scroll" tabindex="0" role="region" aria-label="${t('tbl.' + x.title)}: ${p.model}">
     <table class="dtab-t">
       <thead><tr>${x.cols.map((c) => h`<th scope="col">${t('col.' + c)}</th>`)}</tr></thead>
-      <tbody>${x.rows.map((r) => h`<tr>${r.map((v, i) => (i === 0 ? h`<th scope="row">${v}</th>` : h`<td>${v}</td>`))}</tr>`)}</tbody>
+      <tbody>${x.rows.map((r) => h`<tr>${r.map((v, i) => (i === 0 ? h`<th scope="row">${cell(v)}</th>` : h`<td>${cell(v)}</td>`))}</tr>`)}</tbody>
     </table>
   </div>
   <p class="small muted">${[...notes, src && src.label ? t('tbl.source', { s: L(src.label) }) : ''].filter(Boolean).join(' ')}</p>

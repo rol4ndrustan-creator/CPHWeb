@@ -36,11 +36,10 @@ function hero() {
       ${C.btn(s('home.explore'), u('products/'), 'red', 'arrow')}
       ${C.waBtn(s('nav.talk'), wa.msg.general(''), 'line')}
     </div>
-    <div class="hero-strip rise rise-d3">
+    <div class="hero-strip n3 rise rise-d3">
       <div><b>1972</b><span>${s('home.f1')}</span></div>
       <div><b>${branches.length}</b><span>${s('home.f2')}</span></div>
       <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
-      <div><b>${products.length}</b><span>${s('home.f4')}</span></div>
     </div>
   </div>
 </section>`;
@@ -79,7 +78,7 @@ function chapters() {
   };
   return h`<section class="sec dark" aria-labelledby="prod-h"><div class="wrap">
   ${C.sectionHead(s('home.productsH'), s('home.productsLead'), { href: u('products/'), label: s('nav.allProducts') }, '02 · ' + s('nav.products'))}
-  <div class="ptabs" role="tablist" aria-label="${s('nav.products')}" data-ptabs>${categories.map((c, i) => h`<button type="button" class="ptab" role="tab" id="pt-${c.slug}" aria-controls="pp-${c.slug}" aria-selected="${i ? 'false' : 'true'}"${i ? raw(' tabindex="-1"') : ''}><img src="${catImg(c.slug)}" alt="" loading="lazy"><span><strong${i === 0 ? raw(' id="prod-h"') : ''}>${L(c.name)}</strong><small>${s('home.models', { n: products.filter((p) => p.category === c.slug).length })}</small></span></button>`)}</div>
+  <div class="ptabs" role="tablist" aria-label="${s('nav.products')}" data-ptabs>${categories.map((c, i) => h`<button type="button" class="ptab" role="tab" id="pt-${c.slug}" aria-controls="pp-${c.slug}" aria-selected="${i ? 'false' : 'true'}"${i ? raw(' tabindex="-1"') : ''}><img src="${catImg(c.slug)}" alt="" loading="lazy"><span><strong${i === 0 ? raw(' id="prod-h"') : ''}>${L(c.name)}</strong></span></button>`)}</div>
   ${categories.map((c, i) => h`<div class="ppanel" role="tabpanel" id="pp-${c.slug}" aria-labelledby="pt-${c.slug}">
     <div class="ppanel-head"><p>${blurbs[c.slug]}</p><p class="ppanel-meta"><span>${brandsOf(c.slug).join(' · ')}</span>${C.btn(s('home.viewRange'), u(`products/${c.slug}/`), 'line', 'arrow')}</p></div>
     <ul class="pmini">${pick(c.slug).map((p) => h`<li><a href="${u(`products/${p.category}/${p.slug}/`)}"><span class="pmini-img">${C.productVisual(p)}</span><small>${C.brandName(p.brand)}</small><strong>${p.model}</strong><em>${C.groupName(p)}</em></a></li>`)}</ul>

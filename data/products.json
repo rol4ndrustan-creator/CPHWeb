@@ -6169,23 +6169,53 @@
   "sizes": null,
   "withheld": false,
   "label": {
-   "en": "Heavy-duty, extreme performance",
-   "id": "Tugas berat, kinerja ekstrem",
-   "zh": "重载，极端工况"
+   "en": "Calcium grease for chassis and heavy equipment, NLGI 2 and 3",
+   "id": "Gemuk kalsium untuk sasis dan alat berat, NLGI 2 dan 3",
+   "zh": "钙基润滑脂，用于底盘及重型设备，NLGI 2 和 3"
   },
   "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "Chassis lubrication of vehicles, including commercial vehicles, tractors and other heavy-duty equipment",
+    "Plain bearings at low speed, medium load and moderate heat",
+    "Industrial equipment and agricultural machines",
+    "Ball and roller bearings in mild, low-temperature, low-speed, lightly loaded service"
+   ],
+   "id": [
+    "Pelumasan sasis kendaraan, termasuk kendaraan niaga, traktor dan alat berat lainnya",
+    "Plain bearing pada kecepatan rendah, beban dan panas sedang",
+    "Peralatan industri dan mesin pertanian",
+    "Ball dan roller bearing pada kondisi ringan: suhu rendah, kecepatan rendah, beban ringan"
+   ],
+   "zh": [
+    "车辆底盘润滑，包括商用车、拖拉机及其他重型设备",
+    "低速、中等载荷和温度下的滑动轴承",
+    "工业设备和农业机械",
+    "温和工况（低温、低速、轻载）下的滚珠和滚子轴承"
+   ]
   },
   "features": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "Excellent water resistance",
+    "Forms a protective layer on exposed parts",
+    "Calcium thickener, mineral base oil",
+    "Operating range −5 °C to +75 °C"
+   ],
+   "id": [
+    "Ketahanan air sangat baik",
+    "Membentuk lapisan pelindung pada bagian yang terbuka",
+    "Pengental kalsium, minyak dasar mineral",
+    "Suhu kerja −5 °C hingga +75 °C"
+   ],
+   "zh": [
+    "优异的抗水性",
+    "在外露部件上形成保护层",
+    "钙基稠化剂，矿物基础油",
+    "工作温度 −5 °C 至 +75 °C"
+   ]
   },
   "image": {
    "src": "products/grease/champoil-heavy-loader.webp",
-   "source": "src-cph-catalog",
+   "source": "src-champoil-heavy-loader",
    "alt": null
   },
   "tds": null,
@@ -6201,12 +6231,80 @@
   ],
   "internal": {
    "claims": [],
-   "note": "Detail page content is graphic only. Request TDS from principal."
+   "note": null
   },
   "source": {
-   "id": "src-cph-catalog",
-   "page": "47–48"
-  }
+   "id": "src-champoil-heavy-loader",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "nlgi",
+     "pen",
+     "drop",
+     "optemp",
+     "thick",
+     "base",
+     "color"
+    ],
+    "rows": [
+     [
+      "2",
+      "265–295",
+      "≥ 100",
+      {
+       "en": "−5 to +75",
+       "id": "−5 s.d. +75",
+       "zh": "−5 至 +75"
+      },
+      {
+       "en": "Calcium",
+       "id": "Kalsium",
+       "zh": "钙基"
+      },
+      {
+       "en": "Mineral",
+       "id": "Mineral",
+       "zh": "矿物油"
+      },
+      {
+       "en": "Green",
+       "id": "Hijau",
+       "zh": "绿色"
+      }
+     ],
+     [
+      "3",
+      "220–250",
+      "≥ 100",
+      {
+       "en": "−5 to +75",
+       "id": "−5 s.d. +75",
+       "zh": "−5 至 +75"
+      },
+      {
+       "en": "Calcium",
+       "id": "Kalsium",
+       "zh": "钙基"
+      },
+      {
+       "en": "Mineral",
+       "id": "Mineral",
+       "zh": "矿物油"
+      },
+      {
+       "en": "Green",
+       "id": "Hijau",
+       "zh": "绿色"
+      }
+     ]
+    ],
+    "source": "src-champoil-heavy-loader",
+    "note": "limits"
+   }
+  ]
  },
  {
   "id": "grease/champoil-wheel-power-200f",
@@ -6223,19 +6321,43 @@
   "sizes": null,
   "withheld": false,
   "label": {
-   "en": "Wheel bearing grease",
-   "id": "Gemuk bearing roda",
-   "zh": "轮毂轴承润滑脂"
+   "en": "Calcium chassis grease",
+   "id": "Gemuk sasis kalsium",
+   "zh": "钙基底盘润滑脂"
   },
   "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "Truck chassis lubrication"
+   ],
+   "id": [
+    "Pelumasan sasis truk"
+   ],
+   "zh": [
+    "卡车底盘润滑"
+   ]
   },
   "features": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "Calcium soap thickener, dropping point at least 90 °C",
+    "Tackiness additives help it stay on rough surfaces",
+    "Protects rubbing parts and prevents rust",
+    "Water resistant",
+    "Operating range −5 °C to 70 °C"
+   ],
+   "id": [
+    "Pengental sabun kalsium, titik leleh minimum 90 °C",
+    "Aditif penambah daya lekat, bekerja baik pada permukaan kasar",
+    "Melindungi bagian yang saling bergesekan dan mencegah karat",
+    "Tahan air",
+    "Suhu kerja −5 °C hingga 70 °C"
+   ],
+   "zh": [
+    "钙皂稠化剂，滴点不低于 90 °C",
+    "增粘添加剂，在粗糙表面上附着良好",
+    "保护相互摩擦的部件并防锈",
+    "抗水",
+    "工作温度 −5 °C 至 70 °C"
+   ]
   },
   "image": {
    "src": "products/grease/champoil-wheel-power-200f.webp",
@@ -6255,12 +6377,38 @@
   ],
   "internal": {
    "claims": [],
-   "note": "Detail page content is graphic only. Request TDS from principal."
+   "note": null
   },
   "source": {
-   "id": "src-cph-catalog",
-   "page": "47, 49"
-  }
+   "id": "src-champoil-wheel-power",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "thick",
+     "drop",
+     "optemp"
+    ],
+    "rows": [
+     [
+      {
+       "en": "Calcium",
+       "id": "Kalsium",
+       "zh": "钙基"
+      },
+      "≥ 90",
+      {
+       "en": "−5 to 70",
+       "id": "−5 s.d. 70",
+       "zh": "−5 至 70"
+      }
+     ]
+    ],
+    "source": "src-champoil-wheel-power"
+   }
+  ]
  },
  {
   "id": "batteries/gs-astra-premium",

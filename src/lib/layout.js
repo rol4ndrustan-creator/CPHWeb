@@ -14,7 +14,6 @@ const company = require('../../data/company.json');
 const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 
 const u = (p) => ctx.url(p);
-const count = (slug) => products.filter((p) => p.category === slug).length;
 const heroProduct = { tires: 'tires/ms405', lubricants: 'lubricants/mobil-delvac-modern-15w-40-super-defense', grease: 'grease/mobilgrease-xhp', batteries: 'batteries/gs-astra-maintenance-free' };
 const catImg = (slug) => { const p = products.find((x) => x.id === heroProduct[slug]); return p && p.image ? ctx.asset('img/' + p.image.src) : ''; };
 
@@ -28,7 +27,7 @@ const NAV = [
 ];
 const SUB = {
   about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]],
-  products: () => [['products/', s('nav.allProducts'), products.length], ...categories.map((c) => [`products/${c.slug}/`, L(c.name), count(c.slug)])],
+  products: () => [['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)])],
   industries: () => [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]), ['industries/', s('nav.allIndustries')]],
   services: () => [...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]), ['services/', s('nav.allServices')]],
 };
@@ -39,8 +38,8 @@ const MEGA = {
   about: () => h`<div><h3>${s('nav.about')}</h3>${list(SUB.about())}</div>
     <a class="mega-feat" href="${u('about/network/')}">${C.img('kendari-drum-hall', '')}<span>${s('nav.network')}</span></a>
     <a class="mega-feat" href="${u('about/history/')}">${C.img('makassar-branch-frontage', '')}<span>${s('nav.history')} · 1972</span></a>`,
-  products: () => h`<div><h3>${s('nav.products')}</h3><ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><strong>${L(c.name)}</strong><small>${s('home.models', { n: count(c.slug) })}</small><img src="${catImg(c.slug)}" alt="" loading="lazy"></a></li>`)}</ul></div>
-    <div><h3>${s('nav.allProducts')}</h3>${list([['products/', s('nav.allProducts'), products.length], ...categories.map((c) => [`products/${c.slug}/`, L(c.name), count(c.slug)])])}</div>
+  products: () => h`<div><h3>${s('nav.products')}</h3><ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><strong>${L(c.name)}</strong><img src="${catImg(c.slug)}" alt="" loading="lazy"></a></li>`)}</ul></div>
+    <div><h3>${s('nav.allProducts')}</h3>${list([['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)])])}</div>
     <a class="mega-feat" href="${u('products/tires/')}">${C.img('kendari-tire-racks', '')}<span>${L(categories[0].name)}</span></a>`,
   industries: () => h`${IG.GROUPS.map((g) => h`<div><h3><a href="${u(`industries/${g.slug}/`)}">${L(g.short)}</a></h3><ul>${g.industries.map((x) => h`<li><a href="${IG.href(x)}"><span>${L(industries.find((y) => y.slug === x).name)}</span></a></li>`)}</ul></div>`)}
     <a class="mega-feat" href="${u('industries/')}">${C.img('kendari-tire-yard', '')}<span>${s('nav.allIndustries')}</span></a>`,

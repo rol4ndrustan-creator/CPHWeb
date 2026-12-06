@@ -469,5 +469,41 @@
    "zh": "CPH 照片"
   },
   "note": "MR881 original carries a third-party watermark; only the area below it is used."
+ },
+ {
+  "id": "src-champoil-heavy-loader",
+  "title": "Champoil Heavy Loader product page",
+  "manufacturer": "Champoil",
+  "url": "https://champoil.co.id/products/champoil-heavy-loader/",
+  "type": "manufacturer-web",
+  "covers": "Typical data, applications, packaging",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": true,
+  "label": {
+   "en": "Champoil product page",
+   "id": "Halaman produk Champoil",
+   "zh": "Champoil 产品页面"
+  },
+  "note": null
+ },
+ {
+  "id": "src-champoil-wheel-power",
+  "title": "Champoil article: 5 rekomendasi pelumas sasis truk terbaik (Wheel Power 200F section)",
+  "manufacturer": "Champoil",
+  "url": "https://champoil.co.id/5-rekomendasi-pelumas-sasis-truk-terbaik/",
+  "type": "manufacturer-web",
+  "covers": "Wheel Power 200F description",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": true,
+  "label": {
+   "en": "Champoil website",
+   "id": "Situs Champoil",
+   "zh": "Champoil 官网"
+  },
+  "note": "Only the Wheel Power section is used."
  }
 ]

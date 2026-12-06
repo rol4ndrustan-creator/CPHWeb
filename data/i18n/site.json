@@ -499,9 +499,9 @@
    "zh": "产品图片来自 CPH 产品目录。"
   },
   "photoNoteMfr": {
-   "en": "Product image from the manufacturer's brochure.",
-   "id": "Gambar produk dari brosur pabrikan.",
-   "zh": "产品图片来自制造商手册。"
+   "en": "Product image from the manufacturer.",
+   "id": "Gambar produk dari pabrikan.",
+   "zh": "产品图片来自制造商。"
   },
   "photoNoteCph": {
    "en": "Product photo supplied by CPH.",
@@ -879,9 +879,9 @@
    "zh": "适用产品"
   },
   "seeAll": {
-   "id": "Lihat semua {n} produk",
-   "en": "See all {n} products",
-   "zh": "查看全部{n}款产品"
+   "id": "Lihat semua produk",
+   "en": "See all products",
+   "zh": "查看全部产品"
   },
   "svcPkg": {
    "id": "Layanan teknis",
@@ -942,6 +942,11 @@
    "id": "model",
    "en": "models",
    "zh": "款"
+  },
+  "more": {
+   "id": "Lihat semua",
+   "en": "See all",
+   "zh": "查看全部"
   }
  },
  "svc": {

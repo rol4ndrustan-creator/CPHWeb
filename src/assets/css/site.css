@@ -242,6 +242,7 @@ body[data-lang="zh"] .hero h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem); le
 .hero-tire { position: absolute; right: -3vw; bottom: -10vh; width: min(34vw, 460px); z-index: -1; opacity: .95; pointer-events: none; filter: drop-shadow(0 40px 60px rgba(0,0,0,.6)); display: none; }
 @media (min-width: 760px) {
   .hero-strip { grid-template-columns: repeat(4, 1fr); }
+  .hero-strip.n3 { grid-template-columns: repeat(3, 1fr); }
   .hero-strip div { padding: 22px 24px 22px 0; border-right: 1px solid var(--line-d); }
   .hero-strip div + div { padding-left: 24px; }
   .hero-strip div:last-child { border-right: 0; }

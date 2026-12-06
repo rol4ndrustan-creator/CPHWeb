@@ -1333,5 +1333,30 @@
   "en": "Pressure, kPa",
   "id": "Tekanan, kPa",
   "zh": "气压，kPa"
+ },
+ "col.optemp": {
+  "en": "Operating temperature, °C",
+  "id": "Suhu kerja, °C",
+  "zh": "工作温度，°C"
+ },
+ "col.thick": {
+  "en": "Thickener",
+  "id": "Pengental",
+  "zh": "稠化剂"
+ },
+ "col.base": {
+  "en": "Base oil",
+  "id": "Minyak dasar",
+  "zh": "基础油"
+ },
+ "col.color": {
+  "en": "Colour",
+  "id": "Warna",
+  "zh": "颜色"
+ },
+ "tbl.limits": {
+  "en": "Limits published by the manufacturer.",
+  "id": "Batas nilai yang dipublikasikan pabrikan.",
+  "zh": "制造商公布的限值。"
  }
 }

@@ -31,7 +31,7 @@
         && terms.every(function (w) { return c._t.indexOf(w) > -1; });
       c.hidden = !ok; if (ok) n++;
     });
-    countEl.textContent = tpl.replace('{n}', n);
+    countEl.textContent = (keys.length || terms.length) ? tpl.replace('{n}', n) : '';
     empty.hidden = n > 0; grid.hidden = n === 0;
     var nSel = keys.reduce(function (a, k) { return a + sel[k].length; }, 0);
     if (active) active.textContent = nSel ? '(' + nSel + ')' : '';

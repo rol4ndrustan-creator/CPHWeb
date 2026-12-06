@@ -76,12 +76,12 @@ function offer(i, items) {
     { cats: ['batteries'], name: L(categories.find((c) => c.slug === 'batteries').name), text: null, icon: 'bolt' },
   ].map((f) => ({ ...f, list: items.filter((p) => f.cats.includes(p.category)) })).filter((f) => f.list.length);
   return h`<div class="ind-offer">
-    <div class="ind-offer-head"><p class="idx">${s('ind.prodH')}</p><a class="link" href="${`${u('products/')}?industry=${i.slug}`}">${s('ind.seeAll', { n: items.length })}${C.icon('arrow')}</a></div>
+    <div class="ind-offer-head"><p class="idx">${s('ind.prodH')}</p><a class="link" href="${`${u('products/')}?industry=${i.slug}`}">${s('ind.seeAll')}${C.icon('arrow')}</a></div>
     <div class="offer-cols n${fam.length}">${fam.map((f) => h`<section class="offer-col">
-      <header><span class="ch-ic sm">${C.icon(f.icon)}</span><div><h3>${f.name}</h3><small>${f.list.length} ${s('ind.models')}</small></div></header>
+      <header><span class="ch-ic sm">${C.icon(f.icon)}</span><div><h3>${f.name}</h3></div></header>
       ${f.text ? h`<p>${f.text}</p>` : ''}
       <ul>${f.list.slice(0, 4).map((p) => h`<li><a href="${u(`products/${p.category}/${p.slug}/`)}"><span class="oc-img">${C.productVisual(p)}</span><span><small>${C.brandName(p.brand)} · ${C.groupName(p)}</small><strong>${p.model}</strong></span></a></li>`)}</ul>
-      ${f.list.length > 4 ? h`<a class="link oc-more" href="${u(`products/${f.cats[0]}/`)}?industry=${i.slug}">+${f.list.length - 4} ${s('ind.models')}${C.icon('arrow')}</a>` : ''}
+      ${f.list.length > 4 ? h`<a class="link oc-more" href="${u(`products/${f.cats[0]}/`)}?industry=${i.slug}">${s('ind.more')}${C.icon('arrow')}</a>` : ''}
     </section>`)}</div>
   </div>`;
 }
