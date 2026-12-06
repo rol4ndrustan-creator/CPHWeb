@@ -20,8 +20,18 @@ const subnav = (cur) => h`<nav class="subnav" aria-label="${s('nav.about')}"><di
   ${[['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/workshop/', s('nav.workshop')], ['about/retail/', s('nav.retail')]].map(([href, label]) => h`<li><a href="${u(href)}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
 </ul></div></nav>`;
 
+const rec = company.recognition;
+const awardList = rec.items.flatMap((r) => r.awards);
+const awardYears = awardList.map((a) => a.y);
+const awardStats = () => h`<div class="award-stats rv">
+  <div><b>${awardList.length}</b><span>${s('about.awStat1')}</span></div>
+  <div><b>${rec.items.length}</b><span>${s('about.awStat2')}</span></div>
+  <div><b>${Math.min(...awardYears)}–${Math.max(...awardYears)}</b><span>${s('about.awStat3')}</span></div>
+  <div><b>MURI</b><span>${L(rec.muri)}</span></div>
+</div>`;
+const awardsShort = () => h`${awardStats()}<p class="rv" style="margin-top:28px"><a class="link" href="${u('about/')}#awards">${s('about.awAll')}${C.icon('arrow')}</a></p>`;
 function awards() {
-  return h`<div class="awards rv">${company.recognition.items.map((r) => h`<div><h3>${r.by}</h3><ul>${r.awards.map((a) => h`<li>${a}</li>`)}</ul></div>`)}</div>`;
+  return h`<div id="awards">${awardStats()}<div class="awards">${rec.items.map((r) => h`<div class="rv"><h3>${r.by}<small>${r.awards.length}</small></h3><ul>${[...r.awards].sort((a, b) => b.y - a.y).map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul></div>`)}</div></div>`;
 }
 
 function overview() {
@@ -84,7 +94,7 @@ ${subnav(path)}
 </div></section>
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '')}
-  ${awards()}
+  ${awardsShort()}
 </div></section>`;
   return { path, html: page({ title: s('about.historyH1'), description: s('about.historyIntro'), path, section: 'about', body }) };
 }
@@ -152,7 +162,7 @@ ${subnav(path)}
 </div></section>
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '')}
-  ${awards()}
+  ${awardsShort()}
 </div></section>`;
   return { path, html: page({ title: s('about.customersH1'), description: s('about.customersIntro'), path, section: 'about', body }) };
 }

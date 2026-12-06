@@ -126,12 +126,42 @@
   {
    "year": "2011",
    "text": {
-    "en": "MURI record as the largest workshop company; fifth workshop branch in Makassar.",
-    "id": "Rekor MURI sebagai perusahaan bengkel terbesar; cabang bengkel kelima di Makassar.",
-    "zh": "获印尼纪录博物馆（MURI）“规模最大的汽修企业”纪录；在望加锡开设第五家汽修门店。"
+    "en": "MURI record for the largest workshop company by floor area. Fifth workshop branch opens in Makassar.",
+    "id": "Mencatat rekor MURI sebagai perusahaan bengkel terluas. Cabang bengkel kelima dibuka di Makassar.",
+    "zh": "获印尼纪录博物馆（MURI）认证为占地面积最大的汽修企业；望加锡第五家修理厂开业。"
    },
    "status": "confirmed",
    "source": "src-cph-profile-2025v3"
+  },
+  {
+   "year": "2012",
+   "text": {
+    "en": "Bengkel Mahaputra installs 3D wheel alignment for trucks, the only one in Makassar at the time.",
+    "id": "Bengkel Mahaputra memasang spooring 3D untuk truk, satu-satunya di Makassar saat itu.",
+    "zh": "Mahaputra 修理厂引进卡车3D四轮定位设备，为当时望加锡唯一一台。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile"
+  },
+  {
+   "year": "2017",
+   "text": {
+    "en": "Bengkel Mahaputra appointed Ford RMA Service Partner (FRSP).",
+    "id": "Bengkel Mahaputra ditunjuk sebagai Ford RMA Service Partner (FRSP).",
+    "zh": "Mahaputra 修理厂成为 Ford RMA 服务合作伙伴（FRSP）。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile"
+  },
+  {
+   "year": "2018",
+   "text": {
+    "en": "Bengkel Mahaputra becomes a Hyundai Authorized Workshop (AWS).",
+    "id": "Bengkel Mahaputra menjadi bengkel resmi Hyundai (Authorized Workshop/AWS).",
+    "zh": "Mahaputra 修理厂成为现代（Hyundai）授权维修站（AWS）。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile"
   },
   {
    "year": "2020",
@@ -162,51 +192,266 @@
  },
  "recognition": {
   "status": "confirmed",
-  "source": "src-cph-profile-2025v3",
-  "note": "Awards listed on the profile slide \"Award Winning Excellence\". Names kept as printed by each principal.",
+  "source": "src-cph-profile",
+  "note": "Awards as listed in the CPH company profile (award pages) and the 2025 profile deck. Award names kept as printed by each awarding company; spelling errors on the plaques corrected.",
+  "muri": {
+   "en": "Museum Rekor Indonesia (MURI) record: largest workshop company by floor area",
+   "id": "Rekor Museum Rekor Indonesia (MURI): perusahaan bengkel terluas",
+   "zh": "印尼纪录博物馆（MURI）纪录：占地面积最大的汽修企业"
+  },
   "items": [
    {
     "by": "Hankook",
     "awards": [
-     "Best TBR Growth (2022)",
-     "Best TBR Amount (2021)",
-     "Best PCR Growth (2021)",
-     "Best of the Best (2021)",
-     "Market Share Leader (2015)"
+     {
+      "t": "Best TBR Growth",
+      "y": 2022
+     },
+     {
+      "t": "Best TBR Amount",
+      "y": 2021
+     },
+     {
+      "t": "Best PCR Growth",
+      "y": 2021
+     },
+     {
+      "t": "Best of the Best",
+      "y": 2021
+     },
+     {
+      "t": "The Best TBR Sales, Runner-up",
+      "y": 2018
+     },
+     {
+      "t": "Market Share Leader, 1st Winner",
+      "y": 2015
+     },
+     {
+      "t": "The Best Growth Sell In, 1st Winner",
+      "y": 2015
+     },
+     {
+      "t": "The Best Sell Out, 1st Winner",
+      "y": 2015
+     }
     ]
    },
    {
-    "by": "Dunlop",
+    "by": "Dunlop (PT Sumi Rubber Indonesia)",
     "awards": [
-     "1st Performance Distributor (2020)",
-     "Best Increasing Sell In (2020)",
-     "Best Increasing 4WD (2020)",
-     "Best Sales Achievement (2017)"
+     {
+      "t": "1st Best Performance Distributor",
+      "y": 2020
+     },
+     {
+      "t": "1st Best Increasing Sell In",
+      "y": 2020
+     },
+     {
+      "t": "1st Best Increasing SP Sport LM704",
+      "y": 2020
+     },
+     {
+      "t": "1st Best Increasing 4WD",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing Sell In MC Big On Road & Off Road",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing OEM",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing Sell In MC Big & MC Small",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing Buying Shop",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Increasing Sell Out",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Increasing PCR 17 Inch Up",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Sell In DGX-01",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Sales SP Sport LM704",
+      "y": 2018
+     },
+     {
+      "t": "2nd Best Increasing Sales Out MC Big",
+      "y": 2018
+     },
+     {
+      "t": "The Best 2nd Achievement Sales Amount Growth",
+      "y": 2017
+     },
+     {
+      "t": "Best Sales Achievement",
+      "y": 2017
+     },
+     {
+      "t": "Best Sales Unit of TB-3",
+      "y": 2010
+     },
+     {
+      "t": "Best Achievement 3",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Amount 2",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Unit of FM 901-2",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Unit (Radial) 1",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Group Distributor I, II and III",
+      "y": 2006
+     }
     ]
    },
    {
     "by": "ExxonMobil",
     "awards": [
-     "Best IL Distributor (2020)",
-     "Best CVL Distributor (2020)",
-     "Best IL Distributor Mining (2018)",
-     "Circle of Excellence (2017)"
+     {
+      "t": "4W Best Distributor in Business Performance",
+      "y": 2021
+     },
+     {
+      "t": "Best IL Distributor Performance",
+      "y": 2020
+     },
+     {
+      "t": "Best CVL Distributor Performance",
+      "y": 2020
+     },
+     {
+      "t": "Industrial Event Initiative, Indonesia Sales Conference",
+      "y": 2019
+     },
+     {
+      "t": "Best IL Distributor, Mining Sector",
+      "y": 2018
+     },
+     {
+      "t": "Circle of Excellence",
+      "y": 2017
+     },
+     {
+      "t": "Best B2C Distributor",
+      "y": 2017
+     },
+     {
+      "t": "Circle of Excellence Award",
+      "y": 2006
+     }
     ]
    },
    {
     "by": "Michelin",
     "awards": [
-     "Best Achievement TOMI 3 (2018)",
-     "1st Team Challenge (2019)",
-     "Best Commitment TOMI (2014)"
+     {
+      "t": "1st Team Challenge",
+      "y": 2019
+     },
+     {
+      "t": "Best Achievement TOMI 3",
+      "y": 2018
+     },
+     {
+      "t": "Passionate Winner for the Best Commitment, TOMI Expert",
+      "y": 2014
+     }
     ]
    },
    {
     "by": "Astra Otoparts",
     "awards": [
-     "Best Performance GS AMB (2019)",
-     "Best Non-Battery 4W Parts (2018)",
-     "Best Selling GS Hybrid (2003)"
+     {
+      "t": "Best Performance Product Incoe AMB",
+      "y": 2019
+     },
+     {
+      "t": "Best Performance Product GS AMB (Kendari)",
+      "y": 2019
+     },
+     {
+      "t": "Best Sales in Non-Battery 4W Parts",
+      "y": 2018
+     },
+     {
+      "t": "The Best Dealer Performance, Category A Rank 2",
+      "y": 2009
+     },
+     {
+      "t": "The Best Selling Growth Product GS Hybrid",
+      "y": 2003
+     }
+    ]
+   },
+   {
+    "by": "Eptyres.com",
+    "awards": [
+     {
+      "t": "The Most Improved UHPT Distributor",
+      "y": 2011
+     },
+     {
+      "t": "2nd The Best Radial Distributor",
+      "y": 2007
+     }
+    ]
+   },
+   {
+    "by": "MRF Tyres",
+    "awards": [
+     {
+      "t": "Best Achievement",
+      "y": 2018
+     }
+    ]
+   },
+   {
+    "by": "PT Astra Komponen Indonesia",
+    "awards": [
+     {
+      "t": "2nd Place, Salesman Contest",
+      "y": 2002
+     }
+    ]
+   },
+   {
+    "by": "Kalla Aspal",
+    "awards": [
+     {
+      "t": "Recognition of Good Cooperation & Valuable Support",
+      "y": 2021
+     }
+    ]
+   },
+   {
+    "by": "KPP Madya",
+    "awards": [
+     {
+      "t": "Inspiring Taxpayer",
+      "y": 2012
+     }
     ]
    }
   ]

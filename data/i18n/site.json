@@ -153,7 +153,7 @@
    "zh": "平方米仓储面积"
   },
   "f4": {
-   "en": "catalogue models",
+   "en": "catalog models",
    "id": "model katalog",
    "zh": "个目录型号"
   },
@@ -233,9 +233,9 @@
    "zh": "五座仓库中有四座位于苏拉威西：莫罗瓦利紧邻镍工业园，肯达里和帕卢分别覆盖东南部和中部，望加锡是总部，库存也最多。"
   },
   "clientsH": {
-   "en": "Companies we supply",
-   "id": "Perusahaan yang kami pasok",
-   "zh": "我们服务的企业"
+   "en": "Supplying mines, smelters and fleets",
+   "id": "Memasok tambang, smelter dan armada",
+   "zh": "服务矿山、冶炼厂和物流车队"
   },
   "clientsLead": {
    "en": "From nickel parks in Morowali and Weda Bay to logistics fleets in Makassar. Listed in the CPH company profile.",
@@ -256,6 +256,26 @@
    "en": "Our sales team answers on WhatsApp in Bahasa Indonesia, English and Mandarin. Quotes confirm stock, warehouse and delivery date.",
    "id": "Tim sales kami membalas WhatsApp dalam Bahasa Indonesia, Inggris dan Mandarin. Di penawaran, kami cantumkan stok, gudang asal dan tanggal kirim.",
    "zh": "销售团队可用印尼语、英语和中文在 WhatsApp 上回复。报价会写明库存、发货仓库和交货日期。"
+  },
+  "awH": {
+   "en": "Recognised by the brands we carry",
+   "id": "Diakui merek-merek yang kami pasarkan",
+   "zh": "获合作品牌认可"
+  },
+  "awLead": {
+   "en": "Hankook, Dunlop, ExxonMobil, Michelin and Astra Otoparts have each awarded CPH for sales growth, market share or distributor performance.",
+   "id": "Hankook, Dunlop, ExxonMobil, Michelin dan Astra Otoparts masing-masing pernah memberi CPH penghargaan atas pertumbuhan penjualan, pangsa pasar atau kinerja distributor.",
+   "zh": "韩泰、邓禄普、埃克森美孚、米其林和 Astra Otoparts 均曾因销售增长、市场份额或经销表现向 CPH 颁奖。"
+  },
+  "awLink": {
+   "en": "All awards",
+   "id": "Semua penghargaan",
+   "zh": "全部奖项"
+  },
+  "awIdx": {
+   "en": "Awards",
+   "id": "Penghargaan",
+   "zh": "荣誉"
   }
  },
  "about": {
@@ -270,9 +290,9 @@
    "zh": "从望加锡的一家修理厂，成长为工业供应商"
   },
   "lead": {
-   "en": "PT Catur Putraharmonis supplies tires, lubricants, grease and batteries to industrial operations and commercial fleets in Sulawesi and Eastern Indonesia.",
-   "id": "PT Catur Putraharmonis memasok ban, pelumas, gemuk dan aki untuk operasi industri dan armada komersial di Sulawesi dan Indonesia Timur.",
-   "zh": "PT Catur Putraharmonis 为苏拉威西及印尼东部的工业运营和商用车队供应轮胎、润滑油、润滑脂和蓄电池。"
+   "en": "PT Catur Putraharmonis supplies tires, lubricants, grease and batteries to mines, nickel smelters and commercial fleets in Sulawesi and Eastern Indonesia, from five warehouses and with its own technical team.",
+   "id": "PT Catur Putraharmonis memasok ban, pelumas, gemuk dan aki untuk tambang, smelter nikel dan armada komersial di Sulawesi dan Indonesia Timur, dari lima gudang dan dengan tim teknis sendiri.",
+   "zh": "PT Catur Putraharmonis 依托五座仓库和自有技术团队，为苏拉威西及印尼东部的矿山、镍冶炼厂和商用车队供应轮胎、润滑油、润滑脂和蓄电池。"
   },
   "whatH": {
    "en": "What we do",
@@ -307,14 +327,14 @@
    "zh": "我们的团队秉持五项核心价值观，简称 C.A.T.U.R.。"
   },
   "recogH": {
-   "en": "Recognition from supplier partners",
-   "id": "Penghargaan dari prinsipal",
-   "zh": "品牌方授予的荣誉"
+   "en": "Twenty years of awards from the brands we sell",
+   "id": "Dua puluh tahun penghargaan dari merek yang kami jual",
+   "zh": "二十年来合作品牌颁发的荣誉"
   },
   "recogLead": {
-   "en": "Awards listed in the CPH company profile, as named by each principal.",
-   "id": "Penghargaan yang tercantum di profil perusahaan CPH, sesuai nama dari masing-masing prinsipal.",
-   "zh": "以下奖项载于 CPH 公司简介，名称以各品牌方颁发为准。"
+   "en": "Tire, lubricant and battery principals have recognised CPH for sales growth, market share and distributor performance. Every award below is listed in the CPH company profile.",
+   "id": "Prinsipal ban, pelumas dan aki memberi CPH penghargaan atas pertumbuhan penjualan, pangsa pasar dan kinerja distributor. Semua penghargaan di bawah ini tercantum dalam profil perusahaan CPH.",
+   "zh": "轮胎、润滑油和蓄电池品牌方多次因销售增长、市场份额和经销表现向 CPH 颁奖。以下奖项均载于 CPH 公司简介。"
   },
   "more": {
    "en": "More about CPH",
@@ -352,9 +372,9 @@
    "zh": "网络与设施"
   },
   "networkIntro": {
-   "en": "Four warehouses in Sulawesi and one in Jakarta. We deliver across Sulawesi, North Maluku and Maluku from these sites; we do not have branches in every province we serve.",
-   "id": "Empat gudang di Sulawesi dan satu di Jakarta. Dari lokasi ini kami mengirim ke seluruh Sulawesi, Maluku Utara dan Maluku; kami tidak memiliki cabang di setiap provinsi yang kami layani.",
-   "zh": "苏拉威西四座仓库，雅加达一座。我们从这些地点向苏拉威西全境、北马鲁古和马鲁古配送；并非每个服务省份都设有分公司。"
+   "en": "Four warehouses in Sulawesi and one in Jakarta. From them we deliver across Sulawesi and to North Maluku and Maluku.",
+   "id": "Empat gudang di Sulawesi dan satu di Jakarta. Dari sini kami mengirim ke seluruh Sulawesi hingga Maluku Utara dan Maluku.",
+   "zh": "苏拉威西四座仓库，雅加达一座，配送范围覆盖苏拉威西全境以及北马鲁古和马鲁古。"
   },
   "facilities": {
    "en": "Facilities",
@@ -462,9 +482,29 @@
    "zh": "我们供应的品牌"
   },
   "partnersLead": {
-   "en": "Tire, lubricant and battery brands in the CPH catalogue.",
+   "en": "Tire, lubricant and battery brands in the CPH catalog.",
    "id": "Merek ban, pelumas dan aki dalam katalog CPH.",
    "zh": "CPH 产品目录中的轮胎、润滑油和蓄电池品牌。"
+  },
+  "awStat1": {
+   "en": "awards from partners and institutions",
+   "id": "penghargaan dari mitra dan lembaga",
+   "zh": "项合作方及机构颁发的奖项"
+  },
+  "awStat2": {
+   "en": "awarding companies and institutions",
+   "id": "perusahaan dan lembaga pemberi",
+   "zh": "家颁奖企业及机构"
+  },
+  "awStat3": {
+   "en": "years covered by the awards",
+   "id": "rentang tahun penghargaan",
+   "zh": "获奖年份跨度"
+  },
+  "awAll": {
+   "en": "See the full list of awards",
+   "id": "Lihat daftar lengkap penghargaan",
+   "zh": "查看完整获奖名单"
   }
  },
  "common": {
@@ -504,7 +544,7 @@
    "zh": "阅读"
   },
   "photoNote": {
-   "en": "Product image from the CPH catalogue.",
+   "en": "Product image from the CPH catalog.",
    "id": "Gambar produk dari katalog CPH.",
    "zh": "产品图片来自 CPH 产品目录。"
   },
@@ -519,7 +559,7 @@
    "zh": "产品照片由 CPH 提供。"
   },
   "sizes": {
-   "en": "Sizes in the CPH catalogue",
+   "en": "Sizes in the CPH catalog",
    "id": "Ukuran di katalog CPH",
    "zh": "CPH 目录中的规格"
   },
@@ -865,7 +905,7 @@
   },
   "stProductsFor": {
    "id": "produk di katalog untuk industri ini",
-   "en": "products in the catalogue for this industry",
+   "en": "products in the catalog for this industry",
    "zh": "款本行业适用产品"
   },
   "pickIdx": {
@@ -910,7 +950,7 @@
   },
   "stTotal": {
    "id": "produk di katalog",
-   "en": "products in the catalogue",
+   "en": "products in the catalog",
    "zh": "款目录产品"
   },
   "stLoc": {
@@ -1143,12 +1183,12 @@
    "zh": "资料中心"
   },
   "lead": {
-   "en": "The CPH product catalogue, manufacturer data sheets and practical guides for buyers and maintenance teams.",
+   "en": "The CPH product catalog, manufacturer data sheets and practical guides for buyers and maintenance teams.",
    "id": "Katalog produk CPH, lembar data pabrikan dan panduan praktis untuk pembeli dan tim maintenance.",
    "zh": "CPH 产品目录、制造商数据表，以及面向采购和维护团队的实用指南。"
   },
   "catIdx": {
-   "en": "Catalogue",
+   "en": "Catalog",
    "id": "Katalog",
    "zh": "产品目录"
   },
@@ -1158,7 +1198,7 @@
    "zh": "轮胎、润滑油、润滑脂和蓄电池汇集于一份文件。我们通过 WhatsApp 发送最新版本。"
   },
   "catBtn": {
-   "en": "Request the catalogue",
+   "en": "Request the catalog",
    "id": "Minta katalog",
    "zh": "索取产品目录"
   },
@@ -1570,7 +1610,7 @@
   },
   "note": {
    "id": "Mengacu pada peta pelumasan di katalog pertambangan Mobil Indonesia. Selalu cek manual unit untuk grade yang disyaratkan.",
-   "en": "Based on the lubrication map in the Mobil Indonesia mining catalogue. Always check the equipment manual for the required grade.",
+   "en": "Based on the lubrication map in the Mobil Indonesia mining catalog. Always check the equipment manual for the required grade.",
    "zh": "依据美孚印尼矿业目录中的润滑图。所需等级请以设备手册为准。"
   },
   "A": {
@@ -1698,7 +1738,7 @@
    "zh": "Mahaputra 汽修厂"
   },
   "wsLead": {
-   "en": "CPH began in 1972 as Bengkel Mahaputra. The workshops still run in Makassar, serving cars and trucks with tyres, oil, batteries, AC and general repair.",
+   "en": "CPH began in 1972 as Bengkel Mahaputra. The workshops still run in Makassar, serving cars and trucks with tires, oil, batteries, AC and general repair.",
    "id": "CPH berawal tahun 1972 sebagai Bengkel Mahaputra. Bengkelnya masih beroperasi di Makassar, melayani mobil dan truk: ban, oli, aki, AC dan perbaikan umum.",
    "zh": "CPH 于1972年以 Mahaputra 汽修厂起步。汽修厂至今仍在望加锡营业，为轿车和卡车提供轮胎、机油、蓄电池、空调及综合维修服务。"
   },
@@ -1735,13 +1775,13 @@
   "svc": [
    {
     "h": {
-     "en": "Tyres and wheels",
+     "en": "Tires and wheels",
      "id": "Ban dan roda",
      "zh": "轮胎及车轮"
     },
     "items": [
      {
-      "en": "Car and truck tyre fitting",
+      "en": "Car and truck tire fitting",
       "id": "Pemasangan ban mobil dan truk",
       "zh": "轿车及卡车轮胎安装"
      },
@@ -1751,7 +1791,7 @@
       "zh": "四轮定位，含卡车3D定位"
      },
      {
-      "en": "Balancing and tyre rotation",
+      "en": "Balancing and tire rotation",
       "id": "Balancing dan rotasi ban",
       "zh": "动平衡及轮胎换位"
      },
@@ -1901,19 +1941,19 @@
    "zh": "服务项目、门店及营业时间摘自 CPH 公司简介，到店前请通过 WhatsApp 确认。"
   },
   "rtTitle": {
-   "en": "Supply for tyre, oil and battery shops",
+   "en": "Supply for tire, oil and battery shops",
    "id": "Pasokan untuk toko ban, oli dan aki",
    "zh": "轮胎、机油及蓄电池门店供货"
   },
   "rtH1": {
-   "en": "Supply for shops and workshops",
-   "id": "Pasokan untuk toko dan bengkel",
-   "zh": "门店及修理厂供货"
+   "en": "Stock for tire shops and workshops",
+   "id": "Stok untuk toko ban dan bengkel",
+   "zh": "为轮胎店和修理厂供货"
   },
   "rtLead": {
-   "en": "Besides fleets and industry, CPH supplies tyre, oil and battery shops and independent workshops from its branches in Sulawesi.",
-   "id": "Selain armada dan industri, CPH juga memasok toko ban, oli dan aki serta bengkel umum dari cabang-cabang kami di Sulawesi.",
-   "zh": "除车队和工业客户外，CPH 还从苏拉威西各分公司向轮胎、机油、蓄电池门店及独立修理厂供货。"
+   "en": "Tire, oil and battery shops and independent workshops in Sulawesi order from the same CPH warehouses that supply mines and fleets.",
+   "id": "Toko ban, oli dan aki serta bengkel umum di Sulawesi bisa order dari gudang CPH yang sama dengan yang memasok tambang dan armada.",
+   "zh": "苏拉威西的轮胎、机油、蓄电池门店和独立修理厂，可直接从为矿山和车队供货的 CPH 仓库订货。"
   },
   "whatH": {
    "en": "What we supply",
@@ -1922,12 +1962,12 @@
   },
   "what": [
    {
-    "en": "Car, 4x4, SUV, pickup and van tyres",
+    "en": "Car, 4x4, SUV, pickup and van tires",
     "id": "Ban mobil, 4x4, SUV, pikap dan van",
     "zh": "轿车、四驱车、SUV、皮卡及厢式车轮胎"
    },
    {
-    "en": "Light truck, truck and bus tyres",
+    "en": "Light truck, truck and bus tires",
     "id": "Ban truk ringan, truk dan bus",
     "zh": "轻卡、卡车及客车轮胎"
    },
@@ -2000,7 +2040,7 @@
    "zh": "所需商品"
   },
   "seeCat": {
-   "en": "See the catalogue",
+   "en": "See the catalog",
    "id": "Lihat katalog",
    "zh": "查看产品目录"
   }

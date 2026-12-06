@@ -127,8 +127,8 @@ const pageHead = ({ crumbs: cr, h1, lead, photo, actions, cls = '', photoCredit 
   ${credit(photoCredit, 'credit-ph')}
 </header>`;
 
-const sectionHead = (title, lead, link, idx) => h`<div class="sh sh-split">
-  <div>${idx ? h`<p class="idx rv">${idx}</p>` : ''}<h2 class="rv">${title}</h2></div>
+const sectionHead = (title, lead, link, idx, hid) => h`<div class="sh sh-split">
+  <div>${idx ? h`<p class="idx rv">${idx}</p>` : ''}<h2 class="rv"${hid ? raw(` id="${hid}"`) : ''}>${title}</h2></div>
   <div>${lead ? h`<p class="lede rv rv-d1">${lead}</p>` : ''}
   ${link ? h`<p style="margin:20px 0 0"><a class="link" href="${link.href}">${link.label}${icon('arrow')}</a></p>` : ''}</div>
 </div>`;
