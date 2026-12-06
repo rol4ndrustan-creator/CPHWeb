@@ -164,7 +164,7 @@ function indTool(g) {
   // Fleet needs builder: units with quantities + what is needed -> WhatsApp text
   const eq = [...new Set(g.industries.flatMap((x) => L(industries.find((y) => y.slug === x).equipment)))].slice(0, 10);
   const needs = [...categories.map((c) => L(c.name)), C3('nTech')];
-  return h`<form class="calc calc-req" data-req data-wa="${wa.NUMBER}" data-head="${C3('msgFleet')}" data-l-site="${C2('rSite')}" data-l-units="${C3('lUnits')}" data-l-need="${C3('lNeed')}" data-l-company="${C2('rCompany')}" data-page="${ctx.abs(`industries/${g.slug}/`)}" onsubmit="return false">
+  return h`<form class="calc calc-req" data-req data-wa="${wa.NUMBER}" data-head="${C3('msgFleet')}" data-l-site="${C2('rSite')}" data-l-units="${C3('lUnits')}" data-l-need="${C3('lNeed')}" data-l-company="${C2('rCompany')}" data-page="${ctx.pub(`industries/${g.slug}/`)}" onsubmit="return false">
     <div class="calc-in">
       <fieldset><legend>${C3('nUnits')}</legend><div class="eq-rows">${eq.map((e, k) => h`<label class="eq-row"><input type="checkbox" data-unit value="${e}"${k < 2 ? raw(' checked') : ''}><span>${e}</span><input type="text" inputmode="numeric" data-qty aria-label="${C3('nQty')}: ${e}" placeholder="${C3('nQty')}" value="${k === 0 ? '12' : k === 1 ? '4' : ''}"></label>`)}</div></fieldset>
       <fieldset><legend>${C3('nNeed')}</legend><div class="need-chips">${needs.map((n, k) => h`<label class="need"><input type="checkbox" data-need value="${n}"${k < 2 ? raw(' checked') : ''}><span>${n}</span></label>`)}</div></fieldset>
@@ -386,7 +386,7 @@ function tool(g, msgBase) {
     <a class="calc-sticky" href="#" data-jump aria-hidden="true" tabindex="-1"><span>${C2('save')}</span><b data-mini>–</b><em data-mini-p></em></a>
   </form>`;
   const sv = g.services.map((x) => services.find((y) => y.slug === x));
-  return h`<form class="calc calc-req" data-req data-wa="${wa.NUMBER}" data-head="${C2('msgHead')}" data-l-site="${C2('rSite')}" data-l-units="${C2('rUnits')}" data-l-company="${C2('rCompany')}" data-page="${ctx.abs(`services/${g.slug}/`)}" onsubmit="return false">
+  return h`<form class="calc calc-req" data-req data-wa="${wa.NUMBER}" data-head="${C2('msgHead')}" data-l-site="${C2('rSite')}" data-l-units="${C2('rUnits')}" data-l-company="${C2('rCompany')}" data-page="${ctx.pub(`services/${g.slug}/`)}" onsubmit="return false">
     <div class="calc-in">
       <fieldset><legend>${C2('rNeed')}</legend><div class="req-opts">${sv.map((x) => h`<label class="req-opt"><input type="checkbox" value="${L(x.name)}"${x.slug === 'field-support' ? raw(' checked') : ''}><span class="ch-ic sm">${C.icon(svcIcon[x.slug])}</span><span><strong>${L(x.name)}</strong><small>${L(SHOW[x.slug].h)}</small></span></label>`)}</div></fieldset>
       <div class="calc-ab">
