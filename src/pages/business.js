@@ -4,11 +4,12 @@ const ctx = require('../lib/ctx');
 const { L, t, s, SITE } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
+const { subnav } = require('./shared');
 const { page } = require('../lib/layout');
 
 const u = (p) => ctx.url(p);
 const crumb = (label, href) => [{ label: s('nav.about'), href: 'about/' }, { label, href }];
-const pageLine = (path) => `${t('msg.page')}: ${ctx.abs(path)}`;
+const pageLine = (path) => `${t('msg.page')}: ${ctx.pub(path)}`;
 
 const T = (en, id, zh) => ({ en, id, zh });
 const products = require('../../data/products.json');
@@ -121,6 +122,7 @@ function workshop() {
     <p class="actions">${C.waBtn(L(WS.book), waMain, 'red')}<a class="btn btn-line ws-line" href="#lokasi">${C.icon('pin')}<span>${L(WS.find)}</span></a></p>
   </div>
 </header>
+${subnav(path)}
 <section class="sec dark ws-stats"><div class="wrap">
   <div class="hero-strip" style="margin:0">${WS.stats.map(([n, l]) => h`<div><b>${n}</b><span>${L(l)}</span></div>`)}</div>
 </div></section>
@@ -199,6 +201,7 @@ function retail() {
   const waLink = wa.link([t('msg.hello'), s('biz.waRt'), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${s('biz.items')}: `, '', pageLine(path)]);
   const catHref = ['products/tires/', 'products/tires/', 'products/lubricants/', 'products/batteries/'];
   const body = h`${C.pageHead({ crumbs: crumb(s('nav.retail'), path), h1: s('biz.rtH1'), lead: s('biz.rtLead'), photo: 'makassar-tire-stacks', actions: C.waBtn(s('biz.rtBtn'), waLink, 'red') })}
+${subnav(path)}
 <section class="sec"><div class="wrap two">
   <div>
     <p class="idx rv">01</p>

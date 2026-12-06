@@ -56,7 +56,7 @@ function article(a) {
   const path = `resources/${a.slug}/`;
   const src = a.sources.map((x) => sources.find((y) => y.id === x)).filter((x) => x && x.public && x.url);
   const others = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
-  const msg = wa.link([t('msg.hello'), L(a.title), '', `${t('msg.page')}: ${ctx.abs(path)}`]);
+  const msg = wa.link([t('msg.hello'), L(a.title), '', `${t('msg.page')}: ${ctx.pub(path)}`]);
   const body = h`${C.pageHead({ crumbs: [{ label: s('nav.resources'), href: 'resources/' }, { label: L(a.title), href: path }], h1: L(a.title), lead: L(a.summary), photo: ART_PHOTO[a.topic] })}
 <article class="sec"><div class="wrap prose">
   ${L(a.body).map((b) => (b.h ? h`<h2>${b.h}</h2>` : b.list ? h`<ul>${b.list.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>${b.p}</p>`))}

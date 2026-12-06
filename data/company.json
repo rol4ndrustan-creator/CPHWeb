@@ -235,7 +235,10 @@
       "t": "The Best Sell Out, 1st Winner",
       "y": 2015
      }
-    ]
+    ],
+    "logo": "brands/hankook.webp",
+    "color": "#E8501F",
+    "ink": "#B23A0E"
    },
    {
     "by": "Dunlop (PT Sumi Rubber Indonesia)",
@@ -324,7 +327,10 @@
       "t": "Best Sales Group Distributor I, II and III",
       "y": 2006
      }
-    ]
+    ],
+    "logo": "brands/dunlop.webp",
+    "color": "#F2B705",
+    "ink": "#7A5C00"
    },
    {
     "by": "ExxonMobil",
@@ -361,7 +367,10 @@
       "t": "Circle of Excellence Award",
       "y": 2006
      }
-    ]
+    ],
+    "logo": "brands/exxonmobil.webp",
+    "color": "#D8202B",
+    "ink": "#D8202B"
    },
    {
     "by": "Michelin",
@@ -378,7 +387,10 @@
       "t": "Passionate Winner for the Best Commitment, TOMI Expert",
       "y": 2014
      }
-    ]
+    ],
+    "logo": "brands/michelin.webp",
+    "color": "#27509B",
+    "ink": "#27509B"
    },
    {
     "by": "Astra Otoparts",
@@ -403,7 +415,10 @@
       "t": "The Best Selling Growth Product GS Hybrid",
       "y": 2003
      }
-    ]
+    ],
+    "logo": "brands/gs-astra.webp",
+    "color": "#0057A8",
+    "ink": "#0057A8"
    },
    {
     "by": "Eptyres.com",
@@ -416,7 +431,9 @@
       "t": "2nd The Best Radial Distributor",
       "y": 2007
      }
-    ]
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
    },
    {
     "by": "MRF Tyres",
@@ -425,7 +442,10 @@
       "t": "Best Achievement",
       "y": 2018
      }
-    ]
+    ],
+    "logo": "brands/mrf.webp",
+    "color": "#C8102E",
+    "ink": "#C8102E"
    },
    {
     "by": "PT Astra Komponen Indonesia",
@@ -434,7 +454,9 @@
       "t": "2nd Place, Salesman Contest",
       "y": 2002
      }
-    ]
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
    },
    {
     "by": "Kalla Aspal",
@@ -443,7 +465,9 @@
       "t": "Recognition of Good Cooperation & Valuable Support",
       "y": 2021
      }
-    ]
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
    },
    {
     "by": "KPP Madya",
@@ -452,7 +476,9 @@
       "t": "Inspiring Taxpayer",
       "y": 2012
      }
-    ]
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
    }
   ]
  },

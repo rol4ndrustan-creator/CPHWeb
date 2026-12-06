@@ -64,7 +64,7 @@
       return '<section class="res-group"><h3><span class="badge badge-' + status + '">' + esc(T['adv.' + status]) + '</span><small class="muted">' + esc(T['adv.count'].replace('{n}', items.length)) + '</small></h3><ul>' + items.join('') + '</ul></section>';
     }
     function noMatch(lines) {
-      var wa = window.CPHwa(D.wa, [T['msg.hello'], T['msg.equipment']].concat(lines).concat(['', T['msg.page'] + ': ' + location.href, T['msg.site'], T['msg.company']]));
+      var wa = window.CPHwa(D.wa, [T['msg.hello'], T['msg.equipment']].concat(lines).concat(['', T['msg.page'] + ': ' + window.CPHpub(), T['msg.site'], T['msg.company']]));
       return '<div class="no-match"><span class="badge badge-insufficient">' + esc(T['adv.insufficient']) + '</span><p><strong>' + esc(T['adv.none']) + '</strong></p><p>' + esc(T['adv.noneHelp']) + '</p><a class="btn btn-wa" href="' + esc(wa) + '" target="_blank" rel="noopener" data-wa>' + esc(T['wa.technical']) + '</a></div>';
     }
     function selText(sel) { return sel.value ? sel.options[sel.selectedIndex].text : ''; }

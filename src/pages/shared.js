@@ -50,4 +50,9 @@ function networkMap(branches, { id = 'map' } = {}) {
 </figure>`;
 }
 
-module.exports = { networkMap, EQ_CATS, SERVED };
+// Sub-navigation for the About section. Links to sibling pages jump to the bar, so switching feels like tabs.
+const subnav = (cur) => h`<nav class="subnav" id="sub" aria-label="${s('nav.about')}"><div class="wrap"><ul>
+  ${[['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/workshop/', s('nav.workshop')], ['about/retail/', s('nav.retail')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
+</ul></div></nav>`;
+
+module.exports = { networkMap, EQ_CATS, SERVED, subnav };

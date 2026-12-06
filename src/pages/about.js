@@ -5,7 +5,7 @@ const { L, t, s } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
 const { page } = require('../lib/layout');
-const { networkMap } = require('./shared');
+const { networkMap, subnav } = require('./shared');
 const company = require('../../data/company.json');
 const branches = require('../../data/branches.json');
 const clients = require('../../data/clients.json');
@@ -16,22 +16,20 @@ const u = (p) => ctx.url(p);
 const fmt = (n) => n.toLocaleString(ctx.lang === 'id' ? 'id-ID' : 'en-US');
 const area = branches.reduce((a, b) => a + (b.area.value || 0), 0);
 const crumb = (label, href) => [{ label: s('nav.about'), href: 'about/' }, ...(href ? [{ label, href }] : [])];
-const subnav = (cur) => h`<nav class="subnav" aria-label="${s('nav.about')}"><div class="wrap"><ul>
-  ${[['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/workshop/', s('nav.workshop')], ['about/retail/', s('nav.retail')]].map(([href, label]) => h`<li><a href="${u(href)}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
-</ul></div></nav>`;
+
 
 const rec = company.recognition;
 const awardList = rec.items.flatMap((r) => r.awards);
 const awardYears = awardList.map((a) => a.y);
 const awardStats = () => h`<div class="award-stats rv">
-  <div><b>${awardList.length}</b><span>${s('about.awStat1')}</span></div>
+  <div class="aw-key">${C.icon('trophy')}<b>${awardList.length}</b><span>${s('about.awStat1')}</span></div>
   <div><b>${rec.items.length}</b><span>${s('about.awStat2')}</span></div>
   <div><b>${Math.min(...awardYears)}–${Math.max(...awardYears)}</b><span>${s('about.awStat3')}</span></div>
   <div><b>MURI</b><span>${L(rec.muri)}</span></div>
 </div>`;
 const awardsShort = () => h`${awardStats()}<p class="rv" style="margin-top:28px"><a class="link" href="${u('about/')}#awards">${s('about.awAll')}${C.icon('arrow')}</a></p>`;
 function awards() {
-  return h`<div id="awards">${awardStats()}<div class="awards">${rec.items.map((r) => h`<div class="rv"><h3>${r.by}<small>${r.awards.length}</small></h3><ul>${[...r.awards].sort((a, b) => b.y - a.y).map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul></div>`)}</div></div>`;
+  return h`<div id="awards">${awardStats()}<div class="awards">${rec.items.map((r) => h`<div class="rv aw-card" style="--aw:${r.color};--aw-ink:${r.ink}"><h3>${r.logo ? h`<span class="aw-logo">${C.img(r.logo, '', { sizes: '120px' })}</span>` : h`<span class="aw-logo aw-ic">${C.icon('trophy')}</span>`}<span class="aw-by">${r.by}</span><small>${r.awards.length}</small></h3><ul>${[...r.awards].sort((a, b) => b.y - a.y).map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul></div>`)}</div></div>`;
 }
 
 function overview() {
@@ -79,17 +77,12 @@ function history() {
   const photo = { 1972: 'cph-mahaputra-frontage', 1993: 'kendari-tire-yard', 1996: 'makassar-branch-frontage', 2005: 'palu-office-entrance', 2011: 'makassar-tire-aisle', 2026: 'morowali-office-exterior' };
   const body = h`${C.pageHead({ crumbs: crumb(s('nav.history'), path), h1: s('about.historyH1'), lead: s('about.historyIntro'), photo: 'cph-mahaputra-frontage' })}
 ${subnav(path)}
-<section class="sec dark"><div class="wrap">
-  <div class="tl" data-tl>
-    <span class="tl-rail" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
-    <ol>${company.timeline.map((e) => h`<li>
-      <span class="yr rv">${e.year}</span>
-      <div class="rv rv-d1">
-        <p>${L(e.text)}</p>
-        ${photo[e.year] ? h`<figure class="rv-img" style="margin-top:24px">${C.img(photo[e.year], '')}</figure>` : ''}
-      </div>
-    </li>`)}</ol>
-  </div>
+<section class="sec"><div class="wrap">
+  <ol class="hist">${company.timeline.map((e, i) => h`<li class="rv${i % 2 ? ' rv-d1' : ''}">
+    <b>${e.year}</b>
+    <p>${L(e.text)}</p>
+    ${photo[e.year] ? h`<figure>${C.img(photo[e.year], '', { sizes: '200px' })}</figure>` : h`<span></span>`}
+  </li>`)}</ol>
   <p class="small muted" style="margin-top:64px">${s('about.historySource')}</p>
 </div></section>
 <section class="sec"><div class="wrap">
@@ -131,7 +124,7 @@ ${subnav(path)}
       </dl>
       <address style="font-style:normal" class="small">${b.address.map((l, i) => h`${i ? raw('<br>') : ''}${l.replace(b.province.en, L(b.province))}`)}</address>
       <p class="actions" style="margin-top:8px">
-        ${C.waBtn(s('about.contactBranch', { city: b.city }), wa.link([t('msg.hello'), s('about.waBranch', { city: b.city }), '', `${t('msg.page')}: ${ctx.abs(path)}`]), 'red')}
+        ${C.waBtn(s('about.contactBranch', { city: b.city }), wa.link([t('msg.hello'), s('about.waBranch', { city: b.city }), '', `${t('msg.page')}: ${ctx.pub(path)}`]), 'red')}
         <a class="btn btn-line" href="${dir(b)}" target="_blank" rel="noopener">${C.icon('pin')}<span>${s('about.directions')}</span></a>
       </p>
     </div>

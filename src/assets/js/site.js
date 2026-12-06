@@ -1,3 +1,10 @@
+// Public address for links in WhatsApp messages: strips the build base so forwarded links point at the company domain.
+window.CPHpub = function (href) {
+  var a = document.createElement('a'); a.href = href || location.href.split('#')[0];
+  var base = (document.body && document.body.dataset.base) || '/';
+  var path = a.pathname.indexOf(base) === 0 ? a.pathname.slice(base.length) : a.pathname.replace(/^\//, '');
+  return 'https://www.catur-putraharmonis.com/' + path;
+};
 /* CPH V3 site behaviour. Progressive: every page works without this file.
    Motion only when the user has not asked for reduced motion. */
 (function () {
@@ -17,6 +24,7 @@
       hdr.classList.toggle('is-solid', y > 40);
       hdr.classList.toggle('is-hidden', y > 400 && y > lastY + 4 && !body.classList.contains('menu-open') && !$('.nav-item.open'));
       if (y < lastY - 4) hdr.classList.remove('is-hidden');
+      body.classList.toggle('hdr-up', hdr.classList.contains('is-hidden'));
     }
     if (fab) { var r = cta ? cta.getBoundingClientRect() : null; fab.classList.toggle('away', (r && r.top < w.innerHeight && r.bottom > 0) || (body.hasAttribute('data-hero') && y < w.innerHeight * 0.7)); }
     lastY = y;
@@ -475,7 +483,7 @@
           label('pos') + ': ' + fmt(v('pos')) + ', ' + label('n') + ': ' + fmt(v('n')) + ', ' + label('yr') + ': ' + fmt(v('yr')) + ' ' + un,
           o('ca').closest('.co').querySelector('span').textContent + ': ' + cpk(ca),
           o('cb').closest('.co').querySelector('span').textContent + ': ' + cpk(cb),
-          '', location.href.split('#')[0]]);
+          '', window.CPHpub()]);
       };
     } else if (f.getAttribute('data-calc') === 'oil') {
       run = function () {
@@ -493,7 +501,7 @@
           label('i1') + ': ' + fmt(v('i1')) + ', ' + label('i2') + ': ' + fmt(v('i2')),
           o('y1').parentNode.querySelector('em').textContent + ': ' + rp(y1),
           o('y2').parentNode.querySelector('em').textContent + ': ' + rp(y2),
-          '', location.href.split('#')[0]]);
+          '', window.CPHpub()]);
       };
     } else if (f.getAttribute('data-calc') === 'down') {
       // Cost of unplanned stops: value of one lost hour x hours per stop x stops a year
@@ -506,7 +514,7 @@
         send.href = waLink(f, [head,
           label('val') + ': ' + rp(v('val')), label('hrs') + ': ' + fmt(v('hrs')), label('n') + ': ' + fmt(v('n')),
           label('cut') + ': ' + fmt(v('cut')) + '%', o('per').closest('.co').querySelector('span').textContent + ': ' + rp(per),
-          '', location.href.split('#')[0]]);
+          '', window.CPHpub()]);
       };
     } else if (f.getAttribute('data-calc') === 'budget') {
       // Yearly tyre budget: tyres worn out a year = units x tyres x km / life
@@ -521,7 +529,7 @@
           label('n') + ': ' + fmt(v('n')) + ', ' + label('t') + ': ' + fmt(v('t')),
           label('km') + ': ' + fmt(v('km')) + ', ' + label('life') + ': ' + fmt(v('life')),
           label('price') + ': ' + rp(v('price')), label('up') + ': ' + fmt(v('up')) + '%',
-          '', location.href.split('#')[0]]);
+          '', window.CPHpub()]);
       };
     } else if (f.querySelector('[data-unit]')) {
       // Fleet needs builder: units with quantities, what is needed, site

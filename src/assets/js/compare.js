@@ -76,7 +76,7 @@
       });
       out.innerHTML = html + '</tbody></table>';
       actions.hidden = false;
-      waBtn.href = window.CPHwa(D.wa, [T['msg.hello'], T['msg.compare']].concat(items.map(function (x) { return '- ' + x.brand + ' ' + x.model + ' (' + x.url + ')'; })).concat(['', T['msg.page'] + ': ' + location.href, '', T['msg.qty'], T['msg.site'], T['msg.company']]));
+      waBtn.href = window.CPHwa(D.wa, [T['msg.hello'], T['msg.compare']].concat(items.map(function (x) { return '- ' + x.brand + ' ' + x.model + ' (' + window.CPHpub(x.url) + ')'; })).concat(['', T['msg.page'] + ': ' + window.CPHpub(), '', T['msg.qty'], T['msg.site'], T['msg.company']]));
     }
     function head(items, row) {
       var cells = items.map(function (x) {

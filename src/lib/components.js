@@ -17,6 +17,7 @@ const groupName = (p) => {
 
 // ---- Icons: one stroke family, 24px grid ----
 const P = {
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',
   truck: '<path d="M2.5 7h11v9h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
   factory: '<path d="M3 20V10l5 3V10l5 3V6h3l1 14z"/><path d="M3 20h18"/>',
   flame: '<path d="M12 21c4 0 6.5-2.6 6.5-6.2 0-3.4-2.5-5.4-3.6-8.8-1.6 1.7-2.4 3.2-2.5 5-1.3-.8-2-2.2-2.1-4C7.6 9 5.5 11.6 5.5 14.8 5.5 18.4 8 21 12 21z"/>',

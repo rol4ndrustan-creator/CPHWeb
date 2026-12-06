@@ -34,7 +34,7 @@ const truck = raw(`<svg class="lm-svg" viewBox="0 0 600 300" aria-hidden="true" 
 
 const lubeMap = (id) => {
   const u = (p) => ctx.url(`products/${p.category}/${p.slug}/`);
-  const msg = wa.link([t('msg.hello'), s('lm.msg'), '', `${t('msg.page')}: ${ctx.abs('products/lubricants/')}`, '', t('msg.company'), t('msg.site')]);
+  const msg = wa.link([t('msg.hello'), s('lm.msg'), '', `${t('msg.page')}: ${ctx.pub('products/lubricants/')}`, '', t('msg.company'), t('msg.site')]);
   return h`<div class="lmap rv" data-lmap>
   <div class="lmap-copy">
     <p class="idx">${s('lm.idx')}</p>

@@ -72,7 +72,7 @@ function browser(scope, items, path) {
       <div class="empty" data-empty hidden>
         <h2 class="h-m">${t('catalog.empty')}</h2>
         <p class="muted">${t('catalog.emptyHelp')}</p>
-        <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.abs(path)}`]), 'wa')}</p>
+        <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub(path)}`]), 'wa')}</p>
       </div>
       <p class="small muted" style="margin-top:20px">${t('catalog.notStock')}</p>
     </div>
@@ -100,7 +100,7 @@ function category(c) {
       <p class="idx rise">${brands.join(' · ')}</p>
       <h1 class="rise">${L(c.name)}</h1>
       <p class="lede rise rise-d1">${s('catIntro.' + c.slug)}</p>
-      <div class="actions rise rise-d2">${C.waBtn(s('common.waStock'), wa.link([t('msg.hello'), t('msg.availability'), `- ${L(c.name)}`, '', `${t('msg.page')}: ${ctx.abs(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]), 'red')}</div>
+      <div class="actions rise rise-d2">${C.waBtn(s('common.waStock'), wa.link([t('msg.hello'), t('msg.availability'), `- ${L(c.name)}`, '', `${t('msg.page')}: ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]), 'red')}</div>
     </div>
     <div class="cat-hero-img rise rise-d2"><img src="${catImg(c.slug)}" alt=""${catDims(c.slug)} fetchpriority="high"></div>
   </div>
@@ -184,7 +184,7 @@ ${require('../lib/cases').CASES.some((x) => x.products.includes(p.slug)) ? h`<se
     <h2 class="h-s" style="margin-bottom:16px">${t('pd.docs')}</h2>
     <ul class="addr">
       ${tds && tds.url && tds.public ? h`<li><a class="link" href="${tds.url}" target="_blank" rel="noopener">${t('spec.tds')}${C.icon('ext')}</a><span class="muted">${tds.title}</span></li>` : ''}
-      <li><span>${t('pd.docsRequest')}</span><a class="link" href="${wa.link([t('msg.hello'), t('pd.docsRequest'), `- ${C.fullName(p)}`, `- ${ctx.abs(path)}`])}" target="_blank" rel="noopener" data-wa>WhatsApp${C.icon('arrow')}</a></li>
+      <li><span>${t('pd.docsRequest')}</span><a class="link" href="${wa.link([t('msg.hello'), t('pd.docsRequest'), `- ${C.fullName(p)}`, `- ${ctx.pub(path)}`])}" target="_blank" rel="noopener" data-wa>WhatsApp${C.icon('arrow')}</a></li>
     </ul>
     <p class="small muted" style="margin-top:16px">${t('spec.source')}: ${srcLine(p.source)}</p>
     ${p.industries.length ? h`<h2 class="h-s" style="margin:40px 0 16px">${t('pd.industries')}</h2><ul class="chips">${p.industries.map((i) => h`<li><a href="${require('../lib/indgroups').href(i)}">${L(industries.find((x) => x.slug === i).name)}</a></li>`)}</ul>` : ''}

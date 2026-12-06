@@ -2446,7 +2446,7 @@
   "withheld": false,
   "label": {
    "en": "Off-the-road, haul road",
-   "id": "Off-the-road, jalan angkut tambang",
+   "id": "Off-the-road, jalan hauling tambang",
    "zh": "非公路，矿区运输道路"
   },
   "applications": {
@@ -2461,7 +2461,7 @@
    ],
    "id": [
     "Kedalaman tapak dirancang agar ban tetap lebih dingin pada TKPH/TMPH tinggi",
-    "Tapak lebar dan persegi menyebar beban, mengurangi kerusakan jalan angkut"
+    "Tapak lebar dan persegi menyebar beban, mengurangi kerusakan jalan hauling"
    ],
    "zh": [
     "胎面深度设计在高TKPH/TMPH下温升更低",

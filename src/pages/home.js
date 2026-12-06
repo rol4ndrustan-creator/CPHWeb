@@ -37,10 +37,11 @@ function hero() {
       ${C.btn(s('home.explore'), u('products/'), 'red', 'arrow')}
       ${C.waBtn(s('nav.talk'), wa.msg.general(''), 'line')}
     </div>
-    <div class="hero-strip n3 rise rise-d3">
+    <div class="hero-strip n4 rise rise-d3">
       <div><b>1972</b><span>${s('home.f1')}</span></div>
       <div><b>${branches.length}</b><span>${s('home.f2')}</span></div>
       <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
+      <div><b>${company.recognition.items.reduce((n, r) => n + r.awards.length, 0)}</b><span>${s('home.f4')}</span></div>
     </div>
   </div>
 </section>`;
@@ -57,7 +58,7 @@ function story() {
       <div><b>1972</b><span>Bengkel Mahaputra, Makassar</span></div>
       <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
       <div><b>${clients.groups.reduce((a, g) => a + g.items.length, 0)}+</b><span>${s('home.clientsH')}</span></div>
-      <div><b>${brands.filter((b) => b.status === 'confirmed').length}</b><span>${s('home.brandsH')}</span></div>
+      <div><b>${company.recognition.items.length}</b><span>${s('about.awStat2')}</span></div>
     </div>
   </div>
   <div class="story-media" data-grow>
@@ -127,16 +128,16 @@ function awardsBlock() {
   const all = rec.items.flatMap((r) => r.awards);
   const ys = all.map((a) => a.y);
   const pick = [['Hankook', 'Best of the Best'], ['Dunlop (PT Sumi Rubber Indonesia)', '1st Best Performance Distributor'], ['ExxonMobil', 'Best IL Distributor, Mining Sector'], ['ExxonMobil', 'Circle of Excellence'], ['Michelin', '1st Team Challenge'], ['Astra Otoparts', 'Best Performance Product GS AMB (Kendari)']];
-  const hi = pick.map(([by, tt]) => { const g = rec.items.find((r) => r.by === by); return { by: by.replace(/ \(.*\)$/, ''), a: g.awards.find((x) => x.t === tt) }; });
+  const hi = pick.map(([by, tt]) => { const g = rec.items.find((r) => r.by === by); return { by: by.replace(/ \(.*\)$/, ''), logo: g.logo, color: g.color,  ink: g.ink, a: g.awards.find((x) => x.t === tt) }; });
   return h`<section class="sec" aria-labelledby="aw-h"><div class="wrap">
   ${C.sectionHead(s('home.awH'), s('home.awLead'), { href: u('about/') + '#awards', label: s('home.awLink') }, '06 · ' + s('home.awIdx'), 'aw-h')}
   <div class="award-stats rv">
-    <div><b>${all.length}</b><span>${s('about.awStat1')}</span></div>
+    <div class="aw-key">${C.icon('trophy')}<b>${all.length}</b><span>${s('about.awStat1')}</span></div>
     <div><b>${rec.items.length}</b><span>${s('about.awStat2')}</span></div>
     <div><b>${Math.min(...ys)}–${Math.max(...ys)}</b><span>${s('about.awStat3')}</span></div>
     <div><b>MURI</b><span>${L(rec.muri)}</span></div>
   </div>
-  <ul class="aw-hi">${hi.map((x, i) => h`<li class="rv rv-d${i % 3}"><small>${x.by} · ${x.a.y}</small><strong>${x.a.t}</strong></li>`)}</ul>
+  <ul class="aw-hi">${hi.map((x, i) => h`<li class="rv rv-d${i % 3}" style="--aw:${x.color};--aw-ink:${x.ink}"><span class="aw-hi-top">${x.logo ? C.img(x.logo, '', { sizes: '120px' }) : ''}<span class="aw-yr">${C.icon('trophy')}${x.a.y}</span></span><strong>${x.a.t}</strong><small>${x.by}</small></li>`)}</ul>
 </div></section>`;
 }
 

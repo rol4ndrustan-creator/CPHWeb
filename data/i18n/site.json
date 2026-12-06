@@ -153,9 +153,9 @@
    "zh": "平方米仓储面积"
   },
   "f4": {
-   "en": "catalog models",
-   "id": "model katalog",
-   "zh": "个目录型号"
+   "en": "awards received",
+   "id": "penghargaan diraih",
+   "zh": "项荣誉"
   },
   "storyH": {
    "en": "Fifty years of keeping vehicles on the road",
@@ -974,14 +974,14 @@
    "zh": "三类行业"
   },
   "inGroup": {
-   "id": "Industri di halaman ini",
-   "en": "Industries on this page",
-   "zh": "本页行业"
+   "id": "Pilih industri Anda",
+   "en": "Choose your industry",
+   "zh": "选择您的行业"
   },
   "toolBtn": {
-   "id": "Coba sekarang",
-   "en": "Try the tool",
-   "zh": "试用工具"
+   "id": "Susun kebutuhan armada",
+   "en": "Build your fleet request",
+   "zh": "填写车队需求"
   },
   "nextGroup": {
    "id": "Kelompok industri berikutnya",

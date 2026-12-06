@@ -94,7 +94,7 @@
       summary = rows.map(function (r) { return '- ' + r[0] + ': ' + r[1] + ' / ' + r[2]; });
       summary.push('- ' + T['calc.savingYear'] + ': ' + money(res.saving) + (isFinite(res.savingPct) ? ' (' + pct.format(res.savingPct) + ')' : ''));
       var inputs = Array.prototype.map.call(form.querySelectorAll('input[type="number"]'), function (i) { return i.value ? '  ' + (form.querySelector('label[for="' + i.id + '"]').textContent.replace(/\s+/g, ' ').trim()) + ': ' + i.value : null; }).filter(Boolean);
-      waBtn.href = window.CPHwa(D.wa, [T['msg.hello'], T['msg.calc'], L.title, ''].concat(inputs).concat(['']).concat(summary).concat(['', T['msg.estimate'], T['msg.page'] + ': ' + location.href.split('?')[0]]));
+      waBtn.href = window.CPHwa(D.wa, [T['msg.hello'], T['msg.calc'], L.title, ''].concat(inputs).concat(['']).concat(summary).concat(['', T['msg.estimate'], T['msg.page'] + ': ' + window.CPHpub(location.href.split('?')[0])]));
     }
 
     form.addEventListener('input', run);

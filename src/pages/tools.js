@@ -183,7 +183,7 @@ ${C.pageHead({ crumbs: [{ label: L(T.knowledgeH), href: 'resources/' }, { label:
 <article class="sec prose"><div class="wrap prose-w">
   ${L(a.body).map((b) => (b.h ? h`<h2>${b.h}</h2>` : b.list ? h`<ul>${b.list.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>${b.p}</p>`))}
   ${src.length ? h`<h2>${t('spec.source')}</h2><ul class="docs">${src.map((s) => h`<li><a href="${s.url}" target="_blank" rel="noopener">${C.icon('doc')}<span>${s.title}</span>${C.icon('ext')}</a></li>`)}</ul>` : ''}
-  <div class="actions">${C.waBtn(t('wa.technical'), wa.link([t('msg.hello'), L(a.title), '', `${t('msg.page')}: ${ctx.abs(path)}`]))}</div>
+  <div class="actions">${C.waBtn(t('wa.technical'), wa.link([t('msg.hello'), L(a.title), '', `${t('msg.page')}: ${ctx.pub(path)}`]))}</div>
 </div></article>`;
   return { path, html: page({ title: L(a.title), description: L(a.summary), path, section: 'tools', body }) };
 }
