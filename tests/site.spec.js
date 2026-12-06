@@ -156,6 +156,22 @@ test.describe('WhatsApp', () => {
     }
   });
 
+  test('workshop page: each branch has its own WhatsApp and the planner opens the chosen branch', async ({ page }) => {
+    await page.goto('id/about/workshop/');
+    const nums = await page.locator('.ws-loc a[href*="wa.me"]').evaluateAll((a) => a.map((x) => new URL(x.href).pathname));
+    expect(nums.length).toBe(5);
+    expect(new Set(nums).size).toBe(5);
+    await page.evaluate(() => { window.open = (u) => { window.__u = u; }; });
+    await page.locator('[data-ws-plan] button[type=submit]').click();
+    await expect(page.locator('#ws-err')).toBeVisible();
+    await page.locator('[data-ws-plan] input[name=svc]').first().check({ force: true });
+    await page.selectOption('#ws-branch', { label: 'Mahaputra Bandara' });
+    await page.locator('[data-ws-plan] button[type=submit]').click();
+    const u = new URL(await page.evaluate(() => window.__u));
+    expect(u.pathname).toBe('/6281524422887');
+    expect(u.searchParams.get('text')).toContain('Mahaputra Bandara');
+  });
+
   test('product message carries brand, model and page URL in the page language', async ({ page }) => {
     await page.goto('id/products/tires/ms405/');
     const href = await page.locator('.pd-info a[href*="wa.me"]').first().getAttribute('href');

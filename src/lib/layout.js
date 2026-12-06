@@ -103,7 +103,7 @@ const cta = (path, msg) => {
 </div></div></section>`;
 };
 
-const footer = (path) => h`<footer class="ftr">
+const footer = (path, fab) => h`<footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
       <div class="ftr-id">
@@ -123,9 +123,9 @@ const footer = (path) => h`<footer class="ftr">
     </div>
   </div>
 </footer>
-<a class="wa-fab" href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa data-fab>${C.icon('chat')}<span>WhatsApp</span></a>`;
+<a class="wa-fab" href="${fab || wa.msg.general(path)}" target="_blank" rel="noopener" data-wa data-fab>${C.icon('chat')}<span>WhatsApp</span></a>`;
 
-function page({ title, description, path, section, body, scripts = [], jsonld = [], bundle = false, hero = false, ctaMsg = null, noCta = false, ogImage = null }) {
+function page({ title, description, path, section, body, scripts = [], jsonld = [], bundle = false, hero = false, ctaMsg = null, noCta = false, ogImage = null, waFab = null }) {
   const full = path === '' ? title : `${title} | CPH`;
   const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'PT Catur Putraharmonis', alternateName: 'CPH', url: ctx.abs(''), logo: ctx.site + ctx.asset('img/cph-logo.png'), email: company.email.value, telephone: company.whatsapp.number, foundingDate: '1972', address: { '@type': 'PostalAddress', streetAddress: 'Jl. Prof. Ir. Sutami No. 12', addressLocality: 'Makassar', addressRegion: 'Sulawesi Selatan', postalCode: '90212', addressCountry: 'ID' }, areaServed: ['Sulawesi', 'Maluku', 'Maluku Utara'] };
   const zhFont = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap';
@@ -161,7 +161,7 @@ ${header(section, path)}
 ${body}
 ${noCta ? '' : cta(path, ctaMsg)}
 </main>
-${footer(path)}
+${footer(path, waFab)}
 <script src="${ctx.asset('vendor/gsap.min.js')}" defer></script>
 <script src="${ctx.asset('vendor/ScrollTrigger.min.js')}" defer></script>
 <script src="${ctx.asset('vendor/lenis.min.js')}" defer></script>

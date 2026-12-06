@@ -4,6 +4,7 @@ const ctx = require('./ctx');
 const { t, L } = require('./i18n');
 const company = require('../../data/company.json');
 const NUMBER = company.whatsapp.wa;
+const to = (num, lines) => `https://wa.me/${num}?text=${encodeURIComponent(lines.filter((x) => x !== null && x !== undefined).join('\n'))}`;
 const link = (lines) => `https://wa.me/${NUMBER}?text=${encodeURIComponent(lines.filter((x) => x !== null && x !== undefined).join('\n'))}`;
 const pageLine = (path) => `${t('msg.page')}: ${ctx.abs(path)}`;
 const msg = {
@@ -15,4 +16,4 @@ const msg = {
   service: (name, path) => link([t('msg.hello'), t('msg.service'), `- ${name}`, '', pageLine(path), '', t('msg.company'), t('msg.site')]),
   industry: (name, path) => link([t('msg.hello'), t('msg.general'), `${t('msg.industry')}: ${name}`, '', pageLine(path), '', t('msg.company'), t('msg.site')]),
 };
-module.exports = { NUMBER, link, msg, display: company.whatsapp.number };
+module.exports = { NUMBER, link, to, msg, display: company.whatsapp.number };
