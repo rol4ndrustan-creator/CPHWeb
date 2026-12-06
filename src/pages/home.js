@@ -68,26 +68,23 @@ function story() {
 </div></section>`;
 }
 
+// Products: one compact block, a tab per category with real models (brand-mixed, photos first).
 function chapters() {
   const blurbs = { tires: s('catIntro.tires'), lubricants: s('catIntro.lubricants'), grease: s('catIntro.grease'), batteries: s('catIntro.batteries') };
-  return h`<section class="dark" aria-labelledby="prod-h">
-  <div class="wrap sec" style="padding-bottom:clamp(40px,5vw,64px)">${C.sectionHead(s('home.productsH'), s('home.productsLead'), { href: u('products/'), label: s('nav.allProducts') }, '02 · ' + s('nav.products'))}</div>
-  <div class="chap-wrap" data-chapters>
-    <div class="chap-pin" data-chap-pin>
-      <div class="chap-track" data-chap-track>
-        ${categories.map((c, i) => h`<article class="chap${i % 2 ? ' alt' : ''}">
-          <span class="chap-glow" aria-hidden="true"></span>
-          <span class="chap-num" aria-hidden="true">0${i + 1}</span>
-          <div class="chap-img" data-chap-img><img src="${catImg(c.slug)}" alt="" loading="lazy"${catDims(c.slug)}></div>
-          <h3 id="${i === 0 ? 'prod-h' : ''}">${L(c.name)}</h3>
-          <p>${blurbs[c.slug]}</p>
-          <p class="chap-meta"><span><b>${s('home.models', { n: products.filter((p) => p.category === c.slug).length })}</b></span><span>${brandsOf(c.slug).join(' · ')}</span></p>
-          <p style="margin:0">${C.btn(s('home.viewRange'), u(`products/${c.slug}/`), 'line', 'arrow')}</p>
-        </article>`)}
-      </div>
-    </div>
-  </div>
-</section>`;
+  const pick = (cat) => {
+    const list = products.filter((p) => p.category === cat && p.image);
+    const out = []; const seen = {};
+    for (let round = 0; out.length < 6 && round < 6; round++) list.forEach((p) => { if (out.length < 6 && !out.includes(p) && (seen[p.brand] || 0) === round) { out.push(p); seen[p.brand] = round + 1; } });
+    return out;
+  };
+  return h`<section class="sec dark" aria-labelledby="prod-h"><div class="wrap">
+  ${C.sectionHead(s('home.productsH'), s('home.productsLead'), { href: u('products/'), label: s('nav.allProducts') }, '02 · ' + s('nav.products'))}
+  <div class="ptabs" role="tablist" aria-label="${s('nav.products')}" data-ptabs>${categories.map((c, i) => h`<button type="button" class="ptab" role="tab" id="pt-${c.slug}" aria-controls="pp-${c.slug}" aria-selected="${i ? 'false' : 'true'}"${i ? raw(' tabindex="-1"') : ''}><img src="${catImg(c.slug)}" alt="" loading="lazy"><span><strong${i === 0 ? raw(' id="prod-h"') : ''}>${L(c.name)}</strong><small>${s('home.models', { n: products.filter((p) => p.category === c.slug).length })}</small></span></button>`)}</div>
+  ${categories.map((c, i) => h`<div class="ppanel" role="tabpanel" id="pp-${c.slug}" aria-labelledby="pt-${c.slug}">
+    <div class="ppanel-head"><p>${blurbs[c.slug]}</p><p class="ppanel-meta"><span>${brandsOf(c.slug).join(' · ')}</span>${C.btn(s('home.viewRange'), u(`products/${c.slug}/`), 'line', 'arrow')}</p></div>
+    <ul class="pmini">${pick(c.slug).map((p) => h`<li><a href="${u(`products/${p.category}/${p.slug}/`)}"><span class="pmini-img">${C.productVisual(p)}</span><small>${C.brandName(p.brand)}</small><strong>${p.model}</strong><em>${C.groupName(p)}</em></a></li>`)}</ul>
+  </div>`)}
+</div></section>`;
 }
 
 function industriesSwitch() {
