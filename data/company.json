@@ -85,44 +85,135 @@
  "timeline": [
   {
    "year": "1972",
-   "text": "Starts as Bengkel Mahaputra, a vehicle workshop in Makassar.",
-   "status": "confirmed"
+   "text": {
+    "en": "Starts as Bengkel Mahaputra, a car workshop in Makassar.",
+    "id": "Berawal sebagai Bengkel Mahaputra, bengkel mobil di Makassar.",
+    "zh": "以 Mahaputra 汽修厂起步于望加锡。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
   },
   {
    "year": "1993",
-   "text": "Main branch established in Kendari, Southeast Sulawesi.",
-   "status": "pending"
+   "text": {
+    "en": "Main branch opens in Kendari, Southeast Sulawesi.",
+    "id": "Cabang utama dibuka di Kendari, Sulawesi Tenggara.",
+    "zh": "在东南苏拉威西肯达里设立主要分公司。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
   },
   {
    "year": "1996",
-   "text": "PT Catur Putra Harmonis registered as distributor and workshop company, headquartered in Makassar.",
-   "status": "pending"
+   "text": {
+    "en": "PT Catur Putraharmonis registered as a distributor and workshop company, headquartered in Makassar.",
+    "id": "PT Catur Putraharmonis terdaftar sebagai perusahaan distributor dan bengkel, berkantor pusat di Makassar.",
+    "zh": "PT Catur Putraharmonis 注册为经销及维修企业，总部设于望加锡。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
   },
   {
    "year": "2005",
-   "text": "Main branch established in Palu, Central Sulawesi.",
-   "status": "pending"
+   "text": {
+    "en": "Main branch opens in Palu, Central Sulawesi.",
+    "id": "Cabang utama dibuka di Palu, Sulawesi Tengah.",
+    "zh": "在中苏拉威西帕卢设立主要分公司。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
   },
   {
    "year": "2011",
-   "text": "MURI record as the largest workshop company; fifth workshop branch in Makassar.",
-   "status": "pending"
+   "text": {
+    "en": "MURI record as the largest workshop company; fifth workshop branch in Makassar.",
+    "id": "Rekor MURI sebagai perusahaan bengkel terbesar; cabang bengkel kelima di Makassar.",
+    "zh": "获印尼纪录博物馆(MURI)“最大维修企业”纪录；望加锡第五家维修网点。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
   },
   {
    "year": "2020",
-   "text": "Three awards in one year as best distributor.",
-   "status": "pending"
+   "text": {
+    "en": "Three best-distributor awards from supplier partners in one year.",
+    "id": "Tiga penghargaan distributor terbaik dari prinsipal dalam satu tahun.",
+    "zh": "同年获得三项品牌方“最佳经销商”奖项。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
   },
   {
-   "year": "2025",
-   "text": "Morowali operation established, Central Sulawesi.",
-   "status": "pending"
+   "year": "2026",
+   "text": {
+    "en": "Branch and warehouse open at Bahomoleo, Morowali, Central Sulawesi, next to the nickel industrial area.",
+    "id": "Cabang dan gudang dibuka di Bahomoleo, Morowali, Sulawesi Tengah, dekat kawasan industri nikel.",
+    "zh": "在中苏拉威西莫罗瓦利 Bahomoleo 设立分公司及仓库，毗邻镍工业区。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
   }
  ],
- "timelineNote": "Milestone years are read from the 2026 company profile timeline graphic. Only 1972 is confirmed; match the rest against records before publishing.",
+ "timelineNote": "Milestones from COMPANY PROFILE CPH 2025 v3 (slide \"Our Journey of Growth & Service\"). The deck dates Morowali 2026; earlier data said 2025. Owner to confirm.",
  "whatsapp": {
   "number": "+62 811-4150-3957",
   "wa": "6281141503957",
   "status": "confirmed"
+ },
+ "recognition": {
+  "status": "confirmed",
+  "source": "src-cph-profile-2025v3",
+  "note": "Awards listed on the profile slide \"Award Winning Excellence\". Names kept as printed by each principal.",
+  "items": [
+   {
+    "by": "Hankook",
+    "awards": [
+     "Best TBR Growth (2022)",
+     "Best TBR Amount (2021)",
+     "Best PCR Growth (2021)",
+     "Best of the Best (2021)",
+     "Market Share Leader (2015)"
+    ]
+   },
+   {
+    "by": "Dunlop",
+    "awards": [
+     "1st Performance Distributor (2020)",
+     "Best Increasing Sell In (2020)",
+     "Best Increasing 4WD (2020)",
+     "Best Sales Achievement (2017)"
+    ]
+   },
+   {
+    "by": "ExxonMobil",
+    "awards": [
+     "Best IL Distributor (2020)",
+     "Best CVL Distributor (2020)",
+     "Best IL Distributor Mining (2018)",
+     "Circle of Excellence (2017)"
+    ]
+   },
+   {
+    "by": "Michelin",
+    "awards": [
+     "Best Achievement TOMI 3 (2018)",
+     "1st Team Challenge (2019)",
+     "Best Commitment TOMI (2014)"
+    ]
+   },
+   {
+    "by": "Astra Otoparts",
+    "awards": [
+     "Best Performance GS AMB (2019)",
+     "Best Non-Battery 4W Parts (2018)",
+     "Best Selling GS Hybrid (2003)"
+    ]
+   }
+  ]
+ },
+ "staff": {
+  "makassar": 100,
+  "kendari": 45,
+  "source": "src-cph-profile-2025v3"
  }
 }

@@ -43,7 +43,11 @@
     "宽花纹块提升胎面强度"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ah51.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -110,7 +114,11 @@
     "SCCT轮廓设计兼顾操控、制动与耐久"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ah35.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -182,7 +190,11 @@
     "排石器保持沟槽清洁"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/am09.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -247,7 +259,11 @@
     "大花纹块及胶料抗割、抗崩块、耐磨"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/dm04.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -298,7 +314,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/as868.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -349,7 +369,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/as858.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -401,7 +425,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cm958.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -454,7 +482,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cr926-plus.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -507,7 +539,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cb972.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -556,7 +592,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/az601.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -608,7 +648,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cb332.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -660,7 +704,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cm988.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -712,7 +760,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ez377.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -764,7 +816,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cl891.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "lt-nylon",
@@ -815,7 +871,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/r8037.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "lt-nylon",
@@ -867,7 +927,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/m8087.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "lt-nylon",
@@ -920,7 +984,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/m9097.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbb",
@@ -972,7 +1040,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/r9037.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbb",
@@ -1024,7 +1096,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cr952.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbb",
@@ -1086,7 +1162,11 @@
     "重载尼龙胎体，适合恶劣工况"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cl728.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -1137,7 +1217,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/sp343.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -1188,7 +1272,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/sp320.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -1239,7 +1327,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/sp571.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -1290,7 +1382,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/asr35.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -1348,7 +1444,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/neo-mine-g.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -1406,7 +1506,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/neo-agc23.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -1478,7 +1582,11 @@
     "宽平接地面提升稳定性并均匀磨耗"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ms405.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -1542,7 +1650,11 @@
     "耐磨抗撕裂胶料"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ms330.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -1609,7 +1721,11 @@
     "宽平胎面轮廓"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ms301.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -1669,7 +1785,11 @@
     "宽方形胎面分散载荷，减少对运输道路的破坏"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ms401.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -1736,7 +1856,11 @@
     "耐磨抗撕裂材料"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ms905.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "construction",
@@ -1800,7 +1924,11 @@
     "耐磨抗撕裂胶料"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ms938.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "construction",
@@ -1879,7 +2007,11 @@
    ]
   },
   "tds": "src-mobil-dte10excel",
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-dte-10-excel.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "facets": {
    "type": "hydraulic",
    "viscosity": "ISO VG 15-150"
@@ -1965,7 +2097,11 @@
     "高承载能力"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-dte-20-ultra.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "hydraulic"
@@ -2043,7 +2179,11 @@
     "过滤性好，含水时亦然"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-nuto-h.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "hydraulic"
@@ -2115,7 +2255,11 @@
     "高温抗氧化"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-shc-gear.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "gear",
@@ -2203,7 +2347,11 @@
     "低牵引系数"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-shc-600.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "gear",
@@ -2289,7 +2437,11 @@
     "轴承抗磨保护"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobilgear-600-xp.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "gear",
@@ -2364,7 +2516,11 @@
     "抗氧化性"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobilgear-ep.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "gear",
@@ -2446,7 +2602,11 @@
    ]
   },
   "tds": "src-mobil-delvac1-5w40",
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-delvac-1-5w-40.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "facets": {
    "type": "engine",
    "base": "synthetic",
@@ -2543,7 +2703,11 @@
    ]
   },
   "tds": "src-mobil-delvac-modern-fp",
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-delvac-modern-15w-40-super-defense.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "facets": {
    "type": "engine",
    "viscosity": "15W-40"
@@ -2632,7 +2796,11 @@
    ]
   },
   "tds": "src-mobil-delvac-legend",
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-delvac-legend-15w-40.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "facets": {
    "type": "engine",
    "viscosity": "15W-40"
@@ -2714,7 +2882,11 @@
     "防锈防腐"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-dte-700.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "turbine"
@@ -2792,7 +2964,11 @@
     "抗磨保护"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-dte-named.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "turbine"
@@ -2865,7 +3041,11 @@
     "天然高粘度指数"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-shc-800.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "turbine",
@@ -2939,7 +3119,11 @@
     "高温控制"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/jenbacher-n-oil-40.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "gas-engine"
@@ -3020,7 +3204,11 @@
     "抗磨性能"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-pegasus-1107.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "gas-engine"
@@ -3096,7 +3284,11 @@
     "机油消耗低"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-pegasus-1005.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "gas-engine"
@@ -3174,7 +3366,11 @@
     "防锈防腐"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-rarus-shc-1020.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "compressor",
@@ -3245,7 +3441,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-vacuoline-500.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "circulating"
@@ -3315,7 +3515,11 @@
     "与水及冷却液分离"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-vactra-no-2.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "slideway"
@@ -3401,7 +3605,11 @@
     "热及氧化稳定性"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/grease/mobilith-shc.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "synthetic"
@@ -3485,7 +3693,11 @@
     "防锈防腐"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/grease/mobil-polyrex-em.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "synthetic",
@@ -3570,13 +3782,9 @@
   },
   "tds": "src-mobil-xhp220",
   "image": {
-   "src": "p/mobilgrease-xhp-222.webp",
-   "alt": {
-    "en": "Mobilgrease XHP 222 drum label, NLGI 2, in the CPH Kendari warehouse",
-    "id": "Label drum Mobilgrease XHP 222, NLGI 2, di gudang CPH Kendari",
-    "zh": "CPH肯达里仓库中的 Mobilgrease XHP 222 油桶标签（NLGI 2）"
-   },
-   "kind": "warehouse-photo"
+   "src": "products/grease/mobilgrease-xhp.webp",
+   "source": "src-cph-catalog",
+   "alt": null
   },
   "facets": {
    "type": "mineral",
@@ -3661,7 +3869,11 @@
     "冲击载荷和振动下的抗磨保护"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/grease/mobilux-ep.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "mineral"
@@ -3711,7 +3923,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/grease/champoil-heavy-loader.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "heavy-duty"
@@ -3761,7 +3977,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/grease/champoil-wheel-power-200f.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "type": "heavy-duty"
@@ -3812,7 +4032,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/batteries/gs-astra-premium.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "series": "premium"
@@ -3862,7 +4086,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/batteries/gs-astra-maintenance-free.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "series": "mf"
@@ -3913,7 +4141,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/batteries/gs-astra-hybrid.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "series": "hybrid"
@@ -3963,7 +4195,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/batteries/incoe-premium.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "series": "premium"
@@ -4013,7 +4249,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/batteries/incoe-maintenance-free.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "series": "mf"
@@ -4063,7 +4303,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/batteries/incoe-hybrid.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "series": "hybrid"

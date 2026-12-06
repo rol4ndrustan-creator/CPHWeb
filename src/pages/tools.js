@@ -188,4 +188,5 @@ ${C.pageHead({ crumbs: [{ label: L(T.knowledgeH), href: 'resources/' }, { label:
   return { path, html: page({ title: L(a.title), description: L(a.summary), path, section: 'tools', body }) };
 }
 
-module.exports = () => [hub(), advisor(), compare(), tireCalc(), lubeCalc(), batteryCalc(), resources(), ...articles.map(article)];
+// Phase 2 tools. Not built publicly: build.js includes this file only with PHASE2=1.
+module.exports = () => [hub(), advisor(), compare(), tireCalc(), lubeCalc(), batteryCalc()];

@@ -9,7 +9,8 @@
   ],
   "inRoster": true,
   "status": "confirmed",
-  "note": "Roster lists \"Mobil 1\". The catalog lists Mobil industrial and heavy-duty families. Confirm which Mobil families and territory are covered."
+  "note": "Roster lists \"Mobil 1\". The catalog lists Mobil industrial and heavy-duty families. Confirm which Mobil families and territory are covered.",
+  "logo": "brands/mobil.webp"
  },
  {
   "slug": "hankook",
@@ -18,7 +19,8 @@
    "tires"
   ],
   "inRoster": true,
-  "status": "confirmed"
+  "status": "confirmed",
+  "logo": "brands/hankook.webp"
  },
  {
   "slug": "westlake",
@@ -27,7 +29,8 @@
    "tires"
   ],
   "inRoster": true,
-  "status": "confirmed"
+  "status": "confirmed",
+  "logo": "brands/westlake.webp"
  },
  {
   "slug": "dunlop",
@@ -36,7 +39,8 @@
    "tires"
   ],
   "inRoster": true,
-  "status": "confirmed"
+  "status": "confirmed",
+  "logo": "brands/dunlop.webp"
  },
  {
   "slug": "maxam",
@@ -45,7 +49,8 @@
    "tires"
   ],
   "inRoster": true,
-  "status": "confirmed"
+  "status": "confirmed",
+  "logo": "brands/maxam.webp"
  },
  {
   "slug": "michelin",
@@ -55,7 +60,8 @@
   ],
   "inRoster": true,
   "status": "pending",
-  "note": "No catalog pages. Confirm product families supplied."
+  "note": "No catalog pages. Confirm product families supplied.",
+  "logo": "brands/michelin.webp"
  },
  {
   "slug": "falken",
@@ -65,7 +71,8 @@
   ],
   "inRoster": true,
   "status": "pending",
-  "note": "No catalog pages. Confirm product families supplied."
+  "note": "No catalog pages. Confirm product families supplied.",
+  "logo": null
  },
  {
   "slug": "laufen",
@@ -75,7 +82,8 @@
   ],
   "inRoster": true,
   "status": "pending",
-  "note": "Owner roster spelling. Verify whether \"Laufenn\" is intended before publication."
+  "note": "Owner roster spelling. Verify whether \"Laufenn\" is intended before publication.",
+  "logo": null
  },
  {
   "slug": "maxima",
@@ -83,7 +91,8 @@
   "categories": [],
   "inRoster": true,
   "status": "pending",
-  "note": "Category not stated in sources. Confirm."
+  "note": "Category not stated in sources. Confirm.",
+  "logo": "brands/maxima.webp"
  },
  {
   "slug": "champoil",
@@ -92,7 +101,8 @@
    "grease"
   ],
   "inRoster": true,
-  "status": "confirmed"
+  "status": "confirmed",
+  "logo": null
  },
  {
   "slug": "liqui-moly",
@@ -102,7 +112,8 @@
   ],
   "inRoster": true,
   "status": "pending",
-  "note": "No catalog pages. Confirm product families supplied."
+  "note": "No catalog pages. Confirm product families supplied.",
+  "logo": null
  },
  {
   "slug": "gs-astra",
@@ -111,7 +122,8 @@
    "batteries"
   ],
   "inRoster": true,
-  "status": "confirmed"
+  "status": "confirmed",
+  "logo": "brands/gs-astra.webp"
  },
  {
   "slug": "incoe",
@@ -120,7 +132,8 @@
    "batteries"
   ],
   "inRoster": true,
-  "status": "confirmed"
+  "status": "confirmed",
+  "logo": "brands/incoe.webp"
  },
  {
   "slug": "aspira",
@@ -128,7 +141,8 @@
   "categories": [],
   "inRoster": true,
   "status": "pending",
-  "note": "Spare parts brand (Astra Otoparts). Confirm scope."
+  "note": "Spare parts brand (Astra Otoparts). Confirm scope.",
+  "logo": null
  },
  {
   "slug": "denso",
@@ -136,7 +150,8 @@
   "categories": [],
   "inRoster": true,
   "status": "pending",
-  "note": "Automotive parts. Confirm scope."
+  "note": "Automotive parts. Confirm scope.",
+  "logo": null
  },
  {
   "slug": "aeolus",
@@ -146,6 +161,7 @@
   ],
   "inRoster": false,
   "status": "hold",
-  "note": "In catalog p.21, omitted from owner roster. Held from public listing."
+  "note": "In catalog p.21, omitted from owner roster. Held from public listing.",
+  "logo": "brands/aeolus.webp"
  }
 ]

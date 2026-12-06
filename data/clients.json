@@ -1,0 +1,282 @@
+{
+ "status": "listed-in-profile",
+ "source": "src-cph-profile-2025v3",
+ "note": "Logos taken from the \"Our Customer\" slide of the company profile. Confirm each customer approves logo use before the site is indexed.",
+ "groups": [
+  {
+   "key": "cn",
+   "name": {
+    "en": "Nickel parks and Chinese-invested processing",
+    "id": "Kawasan nikel dan pengolahan (investasi Tiongkok)",
+    "zh": "镍工业园及中资冶炼加工"
+   },
+   "items": [
+    {
+     "slug": "imip",
+     "name": "IMIP",
+     "logo": "clients/imip.webp"
+    },
+    {
+     "slug": "iwip",
+     "name": "IWIP",
+     "logo": "clients/iwip.webp"
+    },
+    {
+     "slug": "ipip",
+     "name": "IPIP Pomalaa",
+     "logo": "clients/ipip.webp"
+    },
+    {
+     "slug": "tsingshan",
+     "name": "Tsingshan",
+     "logo": "clients/tsingshan.webp"
+    },
+    {
+     "slug": "vdni",
+     "name": "VDNI",
+     "logo": "clients/vdni.webp"
+    },
+    {
+     "slug": "oss",
+     "name": "Obsidian Stainless Steel",
+     "logo": "clients/oss.webp"
+    },
+    {
+     "slug": "wanxiang",
+     "name": "Wanxiang Nickel",
+     "logo": "clients/wanxiang.webp"
+    },
+    {
+     "slug": "cngr",
+     "name": "CNGR",
+     "logo": "clients/cngr.webp"
+    },
+    {
+     "slug": "huayou",
+     "name": "Huayou Cobalt",
+     "logo": "clients/huayou.webp"
+    },
+    {
+     "slug": "qmb",
+     "name": "QMB New Energy",
+     "logo": "clients/qmb.webp"
+    },
+    {
+     "slug": "dexin",
+     "name": "Dexin Steel",
+     "logo": "clients/dexin.webp"
+    },
+    {
+     "slug": "huabao",
+     "name": "Huabao",
+     "logo": "clients/huabao.webp"
+    },
+    {
+     "slug": "zhongtsing",
+     "name": "Zhongtsing New Energy",
+     "logo": "clients/zhongtsing.webp"
+    },
+    {
+     "slug": "lygend",
+     "name": "Lygend Resources",
+     "logo": "clients/lygend.webp"
+    }
+   ]
+  },
+  {
+   "key": "local",
+   "name": {
+    "en": "Indonesian mining and processing",
+    "id": "Tambang dan pengolahan nasional",
+    "zh": "印尼本土矿业及加工"
+   },
+   "items": [
+    {
+     "slug": "antam",
+     "name": "ANTAM",
+     "logo": "clients/antam.webp"
+    },
+    {
+     "slug": "harita",
+     "name": "Harita Group",
+     "logo": "clients/harita.webp"
+    },
+    {
+     "slug": "kolaka-nickel",
+     "name": "Kolaka Nickel Indonesia",
+     "logo": "clients/kolaka-nickel.webp"
+    },
+    {
+     "slug": "masmindo",
+     "name": "Masmindo Dwi Area",
+     "logo": "clients/masmindo.webp"
+    },
+    {
+     "slug": "trinusa",
+     "name": "Trinusa Resources",
+     "logo": "clients/trinusa.webp"
+    }
+   ]
+  },
+  {
+   "key": "logistics",
+   "name": {
+    "en": "Transport and logistics",
+    "id": "Transportasi dan logistik",
+    "zh": "运输及物流"
+   },
+   "items": [
+    {
+     "slug": "jnt",
+     "name": "J&T Express",
+     "logo": "clients/jnt.webp"
+    },
+    {
+     "slug": "grab",
+     "name": "Grab",
+     "logo": "clients/grab.webp"
+    },
+    {
+     "slug": "kamadjaja",
+     "name": "Kamadjaja Logistics",
+     "logo": "clients/kamadjaja.webp"
+    },
+    {
+     "slug": "bgr",
+     "name": "BGR Logistics",
+     "logo": "clients/bgr.webp"
+    },
+    {
+     "slug": "seino-indomobil",
+     "name": "Seino Indomobil Logistics",
+     "logo": "clients/seino-indomobil.webp"
+    },
+    {
+     "slug": "dipo88",
+     "name": "Dipo 88",
+     "logo": "clients/dipo88.webp"
+    },
+    {
+     "slug": "grahatrans",
+     "name": "GrahaTrans",
+     "logo": "clients/grahatrans.webp"
+    },
+    {
+     "slug": "pelindo4",
+     "name": "Pelindo IV",
+     "logo": "clients/pelindo4.webp"
+    },
+    {
+     "slug": "indomarco",
+     "name": "Indomarco",
+     "logo": "clients/indomarco.webp"
+    },
+    {
+     "slug": "kalla",
+     "name": "Kalla Group",
+     "logo": "clients/kalla.webp"
+    }
+   ]
+  },
+  {
+   "key": "rental",
+   "name": {
+    "en": "Rental and fleets",
+    "id": "Rental dan armada",
+    "zh": "租赁及车队"
+   },
+   "items": [
+    {
+     "slug": "trac",
+     "name": "TRAC",
+     "logo": "clients/trac.webp"
+    },
+    {
+     "slug": "assa",
+     "name": "ASSA",
+     "logo": "clients/assa.webp"
+    },
+    {
+     "slug": "indorent",
+     "name": "Indorent",
+     "logo": "clients/indorent.webp"
+    },
+    {
+     "slug": "cps",
+     "name": "CPS Group",
+     "logo": "clients/cps.webp"
+    }
+   ]
+  },
+  {
+   "key": "other",
+   "name": {
+    "en": "Power, cement, agribusiness and others",
+    "id": "Listrik, semen, agribisnis dan lainnya",
+    "zh": "电力、水泥、农业及其他"
+   },
+   "items": [
+    {
+     "slug": "pln-np",
+     "name": "PLN Nusantara Power",
+     "logo": "clients/pln-np.webp"
+    },
+    {
+     "slug": "indonesia-power",
+     "name": "Indonesia Power",
+     "logo": "clients/indonesia-power.webp"
+    },
+    {
+     "slug": "semen-tonasa",
+     "name": "Semen Tonasa",
+     "logo": "clients/semen-tonasa.webp"
+    },
+    {
+     "slug": "japfa",
+     "name": "Japfa",
+     "logo": "clients/japfa.webp"
+    },
+    {
+     "slug": "astra-agro",
+     "name": "Astra Agro Lestari",
+     "logo": "clients/astra-agro.webp"
+    },
+    {
+     "slug": "hillcon",
+     "name": "Hillcon",
+     "logo": "clients/hillcon.webp"
+    },
+    {
+     "slug": "trakindo",
+     "name": "Trakindo",
+     "logo": "clients/trakindo.webp"
+    },
+    {
+     "slug": "bosowa",
+     "name": "Bosowa",
+     "logo": "clients/bosowa.webp"
+    },
+    {
+     "slug": "borlindo",
+     "name": "Borlindo",
+     "logo": "clients/borlindo.webp"
+    },
+    {
+     "slug": "sha-solo",
+     "name": "SHA Solo",
+     "logo": "clients/sha-solo.webp"
+    },
+    {
+     "slug": "phinisi",
+     "name": "Phinisi Hospitality",
+     "logo": "clients/phinisi.webp"
+    },
+    {
+     "slug": "hoffmen",
+     "name": "Hoffmen",
+     "logo": "clients/hoffmen.webp"
+    }
+   ]
+  }
+ ]
+}

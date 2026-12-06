@@ -7,10 +7,10 @@ module.exports = defineConfig({
   timeout: 60000,
   fullyParallel: true,
   reporter: [['list'], ['json', { outputFile: 'test-results/results.json' }]],
-  use: { baseURL: `http://localhost:${PORT}/CPHWeb/v2/`, trace: 'off', viewport: { width: 1440, height: 900 } },
+  use: { baseURL: `http://localhost:${PORT}/CPHWeb/v3/`, trace: 'off', viewport: { width: 1440, height: 900 } },
   webServer: {
-    command: `BASE=/CPHWeb/v2/ node build.js && PREFIX=/CPHWeb/v2 PORT=${PORT} node serve.js`,
-    url: `http://localhost:${PORT}/CPHWeb/v2/en/`,
+    command: `BASE=/CPHWeb/v3/ node build.js && PREFIX=/CPHWeb/v3 PORT=${PORT} node serve.js`,
+    url: `http://localhost:${PORT}/CPHWeb/v3/en/`,
     reuseExistingServer: false,
     timeout: 120000,
   },

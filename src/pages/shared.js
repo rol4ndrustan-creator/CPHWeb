@@ -1,7 +1,8 @@
-// Shared visual pieces: the network map, the inspection record format, equipment category labels.
+// Shared visual pieces: the network map and equipment category labels.
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
-const { L } = require('../lib/i18n');
+const { L, s } = require('../lib/i18n');
+const geo = require('../lib/geo');
 
 const EQ_CATS = {
   'passenger-car': { en: 'Passenger cars', id: 'Mobil penumpang', zh: '乘用车' },
@@ -20,36 +21,33 @@ const EQ_CATS = {
   industrial: { en: 'Industrial machinery', id: 'Mesin industri', zh: '工业设备' },
 };
 
-// Branch positions plotted from city coordinates (no coastline drawn, nothing approximated).
-function networkMap(branches) {
-  const W = 560; const H = 300; const pad = 40;
-  const lngMin = 105.8; const lngMax = 123.4; const latMax = -0.2; const latMin = -6.8;
-  const s = Math.min((W - pad * 2) / (lngMax - lngMin), (H - pad * 2) / (latMax - latMin));
-  const x = (v) => (pad + (v - lngMin) * s).toFixed(1);
-  const y = (v) => (pad + (latMax - v) * s).toFixed(1);
+// Markets served by delivery, not branches. Plotted at the provincial capital.
+const SERVED = [
+  { name: 'Sulawesi Utara', lat: 1.47, lng: 124.84 },
+  { name: 'Gorontalo', lat: 0.54, lng: 123.06 },
+  { name: 'Sulawesi Barat', lat: -2.68, lng: 118.89 },
+  { name: 'Maluku Utara', lat: 0.79, lng: 127.38 },
+  { name: 'Maluku', lat: -3.69, lng: 128.18 },
+];
+
+// Network map: Natural Earth coastlines, branch pins, delivery lines from Makassar.
+function networkMap(branches, { id = 'map' } = {}) {
+  const { VIEW, X, Y } = geo;
   const hub = branches.find((b) => b.slug === 'makassar');
-  const lab = { makassar: [12, 18], kendari: [12, 5], palu: [12, 5], morowali: [12, 5], jakarta: [-4, -14] };
-  const t = { en: 'CPH locations plotted by latitude and longitude. Lines show supply from the Makassar head office.', id: 'Lokasi CPH berdasarkan lintang dan bujur. Garis menunjukkan pasokan dari kantor pusat Makassar.', zh: '按经纬度标注的 CPH 网点，连线表示由望加锡总部供货。' };
-  return h`<figure class="netmap">
-  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L(t)}">
-    ${[106, 110, 114, 118, 122].map((l) => raw(`<line class="g" x1="${x(l)}" y1="${pad - 14}" x2="${x(l)}" y2="${H - pad + 14}"/><text class="gt" x="${+x(l) + 3}" y="${H - pad + 26}">${l}°E</text>`))}
-    ${[-1, -3, -5].map((l) => raw(`<line class="g" x1="${pad - 14}" y1="${y(l)}" x2="${W - pad + 14}" y2="${y(l)}"/><text class="gt" x="${pad - 12}" y="${+y(l) - 5}">${Math.abs(l)}°S</text>`))}
-    ${branches.filter((b) => b !== hub).map((b) => raw(`<line class="ln" x1="${x(hub.lng)}" y1="${y(hub.lat)}" x2="${x(b.lng)}" y2="${y(b.lat)}"/>`))}
-    ${branches.map((b) => { const [dx, dy] = lab[b.slug]; return raw(`<g class="nd${b === hub ? ' hub' : ''}"><circle cx="${x(b.lng)}" cy="${y(b.lat)}" r="${b === hub ? 7 : 5}"/><text x="${+x(b.lng) + dx}" y="${+y(b.lat) + dy}">${b.city}</text></g>`); })}
+  const lab = { makassar: [-14, 26, 'end'], kendari: [14, 5, 'start'], palu: [-14, 5, 'end'], morowali: [14, 5, 'start'], jakarta: [0, -18, 'middle'] };
+  const cap = { en: 'Branches and warehouses (pins) and markets served by delivery (outlined). Coastlines: Natural Earth.', id: 'Cabang dan gudang (pin) serta wilayah yang dilayani via pengiriman (garis putus). Garis pantai: Natural Earth.', zh: '图钉为分公司及仓库，虚线框为配送覆盖区域。海岸线：Natural Earth。' };
+  const curve = (b) => { const x1 = X(hub.lng); const y1 = Y(hub.lat); const x2 = X(b.lng); const y2 = Y(b.lat); const mx = (x1 + x2) / 2; const my = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.18 - 20; return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`; };
+  return h`<figure class="map" data-map="${id}">
+  <svg viewBox="0 0 ${VIEW.w} ${VIEW.h}" role="group" aria-labelledby="${id}-cap">
+    ${[106, 110, 114, 118, 122, 126, 130].map((l) => raw(`<line class="grid" x1="${X(l).toFixed(1)}" y1="0" x2="${X(l).toFixed(1)}" y2="${VIEW.h}"/><text class="gt" x="${(X(l) + 4).toFixed(1)}" y="${VIEW.h - 6}">${l}°E</text>`))}
+    ${[2, 0, -2, -4, -6, -8].map((l) => raw(`<line class="grid" x1="0" y1="${Y(l).toFixed(1)}" x2="${VIEW.w}" y2="${Y(l).toFixed(1)}"/><text class="gt" x="4" y="${(Y(l) - 4).toFixed(1)}">${l === 0 ? '0°' : `${Math.abs(l)}°${l > 0 ? 'N' : 'S'}`}</text>`))}
+    <g>${geo.land().map((p) => raw(`<path class="land${p.home ? ' home' : ''}" d="${p.d}"/>`))}</g>
+    ${SERVED.map((m) => raw(`<g><rect class="served" x="${(X(m.lng) - 5).toFixed(1)}" y="${(Y(m.lat) - 5).toFixed(1)}" width="10" height="10" transform="rotate(45 ${X(m.lng).toFixed(1)} ${Y(m.lat).toFixed(1)})"/><text class="served-t" x="${(X(m.lng) + 10).toFixed(1)}" y="${(Y(m.lat) + 3).toFixed(1)}">${m.name}</text></g>`))}
+    ${branches.filter((b) => b !== hub).map((b) => raw(`<path class="ln" d="${curve(b)}"/>`))}
+    ${branches.map((b) => { const [dx, dy, an] = lab[b.slug] || [12, 5, 'start']; const x = X(b.lng).toFixed(1); const y = Y(b.lat).toFixed(1); return raw(`<g class="pin${b === hub ? ' hub' : ''}" data-pin="${b.slug}" tabindex="0" role="button" aria-label="${b.city}"><circle class="pulse" cx="${x}" cy="${y}" r="9"/><circle class="dot" cx="${x}" cy="${y}" r="7"/><text x="${(+x + dx).toFixed(1)}" y="${(+y + dy).toFixed(1)}" text-anchor="${an}">${b.city}</text></g>`); })}
   </svg>
-  <figcaption>${L(t)}</figcaption>
+  <figcaption id="${id}-cap">${L(cap)}</figcaption>
 </figure>`;
 }
 
-// Illustrative report format with blank rows; never customer data.
-function inspectionSheet() {
-  const P = require('../../data/content/pages.json').solutions;
-  const cols = { en: ['Unit', 'Position', 'Serial', 'Tread (mm)', 'Pressure (psi)', 'Observation'], id: ['Unit', 'Posisi', 'No. seri', 'Tapak (mm)', 'Tekanan (psi)', 'Temuan'], zh: ['设备', '轮位', '序列号', '花纹深度(mm)', '气压(psi)', '观察'] };
-  return h`<figure class="sheet">
-  <figcaption><strong>${L(P.sampleH)}</strong><span>${L(P.sampleNote)}</span></figcaption>
-  <table><thead><tr>${L(cols).map((c) => h`<th scope="col">${c}</th>`)}</tr></thead>
-  <tbody>${[1, 2, 3, 4, 5].map(() => h`<tr>${L(cols).map(() => h`<td></td>`)}</tr>`)}</tbody></table>
-</figure>`;
-}
-
-module.exports = { networkMap, inspectionSheet, EQ_CATS };
+module.exports = { networkMap, EQ_CATS, SERVED };

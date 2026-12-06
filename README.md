@@ -1,45 +1,55 @@
-# PT Catur Putraharmonis website (V2)
+# PT Catur Putraharmonis website (Phase 1 redesign)
 
-Static, data-driven website in Bahasa Indonesia, English and Simplified Chinese. No framework; Node 20+.
+A static, data-driven website in Bahasa Indonesia (default), English and Simplified Chinese. It is built with plain Node, needs no framework and runs on GitHub Pages. Every call to action opens WhatsApp (+62 811-4150-3957) with a prepared message for the visitor to review and send.
+
+Preview: https://rol4ndrustan-creator.github.io/CPHWeb/v3/id/ (not indexed until approved)
 
 ```bash
-npm ci                    # ajv for validation; Playwright and axe for tests
+npm ci                    # build, validation and test dependencies
 npm run build             # validate data, build dist/ for base "/"
-npm run build:preview     # build for GitHub Pages at /CPHWeb/v2/
-PREFIX=/CPHWeb/v2 node serve.js   # serve the preview build locally
-npm test                  # Playwright: functional, accessibility, overflow, links, calculators
-npm run test:visual       # screenshots of every template into test-results/screens/
-node scripts/report.js    # regenerate docs/data-report.md
+npm run build:preview     # build for GitHub Pages at /CPHWeb/v3/
+PREFIX=/CPHWeb/v3 node serve.js   # serve that build at http://localhost:4173/CPHWeb/v3/
+npm test                  # Playwright: functional, accessibility, overflow, links, screenshots
+node scripts/registers.js # regenerate PRODUCT_SOURCE_REGISTER.csv and ASSET_REGISTER.csv
 ```
+
+Build flags: `BASE` sets the sub-path, `INDEX=1` publishes an open robots.txt with the sitemap (production only), and `PHASE2=1` also builds the unfinished Phase 2 tools (local only; see PHASE_2_ROADMAP.md).
+
+## Pages (96 per language, 288 in total)
+
+| Section | Routes |
+|---|---|
+| Home | `/` |
+| About | `about/`, `about/history/`, `about/network/`, `about/customers/` |
+| Products | `products/` (all, filterable), `products/{tires,lubricants,grease,batteries}/`, 60 product pages `products/<category>/<slug>/` |
+| Industries | `industries/` and 9 sector pages |
+| Technical services | `services/` and 9 service pages |
+| Resources | `resources/` and 4 guides |
+| Contact | `contact/` (WhatsApp message builder, addresses) |
 
 ## Where things live
 
 | Path | What |
 |---|---|
-| `data/products.json` | Product records: model, brand, group, facets for filters, verified specs (each with a source id), translations, image, data sheet |
-| `data/equipment/models.json` | Equipment models and their documented requirements (tire size, oils), each with status and source ids |
-| `data/equipment/manufacturers.json` | Equipment makers shown in the advisor |
-| `data/compatibility.json` | Equipment requirement to product mappings with status (verified / potential / insufficient) and a translated reason |
-| `data/sources.json` | Source register: every document behind a spec or requirement |
-| `data/industries.json`, `data/services.json`, `data/branches.json`, `data/references.json`, `data/company.json`, `data/categories.json`, `data/brands.json` | Content records |
-| `data/i18n/ui.json`, `data/content/*.json` | Interface strings, page copy and guides in three languages |
-| `data/schema/*.json` | JSON schemas; `scripts/validate.js` also checks links between files and that every text has all three languages |
-| `src/pages/*.js` | Page generators; `src/lib/` layout, components, WhatsApp links, i18n |
-| `src/assets/js/` | Catalog filters, comparison, advisor, calculator formulas (`calc-core.js`) and UI |
+| `data/*.json` | Products, brands, categories, industries, services, branches, coverage, clients, company facts, sources. See PRODUCT_DATA_SCHEMA.md |
+| `data/i18n/site.json` | Site copy for this design, three languages (`s('home.h1a')`) |
+| `data/i18n/ui.json`, `data/content/*.json` | Interface strings, page copy and guides (`t('catalog.title')`) |
+| `data/schema/*.json` | JSON schemas; `scripts/validate.js` runs before every build |
+| `src/pages/*.js` | Page generators: `home`, `products`, `about`, `sections` (industries, services, contact), `resources`; `tools` is Phase 2 |
+| `src/lib/` | Layout shell, components, WhatsApp messages, i18n, map geometry |
+| `src/assets/css/site.css` | The whole design system (DESIGN_SYSTEM.md) |
+| `src/assets/js/site.js`, `catalog.js` | Motion, navigation, network map, contact builder; catalogue filters |
+| `src/assets/vendor/` | GSAP + ScrollTrigger, Lenis |
+| `scripts/assets/extract_catalog.py` | How product cut-outs and logos were taken from the catalogue PDF |
 | `tests/` | Playwright suite |
-| `docs/` | Critique of v1, data report, sitemap and earlier notes |
 
-## Maintaining the data
+## Documents
 
-- **Add a product**: append a record to `data/products.json` (copy an existing one in the same category). Fill `label`, `applications`, `features` in `en`, `id`, `zh`. Put only confirmed values in `specs`, each with a `source` id that exists in `data/sources.json`. Leave anything unconfirmed out; the page says it is confirmed with the quotation. Run `npm run build`.
-- **Add a photo**: save a WebP in `src/assets/img/p/` and set `image: {src, alt: {en,id,zh}}`. Use only photos of the actual product.
-- **Add a source**: append to `data/sources.json` with `public: true` only for documents that may be linked on the site.
-- **Add equipment**: append to `data/equipment/models.json` with each requirement's `status`: `verified-oem` (the maker's own document), `secondary` (dealer or listing), `conflicting`, or `missing`.
-- **Map equipment to products**: append to `data/compatibility.json`. `verified` is refused by validation unless the equipment requirement is `verified-oem`; use it only once CPH confirms the product in that exact size or specification.
-- **Add an industry, service or guide**: append to its JSON file; pages, menus, footer and sitemap update on the next build.
+CPH_KNOWLEDGE_BASE.md (facts and their sources), DESIGN_SYSTEM.md, PRODUCT_DATA_SCHEMA.md, PRODUCT_SOURCE_REGISTER.csv, ASSET_REGISTER.csv, SEO_IMPLEMENTATION.md, QA_REPORT.md, DEPLOYMENT_GUIDE.md, PHASE_2_ROADMAP.md.
 
-## Deployment
+## Rules the code enforces
 
-`.github/workflows/pages.yml` on branch `claude/cph-v2` builds the approved v1 site from the default branch at `/CPHWeb/` and this V2 at `/CPHWeb/v2/`, then deploys both. The `github-pages` environment allows deployments from `claude/sharp-dijkstra-ago4fe` and `claude/cph-v2` (Settings, Environments, github-pages, Deployment branches).
-
-A push to the default branch runs its own workflow, which deploys only v1 and removes `/v2/` until `claude/cph-v2` is pushed again. When V2 is approved, merge it into the default branch and switch its base path from `/CPHWeb/v2/` to `/CPHWeb/`.
+- No prices, carts, sign-ups or RFQ forms. Every enquiry goes to WhatsApp, and nothing is sent automatically.
+- A product is shown only with `publish: "live"`. Held brands (currently Aeolus) appear nowhere in the public site.
+- Each specification carries a source id, and `validate.js` rejects a spec without one.
+- Customer logos are shown with a note naming their source; logo permissions are still to be confirmed (see QA_REPORT.md).

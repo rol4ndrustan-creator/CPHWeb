@@ -1,7 +1,7 @@
-// Page shell: utility bar, main navigation with mega menus, footer, mobile WhatsApp bar.
+// Page shell V3: fixed header with mega menus, full-screen mobile sheet, footer, WhatsApp button.
 const { h, raw } = require('./html');
 const ctx = require('./ctx');
-const { L, t } = require('./i18n');
+const { L, t, s } = require('./i18n');
 const wa = require('./wa');
 const C = require('./components');
 const categories = require('../../data/categories.json');
@@ -13,125 +13,109 @@ const products = require('../../data/products.json').filter((p) => p.publish ===
 
 const u = (p) => ctx.url(p);
 const count = (slug) => products.filter((p) => p.category === slug).length;
-
-const mega = {
-  products: () => h`<div class="mega-grid">
-    <div class="mega-col mega-wide">
-      <p class="mega-h">${t('mega.byCategory')}</p>
-      <ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/?category=${c.slug}`)}"><span>${L(c.name)}</span><small>${t('common.models', { n: count(c.slug) })}</small></a></li>`)}</ul>
-    </div>
-    <div class="mega-col">
-      <p class="mega-h">${t('mega.tools')}</p>
-      <ul>
-        <li><a href="${u('products/')}">${t('cat.all')}</a></li>
-        <li><a href="${u('tools/advisor/')}">${t('adv.title')}</a></li>
-        <li><a href="${u('tools/compare/')}">${t('cmp.title')}</a></li>
-      </ul>
-    </div>
-    <a class="mega-card" href="${u('products/?category=tires')}">${C.img('kendari-tire-racks', '')}<span>${L(categories[0].name)}</span></a>
-  </div>`,
-  industries: () => h`<div class="mega-grid">
-    <ul class="mega-cols3">${industries.map((i) => h`<li><a href="${u(`industries/${i.slug}/`)}">${L(i.name)}</a></li>`)}</ul>
-    <a class="mega-card" href="${u('industries/mining/')}">${C.img('kendari-tire-yard', '')}<span>${L(industries[0].name)}</span></a>
-  </div>`,
-  solutions: () => h`<div class="mega-grid">
-    <ul class="mega-cols2">${services.map((s) => h`<li><a href="${u(`solutions/${s.slug}/`)}"><span>${L(s.name)}</span></a></li>`)}</ul>
-    <a class="mega-card" href="${u('solutions/')}">${C.img('kendari-drum-hall', '')}<span>${t('nav.solutions')}</span></a>
-  </div>`,
-  tools: () => h`<div class="mega-grid">
-    <div class="mega-col"><p class="mega-h">${t('mega.tools')}</p><ul>
-      <li><a href="${u('tools/advisor/')}">${t('adv.title')}</a></li>
-      <li><a href="${u('tools/compare/')}">${t('cmp.title')}</a></li>
-    </ul></div>
-    <div class="mega-col"><p class="mega-h">${t('mega.calculators')}</p><ul>
-      <li><a href="${u('tools/tire-cost/')}">${L(require('../../data/content/pages.json').calc.tire.title)}</a></li>
-      <li><a href="${u('tools/lubricant-cost/')}">${L(require('../../data/content/pages.json').calc.lube.title)}</a></li>
-      <li><a href="${u('tools/battery-cost/')}">${L(require('../../data/content/pages.json').calc.battery.title)}</a></li>
-    </ul></div>
-    <div class="mega-col"><p class="mega-h">${t('mega.knowledge')}</p><ul>
-      <li><a href="${u('resources/')}">${t('mega.knowledge')}</a></li>
-    </ul></div>
-  </div>`,
-};
+const heroProduct = { tires: 'tires/ms401', lubricants: 'lubricants/mobil-delvac-modern-15w-40-super-defense', grease: 'grease/mobilgrease-xhp', batteries: 'batteries/gs-astra-maintenance-free' };
+const catImg = (slug) => { const p = products.find((x) => x.id === heroProduct[slug]); return p && p.image ? ctx.asset('img/' + p.image.src) : ''; };
 
 const NAV = [
-  { key: 'products', href: 'products/', label: 'nav.products', mega: true },
-  { key: 'industries', href: 'industries/', label: 'nav.industries', mega: true },
-  { key: 'solutions', href: 'solutions/', label: 'nav.solutions', mega: true },
-  { key: 'tools', href: 'tools/', label: 'nav.tools', mega: true },
-  { key: 'about', href: 'about/', label: 'nav.about' },
+  { key: 'about', href: 'about/', mega: 'about' },
+  { key: 'products', href: 'products/', mega: 'products' },
+  { key: 'industries', href: 'industries/', mega: 'industries' },
+  { key: 'services', href: 'services/', mega: 'services' },
+  { key: 'resources', href: 'resources/' },
+  { key: 'contact', href: 'contact/' },
 ];
+const SUB = {
+  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]],
+  products: () => [['products/', s('nav.allProducts'), products.length], ...categories.map((c) => [`products/${c.slug}/`, L(c.name), count(c.slug)])],
+  industries: () => [...industries.map((i) => [`industries/${i.slug}/`, L(i.name)]), ['industries/', s('nav.allIndustries')]],
+  services: () => [...services.map((x) => [`services/${x.slug}/`, L(x.name)]), ['services/', s('nav.allServices')]],
+};
+
+const list = (items) => h`<ul>${items.map(([href, label, n]) => h`<li><a href="${u(href)}"><span>${label}</span>${n !== undefined ? h`<small>${n}</small>` : ''}</a></li>`)}</ul>`;
+
+const MEGA = {
+  about: () => h`<div><h3>${s('nav.about')}</h3>${list(SUB.about())}</div>
+    <a class="mega-feat" href="${u('about/network/')}">${C.img('kendari-drum-hall', '')}<span>${s('nav.network')}</span></a>
+    <a class="mega-feat" href="${u('about/history/')}">${C.img('makassar-branch-frontage', '')}<span>${s('nav.history')} · 1972</span></a>`,
+  products: () => h`<div><h3>${s('nav.products')}</h3><ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><strong>${L(c.name)}</strong><small>${s('home.models', { n: count(c.slug) })}</small><img src="${catImg(c.slug)}" alt="" loading="lazy"></a></li>`)}</ul></div>
+    <div><h3>${s('nav.allProducts')}</h3>${list([['products/', s('nav.allProducts'), products.length], ...categories.map((c) => [`products/${c.slug}/`, L(c.name), count(c.slug)])])}</div>
+    <a class="mega-feat" href="${u('products/tires/')}">${C.img('kendari-tire-racks', '')}<span>${L(categories[0].name)}</span></a>`,
+  industries: () => h`<div><h3>${s('nav.industries')}</h3>${list(SUB.industries().slice(0, 5))}</div><div><h3>&nbsp;</h3>${list(SUB.industries().slice(5))}</div>
+    <a class="mega-feat" href="${u('industries/mining/')}">${C.img('kendari-tire-yard', '')}<span>${L(industries[0].name)}</span></a>`,
+  services: () => h`<div><h3>${s('nav.services')}</h3>${list(SUB.services().slice(0, 5))}</div><div><h3>&nbsp;</h3>${list(SUB.services().slice(5))}</div>
+    <a class="mega-feat" href="${u('services/tire-management/')}">${C.img('makassar-tire-aisle', '')}<span>${L(services[0].name)}</span></a>`,
+};
 
 const langSwitch = (path) => h`<ul class="lang" aria-label="Language">
   ${Object.keys(ctx.LANGS).map((l) => h`<li><a href="${ctx.url(path, l)}" hreflang="${ctx.LANGS[l].html}" lang="${ctx.LANGS[l].html}" data-lang-link${l === ctx.lang ? raw(' aria-current="true"') : ''}>${t('lang.short', {}, l)}</a></li>`)}
 </ul>`;
 
 const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')}</a>
-<div class="util"><div class="wrap util-in">
-  <p class="util-pos"><strong>Industrial &amp; Fleet Solutions</strong><span>${t('util.hq')}</span></p>
-  <div class="util-r">
-    <a class="util-wa" href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${C.icon('chat')}${wa.display}</a>
-    ${langSwitch(path)}
-  </div>
-</div></div>
 <header class="hdr" data-hdr>
   <div class="wrap hdr-in">
-    <a class="logo" href="${u('')}"><img src="${ctx.asset('img/cph-logo.png')}" alt="PT Catur Putraharmonis" width="380" height="223"></a>
-    <nav class="nav" id="nav" aria-label="Main">
+    <a class="logo" href="${u('')}" aria-label="PT Catur Putraharmonis, ${s('nav.home')}"><img src="${ctx.asset('img/cph-logo.webp')}" alt="PT Catur Putraharmonis" width="380" height="223"></a>
+    <nav class="nav" aria-label="Main">
       <ul class="nav-list">
-        ${NAV.map((n) => h`<li class="nav-item${n.mega ? ' has-mega' : ''}">
-          <a class="nav-link" href="${u(n.href)}"${n.key === section ? raw(' aria-current="page"') : ''}>${t(n.label)}</a>
-          ${n.mega ? h`<button class="nav-exp" type="button" aria-expanded="false" aria-controls="mega-${n.key}"><span class="sr-only">${t(n.label)}</span>${C.icon('chev')}</button>
-          <div class="mega" id="mega-${n.key}"><div class="wrap">${mega[n.key]()}</div></div>` : ''}
+        ${NAV.map((n) => h`<li class="nav-item"${n.mega ? raw(' data-mega') : ''}>
+          <a class="nav-link" href="${u(n.href)}"${n.key === section ? raw(' aria-current="page"') : ''}${n.mega ? raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`) : ''}>${s('nav.' + n.key)}${n.mega ? C.icon('chev') : ''}</a>
+          ${n.mega ? h`<div class="mega" id="mega-${n.key}"><div class="wrap mega-in">${MEGA[n.mega]()}</div></div>` : ''}
         </li>`)}
-        <li class="nav-item nav-contact-m"><a class="nav-link" href="${u('contact/')}">${t('nav.contact')}</a></li>
       </ul>
-      <div class="nav-m-foot">${langSwitch(path)}</div>
     </nav>
     <div class="hdr-act">
-      <a class="btn btn-primary hdr-cta" href="${u('contact/')}"${section === 'contact' ? raw(' aria-current="page"') : ''}>${C.icon('chat')}<span>${t('nav.contact')}</span></a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-burger><span class="sr-only">${t('nav.menu')}</span>${C.icon('menu', 'i-open')}${C.icon('close', 'i-close')}</button>
+      ${langSwitch(path)}
+      <a class="btn btn-red btn-sm hdr-cta" href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa aria-label="${s('nav.talk')} (WhatsApp)">${C.icon('chat')}<span>${s('nav.talk')}</span><span class="sr-only">WhatsApp</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" data-burger><span class="sr-only">${s('nav.menu')}</span>${C.icon('menu', 'i-open')}${C.icon('close', 'i-close')}</button>
     </div>
   </div>
-</header>`;
-
-const footer = (path) => h`<footer class="ftr">
-  <div class="wrap ftr-cta">
-    <div><h2>${L(require('../../data/content/pages.json').home.ctaH)}</h2><p>${L(require('../../data/content/pages.json').home.ctaLead)}</p></div>
-    ${C.waBtn(t('wa.contact') + '  ' + wa.display, wa.msg.general(path), 'wa-light')}
-  </div>
-  <div class="wrap ftr-grid">
-    <div class="ftr-id">
-      <span class="ftr-logo"><img src="${ctx.asset('img/cph-logo.png')}" alt="PT Catur Putraharmonis" width="380" height="223" loading="lazy"></span>
-      <p>${t('foot.about')}</p>
-      <p><a href="mailto:${company.email.value}">${company.email.value}</a></p>
-    </div>
-    <nav aria-label="${t('nav.products')}"><h3>${t('nav.products')}</h3><ul>
-      ${categories.map((c) => h`<li><a href="${u(`products/?category=${c.slug}`)}">${L(c.name)}</a></li>`)}
-      <li><a href="${u('tools/compare/')}">${t('cmp.title')}</a></li>
-    </ul></nav>
-    <nav aria-label="${t('nav.industries')}"><h3>${t('nav.industries')}</h3><ul>
-      ${industries.map((i) => h`<li><a href="${u(`industries/${i.slug}/`)}">${L(i.name)}</a></li>`)}
-    </ul></nav>
-    <nav aria-label="${t('nav.solutions')}"><h3>${t('nav.solutions')}</h3><ul>
-      ${services.map((s) => h`<li><a href="${u(`solutions/${s.slug}/`)}">${L(s.name)}</a></li>`)}
-    </ul></nav>
-    <nav aria-label="${t('foot.network')}"><h3>${t('foot.network')}</h3><ul>
-      ${branches.map((b) => h`<li><a href="${u('about/#network')}">${b.city}</a></li>`)}
-      <li><a href="${u('about/')}">${t('nav.about')}</a></li>
-      <li><a href="${u('resources/')}">${t('mega.knowledge')}</a></li>
-    </ul></nav>
-  </div>
-  <div class="wrap ftr-legal">
-    <p>&copy; ${new Date().getFullYear()} PT Catur Putraharmonis. ${t('foot.rights')} ${t('foot.brands')}</p>
+</header>
+<div class="sheet" id="sheet" data-sheet>
+  <ul class="sheet-list">
+    <li><a href="${u('')}">${s('nav.home')}</a></li>
+    ${NAV.map((n) => (n.mega ? h`<li><details><summary>${s('nav.' + n.key)}${C.icon('plus')}</summary><ul class="sheet-sub">${SUB[n.mega]().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}</ul></details></li>`
+    : h`<li><a href="${u(n.href)}">${s('nav.' + n.key)}${C.icon('arrow')}</a></li>`))}
+  </ul>
+  <div class="sheet-foot">
+    ${C.waBtn(`${s('nav.talk')} · ${wa.display}`, wa.msg.general(path))}
     ${langSwitch(path)}
   </div>
-</footer>
-<div class="wa-bar" data-wa-bar><a class="btn btn-wa" href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${C.icon('chat')}<span>${t('wa.contact')}</span></a></div>`;
+</div>`;
 
-function page({ title, description, path, section, body, scripts = [], jsonld = [], bundle = false }) {
+const cta = (path, msg) => h`<section class="cta" aria-labelledby="cta-h"><div class="wrap cta-in">
+  <div><h2 id="cta-h" class="rv">${s('home.ctaH')}</h2><p class="rv rv-d1">${s('home.ctaLead')}</p></div>
+  <div class="cta-act rv rv-d2">
+    <p class="wa-num"><a href="${msg || wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${wa.display}</a></p>
+    ${C.waBtn(s('common.waDiscuss'), msg || wa.msg.general(path), 'white')}
+    <p class="small" style="margin:0;opacity:.8">${s('common.waNote')}</p>
+  </div>
+</div></section>`;
+
+const footer = (path) => h`<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-id">
+        <a class="logo" href="${u('')}"><img src="${ctx.asset('img/cph-logo.webp')}" alt="PT Catur Putraharmonis" width="380" height="223" loading="lazy"></a>
+        <p>${t('foot.about')}</p>
+        <p><a href="mailto:${company.email.value}">${company.email.value}</a><br><a href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>WhatsApp ${wa.display}</a></p>
+      </div>
+      <nav aria-label="${s('nav.products')}"><h3>${s('nav.products')}</h3><ul>${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}">${L(c.name)}</a></li>`)}<li><a href="${u('products/')}">${s('nav.allProducts')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.industries')}"><h3>${s('nav.industries')}</h3><ul>${industries.slice(0, 6).map((i) => h`<li><a href="${u(`industries/${i.slug}/`)}">${L(i.name)}</a></li>`)}<li><a href="${u('industries/')}">${s('nav.allIndustries')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.services')}"><h3>${s('nav.services')}</h3><ul>${services.slice(0, 5).map((x) => h`<li><a href="${u(`services/${x.slug}/`)}">${L(x.name)}</a></li>`)}<li><a href="${u('resources/')}">${s('nav.resources')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.about')}"><h3>${s('nav.about')}</h3><ul>${SUB.about().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}<li><a href="${u('contact/')}">${s('nav.contact')}</a></li></ul></nav>
+    </div>
+    <div class="ftr-big" aria-hidden="true"></div>
+    <div class="ftr-legal">
+      <p style="margin:0">&copy; ${new Date().getFullYear()} PT Catur Putraharmonis. ${t('foot.rights')} ${t('foot.brands')}</p>
+      ${langSwitch(path)}
+    </div>
+  </div>
+</footer>
+<a class="wa-fab" href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa data-fab>${C.icon('chat')}<span>WhatsApp</span></a>`;
+
+function page({ title, description, path, section, body, scripts = [], jsonld = [], bundle = false, hero = false, ctaMsg = null, noCta = false, ogImage = null }) {
   const full = path === '' ? title : `${title} | CPH`;
-  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'PT Catur Putraharmonis', alternateName: 'CPH', url: ctx.abs(''), email: company.email.value, telephone: company.whatsapp.number, address: { '@type': 'PostalAddress', streetAddress: 'Jl. Prof. Ir. Sutami No. 12', addressLocality: 'Makassar', addressRegion: 'Sulawesi Selatan', postalCode: '90212', addressCountry: 'ID' } };
+  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'PT Catur Putraharmonis', alternateName: 'CPH', url: ctx.abs(''), logo: ctx.site + ctx.asset('img/cph-logo.png'), email: company.email.value, telephone: company.whatsapp.number, foundingDate: '1972', address: { '@type': 'PostalAddress', streetAddress: 'Jl. Prof. Ir. Sutami No. 12', addressLocality: 'Makassar', addressRegion: 'Sulawesi Selatan', postalCode: '90212', addressCountry: 'ID' }, areaServed: ['Sulawesi', 'Maluku', 'Maluku Utara'] };
+  const zhFont = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap';
   return `<!doctype html>
 <html lang="${ctx.LANGS[ctx.lang].html}">
 <head>
@@ -145,26 +129,37 @@ ${Object.keys(ctx.LANGS).map((l) => `<link rel="alternate" hreflang="${ctx.LANGS
 <meta property="og:title" content="${h`${full}`}">
 <meta property="og:description" content="${h`${description}`}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="${ctx.abs(path)}">
 <meta property="og:locale" content="${ctx.LANGS[ctx.lang].og}">
-<meta property="og:image" content="${ctx.site}${ctx.asset('img/makassar-drum-aisle.jpg')}">
-<meta name="theme-color" content="#181818">
+<meta property="og:image" content="${ogImage || ctx.site + ctx.asset('img/share.jpg')}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0D0F">
 <link rel="icon" href="${ctx.asset('img/cph-mark.png')}" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800${ctx.lang === 'zh' ? '&family=Noto+Sans+SC:wght@400;500;700' : ''}&display=swap" rel="stylesheet">
+<link rel="preload" href="${ctx.asset('fonts/plex-sans-400.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${ctx.asset('fonts/saira-wdth.woff2')}" as="font" type="font/woff2" crossorigin>
+${ctx.lang === 'zh' ? `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="${zhFont}" rel="stylesheet" media="print" onload="this.media='all'">` : ''}
 <link rel="stylesheet" href="${ctx.asset('css/site.css')}">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify([org, ...jsonld]).replace(/</g, '\\u003c')}</script>
 </head>
-<body data-lang="${ctx.lang}" data-base="${ctx.base}" data-lang-path="${ctx.LANGS[ctx.lang].path}"${bundle ? ` data-bundle="${ctx.asset(`data/${ctx.lang}.json`)}"` : ''}>
+<body data-lang="${ctx.lang}" data-base="${ctx.base}" data-lang-path="${ctx.LANGS[ctx.lang].path}"${hero ? ' data-hero' : ''}${bundle ? ` data-bundle="${ctx.asset(`data/${ctx.lang}.json`)}"` : ''}>
 ${header(section, path)}
 <main id="main" tabindex="-1">
 ${body}
+${noCta ? '' : cta(path, ctaMsg)}
 </main>
 ${footer(path)}
+<script src="${ctx.asset('vendor/gsap.min.js')}" defer></script>
+<script src="${ctx.asset('vendor/ScrollTrigger.min.js')}" defer></script>
+<script src="${ctx.asset('vendor/lenis.min.js')}" defer></script>
 <script src="${ctx.asset('js/site.js')}" defer></script>
-${scripts.map((s) => `<script src="${ctx.asset('js/' + s)}" defer></script>`).join('\n')}
+${scripts.map((x) => `<script src="${ctx.asset('js/' + x)}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
 }
 
-module.exports = { page };
+// width/height attributes for a category's cut-out, from the file itself.
+const catDims = (slug) => { const u = catImg(slug); if (!u) return ''; const [w, h] = C.webpSize(u.split('/assets/img/')[1]); return raw(` width="${w}" height="${h}"`); };
+
+module.exports = { page, catImg, catDims };

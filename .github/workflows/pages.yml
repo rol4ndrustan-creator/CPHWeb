@@ -1,10 +1,13 @@
-name: Deploy site and V2 preview to GitHub Pages
+name: Deploy site and previews to GitHub Pages
 
-# Production (the approved v1 site) is rebuilt from the default branch and stays at /CPHWeb/.
-# The V2 redesign from this branch is published beside it at /CPHWeb/v2/ for review.
+# GitHub Pages serves one site per repository, so every deploy rebuilds all three:
+#   /CPHWeb/     production (approved v1), from claude/sharp-dijkstra-ago4fe
+#   /CPHWeb/v2/  the earlier V2 preview, from claude/cph-v2
+#   /CPHWeb/v3/  this redesign (Phase 1), from the branch that triggered the run
+# Previews ship with robots "Disallow: /" until the owner approves them.
 on:
   push:
-    branches: [claude/cph-v2]
+    branches: [claude/bold-keller-gf3rop]
   workflow_dispatch:
 
 permissions:
@@ -20,13 +23,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out V2 (this branch)
+      - name: Check out V3 (this branch)
         uses: actions/checkout@v4
-      - name: Check out production (default branch)
+      - name: Check out production
         uses: actions/checkout@v4
         with:
           ref: claude/sharp-dijkstra-ago4fe
           path: prod
+      - name: Check out V2 preview
+        uses: actions/checkout@v4
+        with:
+          ref: claude/cph-v2
+          path: v2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,17 +44,24 @@ jobs:
         env:
           BASE: /${{ github.event.repository.name }}/
       - name: Build V2 at /CPHWeb/v2/
+        working-directory: v2
         run: |
           npm ci --ignore-scripts
           node build.js
         env:
           BASE: /${{ github.event.repository.name }}/v2/
+      - name: Build V3 at /CPHWeb/v3/
+        run: |
+          npm ci --ignore-scripts
+          node build.js
+        env:
+          BASE: /${{ github.event.repository.name }}/v3/
       - name: Assemble
         run: |
-          mkdir -p site
+          mkdir -p site/v2 site/v3
           cp -r prod/dist/. site/
-          mkdir -p site/v2
-          cp -r dist/. site/v2/
+          cp -r v2/dist/. site/v2/
+          cp -r dist/. site/v3/
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

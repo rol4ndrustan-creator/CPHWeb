@@ -15,3 +15,13 @@ const t = (key, vars = {}, lang = ctx.lang) => {
 };
 const has = (key) => !!UI[key];
 module.exports = { L, t, has, UI };
+// s('home.h1a', vars): V3 site copy from data/i18n/site.json.
+const SITE = require('../../data/i18n/site.json');
+const s = (path, vars = {}, lang = ctx.lang) => {
+  const o = path.split('.').reduce((a, k) => (a ? a[k] : undefined), SITE);
+  if (o === undefined) throw new Error(`Missing site string ${path}`);
+  if (Array.isArray(o)) return o.map((x) => L(x, lang));
+  return String(L(o, lang)).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+};
+module.exports.s = s;
+module.exports.SITE = SITE;

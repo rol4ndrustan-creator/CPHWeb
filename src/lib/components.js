@@ -39,15 +39,22 @@ const btn = (label, href, kind = 'primary', ic = null, attrs = '') => h`<a class
 const waBtn = (label, href, kind = 'wa', extra = '') => h`<a class="btn btn-${kind}" href="${href}" target="_blank" rel="noopener" data-wa${raw(extra)}>${icon('chat')}<span>${label}</span></a>`;
 
 // ---- Images ----
-const img = (name, alt, opts = {}) => h`<img src="${ctx.asset('img/' + name + (name.includes('.') ? '' : '.webp'))}" alt="${alt}"${raw(opts.eager ? ' fetchpriority="high"' : ' loading="lazy"')} decoding="async"${opts.cls ? h` class="${opts.cls}"` : ''}${opts.w ? h` width="${opts.w}" height="${opts.h}"` : ''}>`;
+// Photos with an -800 variant get a srcset, so phones download the smaller file.
+const fs = require('fs');
+const path = require('path');
+const IMG_DIR = path.join(__dirname, '../assets/img/');
+const img = (name, alt, opts = {}) => {
+  const file = name + (name.includes('.') ? '' : '.webp');
+  const small = file.replace(/\.webp$/, '-800.webp');
+  const set = file !== small && fs.existsSync(IMG_DIR + small) ? raw(` srcset="${ctx.asset('img/' + small)} 800w, ${ctx.asset('img/' + file)} 1600w" sizes="${opts.sizes || '(max-width: 960px) 100vw, 50vw'}"`) : '';
+  return h`<img src="${ctx.asset('img/' + file)}"${set} alt="${alt}"${raw(opts.eager ? ' fetchpriority="high"' : ' loading="lazy"')} decoding="async"${opts.cls ? h` class="${opts.cls}"` : ''}${opts.w ? h` width="${opts.w}" height="${opts.h}"` : ''}>`;
+};
 
-// Product visual: the real photograph when one exists, otherwise a neutral plate that says so.
+// Product visual: catalogue cut-out on a light plate. Products without an image show a labelled plate.
+const productAlt = (p) => `${brandName(p.brand)} ${p.model}, ${L(p.label)}`;
 const productVisual = (p, size = 'card') => (p.image
-  ? h`<figure class="pv pv-photo pv-${size}">${img(p.image.src, L(p.image.alt))}<figcaption>${t('img.warehouse')}</figcaption></figure>`
-  : h`<div class="pv pv-plate pv-${size} pv-${p.category}" role="img" aria-label="${brandName(p.brand)} ${p.model}. ${t('img.pending')}">
-      ${size === 'card' ? h`<span class="pv-model pv-brandmark">${brandName(p.brand)}</span><span class="pv-brand">${groupName(p)}</span>` : h`<span class="pv-brand">${brandName(p.brand)}</span><span class="pv-model">${p.model}</span>`}
-      <span class="pv-note">${t('img.pending')}</span>
-    </div>`);
+  ? img(p.image.src, productAlt(p), size === 'large' ? { eager: true } : {})
+  : h`<span class="pv-plate" role="img" aria-label="${brandName(p.brand)} ${p.model}">${brandName(p.brand)}</span>`);
 
 const productUrl = (p, lang) => ctx.url(`products/${p.category}/${p.slug}/`, lang);
 
@@ -56,22 +63,22 @@ const specValue = (s) => {
   try { return t(k); } catch (e) { return s.value; }
 };
 
-// Product card: same markup serves grid and list views (CSS switches layout).
-const productCard = (p, { compare = true } = {}) => {
+// Product card. data-* attributes feed the client-side filter.
+const productCard = (p, { filterData = false } = {}) => {
   const path = `products/${p.category}/${p.slug}/`;
-  const key = p.specs.slice(0, 3);
-  return h`<article class="pc" data-id="${p.id}">
-  <a class="pc-media" href="${productUrl(p)}" tabindex="-1" aria-hidden="true">${productVisual(p)}</a>
+  const key = p.specs.slice(0, 2);
+  const fd = filterData ? raw(` data-category="${p.category}" data-f='${JSON.stringify({ brand: [p.brand], industry: p.industries, category: [p.category], ...Object.fromEntries(Object.entries(p.facets).filter(([, v]) => v).map(([k, v]) => [k, [v]])) }).replace(/'/g, '&#39;')}' data-text="${[p.model, brandName(p.brand), L(p.label), groupName(p), ...(p.sizes || [])].join(' ').toLowerCase().replace(/"/g, '')}"`) : '';
+  return h`<article class="pc"${fd}>
+  <div class="pc-media">${productVisual(p)}</div>
   <div class="pc-body">
-    <p class="pc-brand">${brandName(p.brand)} <span>${groupName(p)}</span></p>
+    <p class="pc-brand">${brandName(p.brand)} · ${groupName(p)}</p>
     <h3 class="pc-title"><a href="${productUrl(p)}">${p.model}</a></h3>
     <p class="pc-app">${L(p.label)}</p>
-    ${key.length ? h`<dl class="pc-specs">${key.map((s) => h`<div><dt>${t('spec.' + s.key)}</dt><dd>${specValue(s)}</dd></div>`)}</dl>` : ''}
+    ${key.length ? h`<dl class="pc-specs">${key.map((x) => h`<div><dt>${t('spec.' + x.key)}</dt><dd>${specValue(x)}</dd></div>`)}</dl>` : ''}
   </div>
-  <div class="pc-actions">
-    <a class="btn btn-ghost btn-sm" href="${productUrl(p)}"><span>${t('btn.details')}</span></a>
-    ${compare ? h`<button type="button" class="btn btn-ghost btn-sm cmp-toggle" data-compare="${p.id}" data-category="${p.category}" aria-pressed="false">${icon('plus')}<span class="when-off">${t('btn.compareAdd')}</span><span class="when-on">${t('btn.compareOn')}</span></button>` : ''}
-    <a class="btn btn-wa btn-sm btn-icon" href="${wa.msg.product(p, brandName(p.brand), path)}" target="_blank" rel="noopener" data-wa aria-label="${t('wa.quote')}: ${p.model}">${icon('chat')}<span class="sr-only">WhatsApp</span></a>
+  <div class="pc-act">
+    <a class="btn btn-line btn-sm" href="${productUrl(p)}"><span>${t('btn.details')}</span></a>
+    <a class="btn btn-wa btn-sm btn-icon" href="${wa.msg.product(p, brandName(p.brand), path)}" target="_blank" rel="noopener" data-wa aria-label="WhatsApp: ${brandName(p.brand)} ${p.model}">${icon('chat')}</a>
   </div>
 </article>`;
 };
@@ -81,20 +88,30 @@ const crumbs = (items) => h`<nav class="crumbs" aria-label="Breadcrumb"><ol>
   ${items.map((c, i) => (i === items.length - 1 ? h`<li aria-current="page">${c.label}</li>` : h`<li><a href="${ctx.url(c.href)}">${c.label}</a></li>`))}
 </ol></nav>`;
 
-const pageHead = ({ crumbs: c, h1, lead, photo, actions, cls = '' }) => h`<header class="ph ${photo ? 'ph-photo' : ''} ${cls}">
-  ${photo ? h`<div class="ph-bg">${img(photo, '', { eager: true })}</div>` : ''}
-  <div class="wrap ph-inner">
-    ${c ? crumbs(c) : ''}
-    <h1>${h1}</h1>
-    ${lead ? h`<p class="lede">${lead}</p>` : ''}
-    ${actions ? h`<div class="actions">${actions}</div>` : ''}
+const pageHead = ({ crumbs: cr, h1, lead, photo, actions, cls = '' }) => h`<header class="ph ${cls}">
+  ${photo ? h`<div class="ph-bg" data-parallax>${img(photo, '', { eager: true, sizes: '100vw' })}</div>` : ''}
+  <div class="wrap">
+    ${cr ? crumbs(cr) : ''}
+    <h1 class="rise">${h1}</h1>
+    ${lead ? h`<p class="lede rise rise-d1">${lead}</p>` : ''}
+    ${actions ? h`<div class="actions rise rise-d2">${actions}</div>` : ''}
   </div>
 </header>`;
 
-const sectionHead = (title, lead, link) => h`<div class="sh">
-  <h2>${title}</h2>
-  ${lead ? h`<p>${lead}</p>` : ''}
-  ${link ? h`<a class="link" href="${link.href}">${link.label}${icon('arrow')}</a>` : ''}
+const sectionHead = (title, lead, link, idx) => h`<div class="sh sh-split">
+  <div>${idx ? h`<p class="idx rv">${idx}</p>` : ''}<h2 class="rv">${title}</h2></div>
+  <div>${lead ? h`<p class="lede rv rv-d1">${lead}</p>` : ''}
+  ${link ? h`<p style="margin:20px 0 0"><a class="link" href="${link.href}">${link.label}${icon('arrow')}</a></p>` : ''}</div>
 </div>`;
 
-module.exports = { brandName, groupName, icon, btn, waBtn, img, productVisual, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
+module.exports = { brandName, groupName, icon, btn, waBtn, img, productVisual, productAlt, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
+
+// Intrinsic size of a WebP (VP8, VP8L or VP8X), so width/height attributes match the file.
+function webpSize(rel) {
+  const b = fs.readFileSync(IMG_DIR + rel);
+  const fmt = b.toString('ascii', 12, 16);
+  if (fmt === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (fmt === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+}
+module.exports.webpSize = webpSize;

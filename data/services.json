@@ -1,58 +1,635 @@
 [
- {"slug":"tire-management","photo":"makassar-tire-aisle","lead":true,
-  "name":{"en":"Tire management and monitoring","id":"Manajemen dan pemantauan ban","zh":"轮胎管理与监测"},
-  "summary":{"en":"Tire records by serial and position, tread-depth and pressure inspections, and cost per kilometre or hour from your own data.","id":"Catatan ban per nomor seri dan posisi, inspeksi kedalaman tapak dan tekanan, serta biaya per kilometer atau per jam dari data Anda.","zh":"按序列号和位置建立轮胎档案，检查花纹深度和气压，并根据您的数据计算每公里或每小时成本。"},
-  "expect":{"en":["Inspection of tread depth, pressure, wear pattern and damage, recorded per tire","A tire register: unit ID, serial, position, fitting date, km or hours, removal reason","Cost per km or hour by tire type and route once enough history exists","Escalation of safety findings to qualified technical staff"],"id":["Inspeksi kedalaman tapak, tekanan, pola aus dan kerusakan, dicatat per ban","Register ban: ID unit, nomor seri, posisi, tanggal pasang, km atau jam, alasan lepas","Biaya per km atau jam per tipe ban dan rute setelah riwayat cukup","Temuan keselamatan diteruskan ke tenaga teknis yang berwenang"],"zh":["逐条记录胎面深度、气压、磨损形态和损伤","轮胎档案：设备编号、序列号、位置、装胎日期、公里数或小时数、拆胎原因","积累足够数据后，按胎型和路线计算每公里或每小时成本","安全问题上报给合格技术人员"]},
-  "inputs":{"en":["Unit list with tire sizes and positions","Current tire brands and fitting dates","Km or hour meter readings","Routes or haul road description"],"id":["Daftar unit dengan ukuran dan posisi ban","Merek ban dan tanggal pasang saat ini","Pembacaan km atau hour meter","Deskripsi rute atau jalan angkut"],"zh":["含轮胎尺寸和位置的设备清单","现用轮胎品牌及装胎日期","里程表或小时表读数","路线或运输道路描述"]},
-  "outputs":{"en":["Inspection sheet per visit","Tire register (spreadsheet)","Cost per km or hour summary, labelled with its data period"],"id":["Lembar inspeksi per kunjungan","Register ban (spreadsheet)","Ringkasan biaya per km atau jam, dengan periode datanya"],"zh":["每次巡检的检查表","轮胎档案（电子表格）","注明数据期间的每公里或每小时成本汇总"]},
-  "limits":{"en":"Inspection records what is observed; it is not a failure diagnosis. On-site coverage is agreed per location.","id":"Inspeksi mencatat apa yang terlihat; bukan diagnosis kegagalan. Cakupan di lokasi disepakati per site.","zh":"巡检记录观察结果，不构成失效诊断。现场服务范围按地点商定。"}},
- {"slug":"lubricant-analysis","photo":"kendari-drum-hall","lead":true,
-  "name":{"en":"Mobil Lubricant Analysis (MLA)","id":"Mobil Lubricant Analysis (MLA)","zh":"美孚润滑油分析 (MLA)"},
-  "summary":{"en":"Oil sampling through the Mobil Lubricant Analysis program, with a review of each report and the follow-up written down.","id":"Pengambilan sampel oli melalui program Mobil Lubricant Analysis, dengan review setiap laporan dan tindak lanjut tertulis.","zh":"通过美孚润滑油分析计划取样，审阅每份报告并书面记录后续措施。"},
-  "expect":{"en":["Agreed sample points, intervals and labelling","Samples sent to the program laboratory","Report review with your maintenance team: wear metals, contamination, oil condition","Actions recorded and checked at the next sample"],"id":["Titik sampel, interval dan label disepakati","Sampel dikirim ke laboratorium program","Review laporan bersama tim maintenance: logam aus, kontaminasi, kondisi oli","Tindakan dicatat dan dicek pada sampel berikutnya"],"zh":["商定取样点、周期和标签","样品送至计划实验室","与维护团队审阅报告：磨损金属、污染、油品状态","记录措施并在下次取样时复查"]},
-  "inputs":{"en":["Equipment and compartment list","Product in use","Hours or km on oil and on unit","Top-up volumes"],"id":["Daftar unit dan kompartemen","Produk yang dipakai","Jam atau km oli dan unit","Volume top-up"],"zh":["设备及部位清单","在用产品","油品及设备的运行小时或公里数","补油量"]},
-  "outputs":{"en":["Laboratory report per sample","Review notes with recommended follow-up","Trend per compartment over time"],"id":["Laporan laboratorium per sampel","Catatan review dengan rekomendasi tindak lanjut","Tren per kompartemen dari waktu ke waktu"],"zh":["每个样品的实验室报告","含后续建议的审阅记录","各部位随时间的趋势"]},
-  "limits":{"en":"Interpretation follows the MLA report and OEM guidance. Drain intervals are only changed with the equipment maker's requirements and analysis results.","id":"Interpretasi mengikuti laporan MLA dan panduan OEM. Interval ganti oli hanya diubah sesuai persyaratan pabrikan dan hasil analisis.","zh":"结果解读以MLA报告和OEM指南为准。仅在符合设备制造商要求并有分析结果支持时才调整换油周期。"}},
- {"slug":"lubricant-selection","photo":"kendari-pail-stock","lead":true,
-  "name":{"en":"Product selection and application","id":"Pemilihan produk dan aplikasi","zh":"产品选型与应用咨询"},
-  "summary":{"en":"Matching tires and lubricants to your equipment, starting from the OEM specification and operating conditions.","id":"Mencocokkan ban dan pelumas dengan unit Anda, dimulai dari spesifikasi OEM dan kondisi operasi.","zh":"从OEM规格和工况出发，为您的设备匹配轮胎和润滑油。"},
-  "expect":{"en":["Review of the OEM requirement for each compartment or position","Recommendation of products with technical documentation","A trial with agreed measurements where available"],"id":["Review persyaratan OEM per kompartemen atau posisi","Rekomendasi produk yang punya dokumentasi teknis","Uji coba dengan pengukuran yang disepakati bila tersedia"],"zh":["逐个部位或轮位审核OEM要求","推荐有技术文件支持的产品","条件允许时按约定指标进行试用"]},
-  "inputs":{"en":["Equipment make, model and engine","OEM specification or current product","Operating temperature and duty cycle","Maintenance interval"],"id":["Merek, model dan mesin unit","Spesifikasi OEM atau produk saat ini","Suhu operasi dan siklus kerja","Interval perawatan"],"zh":["设备品牌、型号和发动机","OEM规格或在用产品","工作温度和负荷周期","保养周期"]},
-  "outputs":{"en":["Written recommendation per equipment","Data sheets and safety data sheets for the products","Quotation"],"id":["Rekomendasi tertulis per unit","Lembar data dan SDS produk","Penawaran harga"],"zh":["每台设备的书面建议","产品数据表及安全数据表","报价单"]},
-  "limits":{"en":"OEM specifications and site safety rules take precedence over any recommendation.","id":"Spesifikasi OEM dan aturan keselamatan site lebih utama dari rekomendasi apa pun.","zh":"OEM规格和现场安全规定优先于任何建议。"}},
- {"slug":"engineering-services","photo":"jakarta-racking-pallets","lead":false,
-  "name":{"en":"Planned Engineering Services (PES)","id":"Planned Engineering Services (PES)","zh":"计划性工程服务 (PES)"},
-  "summary":{"en":"An agreed inspection schedule with documented findings, an action register and periodic review.","id":"Jadwal inspeksi yang disepakati dengan temuan terdokumentasi, register tindakan dan review berkala.","zh":"按约定计划巡检，记录发现、建立措施清单并定期复盘。"},
-  "expect":{"en":["Assets, inspection points and frequency agreed with your team","Structured inspection records","Action register reviewed at agreed intervals"],"id":["Aset, titik inspeksi dan frekuensi disepakati bersama tim Anda","Catatan inspeksi terstruktur","Register tindakan direview pada interval yang disepakati"],"zh":["与贵方团队商定设备、检查点和频次","结构化巡检记录","按约定周期复盘措施清单"]},
-  "inputs":{"en":["Asset list","Maintenance history","Contact person on site"],"id":["Daftar aset","Riwayat perawatan","Kontak person di site"],"zh":["设备清单","维修记录","现场联系人"]},
-  "outputs":{"en":["Inspection reports","Action register with owners","Periodic review notes"],"id":["Laporan inspeksi","Register tindakan dengan penanggung jawab","Catatan review berkala"],"zh":["巡检报告","含负责人的措施清单","定期复盘记录"]},
-  "limits":{"en":"Results are measured only against a baseline and method agreed at the start.","id":"Hasil hanya diukur terhadap baseline dan metode yang disepakati di awal.","zh":"仅对照开始时约定的基准和方法衡量结果。"}},
- {"slug":"lubrication-management","photo":"makassar-drum-aisle","lead":false,
-  "name":{"en":"Total Lubrication Management (TLM)","id":"Total Lubrication Management (TLM)","zh":"全面润滑管理 (TLM)"},
-  "summary":{"en":"A review of lubricant selection, storage, handling, monitoring and training on your site, with actions in priority order.","id":"Review pemilihan, penyimpanan, penanganan, pemantauan dan pelatihan pelumas di site Anda, dengan tindakan berurutan prioritas.","zh":"评估现场润滑油的选型、储存、搬运、监测和培训，并按优先级列出措施。"},
-  "expect":{"en":["Product list rationalised against equipment requirements","Storage, transfer and labelling reviewed","Contamination control and monitoring practice checked"],"id":["Daftar produk dirampingkan sesuai kebutuhan unit","Penyimpanan, transfer dan label direview","Kontrol kontaminasi dan praktik pemantauan dicek"],"zh":["对照设备要求精简产品清单","检查储存、转运和标签","核查污染控制和监测做法"]},
-  "inputs":{"en":["Lubricant inventory","Photos of storage and transfer equipment","Current monitoring practice"],"id":["Inventaris pelumas","Foto penyimpanan dan alat transfer","Praktik pemantauan saat ini"],"zh":["润滑油库存","储存及转运设备照片","现行监测做法"]},
-  "outputs":{"en":["Findings report with priority actions","Lubrication chart per area"],"id":["Laporan temuan dengan tindakan prioritas","Lubrication chart per area"],"zh":["含优先措施的评估报告","分区润滑图表"]},
-  "limits":{"en":"Actions are recommendations; implementation is agreed with your team.","id":"Tindakan bersifat rekomendasi; implementasi disepakati bersama tim Anda.","zh":"措施为建议，实施方案与贵方团队商定。"}},
- {"slug":"plant-study","photo":"palu-warehouse-hall","lead":false,
-  "name":{"en":"Plant study and reliability assessment","id":"Studi pabrik dan penilaian keandalan","zh":"工厂调研与可靠性评估"},
-  "summary":{"en":"A site and asset review that lists improvement opportunities, each with how it would be measured.","id":"Review site dan aset yang mendaftar peluang perbaikan, masing-masing dengan cara pengukurannya.","zh":"对现场和设备进行评估，列出改进机会及各自的衡量方法。"},
-  "expect":{"en":["Walk-through of selected assets and lubrication practice","Opportunities with an agreed baseline and measurement method"],"id":["Peninjauan aset terpilih dan praktik pelumasan","Peluang perbaikan dengan baseline dan metode ukur yang disepakati"],"zh":["实地查看选定设备及润滑做法","列出改进机会并约定基准和衡量方法"]},
-  "inputs":{"en":["Assets in scope","Available baseline data"],"id":["Aset yang masuk cakupan","Data baseline yang tersedia"],"zh":["评估范围内的设备","现有基准数据"]},
-  "outputs":{"en":["Study report","Measurement plan per opportunity"],"id":["Laporan studi","Rencana pengukuran per peluang"],"zh":["调研报告","每项机会的衡量计划"]},
-  "limits":{"en":"No savings figure is stated without an agreed baseline and measurement period.","id":"Tidak ada angka penghematan tanpa baseline dan periode pengukuran yang disepakati.","zh":"未约定基准和衡量期间前不给出节省数字。"}},
- {"slug":"training","photo":"palu-office-entrance","lead":false,
-  "name":{"en":"Lubrication clinics and training","id":"Klinik pelumasan dan pelatihan","zh":"润滑讲座与培训"},
-  "summary":{"en":"Sessions for maintenance staff on lubrication practice and the products on your site.","id":"Sesi untuk staf maintenance tentang praktik pelumasan dan produk yang dipakai di site Anda.","zh":"面向维护人员的润滑实践及现场在用产品培训。"},
-  "expect":{"en":["Content tailored to your equipment and products","On-site clinic or workshop","Language agreed in advance"],"id":["Materi disesuaikan dengan unit dan produk Anda","Klinik atau workshop di lokasi","Bahasa disepakati sebelumnya"],"zh":["内容针对贵方设备和产品定制","现场讲座或研讨","事先约定授课语言"]},
-  "inputs":{"en":["Number of participants","Equipment and products to cover","Preferred date and site"],"id":["Jumlah peserta","Unit dan produk yang dibahas","Tanggal dan lokasi yang diinginkan"],"zh":["参加人数","涉及的设备和产品","期望日期和地点"]},
-  "outputs":{"en":["Session plan","Handout material"],"id":["Rencana sesi","Materi handout"],"zh":["课程安排","讲义资料"]},
-  "limits":{"en":"Content and language are agreed per request.","id":"Materi dan bahasa disepakati per permintaan.","zh":"内容和语言按需求商定。"}},
- {"slug":"field-support","photo":"morowali-office-exterior","lead":false,
-  "name":{"en":"Technical field support","id":"Dukungan teknis lapangan","zh":"现场技术支持"},
-  "summary":{"en":"Support for commissioning, troubleshooting and product application questions, on request.","id":"Dukungan untuk commissioning, troubleshooting dan pertanyaan aplikasi produk, sesuai permintaan.","zh":"按需提供调试、故障排查及产品应用支持。"},
-  "expect":{"en":["Product application support at commissioning","Help working through a tire or lubricant problem with your team"],"id":["Dukungan aplikasi produk saat commissioning","Bantuan menelusuri masalah ban atau pelumas bersama tim Anda"],"zh":["调试时的产品应用支持","与贵方团队一起排查轮胎或润滑问题"]},
-  "inputs":{"en":["Equipment and location","Problem description and photos","Product in use"],"id":["Unit dan lokasi","Deskripsi masalah dan foto","Produk yang dipakai"],"zh":["设备及地点","问题描述及照片","在用产品"]},
-  "outputs":{"en":["Visit notes","Recommended next steps"],"id":["Catatan kunjungan","Rekomendasi langkah berikutnya"],"zh":["访问记录","后续建议"]},
-  "limits":{"en":"Coverage by location is confirmed per request.","id":"Cakupan lokasi dikonfirmasi per permintaan.","zh":"服务地点按需求确认。"}}
+ {
+  "slug": "tire-management",
+  "photo": "makassar-tire-aisle",
+  "lead": true,
+  "name": {
+   "en": "Tire management and monitoring",
+   "id": "Manajemen dan pemantauan ban",
+   "zh": "轮胎管理与监测"
+  },
+  "summary": {
+   "en": "Tire records by serial and position, tread-depth and pressure inspections, and cost per kilometre or hour from your own data.",
+   "id": "Catatan ban per nomor seri dan posisi, inspeksi kedalaman tapak dan tekanan, serta biaya per kilometer atau per jam dari data Anda.",
+   "zh": "按序列号和位置建立轮胎档案，检查花纹深度和气压，并根据您的数据计算每公里或每小时成本。"
+  },
+  "expect": {
+   "en": [
+    "Inspection of tread depth, pressure, wear pattern and damage, recorded per tire",
+    "A tire register: unit ID, serial, position, fitting date, km or hours, removal reason",
+    "Cost per km or hour by tire type and route once enough history exists",
+    "Escalation of safety findings to qualified technical staff"
+   ],
+   "id": [
+    "Inspeksi kedalaman tapak, tekanan, pola aus dan kerusakan, dicatat per ban",
+    "Register ban: ID unit, nomor seri, posisi, tanggal pasang, km atau jam, alasan lepas",
+    "Biaya per km atau jam per tipe ban dan rute setelah riwayat cukup",
+    "Temuan keselamatan diteruskan ke tenaga teknis yang berwenang"
+   ],
+   "zh": [
+    "逐条记录胎面深度、气压、磨损形态和损伤",
+    "轮胎档案：设备编号、序列号、位置、装胎日期、公里数或小时数、拆胎原因",
+    "积累足够数据后，按胎型和路线计算每公里或每小时成本",
+    "安全问题上报给合格技术人员"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Unit list with tire sizes and positions",
+    "Current tire brands and fitting dates",
+    "Km or hour meter readings",
+    "Routes or haul road description"
+   ],
+   "id": [
+    "Daftar unit dengan ukuran dan posisi ban",
+    "Merek ban dan tanggal pasang saat ini",
+    "Pembacaan km atau hour meter",
+    "Deskripsi rute atau jalan angkut"
+   ],
+   "zh": [
+    "含轮胎尺寸和位置的设备清单",
+    "现用轮胎品牌及装胎日期",
+    "里程表或小时表读数",
+    "路线或运输道路描述"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Inspection sheet per visit",
+    "Tire register (spreadsheet)",
+    "Cost per km or hour summary, labelled with its data period"
+   ],
+   "id": [
+    "Lembar inspeksi per kunjungan",
+    "Register ban (spreadsheet)",
+    "Ringkasan biaya per km atau jam, dengan periode datanya"
+   ],
+   "zh": [
+    "每次巡检的检查表",
+    "轮胎档案（电子表格）",
+    "注明数据期间的每公里或每小时成本汇总"
+   ]
+  },
+  "limits": {
+   "en": "Inspection records what is observed; it is not a failure diagnosis. On-site coverage is agreed per location.",
+   "id": "Inspeksi mencatat apa yang terlihat; bukan diagnosis kegagalan. Cakupan di lokasi disepakati per site.",
+   "zh": "巡检记录观察结果，不构成失效诊断。现场服务范围按地点商定。"
+  }
+ },
+ {
+  "slug": "lubricant-analysis",
+  "photo": "kendari-drum-hall",
+  "lead": true,
+  "name": {
+   "en": "Mobil Lubricant Analysis (MLA)",
+   "id": "Mobil Lubricant Analysis (MLA)",
+   "zh": "美孚润滑油分析 (MLA)"
+  },
+  "summary": {
+   "en": "Oil sampling through the Mobil Lubricant Analysis program, with a review of each report and the follow-up written down.",
+   "id": "Pengambilan sampel oli melalui program Mobil Lubricant Analysis, dengan review setiap laporan dan tindak lanjut tertulis.",
+   "zh": "通过美孚润滑油分析计划取样，审阅每份报告并书面记录后续措施。"
+  },
+  "expect": {
+   "en": [
+    "Agreed sample points, intervals and labelling",
+    "Samples sent to the program laboratory",
+    "Report review with your maintenance team: wear metals, contamination, oil condition",
+    "Actions recorded and checked at the next sample"
+   ],
+   "id": [
+    "Titik sampel, interval dan label disepakati",
+    "Sampel dikirim ke laboratorium program",
+    "Review laporan bersama tim maintenance: logam aus, kontaminasi, kondisi oli",
+    "Tindakan dicatat dan dicek pada sampel berikutnya"
+   ],
+   "zh": [
+    "商定取样点、周期和标签",
+    "样品送至计划实验室",
+    "与维护团队审阅报告：磨损金属、污染、油品状态",
+    "记录措施并在下次取样时复查"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Equipment and compartment list",
+    "Product in use",
+    "Hours or km on oil and on unit",
+    "Top-up volumes"
+   ],
+   "id": [
+    "Daftar unit dan kompartemen",
+    "Produk yang dipakai",
+    "Jam atau km oli dan unit",
+    "Volume top-up"
+   ],
+   "zh": [
+    "设备及部位清单",
+    "在用产品",
+    "油品及设备的运行小时或公里数",
+    "补油量"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Laboratory report per sample",
+    "Review notes with recommended follow-up",
+    "Trend per compartment over time"
+   ],
+   "id": [
+    "Laporan laboratorium per sampel",
+    "Catatan review dengan rekomendasi tindak lanjut",
+    "Tren per kompartemen dari waktu ke waktu"
+   ],
+   "zh": [
+    "每个样品的实验室报告",
+    "含后续建议的审阅记录",
+    "各部位随时间的趋势"
+   ]
+  },
+  "limits": {
+   "en": "Interpretation follows the MLA report and OEM guidance. Drain intervals are only changed with the equipment maker's requirements and analysis results.",
+   "id": "Interpretasi mengikuti laporan MLA dan panduan OEM. Interval ganti oli hanya diubah sesuai persyaratan pabrikan dan hasil analisis.",
+   "zh": "结果解读以MLA报告和OEM指南为准。仅在符合设备制造商要求并有分析结果支持时才调整换油周期。"
+  }
+ },
+ {
+  "slug": "lubricant-selection",
+  "photo": "kendari-pail-stock",
+  "lead": true,
+  "name": {
+   "en": "Product selection and application",
+   "id": "Pemilihan produk dan aplikasi",
+   "zh": "产品选型与应用咨询"
+  },
+  "summary": {
+   "en": "Matching tires and lubricants to your equipment, starting from the OEM specification and operating conditions.",
+   "id": "Mencocokkan ban dan pelumas dengan unit Anda, dimulai dari spesifikasi OEM dan kondisi operasi.",
+   "zh": "从OEM规格和工况出发，为您的设备匹配轮胎和润滑油。"
+  },
+  "expect": {
+   "en": [
+    "Review of the OEM requirement for each compartment or position",
+    "Recommendation of products with technical documentation",
+    "A trial with agreed measurements where available"
+   ],
+   "id": [
+    "Review persyaratan OEM per kompartemen atau posisi",
+    "Rekomendasi produk yang punya dokumentasi teknis",
+    "Uji coba dengan pengukuran yang disepakati bila tersedia"
+   ],
+   "zh": [
+    "逐个部位或轮位审核OEM要求",
+    "推荐有技术文件支持的产品",
+    "条件允许时按约定指标进行试用"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Equipment make, model and engine",
+    "OEM specification or current product",
+    "Operating temperature and duty cycle",
+    "Maintenance interval"
+   ],
+   "id": [
+    "Merek, model dan mesin unit",
+    "Spesifikasi OEM atau produk saat ini",
+    "Suhu operasi dan siklus kerja",
+    "Interval perawatan"
+   ],
+   "zh": [
+    "设备品牌、型号和发动机",
+    "OEM规格或在用产品",
+    "工作温度和负荷周期",
+    "保养周期"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Written recommendation per equipment",
+    "Data sheets and safety data sheets for the products",
+    "Quotation"
+   ],
+   "id": [
+    "Rekomendasi tertulis per unit",
+    "Lembar data dan SDS produk",
+    "Penawaran harga"
+   ],
+   "zh": [
+    "每台设备的书面建议",
+    "产品数据表及安全数据表",
+    "报价单"
+   ]
+  },
+  "limits": {
+   "en": "OEM specifications and site safety rules take precedence over any recommendation.",
+   "id": "Spesifikasi OEM dan aturan keselamatan site lebih utama dari rekomendasi apa pun.",
+   "zh": "OEM规格和现场安全规定优先于任何建议。"
+  }
+ },
+ {
+  "slug": "cost-analysis",
+  "photo": "makassar-tire-stacks",
+  "lead": true,
+  "name": {
+   "en": "Operating cost analysis",
+   "id": "Analisis biaya operasional",
+   "zh": "运营成本分析"
+  },
+  "summary": {
+   "en": "Compare tires and lubricants on cost per kilometre or per operating hour, using your own fleet records rather than the purchase price alone.",
+   "id": "Bandingkan ban dan pelumas berdasarkan biaya per kilometer atau per jam operasi, dari catatan armada Anda sendiri, bukan hanya harga beli.",
+   "zh": "基于您自己的车队记录，按每公里或每运行小时成本比较轮胎和润滑油，而不只看采购价格。"
+  },
+  "expect": [
+   {
+    "en": "Cost per kilometre or per hour for each tire position and size, from fitment and removal records",
+    "id": "Biaya per kilometer atau per jam untuk setiap posisi dan ukuran ban, dari catatan pasang dan lepas",
+    "zh": "根据装胎和拆胎记录，计算每个轮位和规格的每公里或每小时成本"
+   },
+   {
+    "en": "Replacement frequency and removal reasons (worn out, cut, failed)",
+    "id": "Frekuensi penggantian dan alasan pelepasan (aus, sobek, rusak)",
+    "zh": "更换频率及拆胎原因（磨损到限、割伤、失效）"
+   },
+   {
+    "en": "Lubricant consumption per unit and the effect of drain interval, filters, labour and downtime",
+    "id": "Konsumsi pelumas per unit dan pengaruh interval ganti, filter, tenaga kerja dan downtime",
+    "zh": "每台设备的润滑油消耗，以及换油周期、滤芯、人工和停机的影响"
+   },
+   {
+    "en": "A total-cost view that separates purchase price, life and downtime",
+    "id": "Gambaran biaya total yang memisahkan harga beli, umur pakai dan downtime",
+    "zh": "区分采购价格、使用寿命和停机损失的总成本视图"
+   }
+  ],
+  "inputs": [
+   {
+    "en": "Fleet list with unit numbers, models and duty",
+    "id": "Daftar armada dengan nomor unit, model dan jenis kerja",
+    "zh": "车队清单：编号、型号及工况"
+   },
+   {
+    "en": "Tire fitment and removal records with kilometres or hours",
+    "id": "Catatan pasang dan lepas ban dengan kilometer atau jam",
+    "zh": "含公里数或小时数的装胎和拆胎记录"
+   },
+   {
+    "en": "Oil change records, top-up volumes and current prices",
+    "id": "Catatan ganti oli, volume tambahan dan harga saat ini",
+    "zh": "换油记录、补加量及当前价格"
+   }
+  ],
+  "outputs": [
+   {
+    "en": "A written comparison per size or grade, with the method and assumptions stated",
+    "id": "Perbandingan tertulis per ukuran atau grade, dengan metode dan asumsi dicantumkan",
+    "zh": "按规格或等级的书面比较，注明方法和假设"
+   },
+   {
+    "en": "A list of units or positions where cost per hour stands out",
+    "id": "Daftar unit atau posisi dengan biaya per jam yang menonjol",
+    "zh": "每小时成本明显偏高的设备或轮位清单"
+   }
+  ],
+  "limits": {
+   "en": "Results depend on the completeness of your records. We report what the data shows and do not promise savings in advance.",
+   "id": "Hasil bergantung pada kelengkapan catatan Anda. Kami melaporkan apa yang ditunjukkan data dan tidak menjanjikan penghematan di awal.",
+   "zh": "结果取决于您记录的完整程度。我们只报告数据所显示的结论，不预先承诺节省金额。"
+  }
+ },
+ {
+  "slug": "engineering-services",
+  "photo": "jakarta-racking-pallets",
+  "lead": false,
+  "name": {
+   "en": "Planned Engineering Services (PES)",
+   "id": "Planned Engineering Services (PES)",
+   "zh": "计划性工程服务 (PES)"
+  },
+  "summary": {
+   "en": "An agreed inspection schedule with documented findings, an action register and periodic review.",
+   "id": "Jadwal inspeksi yang disepakati dengan temuan terdokumentasi, register tindakan dan review berkala.",
+   "zh": "按约定计划巡检，记录发现、建立措施清单并定期复盘。"
+  },
+  "expect": {
+   "en": [
+    "Assets, inspection points and frequency agreed with your team",
+    "Structured inspection records",
+    "Action register reviewed at agreed intervals"
+   ],
+   "id": [
+    "Aset, titik inspeksi dan frekuensi disepakati bersama tim Anda",
+    "Catatan inspeksi terstruktur",
+    "Register tindakan direview pada interval yang disepakati"
+   ],
+   "zh": [
+    "与贵方团队商定设备、检查点和频次",
+    "结构化巡检记录",
+    "按约定周期复盘措施清单"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Asset list",
+    "Maintenance history",
+    "Contact person on site"
+   ],
+   "id": [
+    "Daftar aset",
+    "Riwayat perawatan",
+    "Kontak person di site"
+   ],
+   "zh": [
+    "设备清单",
+    "维修记录",
+    "现场联系人"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Inspection reports",
+    "Action register with owners",
+    "Periodic review notes"
+   ],
+   "id": [
+    "Laporan inspeksi",
+    "Register tindakan dengan penanggung jawab",
+    "Catatan review berkala"
+   ],
+   "zh": [
+    "巡检报告",
+    "含负责人的措施清单",
+    "定期复盘记录"
+   ]
+  },
+  "limits": {
+   "en": "Results are measured only against a baseline and method agreed at the start.",
+   "id": "Hasil hanya diukur terhadap baseline dan metode yang disepakati di awal.",
+   "zh": "仅对照开始时约定的基准和方法衡量结果。"
+  }
+ },
+ {
+  "slug": "lubrication-management",
+  "photo": "makassar-drum-aisle",
+  "lead": false,
+  "name": {
+   "en": "Total Lubrication Management (TLM)",
+   "id": "Total Lubrication Management (TLM)",
+   "zh": "全面润滑管理 (TLM)"
+  },
+  "summary": {
+   "en": "A review of lubricant selection, storage, handling, monitoring and training on your site, with actions in priority order.",
+   "id": "Review pemilihan, penyimpanan, penanganan, pemantauan dan pelatihan pelumas di site Anda, dengan tindakan berurutan prioritas.",
+   "zh": "评估现场润滑油的选型、储存、搬运、监测和培训，并按优先级列出措施。"
+  },
+  "expect": {
+   "en": [
+    "Product list rationalised against equipment requirements",
+    "Storage, transfer and labelling reviewed",
+    "Contamination control and monitoring practice checked"
+   ],
+   "id": [
+    "Daftar produk dirampingkan sesuai kebutuhan unit",
+    "Penyimpanan, transfer dan label direview",
+    "Kontrol kontaminasi dan praktik pemantauan dicek"
+   ],
+   "zh": [
+    "对照设备要求精简产品清单",
+    "检查储存、转运和标签",
+    "核查污染控制和监测做法"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Lubricant inventory",
+    "Photos of storage and transfer equipment",
+    "Current monitoring practice"
+   ],
+   "id": [
+    "Inventaris pelumas",
+    "Foto penyimpanan dan alat transfer",
+    "Praktik pemantauan saat ini"
+   ],
+   "zh": [
+    "润滑油库存",
+    "储存及转运设备照片",
+    "现行监测做法"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Findings report with priority actions",
+    "Lubrication chart per area"
+   ],
+   "id": [
+    "Laporan temuan dengan tindakan prioritas",
+    "Lubrication chart per area"
+   ],
+   "zh": [
+    "含优先措施的评估报告",
+    "分区润滑图表"
+   ]
+  },
+  "limits": {
+   "en": "Actions are recommendations; implementation is agreed with your team.",
+   "id": "Tindakan bersifat rekomendasi; implementasi disepakati bersama tim Anda.",
+   "zh": "措施为建议，实施方案与贵方团队商定。"
+  }
+ },
+ {
+  "slug": "plant-study",
+  "photo": "palu-warehouse-hall",
+  "lead": false,
+  "name": {
+   "en": "Plant study and reliability assessment",
+   "id": "Studi pabrik dan penilaian keandalan",
+   "zh": "工厂调研与可靠性评估"
+  },
+  "summary": {
+   "en": "A site and asset review that lists improvement opportunities, each with how it would be measured.",
+   "id": "Review site dan aset yang mendaftar peluang perbaikan, masing-masing dengan cara pengukurannya.",
+   "zh": "对现场和设备进行评估，列出改进机会及各自的衡量方法。"
+  },
+  "expect": {
+   "en": [
+    "Walk-through of selected assets and lubrication practice",
+    "Opportunities with an agreed baseline and measurement method"
+   ],
+   "id": [
+    "Peninjauan aset terpilih dan praktik pelumasan",
+    "Peluang perbaikan dengan baseline dan metode ukur yang disepakati"
+   ],
+   "zh": [
+    "实地查看选定设备及润滑做法",
+    "列出改进机会并约定基准和衡量方法"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Assets in scope",
+    "Available baseline data"
+   ],
+   "id": [
+    "Aset yang masuk cakupan",
+    "Data baseline yang tersedia"
+   ],
+   "zh": [
+    "评估范围内的设备",
+    "现有基准数据"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Study report",
+    "Measurement plan per opportunity"
+   ],
+   "id": [
+    "Laporan studi",
+    "Rencana pengukuran per peluang"
+   ],
+   "zh": [
+    "调研报告",
+    "每项机会的衡量计划"
+   ]
+  },
+  "limits": {
+   "en": "No savings figure is stated without an agreed baseline and measurement period.",
+   "id": "Tidak ada angka penghematan tanpa baseline dan periode pengukuran yang disepakati.",
+   "zh": "未约定基准和衡量期间前不给出节省数字。"
+  }
+ },
+ {
+  "slug": "training",
+  "photo": "palu-office-entrance",
+  "lead": false,
+  "name": {
+   "en": "Lubrication clinics and training",
+   "id": "Klinik pelumasan dan pelatihan",
+   "zh": "润滑讲座与培训"
+  },
+  "summary": {
+   "en": "Sessions for maintenance staff on lubrication practice and the products on your site.",
+   "id": "Sesi untuk staf maintenance tentang praktik pelumasan dan produk yang dipakai di site Anda.",
+   "zh": "面向维护人员的润滑实践及现场在用产品培训。"
+  },
+  "expect": {
+   "en": [
+    "Content tailored to your equipment and products",
+    "On-site clinic or workshop",
+    "Language agreed in advance"
+   ],
+   "id": [
+    "Materi disesuaikan dengan unit dan produk Anda",
+    "Klinik atau workshop di lokasi",
+    "Bahasa disepakati sebelumnya"
+   ],
+   "zh": [
+    "内容针对贵方设备和产品定制",
+    "现场讲座或研讨",
+    "事先约定授课语言"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Number of participants",
+    "Equipment and products to cover",
+    "Preferred date and site"
+   ],
+   "id": [
+    "Jumlah peserta",
+    "Unit dan produk yang dibahas",
+    "Tanggal dan lokasi yang diinginkan"
+   ],
+   "zh": [
+    "参加人数",
+    "涉及的设备和产品",
+    "期望日期和地点"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Session plan",
+    "Handout material"
+   ],
+   "id": [
+    "Rencana sesi",
+    "Materi handout"
+   ],
+   "zh": [
+    "课程安排",
+    "讲义资料"
+   ]
+  },
+  "limits": {
+   "en": "Content and language are agreed per request.",
+   "id": "Materi dan bahasa disepakati per permintaan.",
+   "zh": "内容和语言按需求商定。"
+  }
+ },
+ {
+  "slug": "field-support",
+  "photo": "morowali-office-exterior",
+  "lead": false,
+  "name": {
+   "en": "Technical field support",
+   "id": "Dukungan teknis lapangan",
+   "zh": "现场技术支持"
+  },
+  "summary": {
+   "en": "Support for commissioning, troubleshooting and product application questions, on request.",
+   "id": "Dukungan untuk commissioning, troubleshooting dan pertanyaan aplikasi produk, sesuai permintaan.",
+   "zh": "按需提供调试、故障排查及产品应用支持。"
+  },
+  "expect": {
+   "en": [
+    "Product application support at commissioning",
+    "Help working through a tire or lubricant problem with your team"
+   ],
+   "id": [
+    "Dukungan aplikasi produk saat commissioning",
+    "Bantuan menelusuri masalah ban atau pelumas bersama tim Anda"
+   ],
+   "zh": [
+    "调试时的产品应用支持",
+    "与贵方团队一起排查轮胎或润滑问题"
+   ]
+  },
+  "inputs": {
+   "en": [
+    "Equipment and location",
+    "Problem description and photos",
+    "Product in use"
+   ],
+   "id": [
+    "Unit dan lokasi",
+    "Deskripsi masalah dan foto",
+    "Produk yang dipakai"
+   ],
+   "zh": [
+    "设备及地点",
+    "问题描述及照片",
+    "在用产品"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "Visit notes",
+    "Recommended next steps"
+   ],
+   "id": [
+    "Catatan kunjungan",
+    "Rekomendasi langkah berikutnya"
+   ],
+   "zh": [
+    "访问记录",
+    "后续建议"
+   ]
+  },
+  "limits": {
+   "en": "Coverage by location is confirmed per request.",
+   "id": "Cakupan lokasi dikonfirmasi per permintaan.",
+   "zh": "服务地点按需求确认。"
+  }
+ }
 ]

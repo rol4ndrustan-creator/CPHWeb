@@ -1,87 +1,69 @@
-// Catalog: category tabs, category-specific filters, search, grid/list view.
-// State lives in the URL (?category=tires&brand=maxam&industry=mining&q=ms4&view=list).
+// Catalogue filters: search, checkbox facets, URL state (?q=&brand=a,b), live count,
+// empty state and a slide-in drawer on small screens. Without JS every product is listed.
 (function () {
   'use strict';
   var root = document.querySelector('[data-catalog]');
   if (!root) return;
-  var cards = Array.prototype.slice.call(root.querySelectorAll('.pc[data-f]'));
-  cards.forEach(function (c) { c._f = JSON.parse(c.dataset.f); });
-  var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-cat]'));
-  var sets = Array.prototype.slice.call(root.querySelectorAll('[data-set]'));
+  var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+  var cards = $$('.pc[data-f]');
+  cards.forEach(function (c) { c._f = JSON.parse(c.getAttribute('data-f')); c._t = c.getAttribute('data-text') || ''; });
   var q = root.querySelector('[data-q]');
-  var countEl = root.querySelector('[data-count]');
+  var countEl = root.querySelector('[data-cat-count]');
+  var tpl = countEl.getAttribute('data-tpl');
   var empty = root.querySelector('[data-empty]');
   var grid = root.querySelector('[data-grid]');
-  var activeEl = root.querySelector('[data-active]');
-  var filters = root.querySelector('[data-filters]');
-  var countTpl = countEl.textContent.replace(/\d+/, '{n}');
-  var cat = '';
+  var active = root.querySelector('[data-active]');
+  var drawer = root.querySelector('[data-filters]');
+  var opener = root.querySelector('[data-filters-open]');
+  var boxes = $$('[data-filters] input[type=checkbox]');
 
-  function activeSet() { return root.querySelector('[data-set="' + (cat || 'all') + '"]'); }
   function selected() {
     var sel = {};
-    activeSet().querySelectorAll('input:checked').forEach(function (i) { (sel[i.name] = sel[i.name] || []).push(i.value); });
+    boxes.forEach(function (i) { if (i.checked) (sel[i.name] = sel[i.name] || []).push(i.value); });
     return sel;
   }
   function apply(push) {
-    tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.cat === cat)); });
-    sets.forEach(function (s) { s.hidden = s.dataset.set !== (cat || 'all'); });
     var sel = selected(); var keys = Object.keys(sel);
     var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var n = 0;
     cards.forEach(function (c) {
-      var ok = (!cat || c.dataset.category === cat) &&
-        keys.every(function (k) { var v = c._f[k] || []; return sel[k].some(function (x) { return v.indexOf(x) !== -1; }); }) &&
-        terms.every(function (t) { return c.dataset.text.indexOf(t) !== -1; });
+      var ok = keys.every(function (k) { var have = c._f[k] || []; return sel[k].some(function (v) { return have.indexOf(v) > -1; }); })
+        && terms.every(function (w) { return c._t.indexOf(w) > -1; });
       c.hidden = !ok; if (ok) n++;
     });
-    countEl.textContent = countTpl.replace('{n}', n);
-    empty.hidden = n !== 0;
-    var a = keys.reduce(function (s, k) { return s + sel[k].length; }, 0);
-    activeEl.textContent = a ? '(' + a + ')' : '';
-    if (push) {
+    countEl.textContent = tpl.replace('{n}', n);
+    empty.hidden = n > 0; grid.hidden = n === 0;
+    var nSel = keys.reduce(function (a, k) { return a + sel[k].length; }, 0);
+    if (active) active.textContent = nSel ? '(' + nSel + ')' : '';
+    if (push !== false) {
       var p = new URLSearchParams();
-      if (cat) p.set('category', cat);
-      keys.forEach(function (k) { sel[k].forEach(function (v) { p.append(k, v); }); });
       if (q.value.trim()) p.set('q', q.value.trim());
-      if (grid.classList.contains('list')) p.set('view', 'list');
+      keys.forEach(function (k) { p.set(k, sel[k].join(',')); });
       var s = p.toString();
       history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+      document.querySelectorAll('[data-lang-link]').forEach(function (a) { a.href = a.href.split('?')[0] + (s ? '?' + s : ''); });
     }
   }
-
-  // Initial state from the URL
+  // Restore from the URL.
   var params = new URLSearchParams(location.search);
-  cat = params.get('category') || '';
-  if (!tabs.some(function (b) { return b.dataset.cat === cat; })) cat = '';
-  var set = activeSet();
-  params.forEach(function (v, k) {
-    var i = set.querySelector('input[name="' + k + '"][value="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]');
-    if (i) i.checked = true;
-  });
-  q.value = params.get('q') || '';
-  if (params.get('view') === 'list') setView('list');
+  if (params.get('q')) q.value = params.get('q');
+  boxes.forEach(function (i) { var v = params.get(i.name); if (v && v.split(',').indexOf(i.value) > -1) i.checked = true; });
 
-  tabs.forEach(function (b) { b.addEventListener('click', function () {
-    cat = b.dataset.cat;
-    root.querySelectorAll('[data-set] input:checked').forEach(function (i) { i.checked = false; });
-    apply(true);
-  }); });
-  root.addEventListener('change', function (e) { if (e.target.matches('[data-set] input')) apply(true); });
-  var tm; q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { apply(true); }, 120); });
-  root.querySelector('[data-clear]').addEventListener('click', function () {
-    root.querySelectorAll('[data-set] input:checked').forEach(function (i) { i.checked = false; }); q.value = ''; apply(true);
-  });
+  var timer;
+  q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 120); });
+  boxes.forEach(function (i) { i.addEventListener('change', apply); });
+  $$('[data-clear]').forEach(function (b) { b.addEventListener('click', function () { boxes.forEach(function (i) { i.checked = false; }); q.value = ''; apply(); }); });
 
-  function setView(v) {
-    grid.classList.toggle('list', v === 'list');
-    root.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+  function setDrawer(v) {
+    drawer.classList.toggle('open', v);
+    opener.setAttribute('aria-expanded', v ? 'true' : 'false');
+    document.body.style.overflow = v ? 'hidden' : '';
+    if (window.cphLenis) { if (v) window.cphLenis.stop(); else window.cphLenis.start(); }
+    if (v) { var f = drawer.querySelector('input,button'); if (f) f.focus(); } else opener.focus();
   }
-  root.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); apply(true); }); });
-
-  // Mobile filter drawer
-  root.querySelectorAll('[data-filters-open]').forEach(function (b) { b.addEventListener('click', function () { filters.classList.add('open'); document.body.classList.add('nav-open'); filters.querySelector('input, button').focus(); }); });
-  root.querySelectorAll('[data-filters-close]').forEach(function (b) { b.addEventListener('click', function () { filters.classList.remove('open'); document.body.classList.remove('nav-open'); root.querySelector('[data-filters-open]').focus(); }); });
+  opener.addEventListener('click', function () { setDrawer(true); });
+  $$('[data-filters-close]').forEach(function (b) { b.addEventListener('click', function () { setDrawer(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
 
   apply(false);
 })();

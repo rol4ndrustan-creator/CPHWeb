@@ -19,8 +19,8 @@ test.describe('accessibility', () => {
 });
 
 test.describe('screenshots @visual', () => {
-  const shots = [['', 'home'], ['products/', 'catalog'], ['products/tires/ms401/', 'product'], ['tools/compare/?ids=tires/ms401,tires/ah51,tires/cl728', 'compare'], ['tools/advisor/?tab=industry&industry=mining', 'advisor'], ['tools/tire-cost/', 'tire-calculator'], ['industries/mining/', 'industry'], ['solutions/tire-management/', 'service'], ['resources/', 'resources'], ['about/', 'about'], ['contact/', 'contact']];
-  for (const w of [1440, 390]) {
+  const shots = [['', 'home'], ['products/', 'catalog'], ['products/tires/', 'category'], ['products/tires/ms401/', 'product'], ['industries/mining/', 'industry'], ['services/cost-analysis/', 'service'], ['resources/', 'resources'], ['about/', 'about'], ['about/history/', 'history'], ['about/network/', 'network'], ['about/customers/', 'customers'], ['contact/', 'contact']];
+  for (const w of [1920, 1440, 1280, 768, 390, 360]) {
     test(`capture templates at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: w > 500 ? 900 : 844 });
       fs.mkdirSync('test-results/screens', { recursive: true });
