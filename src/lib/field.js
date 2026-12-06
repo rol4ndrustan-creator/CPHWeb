@@ -1,4 +1,4 @@
-// Field reports: anonymised Engineering Service Notices from CPH lube engineers, with photos from the reports.
+// Field reports: anonymised CPH tire inspection reports and Engineering Service Notices from CPH lube engineers, with photos from the reports.
 const { h } = require('./html');
 const ctx = require('./ctx');
 const { L, s } = require('./i18n');
@@ -7,6 +7,9 @@ const R = require('../../data/content/field.json');
 const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 
 const ALT = {
+  'tyre-haul-road': { en: 'Loaded dump truck on a dusty mining haul road', id: 'Dump truck bermuatan di jalan hauling tambang yang berdebu', zh: '满载自卸车行驶在扬尘的矿区运输道路上' },
+  'tyre-tread-depth': { en: 'Measuring remaining tread depth with a digital gauge', id: 'Mengukur sisa kedalaman tapak dengan tread depth gauge digital', zh: '用数显花纹深度尺测量剩余花纹深度' },
+  'tyre-chipping': { en: 'Chipping on a truck tire tread from sharp rock', id: 'Chipping pada tapak ban truk akibat batu tajam', zh: '尖锐碎石造成的卡车胎面崩块' },
   'hydro-sampling': { en: 'CPH and ExxonMobil engineers taking an oil sample at a hydro turbine', id: 'Engineer CPH dan ExxonMobil mengambil sampel oli di turbin mini hydro', zh: 'CPH 与埃克森美孚工程师在水轮机处采集油样' },
   'hydro-temp-gun': { en: 'Temperature gun reading on a generator housing', id: 'Pengukuran temperatur housing generator dengan temp gun', zh: '用测温枪测量发电机壳体温度' },
   'hydro-oil-sample': { en: 'Labelled turbine oil sample bottle', id: 'Botol sampel oli turbin berlabel', zh: '贴有标签的水轮机油样瓶' },

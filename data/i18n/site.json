@@ -2132,9 +2132,9 @@
    "zh": "近期现场报告摘录"
   },
   "lead": {
-   "en": "Our lube engineers visit the site, inspect the equipment, take measurements and samples, and write up what they found with a recommendation for each finding. These are summaries of recent reports, with photos taken on the day.",
-   "id": "Lube engineer kami datang ke site, memeriksa unit, mengukur dan mengambil sampel, lalu menuliskan temuan beserta rekomendasi untuk setiap temuan. Berikut ringkasan laporan terbaru, dengan foto yang diambil saat kunjungan.",
-   "zh": "我们的润滑工程师亲赴现场检查设备、测量取样，并针对每项发现给出书面建议。以下为近期报告摘要，照片均摄于现场。"
+   "en": "Our tire and lube engineers visit the site, inspect the equipment, take measurements and samples, and write up what they found with a recommendation for each finding. These are summaries of recent reports, with photos taken on the day.",
+   "id": "Engineer ban dan pelumas kami datang ke site, memeriksa unit, mengukur dan mengambil sampel, lalu menuliskan temuan beserta rekomendasi untuk setiap temuan. Berikut ringkasan laporan terbaru, dengan foto yang diambil saat kunjungan.",
+   "zh": "我们的轮胎与润滑工程师亲赴现场检查设备、测量取样，并针对每项发现给出书面建议。以下为近期报告摘要，照片均摄于现场。"
   },
   "finding": {
    "en": "Key finding",
@@ -2147,9 +2147,9 @@
    "zh": "建议"
   },
   "note": {
-   "en": "Summarised from Engineering Service Notices written by CPH lube engineers together with ExxonMobil Lubricants Indonesia field engineers. Customer names are left out. Full reports go to the customer only.",
-   "id": "Diringkas dari Engineering Service Notice yang disusun lube engineer CPH bersama field engineer ExxonMobil Lubricants Indonesia. Nama pelanggan tidak dicantumkan. Laporan lengkap hanya diberikan kepada pelanggan.",
-   "zh": "摘自 CPH 润滑工程师与埃克森美孚润滑油印尼公司现场工程师共同撰写的工程服务通知（ESN）。客户名称已隐去，完整报告仅提供给客户本人。"
+   "en": "Summarised from CPH tire inspection reports and from Engineering Service Notices written by CPH lube engineers together with ExxonMobil Lubricants Indonesia field engineers. Customer names are left out. Full reports go to the customer only.",
+   "id": "Diringkas dari laporan inspeksi ban CPH serta Engineering Service Notice yang disusun lube engineer CPH bersama field engineer ExxonMobil Lubricants Indonesia. Nama pelanggan tidak dicantumkan. Laporan lengkap hanya diberikan kepada pelanggan.",
+   "zh": "摘自 CPH 轮胎检查报告，以及 CPH 润滑工程师与埃克森美孚润滑油印尼公司现场工程师共同撰写的工程服务通知（ESN）。客户名称已隐去，完整报告仅提供给客户本人。"
   },
   "stat1": {
    "en": "field reports shown",

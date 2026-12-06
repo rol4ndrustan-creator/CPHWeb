@@ -20,7 +20,7 @@ const CASES = require('../../data/content/cases.json');
 // Service lists come either as {en:[...]} or as [{en:...}]
 const all = (v) => (Array.isArray(v) ? v.map((x) => L(x)) : L(v));
 const first = (v) => all(v)[0];
-const FIELD_BY_GROUP = { lubrication: ['wheel-bearing-trial', 'heat-transfer-oil', 'stone-crusher', 'excavator'], 'site-support': ['mini-hydro', 'stone-crusher', 'excavator'] };
+const FIELD_BY_GROUP = { tires: ['haul-road-tires'], lubrication: ['wheel-bearing-trial', 'heat-transfer-oil', 'stone-crusher', 'excavator'], 'site-support': ['mini-hydro', 'stone-crusher', 'excavator'] };
 const BEN_BY_SVC = { 'tire-management': 'data', 'cost-analysis': 'data', 'lubricant-analysis': 'oil', 'field-support': 'field', 'lubricant-selection': 'oem', 'lubrication-management': 'oem', 'engineering-services': 'plan', 'plant-study': 'plan', training: 'field' };
 const nf = (n) => new Intl.NumberFormat(ctx.LANGS[ctx.lang].html).format(n);
 const svcIcon = { 'tire-management': 'gauge', 'lubricant-analysis': 'flask', 'lubricant-selection': 'drop', 'cost-analysis': 'gauge', 'engineering-services': 'cog', 'lubrication-management': 'drop', 'plant-study': 'factory', training: 'users', 'field-support': 'wrench' };

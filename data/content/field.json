@@ -1,5 +1,59 @@
 [
  {
+  "slug": "haul-road-tires",
+  "kind": {
+   "en": "Tire inspection",
+   "id": "Inspeksi ban",
+   "zh": "轮胎检查"
+  },
+  "date": "2026-11",
+  "where": {
+   "en": "Mining haul road · North Konawe, Southeast Sulawesi",
+   "id": "Jalan hauling tambang · Konawe Utara, Sulawesi Tenggara",
+   "zh": "矿区运输道路 · 东南苏拉威西北科纳威"
+  },
+  "title": {
+   "en": "Haul road tire inspection: tread wear, pressure and damage on three dump trucks",
+   "id": "Inspeksi ban di jalan hauling: keausan tapak, tekanan angin dan kerusakan pada tiga dump truck",
+   "zh": "运输道路轮胎检查：三台自卸车的胎面磨损、胎压与损伤"
+  },
+  "facts": [
+   {
+    "en": "3 dump trucks carrying 50 t on a 15 km haul road with grades of about 20° and rocky sections near the jetty",
+    "id": "3 dump truck muatan 50 ton di jalan hauling ±15 km, kemiringan ±20° dan berbatu di area jetty",
+    "zh": "3台载重50吨的自卸车，运输道路约15公里，坡度约20°，码头段多碎石"
+   },
+   {
+    "en": "Tread worn 3.8–6.8 mm from a 23.4 mm new depth within 3–8 days (455–1,899 km)",
+    "id": "Tapak aus 3,8–6,8 mm dari kedalaman baru 23,4 mm hanya dalam 3–8 hari (455–1.899 km)",
+    "zh": "新胎花纹深度23.4毫米，3–8天内（455–1,899公里）磨损3.8–6.8毫米"
+   },
+   {
+    "en": "Westlake CB332 weighed for comparison: 24.27 mm original tread and 94.5 kg, against 23.41 mm and 91.8 kg for the tires in use",
+    "id": "Westlake CB332 ditimbang sebagai pembanding: tapak awal 24,27 mm dan berat 94,5 kg, dibanding 23,41 mm dan 91,8 kg pada ban terpasang",
+    "zh": "对比称重 Westlake CB332：原始花纹深度24.27毫米、重94.5公斤；在用轮胎为23.41毫米、91.8公斤"
+   }
+  ],
+  "finding": {
+   "en": "Chipping on the tread from sharp rock on the jetty climb. Spot pressures of 130 and 158 psi against a 140 psi setting, plus a missing valve cap, a missing wheel nut and a locally bent rim.",
+   "id": "Chipping pada tapak akibat batu tajam di tanjakan jetty. Tekanan angin terukur 130 dan 158 psi dari setelan 140 psi, ditambah tutup pentil hilang, mur roda tidak terpasang dan pelek bengkok lokal.",
+   "zh": "码头坡道的尖锐碎石造成胎面崩块。抽测胎压为130和158 psi（设定140 psi），另发现气门帽缺失、轮毂螺母缺失及轮辋局部变形。"
+  },
+  "action": {
+   "en": "Daily and weekly checks of cuts, tread depth, sidewall and bead; pressure at 140 psi on rear duals and 130 psi on the front; tire hours, distance and damage logged in the PM program.",
+   "id": "Inspeksi harian dan mingguan untuk retak, kedalaman tapak, sidewall dan bead; tekanan angin 140 psi ban belakang (dual) dan 130 psi ban depan; umur pakai, jarak tempuh dan riwayat kerusakan ban dicatat dalam program PM.",
+   "zh": "每日及每周检查割伤、花纹深度、胎侧与胎圈；后双胎胎压140 psi、前胎130 psi；将轮胎工时、里程与损伤记录纳入预防性保养计划。"
+  },
+  "photos": [
+   "tyre-haul-road",
+   "tyre-tread-depth",
+   "tyre-chipping"
+  ],
+  "products": [
+   "cb332"
+  ]
+ },
+ {
   "slug": "mini-hydro",
   "kind": {
    "en": "Plant study",

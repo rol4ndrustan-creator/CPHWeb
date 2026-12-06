@@ -1839,4 +1839,5 @@ body.hdr-up .subnav { top: 0; }
   .fr-grid { grid-template-columns: 1fr 1fr; }
   .fr-card:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .fr-card:last-child:nth-child(odd) .fr-ph.n1 { max-height: none; }
+  .fr-card:last-child:nth-child(odd) .fr-ph:not(.n1) { height: 100%; min-height: 300px; grid-auto-rows: 1fr; }
 }
