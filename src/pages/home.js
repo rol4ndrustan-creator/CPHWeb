@@ -36,9 +36,9 @@ function hero() {
     </div>
     <div class="hero-strip rise rise-d3">
       <div><b>1972</b><span>${s('home.f1')}</span></div>
-      <div><b data-count="${branches.length}">${branches.length}</b><span>${s('home.f2')}</span></div>
+      <div><b>${branches.length}</b><span>${s('home.f2')}</span></div>
       <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
-      <div><b data-count="${products.length}">${products.length}</b><span>${s('home.f4')}</span></div>
+      <div><b>${products.length}</b><span>${s('home.f4')}</span></div>
     </div>
   </div>
 </section>`;
@@ -53,12 +53,12 @@ function story() {
     <p class="rv rv-d2"><a class="link" href="${u('about/history/')}">${s('home.storyLink')}${C.icon('arrow')}</a></p>
     <div class="facts rv rv-d2">
       <div><b>1972</b><span>Bengkel Mahaputra, Makassar</span></div>
-      <div><b>${fmt(area)}+ m²</b><span>${s('home.f3')}</span></div>
+      <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
       <div><b>${clients.groups.reduce((a, g) => a + g.items.length, 0)}+</b><span>${s('home.clientsH')}</span></div>
       <div><b>${brands.filter((b) => b.status === 'confirmed').length}</b><span>${s('home.brandsH')}</span></div>
     </div>
   </div>
-  <div class="story-media">
+  <div class="story-media" data-grow>
     <figure class="rv-img">${C.img('makassar-tire-aisle', 'Truck tires stacked along an aisle in the CPH Makassar warehouse')}</figure>
     <figure class="rv-img rv-d1">${C.img('makassar-branch-frontage', 'CPH Makassar branch frontage with delivery trucks')}</figure>
     <figure class="rv-img rv-d2">${C.img('morowali-office-exterior', 'CPH Morowali office and warehouse')}</figure>
@@ -93,7 +93,7 @@ function industriesSwitch() {
   ${C.sectionHead(s('home.industriesH'), s('home.industriesLead'), null, '03 · ' + s('nav.industries'))}
   <div class="ind-switch" data-ind>
     <ul class="ind-list">${industries.map((i, n) => h`<li><a href="${u(`industries/${i.slug}/`)}" data-ind-key="${n}"${n === 0 ? raw(' class="on"') : ''}><strong>${L(i.name)}</strong>${C.icon('arrow')}</a></li>`)}</ul>
-    <div class="ind-stage" aria-hidden="true">${industries.map((i, n) => h`<figure class="${n === 0 ? 'on' : ''}" data-ind-fig="${n}">${C.img(i.photo, '')}<figcaption><b>${L(i.equipment).slice(0, 4).join(' · ')}</b><p>${L(i.environment)}</p></figcaption></figure>`)}</div>
+    <div class="ind-stage" data-grow aria-hidden="true">${industries.map((i, n) => h`<figure class="${n === 0 ? 'on' : ''}" data-ind-fig="${n}">${C.img(i.photo, '')}<figcaption><b>${L(i.equipment).slice(0, 4).join(' · ')}</b><p>${L(i.environment)}</p></figcaption></figure>`)}</div>
   </div>
 </div></section>`;
 }

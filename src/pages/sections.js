@@ -54,10 +54,14 @@ function industry(i, n) {
     <div class="rv rv-d1">${cut('lubricants') || cut('grease')}<p class="idx">${L(categories[1].name)} · ${L(categories[2].name)}</p><h3>${s('ind.lubeApps')}</h3><p>${L(i.lubeApps)}</p></div>
   </div>
 </div></section>
-<div id="products">${byCat.map((x, k) => h`<section class="sec${k % 2 ? ' light2' : ''}"><div class="wrap">
-  ${C.sectionHead(L(x.c.name), null, { href: `${u(`products/${x.c.slug}/`)}?industry=${i.slug}`, label: `${t('btn.viewAll')} (${x.items.length})` }, `${pad(k + 4)} · ${s('nav.products')}`)}
-  <div class="pgrid">${x.items.slice(0, 4).map((p) => C.productCard(p))}</div>
-</div></section>`)}</div>
+<section class="sec" id="products"><div class="wrap">
+  ${C.sectionHead(s('nav.products'), null, null, '04')}
+  <div class="tabs" data-tabs>${byCat.map((x, k) => h`<div class="tab-panel" id="tp-${x.c.slug}" data-tab="${L(x.c.name)}" data-tab-count="${x.items.length}">
+    <h3 class="tab-h h-s">${L(x.c.name)}</h3>
+    <div class="pgrid">${x.items.slice(0, 4).map((p) => C.productCard(p))}</div>
+    <p class="tab-more"><a class="link" href="${`${u(`products/${x.c.slug}/`)}?industry=${i.slug}`}">${t('btn.viewAll')} (${x.items.length})${C.icon('arrow')}</a></p>
+  </div>`)}</div>
+</div></section>
 <section class="sec graphite"><div class="wrap two">
   <div>
     <p class="idx rv">${s('nav.services')}</p>

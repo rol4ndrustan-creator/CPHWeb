@@ -25,9 +25,9 @@ The reference sites (Rimac, DJI Enterprise, Einride, Figure, Anduril) could not 
 
 **Type**
 
-- **Display:** Saira, a variable font with width and weight axes; headings use `font-stretch` 112–125 % for an engineered, wide look.
-- **Body:** IBM Plex Sans.
-- **Data:** IBM Plex Mono, for specifications, counts, indices and captions.
+- **Display:** Plus Jakarta Sans (variable, 200–800), weight 700 with tight tracking. It was designed in Jakarta and reads warmer than a technical grotesk.
+- **Body:** Inter (variable).
+- **Labels and figures:** Inter in small uppercase with wide tracking, and tabular numbers for specifications and counts.
 - **Chinese:** Noto Sans SC.
 - **Loading:** the Latin fonts are self-hosted and preloaded. Noto Sans SC loads from Google Fonts on Chinese pages only, without blocking rendering.
 - **Scale:** fluid, from `--t-xs` 0.75 rem to `--t-5xl` clamp(3 rem … 8.4 rem).
@@ -91,3 +91,27 @@ Motion rules:
 - Filters are real checkboxes in fieldsets.
 - Counts are announced through `role="status"`.
 - Contrast meets WCAG AA: axe reports no serious or critical issues on any template.
+
+## Shape (soft industrial)
+
+- Radii: `--r` 22 px for cards and photos, `--r-m` 16 px, `--r-s` 10 px; buttons, chips, tabs and inputs are pills.
+- Cards are separated by spacing and a soft shadow (`--shadow`, `--shadow-h` on hover); there are no hairline box grids.
+- Full-bleed heroes and page heads keep square edges.
+
+## Motion
+
+All motion is off with `prefers-reduced-motion`, and every page works without JavaScript.
+
+| Effect | Where | How |
+|---|---|---|
+| Page transition | every page | Cross-document View Transitions: the page lifts away and the next rises in; the header stays |
+| Scroll progress | every page | Red bar at the top |
+| Word reveal | section headings below the fold | Words rise out of a mask, staggered |
+| Count-up | stat strips below the fold | Figures count once on arrival (figures visible at load stay still, for LCP) |
+| Photo growth | home story collage, industry stage | Inset rounded frame opens to full size while scrolling |
+| Pinned horizontal travel | home product chapters, History timeline (≥ 1100 px) | GSAP ScrollTrigger pin and scrub |
+| Swipe rows with dots | product chapters and timeline on phones | Scroll snap; dots follow and steer |
+| Stacked cards | Network facilities (≥ 1100 px, ≥ 700 px tall) | Sticky cards; the one underneath scales back |
+| Tabs | industry pages: product groups | Sliding pill indicator; cards enter in sequence; arrow keys, Home and End |
+| Magnetic buttons, card tilt with light | fine pointers only | Pointer position drives transform |
+| Floating cut-outs | category and product heroes | Slow bob; product stage tilts towards the pointer |

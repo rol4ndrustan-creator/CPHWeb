@@ -151,3 +151,186 @@
     w.open('https://wa.me/' + L.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 })();
+
+/* =====================================================================
+   Motion layer: tabs, split headings, counters, scroll progress, magnetic
+   buttons, card tilt, image growth, pinned timeline, stacked facility cards.
+   Everything degrades to plain, visible content without JS or with
+   reduced motion.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var d = document, w = window, body = d.body;
+  var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = w.matchMedia('(pointer: fine)').matches;
+  var $ = function (s, c) { return (c || d).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
+  var G = w.gsap, ST = w.ScrollTrigger;
+
+  /* ---------- Tabs (industry product groups) ---------- */
+  $$('[data-tabs]').forEach(function (box, bi) {
+    var panels = $$('.tab-panel', box); if (panels.length < 2) return;
+    var list = d.createElement('div'); list.className = 'tab-list'; list.setAttribute('role', 'tablist');
+    var ink = d.createElement('span'); ink.className = 'tab-ink'; ink.setAttribute('aria-hidden', 'true'); list.appendChild(ink);
+    var tabs = panels.map(function (p, i) {
+      var b = d.createElement('button'); b.type = 'button'; b.className = 'tab'; b.id = 'tab-' + bi + '-' + i;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id);
+      b.innerHTML = '<span></span><small></small>'; b.firstChild.textContent = p.getAttribute('data-tab'); b.lastChild.textContent = p.getAttribute('data-tab-count') || '';
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.tabIndex = 0;
+      list.appendChild(b); return b;
+    });
+    box.insertBefore(list, panels[0]); box.classList.add('tabs-on');
+    function sel(i, focus) {
+      tabs.forEach(function (b, k) { var on = k === i; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      ink.style.width = tabs[i].offsetWidth + 'px'; ink.style.transform = 'translateX(' + tabs[i].offsetLeft + 'px)';
+      if (focus) tabs[i].focus();
+      if (!reduce) { panels[i].classList.remove('tab-in'); void panels[i].offsetWidth; panels[i].classList.add('tab-in'); }
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { sel(i); });
+      b.addEventListener('keydown', function (e) {
+        var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (e.key === 'Home') k = -i; if (e.key === 'End') k = tabs.length - 1 - i;
+        if (k !== undefined) { e.preventDefault(); sel((i + k + tabs.length) % tabs.length, true); }
+      });
+    });
+    sel(0); w.addEventListener('resize', function () { var i = tabs.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }); ink.style.width = tabs[i].offsetWidth + 'px'; ink.style.transform = 'translateX(' + tabs[i].offsetLeft + 'px)'; });
+  });
+
+  /* ---------- Swipe rows (phones): dots that follow and steer the scroll ---------- */
+  [['[data-chap-track]', 1099], ['[data-tl] ol', 959]].forEach(function (cfg) {
+    var row = $(cfg[0]); if (!row || w.innerWidth > cfg[1]) return;
+    var items = Array.prototype.slice.call(row.children); if (items.length < 2) return;
+    var dots = d.createElement('div'); dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true');
+    items.forEach(function (it, i) { var b = d.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.addEventListener('click', function () { row.scrollTo({ left: it.offsetLeft - row.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' }); }); dots.appendChild(b); });
+    row.parentNode.insertBefore(dots, row.nextSibling);
+    var set = function () { var c = row.scrollLeft + row.clientWidth / 2, k = 0; items.forEach(function (it, i) { if (it.offsetLeft - row.offsetLeft <= c) k = i; }); Array.prototype.forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === k); }); };
+    row.addEventListener('scroll', set, { passive: true }); set();
+  });
+
+  if (reduce) return;
+
+  /* ---------- Scroll progress ---------- */
+  var bar = d.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); body.appendChild(bar);
+  var tick = false;
+  w.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { var m = d.documentElement.scrollHeight - w.innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? w.scrollY / m : 0) + ')'; tick = false; }); }, { passive: true });
+
+  /* ---------- Split headings: words rise out of a mask ---------- */
+  $$('.sh h2, h2.h-l, h2.h-xl, .cta h2').forEach(function (h) {
+    if (h.closest('.hero') || h.getBoundingClientRect().top < w.innerHeight) return;
+    var i = 0;
+    (function walk(node) {
+      $$(':scope > *', node).length; // keep elements intact
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/), frag = d.createDocumentFragment();
+          parts.forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(d.createTextNode(t)); return; }
+            var o = d.createElement('span'); o.className = 'w'; var inn = d.createElement('span'); inn.textContent = t; inn.style.setProperty('--i', i++); o.appendChild(inn); frag.appendChild(o);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && !/^(BR|SVG|IMG)$/.test(n.nodeName)) walk(n);
+      });
+    })(h);
+    h.classList.add('split');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { h.classList.add('split-in'); io.disconnect(); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    io.observe(h);
+  });
+
+  /* ---------- Counters: any figure in stats strips counts up once ---------- */
+  $$('.facts b, .hero-strip b, .values b, .grp-strip b, [data-countup]').forEach(function (el) {
+    // Figures already on screen at load stay still: animating them would delay the largest paint.
+    if (el.hasAttribute('data-count') || el.children.length || el.getBoundingClientRect().top < w.innerHeight) return;
+    var txt = el.textContent, m = txt.match(/\d[\d.,]*/); if (!m) return;
+    var raw = m[0], sep = /\d[.,]\d{3}/.test(raw) ? raw.replace(/\d/g, '').charAt(0) : '';
+    var n = parseInt(raw.replace(/[.,]/g, ''), 10); if (!n || n < 4 || /^(19|20)\d\d$/.test(raw)) return;
+    var fmt = function (v) { var s = String(Math.round(v)); return sep ? s.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : s; };
+    var run = function () {
+      var t0 = performance.now(), dur = 1400;
+      (function f(t) { var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = txt.replace(raw, fmt(n * e)); if (p < 1) requestAnimationFrame(f); })(t0);
+    };
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.6 });
+    io.observe(el);
+  });
+
+  if (!fine) return mobileOnly();
+
+  /* ---------- Magnetic primary buttons ---------- */
+  $$('.btn-red, .btn-wa, .hdr-cta').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); var x = (e.clientX - r.left - r.width / 2) * 0.22, y = (e.clientY - r.top - r.height / 2) * 0.3; b.style.transform = 'translate(' + x + 'px,' + y + 'px)'; });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  });
+
+  /* ---------- Card tilt with a moving light ---------- */
+  $$('.pc, .svc-card, .res-card, .ind-card').forEach(function (c) {
+    c.classList.add('tilt');
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    c.addEventListener('pointerleave', function () { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+  });
+
+  /* ---------- Product stage follows the pointer ---------- */
+  var stage = $('.pd-stage');
+  if (stage) { var im = $('img', stage); stage.addEventListener('pointermove', function (e) { var r = stage.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; im.style.transform = 'perspective(900px) rotateY(' + (x * 18) + 'deg) rotateX(' + (-y * 12) + 'deg) scale(1.04)'; }); stage.addEventListener('pointerleave', function () { im.style.transform = ''; }); }
+
+  /* ---------- Industry list: photo follows the cursor ---------- */
+  var hub = $('.ind-list');
+  if (hub && G) {
+    var fl = d.createElement('div'); fl.className = 'float-img'; fl.setAttribute('aria-hidden', 'true'); body.appendChild(fl);
+    var fx = G.quickTo(fl, 'x', { duration: 0.5, ease: 'power3' }), fy = G.quickTo(fl, 'y', { duration: 0.5, ease: 'power3' });
+    $$('a', hub).forEach(function (a) {
+      var src = a.getAttribute('data-img'); if (!src) return;
+      a.addEventListener('pointerenter', function () { fl.style.backgroundImage = 'url(' + src + ')'; fl.classList.add('on'); });
+      a.addEventListener('pointerleave', function () { fl.classList.remove('on'); });
+      a.addEventListener('pointermove', function (e) { fx(e.clientX + 24); fy(e.clientY - 120); });
+    });
+  }
+
+  scrollScenes();
+
+  function mobileOnly() { scrollScenes(); }
+
+  function scrollScenes() {
+    if (!G || !ST) return;
+    G.registerPlugin(ST);
+    var mm = G.matchMedia();
+
+    /* Photos open from an inset frame to full size as they scroll in */
+    $$('[data-grow]').forEach(function (el) {
+      G.fromTo(el, { clipPath: 'inset(9% 7% 9% 7% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 35%', scrub: 0.6 } });
+      var img = $('img', el); if (img) G.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    /* Product cut-outs spin in as their card or chapter arrives */
+    $$('.apps img, .cat-hero-img img').forEach(function (img) {
+      G.fromTo(img, { rotation: -8, yPercent: 8 }, { rotation: 4, yPercent: -6, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    /* History: horizontal pinned timeline on wide screens */
+    var tl = $('[data-tl]');
+    if (tl) mm.add('(min-width: 1100px)', function () {
+      var ol = $('ol', tl), dist = function () { return ol.scrollWidth - tl.clientWidth; };
+      tl.classList.add('tl-h');
+      var tw = G.to(ol, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: tl, start: 'center center', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: function (s) { tl.style.setProperty('--p', s.progress); } } });
+      return function () { tl.classList.remove('tl-h'); tw.scrollTrigger && tw.scrollTrigger.kill(); G.set(ol, { clearProps: 'all' }); };
+    });
+
+    /* Facility cards stack over each other on wide screens */
+    var fac = $('.fac');
+    if (fac) mm.add('(min-width: 1100px) and (min-height: 700px)', function () {
+      fac.classList.add('stack');
+      var cards = $$('article', fac);
+      cards.forEach(function (c, i) { if (i === cards.length - 1) return; G.to(c, { scale: 0.94, filter: 'brightness(.94)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top ' + (110 + (i + 1) * 18) + 'px', scrub: true } }); });
+      return function () { fac.classList.remove('stack'); };
+    });
+
+    /* Big section numerals drift */
+    $$('.chap-num, .ind-big').forEach(function (n) { G.fromTo(n, { yPercent: 10 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: n.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+
+    w.addEventListener('load', function () { ST.refresh(); });
+  }
+})();

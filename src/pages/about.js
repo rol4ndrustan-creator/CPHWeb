@@ -97,7 +97,7 @@ ${subnav(path)}
 <section class="sec dark"><div class="wrap">
   <div class="hero-strip" style="margin:0 0 clamp(40px,5vw,72px)">
     <div><b>${branches.length}</b><span>${s('home.f2')}</span></div>
-    <div><b>${fmt(area)}+ m²</b><span>${s('home.f3')}</span></div>
+    <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
     <div><b>${coverage.length}</b><span>${s('about.provinces')}</span></div>
     <div><b>${company.staff.makassar + company.staff.kendari}+</b><span>${s('about.staffNote')}</span></div>
   </div>
