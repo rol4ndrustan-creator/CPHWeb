@@ -1618,5 +1618,47 @@
    "en": "I would like a lubrication recommendation for our mining equipment.",
    "zh": "我想获取我们矿山设备的润滑建议。"
   }
+ },
+ "cs": {
+  "idx": {
+   "id": "Bukti performa",
+   "en": "Proof of performance",
+   "zh": "实绩证明"
+  },
+  "h": {
+   "id": "Hasil di tambang Indonesia",
+   "en": "Results at Indonesian mines",
+   "zh": "印尼矿山的实际成果"
+  },
+  "lead": {
+   "id": "Dipublikasikan oleh ExxonMobil Lubricants Indonesia untuk pelumas Mobil di lokasi tambang Kalimantan.",
+   "en": "Published by ExxonMobil Lubricants Indonesia for Mobil lubricants at Kalimantan mining sites.",
+   "zh": "由 ExxonMobil Lubricants Indonesia 发布，涉及加里曼丹矿区使用的美孚润滑油。"
+  },
+  "sit": {
+   "id": "Situasi",
+   "en": "Situation",
+   "zh": "情况"
+  },
+  "act": {
+   "id": "Yang dilakukan",
+   "en": "What changed",
+   "zh": "采取的措施"
+  },
+  "more": {
+   "id": "Baca kasusnya",
+   "en": "Read the case",
+   "zh": "查看案例"
+  },
+  "disc": {
+   "id": "Setiap hasil didasarkan pada pengalaman satu pelanggan, sebagaimana dipublikasikan ExxonMobil. Hasil aktual dapat berbeda tergantung peralatan, perawatan, kondisi operasi dan pelumas sebelumnya.",
+   "en": "Each result is based on the experience of a single customer, as published by ExxonMobil. Actual results vary with equipment, maintenance, operating conditions and the lubricant used before.",
+   "zh": "每项结果均基于 ExxonMobil 发布的单一客户经验。实际结果因设备、维护、工况及此前所用润滑油而异。"
+  },
+  "pd": {
+   "id": "Bukti performa",
+   "en": "Proof of performance",
+   "zh": "实绩证明"
+  }
  }
 }

@@ -2571,7 +2571,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cb760.webp",
+   "source": "src-westlake-otr-2025",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -2626,7 +2630,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cb771.webp",
+   "source": "src-westlake-otr-2025",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -2737,7 +2745,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/cb981.webp",
+   "source": "src-westlake-tbr-2025",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",

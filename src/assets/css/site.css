@@ -1571,3 +1571,31 @@ html:not(.js) .mock, html:not(.js) .mock [data-a], html:not(.js) .mk { opacity: 
   .lm-pts { inset: 20px 14px auto; }
   .lm-pt { width: 34px; height: 34px; font-size: 13px; }
 }
+
+/* Proof-of-performance case studies */
+.cs { margin-top: clamp(56px, 7vw, 96px); display: grid; gap: 28px; }
+.pd-data .cs { margin-top: 0; }
+.ind-panel .cs { grid-column: 1 / -1; }
+.cs-head { max-width: 720px; }
+.cs-head .h-l { margin: 14px 0 12px; }
+.cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.cs-grid.n1 { grid-template-columns: minmax(0, 720px); }
+.cs-card { background: #fff; border-radius: calc(var(--r) + 4px); box-shadow: var(--shadow); padding: 26px; display: grid; gap: 14px; border-top: 4px solid var(--red); }
+.cs-prod { margin: 0; font-size: 13px; font-weight: 600; }
+.cs-prod a { display: inline-flex; align-items: center; gap: 6px; color: var(--red-2); text-decoration: none; }
+.cs-prod a:hover { text-decoration: underline; }
+.cs-prod svg { width: 14px; height: 14px; }
+.cs-card h3 { margin: 0; font: 700 var(--t-xl)/1.2 var(--f-display); color: var(--ink); }
+.cs-who { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--mute); }
+.cs-who strong { color: var(--ink); width: 100%; font-size: var(--t-s); }
+.cs-who span { display: inline-flex; align-items: center; gap: 5px; }
+.cs-who svg { width: 14px; height: 14px; }
+.cs-stats { margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.cs-stats div { background: var(--paper); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column-reverse; gap: 4px; }
+.cs-stats dd { margin: 0; font: 700 var(--t-l)/1.1 var(--f-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.cs-stats dt { font-size: 12.5px; color: var(--mute); line-height: 1.3; }
+.cs-more summary { cursor: pointer; font-weight: 600; font-size: var(--t-s); color: var(--ink); width: fit-content; }
+.cs-more summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+.cs-more p { margin: 10px 0 0; font-size: var(--t-s); color: var(--steel); }
+.cs-disc { max-width: 80ch; margin: 0; }
+@media (max-width: 767px) { .cs-grid { grid-template-columns: 1fr; } .cs-card { padding: 22px 18px; } }

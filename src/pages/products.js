@@ -106,7 +106,7 @@ function category(c) {
   </div>
   ${groups.length > 1 ? h`<div class="wrap"><ul class="grp-strip">${groups.map((g) => h`<li><b>${items.filter((p) => p.group === g.key).length}</b><span>${L(g.name)}</span></li>`)}</ul></div>` : ''}
 </header>
-${c.slug === 'lubricants' ? h`<section class="sec light2 lmap-sec"><div class="wrap">${require('../lib/lubemap').lubeMap('lm-cat')}</div></section>` : ''}
+${c.slug === 'lubricants' ? h`<section class="sec light2 lmap-sec"><div class="wrap">${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}</div></section>` : ''}
 ${browser(c.slug, items, path)}`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: `${C.brandName(p.brand)} ${p.model}`, brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
   return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug) }) };
@@ -172,6 +172,7 @@ function detail(p) {
   </div>
 </section>
 ${(p.tables || []).length ? h`<section class="sec pd-data"><div class="wrap">${p.tables.map((x) => dataTable(x, p))}</div></section>` : ''}
+${require('../lib/cases').CASES.some((x) => x.products.includes(p.slug)) ? h`<section class="sec pd-data"><div class="wrap">${require('../lib/cases').caseStudies({ slug: p.slug, head: false })}</div></section>` : ''}
 <section class="sec"><div class="wrap pd-cols">
   <div>
     ${apps.length ? h`<h2 class="h-m" style="margin-bottom:24px">${t('pd.uses')}</h2><ul class="ticks" style="margin-bottom:48px">${apps.map((a) => h`<li>${a}</li>`)}</ul>` : ''}

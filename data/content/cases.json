@@ -1,0 +1,66 @@
+[
+ {
+  "id": "karunia-armada-xhp462moly",
+  "products": ["mobilgrease-xhp"],
+  "customer": "PT Karunia Armada Indonesia",
+  "where": {"id": "Tabang, Kalimantan Timur", "en": "Tabang, East Kalimantan", "zh": "东加里曼丹 Tabang"},
+  "equipment": {"id": "Ekskavator Komatsu PC2000-8", "en": "Komatsu PC2000-8 excavators", "zh": "小松 PC2000-8 挖掘机"},
+  "product": "Mobilgrease XHP 462 Moly",
+  "headline": {"id": "Umur pin dan bushing 3x lebih lama", "en": "3x longer pin and bushing life", "zh": "销轴与衬套寿命延长至 3 倍"},
+  "situation": {"id": "Kontraktor batubara yang memindahkan OB dan batubara. Bush-pin ekskavator dilumasi grease EP-2 konvensional: pelumasan ulang tiap shift, pin rusak lebih cepat dan downtime tinggi.", "en": "A coal mining contractor moving overburden and coal. Excavator bush-pins ran on a conventional EP-2 grease, with re-greasing every shift, early pin failures and high downtime.", "zh": "煤矿承包商，负责剥离物与煤炭运输。挖掘机销轴衬套原用普通 EP-2 润滑脂，每班需重新加注，销轴过早损坏，停机频繁。"},
+  "action": {"id": "Prosedur pelumasan ulang diperbaiki dan grease diganti ke Mobilgrease XHP 462 Moly (lithium complex, base oil ISO VG 460, MoS2), dipantau dengan analisis grease.", "en": "The re-greasing procedure was corrected and the grease changed to Mobilgrease XHP 462 Moly (lithium complex, ISO VG 460 base oil, MoS2), monitored with grease analysis.", "zh": "纠正了加脂程序，改用 Mobilgrease XHP 462 Moly（复合锂基、ISO VG 460 基础油、含 MoS2），并通过润滑脂分析进行监测。"},
+  "stats": [
+   {"v": "US$1,178,712", "l": {"id": "potensi penghematan per tahun", "en": "potential saving per year", "zh": "每年潜在节省"}},
+   {"v": "3,024", "l": {"id": "jam pemeliharaan berkurang", "en": "fewer maintenance hours", "zh": "减少维护工时"}},
+   {"v": "228,080 kg", "l": {"id": "konsumsi pelumas berkurang", "en": "less lubricant used", "zh": "减少润滑剂消耗"}}
+  ]
+ },
+ {
+  "id": "ktc-delvac",
+  "products": ["mobil-delvac-modern-15w-40-super-fleet"],
+  "customer": "KTC Coal Mining & Energy",
+  "where": {"id": "Pendreh, Kalimantan", "en": "Pendreh, Kalimantan", "zh": "加里曼丹 Pendreh"},
+  "equipment": {"id": "490 unit Komatsu: ekskavator, bulldozer, dump truck", "en": "490 Komatsu units: excavators, dozers, dump trucks", "zh": "490 台小松设备：挖掘机、推土机、自卸车"},
+  "product": "Mobil Delvac MX 15W-40 *",
+  "headline": {"id": "Interval ganti oli 250 → 500 jam", "en": "Oil drain interval 250 → 500 hours", "zh": "换油周期 250 → 500 小时"},
+  "situation": {"id": "Produsen batubara dengan 490 alat berat Komatsu yang membutuhkan pemeliharaan lebih efisien dan peralatan lebih andal.", "en": "A coal producer with 490 Komatsu machines that needed more efficient maintenance and more reliable equipment.", "zh": "拥有 490 台小松设备的煤炭生产商，需要更高效的维护和更可靠的设备。"},
+  "action": {"id": "Oli mesin diganti ke Mobil Delvac MX 15W-40 dengan analisis oli bekas rutin; interval ganti oli dan filter diperpanjang dari 250 ke 500 jam.", "en": "Engine oil changed to Mobil Delvac MX 15W-40 with routine used-oil analysis; oil and filter change interval extended from 250 to 500 hours.", "zh": "发动机油改用 Mobil Delvac MX 15W-40，并定期进行在用油分析；换油及换滤芯周期由 250 小时延长至 500 小时。"},
+  "note": {"id": "* Mobil Delvac MX 15W-40 kini menjadi Mobil Delvac Modern 15W-40 Super Fleet.", "en": "* Mobil Delvac MX 15W-40 has since become Mobil Delvac Modern 15W-40 Super Fleet.", "zh": "* Mobil Delvac MX 15W-40 现已更名为 Mobil Delvac Modern 15W-40 Super Fleet。"},
+  "stats": [
+   {"v": "US$583,934", "l": {"id": "penghematan per tahun", "en": "saving per year", "zh": "每年节省"}},
+   {"v": "189,096 L", "l": {"id": "limbah oli berkurang per tahun", "en": "less waste oil per year", "zh": "每年减少废油"}},
+   {"v": "23,520", "l": {"id": "jam interaksi orang-alat berkurang", "en": "fewer hours of people at machines", "zh": "减少人机接触工时"}}
+  ]
+ },
+ {
+  "id": "talenta-bumi-delvac",
+  "products": ["mobil-delvac-modern-15w-40-super-fleet"],
+  "customer": "PT Talenta Bumi",
+  "where": {"id": "Pengaron, Kalimantan Selatan", "en": "Pengaron, South Kalimantan", "zh": "南加里曼丹 Pengaron"},
+  "equipment": {"id": "35 unit alat berat", "en": "35 heavy equipment units", "zh": "35 台重型设备"},
+  "product": "Mobil Delvac Modern 15W-40 Super Fleet",
+  "headline": {"id": "Interval ganti oli 400 → 500 jam", "en": "Oil drain interval 400 → 500 hours", "zh": "换油周期 400 → 500 小时"},
+  "situation": {"id": "Perusahaan tambang dengan 35 unit alat berat yang ingin meningkatkan efisiensi perawatan dan keandalan.", "en": "A mining company running 35 heavy equipment units that wanted more efficient maintenance and better reliability.", "zh": "拥有 35 台重型设备的矿业公司，希望提高维护效率和设备可靠性。"},
+  "action": {"id": "Mobil Delvac Modern 15W-40 Super Fleet dipakai dengan analisis pelumas rutin untuk memantau oli dan mesin.", "en": "Mobil Delvac Modern 15W-40 Super Fleet used with regular oil analysis to monitor oil and engine condition.", "zh": "使用 Mobil Delvac Modern 15W-40 Super Fleet，并定期进行油液分析以监测油品和发动机状况。"},
+  "stats": [
+   {"v": "US$17,653", "l": {"id": "penghematan per tahun", "en": "saving per year", "zh": "每年节省"}},
+   {"v": "307", "l": {"id": "jam pemeliharaan berkurang", "en": "fewer maintenance hours", "zh": "减少维护工时"}},
+   {"v": "2,300 L", "l": {"id": "konsumsi oli berkurang", "en": "less oil used", "zh": "减少用油"}}
+  ]
+ },
+ {
+  "id": "harmoni-xhp222",
+  "products": ["mobilgrease-xhp"],
+  "customer": "PT Harmoni Panca Mandiri Utama",
+  "where": {"id": "Kendawangan, Kalimantan Barat", "en": "Kendawangan, West Kalimantan", "zh": "西加里曼丹 Kendawangan"},
+  "equipment": {"id": "29 truk side dump telescopic (SDT)", "en": "29 side dump telescopic (SDT) trucks", "zh": "29 台侧翻伸缩自卸车（SDT）"},
+  "product": "Mobilgrease XHP 222",
+  "headline": {"id": "Umur bearing roda 1.000 → 6.000 jam", "en": "Wheel bearing life 1,000 → 6,000 hours", "zh": "轮毂轴承寿命 1,000 → 6,000 小时"},
+  "situation": {"id": "29 truk SDT, masing-masing 12 wheel hub bearing. Dengan grease biasa, bearing bertahan sekitar 1.000 jam dengan kerusakan tak terjadwal.", "en": "29 SDT trucks with 12 wheel hub bearings each. On an ordinary grease the bearings lasted about 1,000 hours, with unplanned failures.", "zh": "29 台 SDT 卡车，每台 12 个轮毂轴承。使用普通润滑脂时轴承约 1,000 小时即需更换，且有非计划故障。"},
+  "action": {"id": "Mobilgrease XHP 222 dipakai di semua unit SDT, dengan pemantauan kondisi pelumas dan pengecekan bearing.", "en": "Mobilgrease XHP 222 applied across all SDT units, with lubricant condition monitoring and bearing checks.", "zh": "所有 SDT 车辆改用 Mobilgrease XHP 222，并监测润滑状况、检查轴承。"},
+  "stats": [
+   {"v": "6x", "l": {"id": "umur bearing lebih lama", "en": "longer bearing life", "zh": "轴承寿命提升"}},
+   {"v": "US$8,743", "l": {"id": "potensi penghematan per tahun", "en": "potential saving per year", "zh": "每年潜在节省"}}
+  ]
+ }
+]
