@@ -83,14 +83,26 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
   </div>
 </div>`;
 
-const cta = (path, msg) => h`<section class="cta" aria-labelledby="cta-h"><div class="wrap cta-in">
-  <div><h2 id="cta-h" class="rv">${s('home.ctaH')}</h2><p class="rv rv-d1">${s('home.ctaLead')}</p></div>
-  <div class="cta-act rv rv-d2">
-    <p class="wa-num"><a href="${msg || wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${wa.display}</a></p>
-    ${C.waBtn(s('common.waDiscuss'), msg || wa.msg.general(path), 'white')}
-    <p class="small" style="margin:0;opacity:.8">${s('common.waNote')}</p>
+// Closing contact card on every page: three ways to reach CPH, WhatsApp first.
+const cta = (path, msg) => {
+  const link = msg || wa.msg.general(path);
+  const br = require('../../data/branches.json');
+  const company = require('../../data/company.json');
+  return h`<section class="cta" aria-labelledby="cta-h"><div class="wrap"><div class="cta-card rv">
+  <div class="cta-copy">
+    <p class="idx">${s('nav.contact')}</p>
+    <h2 id="cta-h">${s('home.ctaH')}</h2>
+    <p>${s('home.ctaLead')}</p>
+    <ul class="cta-langs" aria-label="WhatsApp"><li>Bahasa Indonesia</li><li>English</li><li>中文</li></ul>
   </div>
-</div></section>`;
+  <ul class="cta-routes">
+    <li><a class="route route-wa" href="${link}" target="_blank" rel="noopener" data-wa><span class="route-ic">${C.icon('chat')}</span><span><small>WhatsApp</small><strong>${wa.display}</strong></span>${C.icon('arrow')}</a></li>
+    <li><a class="route" href="mailto:${company.email.value}"><span class="route-ic">${C.icon('mail')}</span><span><small>Email</small><strong>${company.email.value}</strong></span>${C.icon('arrow')}</a></li>
+    <li><a class="route" href="${u('about/network/')}"><span class="route-ic">${C.icon('pin')}</span><span><small>${s('nav.network')}</small><strong>${br.map((b) => b.city).join(' · ')}</strong></span>${C.icon('arrow')}</a></li>
+    <li class="cta-note small">${s('common.waNote')}</li>
+  </ul>
+</div></div></section>`;
+};
 
 const footer = (path) => h`<footer class="ftr">
   <div class="wrap">

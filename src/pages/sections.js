@@ -43,7 +43,8 @@ function indPanel(i, n) {
   return h`<div class="ind-panel svc-show" id="${i.slug}" role="tabpanel" aria-labelledby="tab-${i.slug}" data-ind-panel${n ? '' : raw(' data-first')}>
   <div class="svc-show-copy">
     <p class="idx">${String(n + 1).padStart(2, '0')} · ${L(i.name)}</p>
-    <h2 class="h-l" style="margin:18px 0 28px">${L(i.h1)}</h2>
+    <h2 class="h-l" style="margin:18px 0 16px">${L(i.h1)}</h2>
+    <p class="lede ind-intro">${L(i.intro)}</p>
     <div class="svc-prob"><p class="k">${s('svc.probH')}</p><p>${L(i.environment)}</p></div>
     <ul class="ch-mini">${i.challenges.map((c) => h`<li><span class="ch-ic sm">${C.icon(chIcon(c.en))}</span><span>${L(c)}</span></li>`)}</ul>
     <p class="k" style="margin:24px 0 10px">${s('ind.eqH')}</p>
@@ -52,18 +53,36 @@ function indPanel(i, n) {
   <div class="mock-stage pkg-stage">
     <div class="mock pkg">
       <div class="mk-head" data-a style="--i:0"><div><p class="mk-t">${s('ind.pkgH', { name: L(i.name) })}</p><p class="mk-s">${L(i.equipment).slice(0, 3).join(' · ')}</p></div></div>
-      <p class="mk-l" data-a style="--i:1">${s('ind.prodH')}</p>
-      <ul class="pkg-prods">${pick.map((p, k) => h`<li data-a style="--i:${k + 2}"><a href="${u(`products/${p.category}/${p.slug}/`)}"><span class="pkg-img">${C.img(p.image.src, '')}</span><span class="pkg-b">${C.brandName ? C.brandName(p.brand) : p.brand}</span><strong>${p.model}</strong></a></li>`)}</ul>
-      <p class="pkg-all" data-a style="--i:6"><a class="link" href="${`${u('products/')}?industry=${i.slug}`}">${s('ind.seeAll', { n: items.length })}${C.icon('arrow')}</a></p>
-      <p class="mk-l" data-a style="--i:7">${s('ind.svcPkg')}</p>
-      <ul class="pkg-svc">${svc.map((x, k) => h`<li data-a style="--i:${k + 8}"><a href="${SG.href(x.slug)}"><span class="ch-ic sm">${C.icon(svcIcon[x.slug] || 'wrench')}</span><span><strong>${L(x.name)}</strong><small>${L(SHOW[x.slug] ? SHOW[x.slug].h : x.summary)}</small></span>${C.icon('arrow')}</a></li>`)}</ul>
-      <div class="pkg-foot" data-a style="--i:12">
+      <p class="mk-l" data-a style="--i:1">${s('ind.svcPkg')}</p>
+      <ul class="pkg-svc">${svc.map((x, k) => h`<li data-a style="--i:${k + 2}"><a href="${SG.href(x.slug)}"><span class="ch-ic sm">${C.icon(svcIcon[x.slug] || 'wrench')}</span><span><strong>${L(x.name)}</strong><small>${L(SHOW[x.slug] ? SHOW[x.slug].h : x.summary)}</small></span>${C.icon('arrow')}</a></li>`)}</ul>
+      <p class="mk-l" data-a style="--i:5">${s('ind.needsH')}</p>
+      <ul class="pkg-needs" data-a style="--i:6">${L(i.needs).map((e) => h`<li>${C.icon('check')}<span>${e}</span></li>`)}</ul>
+      <div class="pkg-foot" data-a style="--i:7">
         <div><p class="mk-l">${s('ind.servedFrom')}</p><p class="pkg-br">${br.map((b) => h`<span>${C.icon('pin')}${b.city}</span>`)}</p></div>
         ${C.waBtn(s('ind.discuss'), msg, 'red')}
       </div>
     </div>
   </div>
+  ${offer(i, items)}
 </div>`;
+}
+
+// What CPH supplies for this industry, by product family, with the matching models.
+function offer(i, items) {
+  const fam = [
+    { cats: ['tires'], name: L(categories.find((c) => c.slug === 'tires').name), text: L(i.tireApps), icon: 'gauge' },
+    { cats: ['lubricants', 'grease'], name: `${L(categories.find((c) => c.slug === 'lubricants').name)} · ${L(categories.find((c) => c.slug === 'grease').name)}`, text: L(i.lubeApps), icon: 'drop' },
+    { cats: ['batteries'], name: L(categories.find((c) => c.slug === 'batteries').name), text: null, icon: 'bolt' },
+  ].map((f) => ({ ...f, list: items.filter((p) => f.cats.includes(p.category)) })).filter((f) => f.list.length);
+  return h`<div class="ind-offer">
+    <div class="ind-offer-head"><p class="idx">${s('ind.prodH')}</p><a class="link" href="${`${u('products/')}?industry=${i.slug}`}">${s('ind.seeAll', { n: items.length })}${C.icon('arrow')}</a></div>
+    <div class="offer-cols n${fam.length}">${fam.map((f) => h`<section class="offer-col">
+      <header><span class="ch-ic sm">${C.icon(f.icon)}</span><div><h3>${f.name}</h3><small>${f.list.length} ${s('ind.models')}</small></div></header>
+      ${f.text ? h`<p>${f.text}</p>` : ''}
+      <ul>${f.list.slice(0, 4).map((p) => h`<li><a href="${u(`products/${p.category}/${p.slug}/`)}"><span class="oc-img">${C.productVisual(p)}</span><span><small>${C.brandName(p.brand)} · ${C.groupName(p)}</small><strong>${p.model}</strong></span></a></li>`)}</ul>
+      ${f.list.length > 4 ? h`<a class="link oc-more" href="${u(`products/${f.cats[0]}/`)}?industry=${i.slug}">+${f.list.length - 4} ${s('ind.models')}${C.icon('arrow')}</a>` : ''}
+    </section>`)}</div>
+  </div>`;
 }
 
 // Shared once per group page: sourced stats and benefit cards.
@@ -162,7 +181,6 @@ function indTool(g) {
 function industryGroup(g, n) {
   const path = `industries/${g.slug}/`;
   const list = g.industries.map((x) => industries.find((y) => y.slug === x));
-  const next = IG.GROUPS[(n + 1) % IG.GROUPS.length];
   const msg = wa.msg.industry(L(g.name), path);
   const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: 'industries/' }, { label: L(g.short), href: path }], h1: L(g.name), lead: L(g.lead), photo: list[0].photo, actions: h`${C.btn(s('ind.toolBtn'), '#tool', 'red', 'arrow')}${C.waBtn(s('common.waTech'), msg, 'line')}` })}
 <section class="sec light2"><div class="wrap">
@@ -174,8 +192,7 @@ function industryGroup(g, n) {
   <div class="tool-head"><p class="idx rv">${s('svc.toolIdx')}</p><h2 class="h-l rv" style="margin:18px 0 14px">${L(g.toolH)}</h2><p class="lede rv" style="max-width:60ch">${L(g.toolLead)}</p></div>
   ${indTool(g)}
 </div></section>
-${benefitsBlock()}
-<section class="sec-tight"><div class="wrap"><a class="next-link" href="${u(`industries/${next.slug}/`)}"><span class="idx">${s('ind.nextGroup')}</span><strong>${L(next.name)}</strong>${C.icon('arrow')}</a></div></section>`;
+${benefitsBlock()}`;
   return { path, html: page({ title: L(g.name), description: L(g.lead), path, section: 'industries', body, ctaMsg: msg }) };
 }
 
@@ -305,7 +322,6 @@ function serviceGroup(g, n) {
   const path = `services/${g.slug}/`;
   const sv = g.services.map((x) => services.find((y) => y.slug === x));
   const msg = wa.msg.service(L(g.name), path);
-  const next = GROUPS[(n + 1) % GROUPS.length];
   const msgBase = encodeURIComponent([t('msg.hello'), g.tool === 'oil' ? C2('msgOil') : C2('msgTire'), ''].join('\n'));
   const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: 'services/' }, { label: L(g.short), href: path }], h1: L(g.name), lead: L(g.lead), photo: sv[0].photo, actions: h`${C.btn(g.tool === 'request' ? s('svc.reqBtn') : s('svc.toolBtn'), '#tool', 'red', 'arrow')}${C.waBtn(s('common.waTech'), msg, 'line')}` })}
 <section class="sec light2"><div class="wrap">
@@ -316,8 +332,7 @@ function serviceGroup(g, n) {
 <section class="sec dark grain" id="tool"><div class="wrap">
   <div class="tool-head"><p class="idx rv">${s('svc.toolIdx')}</p><h2 class="h-l rv" style="margin:18px 0 14px">${L(g.toolH)}</h2><p class="lede rv" style="max-width:60ch">${L(g.toolLead)}</p></div>
   ${tool(g, msgBase)}
-</div></section>
-<section class="sec-tight"><div class="wrap"><a class="next-link" href="${u(`services/${next.slug}/`)}"><span class="idx">${s('svc.nextGroup')}</span><strong>${L(next.name)}</strong>${C.icon('arrow')}</a></div></section>`;
+</div></section>`;
   return { path, html: page({ title: L(g.name), description: L(g.lead), path, section: 'services', body, ctaMsg: msg }) };
 }
 

@@ -927,6 +927,11 @@
    "id": "Kelompok industri berikutnya",
    "en": "Next industry group",
    "zh": "下一行业类别"
+  },
+  "models": {
+   "id": "model",
+   "en": "models",
+   "zh": "款"
   }
  },
  "svc": {
