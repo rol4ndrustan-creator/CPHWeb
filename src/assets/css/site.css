@@ -920,3 +920,32 @@ body[data-lang="zh"] .ind-big { font-size: var(--t-xl); }
 .tl::after { display: none !important; }
 @media (max-width: 1099px) { .chap, .chap.alt { background: var(--graphite); } }
 .tl-h ol { background: var(--ink); }
+
+/* ---------- QA fixes (mining page review) ---------- */
+.mega-gap { height: var(--t-xs); margin: 0 0 18px; }
+/* Contrast: red numerals on dark panels, note text on the red CTA band */
+.dark .svc-rows .n, .graphite .svc-rows .n, .dark .ch-list li::before { color: #FF6B7D; }
+.cta-act .small, .cta .small { color: #fff; opacity: 1; }
+/* Footer: the wordmark fits the width; language switch sits in a row */
+.ftr-big { font-size: min(9.1vw, 8.6rem); letter-spacing: -.045em; font-weight: 700; overflow: visible; line-height: .9; }
+.ftr-legal .lang, .ftr .lang { display: flex; flex-direction: row; gap: 4px; }
+/* Application cards: copy on the left, product on the right, never on top of each other */
+.apps > div { min-height: 360px; }
+.apps > div > :not(img) { max-width: 54%; }
+.apps img { width: 42% !important; right: 2% !important; top: 50% !important; transform: translateY(-50%); max-height: 86%; object-fit: contain; }
+.apps > div::before { background: linear-gradient(90deg, var(--graphite) 48%, rgba(23,25,28,0) 75%) !important; }
+@media (max-width: 759px) {
+  .apps > div { padding-top: 210px; min-height: 0; align-content: start; }
+  .apps > div > :not(img) { max-width: none; }
+  .apps img { width: 56% !important; max-height: 190px; top: 16px !important; right: 50% !important; transform: translateX(50%); }
+  .apps > div::before { background: linear-gradient(0deg, var(--graphite) 45%, rgba(23,25,28,0) 70%) !important; }
+}
+/* Product cards on phones: brand only, compact buttons */
+@media (max-width: 599px) {
+  .pc-brand { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 10px; letter-spacing: .04em; }
+  .pc-act { gap: 6px; }
+  .pc-act .btn { min-height: 40px; font-size: 12.5px; padding-inline: 10px; gap: 6px; }
+  .pc-act .btn-line { padding-inline: 6px; }
+}
+.pc-act .btn-icon { flex: 0 0 44px; width: 44px; padding: 0; }
+.ftr-big { font-size: min(7.6vw, 7.2rem); }

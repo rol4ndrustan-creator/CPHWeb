@@ -305,7 +305,7 @@
     });
 
     /* Product cut-outs spin in as their card or chapter arrives */
-    $$('.apps img, .cat-hero-img img').forEach(function (img) {
+    $$('.cat-hero-img img').forEach(function (img) {
       G.fromTo(img, { rotation: -8, yPercent: 8 }, { rotation: 4, yPercent: -6, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
@@ -329,7 +329,7 @@
     });
 
     /* Big section numerals drift */
-    $$('.chap-num, .ind-big').forEach(function (n) { G.fromTo(n, { yPercent: 10 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: n.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+    $$('.chap-num').forEach(function (n) { G.fromTo(n, { yPercent: 10 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: n.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
 
     w.addEventListener('load', function () { ST.refresh(); });
   }

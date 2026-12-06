@@ -40,9 +40,9 @@ const MEGA = {
   products: () => h`<div><h3>${s('nav.products')}</h3><ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><strong>${L(c.name)}</strong><small>${s('home.models', { n: count(c.slug) })}</small><img src="${catImg(c.slug)}" alt="" loading="lazy"></a></li>`)}</ul></div>
     <div><h3>${s('nav.allProducts')}</h3>${list([['products/', s('nav.allProducts'), products.length], ...categories.map((c) => [`products/${c.slug}/`, L(c.name), count(c.slug)])])}</div>
     <a class="mega-feat" href="${u('products/tires/')}">${C.img('kendari-tire-racks', '')}<span>${L(categories[0].name)}</span></a>`,
-  industries: () => h`<div><h3>${s('nav.industries')}</h3>${list(SUB.industries().slice(0, 5))}</div><div><h3>&nbsp;</h3>${list(SUB.industries().slice(5))}</div>
+  industries: () => h`<div><h3>${s('nav.industries')}</h3>${list(SUB.industries().slice(0, 5))}</div><div><p class="mega-gap" aria-hidden="true"></p>${list(SUB.industries().slice(5))}</div>
     <a class="mega-feat" href="${u('industries/mining/')}">${C.img('kendari-tire-yard', '')}<span>${L(industries[0].name)}</span></a>`,
-  services: () => h`<div><h3>${s('nav.services')}</h3>${list(SUB.services().slice(0, 5))}</div><div><h3>&nbsp;</h3>${list(SUB.services().slice(5))}</div>
+  services: () => h`<div><h3>${s('nav.services')}</h3>${list(SUB.services().slice(0, 5))}</div><div><p class="mega-gap" aria-hidden="true"></p>${list(SUB.services().slice(5))}</div>
     <a class="mega-feat" href="${u('services/tire-management/')}">${C.img('makassar-tire-aisle', '')}<span>${L(services[0].name)}</span></a>`,
 };
 
