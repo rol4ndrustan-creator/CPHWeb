@@ -58,7 +58,7 @@ function story() {
       <div><b>1972</b><span>Bengkel Mahaputra, Makassar</span></div>
       <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
       <div><b>${clients.groups.reduce((a, g) => a + g.items.length, 0)}+</b><span>${s('home.clientsH')}</span></div>
-      <div><b>${company.recognition.items.length}</b><span>${s('about.awStat2')}</span></div>
+      <div><b>${company.recognition.items.reduce((n, r) => n + r.awards.length, 0)}</b><span>${s('home.fAw').replace('{n}', company.recognition.items.length)}</span></div>
     </div>
   </div>
   <div class="story-media" data-grow>

@@ -276,6 +276,11 @@
    "en": "Awards",
    "id": "Penghargaan",
    "zh": "荣誉"
+  },
+  "fAw": {
+   "en": "awards from {n} companies and institutions",
+   "id": "penghargaan dari {n} perusahaan dan lembaga",
+   "zh": "项奖项，来自{n}家企业及机构"
   }
  },
  "about": {
@@ -492,8 +497,8 @@
    "zh": "项合作方及机构颁发的奖项"
   },
   "awStat2": {
-   "en": "awarding companies and institutions",
-   "id": "perusahaan dan lembaga pemberi",
+   "en": "companies and institutions that gave us awards",
+   "id": "perusahaan dan lembaga yang memberi penghargaan",
    "zh": "家颁奖企业及机构"
   },
   "awStat3": {
