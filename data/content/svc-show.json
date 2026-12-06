@@ -1,9 +1,9 @@
 {
  "tire-management": {
   "h": {
-   "id": "Tahu biaya per km setiap ban, bukan hanya harga belinya",
-   "en": "Know what every tire costs per kilometre, not just what it cost to buy",
-   "zh": "了解每条轮胎的每公里成本，而不只是采购价"
+   "id": "Ketahui biaya per km setiap ban",
+   "en": "Know what every tire costs per kilometre",
+   "zh": "算清每条轮胎的每公里成本"
   },
   "p": {
    "id": "Ban sering diganti tanpa catatan: mana yang awet, mana yang rusak duluan, dan kenapa.",
@@ -48,7 +48,7 @@
    {
     "id": "Silikon (debu) di atas batas langsung terlihat",
     "en": "Silicon (dust) above the limit stands out",
-    "zh": "硅（粉尘）超限一目了然"
+    "zh": "硅（粉尘）超限会被直接标出"
    },
    {
     "id": "Tindakan dicatat dan dicek di sampel berikutnya",
@@ -164,7 +164,7 @@
    {
     "id": "Celah terbesar langsung terlihat",
     "en": "The biggest gaps are easy to see",
-    "zh": "最大差距一目了然"
+    "zh": "最大的短板清楚可见"
    },
    {
     "id": "Tindakan diurutkan dari yang paling penting",
@@ -175,9 +175,9 @@
  },
  "plant-study": {
   "h": {
-   "id": "Peluang perbaikan yang bisa diukur, bukan sekadar saran",
-   "en": "Improvements you can measure, not just advice",
-   "zh": "可衡量的改进机会，而非泛泛建议"
+   "id": "Perbaikan yang bisa diukur hasilnya",
+   "en": "Improvements you can measure",
+   "zh": "可衡量的改进"
   },
   "p": {
    "id": "Rekomendasi tanpa baseline tidak bisa dibuktikan hasilnya.",

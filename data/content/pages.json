@@ -74,7 +74,7 @@
   "h1": {"en":"Tools for buyers and maintenance teams","id":"Alat untuk pembeli dan tim maintenance","zh":"为采购和维护团队提供的工具"},
   "lead": {"en":"Look up products by equipment, compare catalog products, estimate tire, lubricant and battery costs from your own figures, and read practical guides.","id":"Cari produk berdasarkan unit, bandingkan produk katalog, estimasi biaya ban, pelumas dan aki dari data Anda, dan baca panduan praktis.","zh":"按设备查找产品、对比目录产品、用您的数据估算轮胎、润滑油和蓄电池成本，并阅读实用指南。"},
   "advisorBlurb": {"en":"Industry, equipment or specification in; catalog products out, each marked verified, potential or insufficient data.","id":"Masukkan industri, unit atau spesifikasi, lalu lihat produk katalog yang cocok. Tiap hasil diberi tanda: terverifikasi, kemungkinan cocok, atau data belum cukup.","zh":"输入行业、设备或规格，即可查看适用的目录产品，并标明“已验证”“可能匹配”或“数据不足”。"},
-  "compareBlurb": {"en":"Two to four products from one category, side by side, with differences marked.","id":"Bandingkan dua sampai empat produk dari satu kategori secara berdampingan, dengan perbedaan yang ditandai.","zh":"同一类别的 2 至 4 款产品并排对比，差异一目了然。"},
+  "compareBlurb": {"en":"Two to four products from one category, side by side, with differences marked.","id":"Bandingkan dua sampai empat produk dari satu kategori secara berdampingan, dengan perbedaan yang ditandai.","zh":"同一类别的 2 至 4 款产品并排对比，并标出差异。"},
   "knowledgeH": {"en":"Knowledge center","id":"Pusat pengetahuan","zh":"知识中心"},
   "knowledgeLead": {"en":"Guides, data sheets and the source documents behind our product data.","id":"Panduan, lembar data dan dokumen sumber di balik data produk kami.","zh":"指南、数据表以及产品数据所依据的来源文件。"},
   "docsH": {"en":"Manufacturer data sheets","id":"Lembar data pabrikan","zh":"制造商数据表"},

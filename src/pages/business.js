@@ -30,8 +30,8 @@ const maps = (w) => `https://www.google.com/maps/search/?api=1&query=${encodeURI
 
 const WS = {
   eyebrow: T('Since 1972 · Makassar', 'Sejak 1972 · Makassar', '始于1972年 · 望加锡'),
-  h1a: T('Your car and truck,', 'Mobil dan truk Anda,', '您的轿车和卡车，'),
-  h1b: T('handled in one stop.', 'beres dalam satu tempat.', '一站式搞定。'),
+  h1a: T('Cars and trucks,', 'Mobil dan truk,', '轿车、卡车，'),
+  h1b: T('serviced in one place.', 'beres di satu bengkel.', '一家店全搞定。'),
   lead: T('Bengkel Mahaputra is where CPH began. Five workshops in Makassar fit tyres, change oil, replace batteries, service AC and repair cars and trucks, with parts and tyres supplied straight from the CPH warehouse.',
     'Bengkel Mahaputra adalah awal mula CPH. Lima bengkel di Makassar melayani pasang ban, ganti oli, ganti aki, servis AC dan perbaikan mobil maupun truk, dengan ban dan suku cadang langsung dari gudang CPH.',
     'Mahaputra 汽修厂是 CPH 的起点。望加锡五家门店为轿车和卡车提供轮胎安装、换油、更换蓄电池、空调维修及综合维修，轮胎和配件直接来自 CPH 仓库。'),
@@ -43,7 +43,7 @@ const WS = {
   whyIdx: T('Why Mahaputra', 'Kenapa Mahaputra', '为何选择 Mahaputra'),
   whyH: T('Why drivers and fleets come back', 'Kenapa pelanggan dan pemilik armada terus kembali', '车主和车队为何一再光顾'),
   why: [
-    ['wrench', T('Everything in one visit', 'Semua dalam satu kunjungan', '一次到店全搞定'), T('Tyres, oil, batteries, AC, repair and a wash in one place. No driving between shops.', 'Ban, oli, aki, AC, perbaikan dan cuci di satu tempat. Tidak perlu pindah-pindah bengkel.', '轮胎、机油、蓄电池、空调、维修和洗车一处完成，无需多处奔波。')],
+    ['wrench', T('Everything in one visit', 'Semua dalam satu kunjungan', '一次到店全搞定'), T('Tyres, oil, batteries, AC, repair and a wash in one place, so you don\'t have to drive between shops.', 'Ban, oli, aki, AC, perbaikan dan cuci di satu tempat, jadi tidak perlu pindah-pindah bengkel.', '轮胎、机油、蓄电池、空调、维修和洗车都在一处完成，不用来回跑几家店。')],
     ['box', T('Stock from the distributor', 'Stok langsung dari distributor', '经销商直供库存'), T('Tyres, oil and batteries come from the CPH warehouse: Dunlop, Hankook, Michelin, Mobil, GS Astra and more.', 'Ban, oli dan aki dipasok dari gudang CPH: Dunlop, Hankook, Michelin, Mobil, GS Astra dan lainnya.', '轮胎、机油和蓄电池来自 CPH 仓库：邓禄普、韩泰、米其林、美孚、GS Astra 等。')],
     ['truck', T('Trucks too', 'Truk juga bisa', '卡车也能修'), T('Truck tyre fitting and 3D wheel alignment for trucks, from the team that supplies Sulawesi fleets.', 'Pasang ban truk dan spooring 3D untuk truk, dari tim yang memasok armada di Sulawesi.', '卡车轮胎安装及卡车3D定位，由服务苏拉威西车队的团队完成。')],
     ['users', T('A large, trained team', 'Tim besar dan terlatih', '规模大、训练有素的团队'), T('More than 100 people, including 70 technicians, across five workshops.', 'Lebih dari 100 tenaga profesional, termasuk 70 teknisi, di lima bengkel.', '五家门店共100多名专业人员，其中技师70名。')],

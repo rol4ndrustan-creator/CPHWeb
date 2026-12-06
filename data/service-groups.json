@@ -18,9 +18,9 @@
    "zh": "轮胎"
   },
   "lead": {
-   "id": "Catat setiap ban, pantau kondisinya, dan bandingkan pilihan ban dari biaya per km, bukan harga beli saja.",
-   "en": "Record every tire, track its condition, and compare tire options on cost per km, not the purchase price alone.",
-   "zh": "记录每条轮胎、跟踪其状况，并按每公里成本而不只是采购价来比较轮胎。"
+   "id": "Catat setiap ban, pantau kondisinya, dan bandingkan pilihan ban dari biaya per km.",
+   "en": "Record every tire, track its condition, and compare tire options on cost per km.",
+   "zh": "记录每条轮胎，跟踪状况，并按每公里成本比较轮胎。"
   },
   "toolH": {
    "id": "Hitung biaya ban per km dengan angka Anda",

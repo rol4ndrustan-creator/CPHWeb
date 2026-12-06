@@ -237,9 +237,9 @@
    "zh": "运营成本分析"
   },
   "summary": {
-   "en": "Compare tires and lubricants on cost per kilometre or per operating hour, using your own fleet records rather than the purchase price alone.",
-   "id": "Bandingkan ban dan pelumas berdasarkan biaya per kilometer atau per jam operasi, dari catatan armada Anda sendiri, bukan hanya harga beli.",
-   "zh": "基于您自己的车队记录，按每公里或每运行小时成本比较轮胎和润滑油，而不只看采购价格。"
+   "en": "Compare tires and lubricants on cost per kilometre or per operating hour, worked out from your own fleet records.",
+   "id": "Bandingkan ban dan pelumas dari biaya per kilometer atau per jam operasi, dihitung dari catatan armada Anda sendiri.",
+   "zh": "按每公里或每运行小时成本比较轮胎和润滑油，数据来自您自己的车队记录。"
   },
   "expect": [
    {
@@ -515,7 +515,7 @@
   },
   "expect": {
    "en": [
-    "Content tailored to your equipment and products",
+    "Content built around your equipment and products",
     "On-site clinic or workshop",
     "Language agreed in advance"
    ],

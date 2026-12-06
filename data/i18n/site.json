@@ -113,14 +113,14 @@
    "zh": "为苏拉威西及印尼东部的矿山、冶炼厂和车队供应轮胎、润滑油、润滑脂和蓄电池。从望加锡到莫罗瓦利共五座仓库，提供现场技术支持。"
   },
   "h1a": {
-   "en": "Keep the haul road",
-   "id": "Jalan angkut",
-   "zh": "让运输线路"
+   "en": "Keep the trucks",
+   "id": "Unit tetap jalan,",
+   "zh": "车不停，"
   },
   "h1b": {
-   "en": "moving.",
-   "id": "tetap bergerak.",
-   "zh": "保持畅通。"
+   "en": "on the haul road.",
+   "id": "hauling tak berhenti.",
+   "zh": "运输不断。"
   },
   "lead": {
    "en": "Tires, lubricants, grease and batteries for mines, smelters and fleets across Sulawesi and Eastern Indonesia. Stocked in five warehouses, backed by our own technical team.",
@@ -203,9 +203,9 @@
    "zh": "行业不同，轮胎和油品的损耗方式也不同。选择您的行业，查看我们供货的设备类型，以及询价时需要提供的信息。"
   },
   "supportH": {
-   "en": "Support that starts at the tire and the sump",
-   "id": "Dukungan teknis, mulai dari ban sampai bak oli",
-   "zh": "从轮胎到油底壳的技术支持"
+   "en": "Technical support for tires and lubricants",
+   "id": "Dukungan teknis untuk ban dan pelumas",
+   "zh": "轮胎与润滑油技术支持"
   },
   "supportLead": {
    "en": "Our technical team works with your maintenance and purchasing staff on site. Scope is agreed per site, in writing, with the quotation.",
@@ -635,9 +635,9 @@
    "zh": "合作流程"
   },
   "flowH": {
-   "id": "Dari data site sampai unit beroperasi",
-   "en": "From your site to running units",
-   "zh": "从现场需求到设备运转"
+   "id": "Empat langkah, dari pertanyaan sampai tindak lanjut",
+   "en": "Four steps from enquiry to follow-up",
+   "zh": "从询价到跟进的四个步骤"
   },
   "flow": [
    {
@@ -743,9 +743,9 @@
      "zh": "用数据做决策"
     },
     "d": {
-     "id": "Biaya per km atau per jam dihitung dari catatan unit Anda, bukan dari harga beli saja.",
-     "en": "Cost per km or per hour is worked out from your unit records, not the purchase price alone.",
-     "zh": "根据您的设备记录计算每公里或每小时成本，而不只看采购价。"
+     "id": "Biaya per km atau per jam dihitung dari catatan unit Anda.",
+     "en": "Cost per km or per hour is worked out from your unit records.",
+     "zh": "每公里或每小时成本根据您的设备记录计算。"
     }
    },
    "oil": {
@@ -1056,9 +1056,9 @@
    "zh": "工作方式"
   },
   "whatH": {
-   "id": "Pekerjaan kami dalam satu gambar",
-   "en": "What we do, in one picture",
-   "zh": "一图看懂我们的工作"
+   "id": "Cara layanan ini berjalan",
+   "en": "How the service works",
+   "zh": "服务如何开展"
   },
   "fIn": {
    "id": "data yang kami perlukan dari Anda",
@@ -1728,9 +1728,9 @@
    "zh": "服务项目"
   },
   "svcLead": {
-   "en": "One-stop service for cars and trucks. Ask on WhatsApp which location handles your vehicle.",
-   "id": "Servis lengkap mobil dan truk di satu tempat. Tanyakan lewat WhatsApp cabang mana yang bisa menangani kendaraan Anda.",
-   "zh": "轿车和卡车一站式服务。请通过 WhatsApp 询问哪家门店适合您的车辆。"
+   "en": "Service for cars and trucks. Ask on WhatsApp which workshop handles your vehicle.",
+   "id": "Servis mobil dan truk. Tanyakan lewat WhatsApp bengkel mana yang bisa menangani kendaraan Anda.",
+   "zh": "轿车和卡车维修保养。请通过 WhatsApp 询问哪家门店适合您的车辆。"
   },
   "svc": [
    {
