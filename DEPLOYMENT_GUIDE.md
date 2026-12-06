@@ -8,15 +8,17 @@ Live site: https://rol4ndrustan-creator.github.io/CPHWeb/id/
 
 The `github-pages` environment only accepts deploys from `claude/cph-v2`, so the deploy workflow lives on that branch (`.github/workflows/pages.yml` there). On every push to `claude/cph-v2`, or when run by hand from the Actions tab, it:
 
-1. checks out `claude/bold-keller-gf3rop` (this redesign);
+1. checks out the redesign commit named in `DEPLOY_SOURCE` (on `claude/cph-v2`);
 2. builds it with `BASE=/CPHWeb/` and `INDEX=1` (robots.txt allows crawling and lists the sitemap; no `noindex` tag);
 3. publishes the result at the site root.
 
-**To publish a content change:** push it to `claude/bold-keller-gf3rop`, then open Actions → "Deploy site to GitHub Pages" → choose branch `claude/cph-v2` → Run workflow. Pushing to this branch alone does not update the live site; its own workflow only checks that the build passes.
+**To publish a change:** push it to `claude/bold-keller-gf3rop`, then on `claude/cph-v2` write that commit's full hash into `DEPLOY_SOURCE` and push. The workflow builds exactly that commit, so every release is a traceable commit on `claude/cph-v2`, and rolling back means writing an older hash. (Running "Deploy site to GitHub Pages" by hand from the Actions tab on `claude/cph-v2` rebuilds the pinned commit.) Pushing to the redesign branch alone does not change the live site; its own workflow only checks that the build passes.
 
 The earlier versions are no longer served, so they do not compete in search. They are kept in git and can be rebuilt from their branches: v1 in `claude/sharp-dijkstra-ago4fe`, V2 in `claude/cph-v2` (its site sources, commit before the live switch).
 
 Builds without `INDEX=1` (local and preview builds) add `<meta name="robots" content="noindex">` to every page and write `Disallow: /` to robots.txt.
+
+Old addresses keep working: `404.html` redirects `/v2/…`, `/v3/…`, V2 `solutions/…` and `tools/…`, and v1 `request-a-quote` to their current pages.
 
 Requirement: **Settings → Pages → Source** must stay on "GitHub Actions".
 
