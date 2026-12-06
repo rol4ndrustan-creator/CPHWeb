@@ -104,7 +104,7 @@ test.describe('catalogue', () => {
   test('brand filter, search, empty state and clear', async ({ page }) => {
     await page.goto('en/products/tires/');
     const count = page.locator('[data-cat-count]');
-    await expect(count).toHaveText(/29/);
+    await expect(count).toHaveText(/37/);
     await page.locator('input[name="brand"][value="maxam"]').check();
     await expect(count).toHaveText(/\b6\b/);
     await expect(page).toHaveURL(/brand=maxam/);
@@ -114,7 +114,7 @@ test.describe('catalogue', () => {
     await expect(page.locator('[data-empty]')).toBeVisible();
     await expect(page.locator('[data-empty] a[href*="wa.me"]')).toBeVisible();
     await page.locator('[data-empty] [data-clear]').click();
-    await expect(count).toHaveText(/29/);
+    await expect(count).toHaveText(/37/);
   });
 
   test('industry filter from the URL on the all-products page', async ({ page }) => {

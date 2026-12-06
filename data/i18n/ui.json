@@ -1073,5 +1073,265 @@
   "en": "The CPH catalog lists it for {ind} work. Size or grade is confirmed against your units.",
   "id": "Katalog CPH mencantumkannya untuk pekerjaan {ind}. Ukuran atau grade dicocokkan dengan unit Anda.",
   "zh": "CPH 目录将其列为{ind}用途，尺寸或等级将根据您的设备确认。"
+ },
+ "v.coolant": {
+  "en": "Engine coolant",
+  "id": "Coolant mesin",
+  "zh": "发动机冷却液"
+ },
+ "v.axle": {
+  "en": "Axle and final drive oil",
+  "id": "Oli gardan dan final drive",
+  "zh": "车桥及终传动油"
+ },
+ "v.transmission": {
+  "en": "Transmission oil",
+  "id": "Oli transmisi",
+  "zh": "变速箱油"
+ },
+ "tbl.props": {
+  "en": "Typical properties",
+  "id": "Sifat khas",
+  "zh": "典型数据"
+ },
+ "tbl.sizes": {
+  "en": "Sizes and data",
+  "id": "Ukuran dan data",
+  "zh": "规格及数据"
+ },
+ "tbl.fit": {
+  "en": "Typical fitment",
+  "id": "Contoh pemakaian",
+  "zh": "常见适配"
+ },
+ "tbl.typical": {
+  "en": "Typical values from the manufacturer. They are not a specification and may vary between batches.",
+  "id": "Nilai khas dari pabrikan, bukan spesifikasi, dan dapat berbeda antar batch.",
+  "zh": "制造商公布的典型值，并非规格，不同批次可能有差异。"
+ },
+ "tbl.moly": {
+  "en": "XHP 462 Moly contains 3% molybdenum disulfide; maximum operating temperature 140 °C.",
+  "id": "XHP 462 Moly mengandung 3% molibdenum disulfida; suhu kerja maksimum 140 °C.",
+  "zh": "XHP 462 Moly 含 3% 二硫化钼，最高工作温度 140 °C。"
+ },
+ "tbl.fitNote": {
+  "en": "Fitments as listed by GS Astra. Check the battery currently fitted to your unit before ordering.",
+  "id": "Pemakaian sesuai daftar GS Astra. Cek aki yang terpasang di unit Anda sebelum memesan.",
+  "zh": "适配信息摘自 GS Astra。下单前请核对设备现用蓄电池。"
+ },
+ "tbl.source": {
+  "en": "Data: {s}",
+  "id": "Data: {s}",
+  "zh": "数据来源：{s}"
+ },
+ "tbl.sizesNote": {
+  "en": "Sizes we supply. Other sizes in the manufacturer range on request.",
+  "id": "Ukuran yang kami pasok. Ukuran lain dari pabrikan bisa ditanyakan.",
+  "zh": "我们供应的规格。制造商其他规格可询价。"
+ },
+ "col.grade": {
+  "en": "Grade",
+  "id": "Grade",
+  "zh": "牌号"
+ },
+ "col.kv40": {
+  "en": "Viscosity 40 °C, cSt",
+  "id": "Viskositas 40 °C, cSt",
+  "zh": "40 °C 粘度，cSt"
+ },
+ "col.kv100": {
+  "en": "Viscosity 100 °C, cSt",
+  "id": "Viskositas 100 °C, cSt",
+  "zh": "100 °C 粘度，cSt"
+ },
+ "col.vi": {
+  "en": "Viscosity index",
+  "id": "Indeks viskositas",
+  "zh": "粘度指数"
+ },
+ "col.flash": {
+  "en": "Flash point, °C",
+  "id": "Titik nyala, °C",
+  "zh": "闪点，°C"
+ },
+ "col.pour": {
+  "en": "Pour point, °C",
+  "id": "Titik tuang, °C",
+  "zh": "倾点，°C"
+ },
+ "col.tbn": {
+  "en": "TBN, mg KOH/g",
+  "id": "TBN, mg KOH/g",
+  "zh": "TBN，mg KOH/g"
+ },
+ "col.fzg": {
+  "en": "FZG fail stage",
+  "id": "FZG fail stage",
+  "zh": "FZG 失效级"
+ },
+ "col.foam": {
+  "en": "Foam, Seq. I, ml",
+  "id": "Busa, Seq. I, ml",
+  "zh": "泡沫，程序 I，ml"
+ },
+ "col.demul": {
+  "en": "Demulsibility, min",
+  "id": "Demulsibilitas, menit",
+  "zh": "抗乳化，分钟"
+ },
+ "col.cu": {
+  "en": "Copper corrosion",
+  "id": "Korosi tembaga",
+  "zh": "铜片腐蚀"
+ },
+ "col.nlgi": {
+  "en": "NLGI",
+  "id": "NLGI",
+  "zh": "NLGI"
+ },
+ "col.drop": {
+  "en": "Dropping point, °C",
+  "id": "Titik leleh, °C",
+  "zh": "滴点，°C"
+ },
+ "col.weld": {
+  "en": "4-ball weld load, kg",
+  "id": "Beban las 4-ball, kg",
+  "zh": "四球烧结负荷，kg"
+ },
+ "col.pen": {
+  "en": "Penetration, 0.1 mm",
+  "id": "Penetrasi, 0,1 mm",
+  "zh": "锥入度，0.1 mm"
+ },
+ "col.timken": {
+  "en": "Timken OK load, lb",
+  "id": "Beban Timken OK, lb",
+  "zh": "Timken OK 负荷，lb"
+ },
+ "col.bvi": {
+  "en": "Base oil VI",
+  "id": "VI base oil",
+  "zh": "基础油粘度指数"
+ },
+ "col.ratio": {
+  "en": "Coolant / water",
+  "id": "Coolant / air",
+  "zh": "冷却液 / 水"
+ },
+ "col.boil": {
+  "en": "Boiling point, °C",
+  "id": "Titik didih, °C",
+  "zh": "沸点，°C"
+ },
+ "col.freeze": {
+  "en": "Freezing point, °C",
+  "id": "Titik beku, °C",
+  "zh": "冰点，°C"
+ },
+ "col.density": {
+  "en": "Density",
+  "id": "Densitas",
+  "zh": "密度"
+ },
+ "col.ph": {
+  "en": "pH",
+  "id": "pH",
+  "zh": "pH"
+ },
+ "col.alk": {
+  "en": "Reserve alkalinity",
+  "id": "Cadangan alkalinitas",
+  "zh": "储备碱度"
+ },
+ "col.type": {
+  "en": "Type",
+  "id": "Tipe",
+  "zh": "型号"
+ },
+ "col.code": {
+  "en": "Code",
+  "id": "Kode",
+  "zh": "代号"
+ },
+ "col.ah": {
+  "en": "Capacity, Ah",
+  "id": "Kapasitas, Ah",
+  "zh": "容量，Ah"
+ },
+ "col.dims": {
+  "en": "L × W × H, mm",
+  "id": "P × L × T, mm",
+  "zh": "长 × 宽 × 高，mm"
+ },
+ "col.cca": {
+  "en": "CCA",
+  "id": "CCA",
+  "zh": "CCA"
+ },
+ "col.unit": {
+  "en": "Unit",
+  "id": "Unit",
+  "zh": "设备"
+ },
+ "col.battery": {
+  "en": "Battery",
+  "id": "Aki",
+  "zh": "蓄电池"
+ },
+ "col.size": {
+  "en": "Size",
+  "id": "Ukuran",
+  "zh": "规格"
+ },
+ "col.lr": {
+  "en": "Load range / ply",
+  "id": "Load range / ply",
+  "zh": "负荷范围 / 层级"
+ },
+ "col.si": {
+  "en": "Service index",
+  "id": "Indeks layanan",
+  "zh": "使用标识"
+ },
+ "col.tread": {
+  "en": "Tread depth, mm",
+  "id": "Kedalaman tapak, mm",
+  "zh": "花纹深度，mm"
+ },
+ "col.rim": {
+  "en": "Rim",
+  "id": "Pelek",
+  "zh": "轮辋"
+ },
+ "col.od": {
+  "en": "Overall diameter, mm",
+  "id": "Diameter luar, mm",
+  "zh": "外直径，mm"
+ },
+ "col.sw": {
+  "en": "Section width, mm",
+  "id": "Lebar penampang, mm",
+  "zh": "断面宽，mm"
+ },
+ "col.load": {
+  "en": "Max. load single, kg",
+  "id": "Beban maks. tunggal, kg",
+  "zh": "单胎最大负荷，kg"
+ },
+ "col.ply": {
+  "en": "Ply",
+  "id": "Ply",
+  "zh": "层级"
+ },
+ "col.tra": {
+  "en": "TRA code",
+  "id": "Kode TRA",
+  "zh": "TRA 代码"
+ },
+ "col.kpa": {
+  "en": "Pressure, kPa",
+  "id": "Tekanan, kPa",
+  "zh": "气压，kPa"
  }
 }

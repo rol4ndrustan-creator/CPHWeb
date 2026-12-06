@@ -9,7 +9,12 @@
   "accessed": "2026-12-05",
   "version": null,
   "status": "primary-internal",
-  "public": false
+  "public": false,
+  "label": {
+   "en": "CPH catalogue",
+   "id": "Katalog CPH",
+   "zh": "CPH 目录"
+  }
  },
  {
   "id": "src-cph-profile",
@@ -338,5 +343,95 @@
   "accessed": "2026-12-05",
   "version": null,
   "status": "primary-internal"
+ },
+ {
+  "id": "src-mobil-mining-id",
+  "title": "Mobil Indonesia Mining Catalog (owner-supplied)",
+  "manufacturer": "ExxonMobil",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "Mining lubrication map, typical properties of engine oils, coolant, greases, hydraulic, axle and transmission oils",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "Mobil mining catalogue (Indonesia)",
+   "id": "Katalog pertambangan Mobil Indonesia",
+   "zh": "美孚印尼矿业产品目录"
+  },
+  "note": "Typical properties are manufacturer typical values, not specifications."
+ },
+ {
+  "id": "src-gs-astra-catalog",
+  "title": "GS Astra battery catalogue (owner-supplied)",
+  "manufacturer": "GS Astra",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "Battery types, capacities, dimensions, CCA and vehicle fitment",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "GS Astra catalogue",
+   "id": "Katalog GS Astra",
+   "zh": "GS Astra 产品目录"
+  },
+  "note": null
+ },
+ {
+  "id": "src-westlake-tbr-2025",
+  "title": "Westlake Truck & Bus Radial, Bias and OTR Bias catalogue, Indonesia, 1st edition 2025",
+  "manufacturer": "ZC Rubber",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "Sizes, load range, service index, tread depth, rim, dimensions and load capacity",
+  "accessed": "2026-12-06",
+  "version": "2025",
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "Westlake TBR catalogue, Indonesia 2025",
+   "id": "Katalog TBR Westlake Indonesia 2025",
+   "zh": "Westlake 印尼卡客车轮胎目录 2025"
+  },
+  "note": null
+ },
+ {
+  "id": "src-westlake-otr-2025",
+  "title": "Westlake OTR brochure 2025 (PT Lam Seng Hang Resin and Rubber Indonesia)",
+  "manufacturer": "ZC Rubber",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "OTR pattern line-up",
+  "accessed": "2026-12-06",
+  "version": "2025",
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "Westlake OTR brochure 2025",
+   "id": "Brosur OTR Westlake 2025",
+   "zh": "Westlake 工程胎手册 2025"
+  },
+  "note": null
+ },
+ {
+  "id": "src-cph-quotes",
+  "title": "CPH quotation records (internal; only product names and sizes used)",
+  "manufacturer": "PT Catur Putraharmonis",
+  "url": null,
+  "type": "internal-records",
+  "covers": "Which tyre patterns and sizes CPH supplies",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-internal",
+  "public": false,
+  "label": {
+   "en": "CPH sales records",
+   "id": "Catatan penjualan CPH",
+   "zh": "CPH 销售记录"
+  },
+  "note": "Never publish prices, customers or stock from this source."
  }
 ]

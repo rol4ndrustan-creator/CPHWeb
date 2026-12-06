@@ -64,6 +64,7 @@ function indPanel(i, n) {
     </div>
   </div>
   ${offer(i, items)}
+  ${i.slug === 'mining' ? require('../lib/lubemap').lubeMap('lm-' + i.slug) : ''}
 </div>`;
 }
 

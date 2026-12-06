@@ -1526,5 +1526,97 @@
    "en": "Fleet tire budget (from the website calculator)",
    "zh": "车队轮胎预算（来自网站计算器）"
   }
+ },
+ "lm": {
+  "idx": {
+   "id": "Peta pelumasan tambang",
+   "en": "Mining lubrication map",
+   "zh": "矿山润滑图"
+  },
+  "h": {
+   "id": "Enam titik pelumasan pada dump truck tambang",
+   "en": "Six lubrication points on a haul truck",
+   "zh": "矿用自卸车的六个润滑点"
+  },
+  "lead": {
+   "id": "Pilih satu titik untuk melihat kebutuhannya dan produk Mobil yang kami pasok.",
+   "en": "Tap a point to see what it needs and the Mobil products we supply for it.",
+   "zh": "点击任一润滑点，查看其需求及我们供应的美孚产品。"
+  },
+  "note": {
+   "id": "Mengacu pada peta pelumasan di katalog pertambangan Mobil Indonesia. Selalu cek manual unit untuk grade yang disyaratkan.",
+   "en": "Based on the lubrication map in the Mobil Indonesia mining catalogue. Always check the equipment manual for the required grade.",
+   "zh": "依据美孚印尼矿业目录中的润滑图。所需等级请以设备手册为准。"
+  },
+  "A": {
+   "id": "Pendingin mesin",
+   "en": "Engine coolant",
+   "zh": "发动机冷却液"
+  },
+  "Ad": {
+   "id": "Coolant siap pakai melindungi sistem pendingin dari panas berlebih, beku dan korosi.",
+   "en": "Ready-mixed coolant protects the cooling system against overheating, freezing and corrosion.",
+   "zh": "预混冷却液保护冷却系统，防止过热、冻结和腐蚀。"
+  },
+  "B": {
+   "id": "Mesin",
+   "en": "Engine",
+   "zh": "发动机"
+  },
+  "Bd": {
+   "id": "Oli mesin diesel tugas berat untuk dump truck, excavator dan alat pendukung.",
+   "en": "Heavy-duty diesel engine oils for haul trucks, excavators and support equipment.",
+   "zh": "用于自卸车、挖掘机及辅助设备的重负荷柴油机油。"
+  },
+  "C": {
+   "id": "Gemuk",
+   "en": "Grease",
+   "zh": "润滑脂"
+  },
+  "Cd": {
+   "id": "Pin, bushing dan bearing yang menerima beban kejut, air dan debu.",
+   "en": "Pins, bushings and bearings that take shock loads, water and dust.",
+   "zh": "承受冲击负荷、水和粉尘的销轴、衬套和轴承。"
+  },
+  "D": {
+   "id": "Hidrolik",
+   "en": "Hydraulics",
+   "zh": "液压系统"
+  },
+  "Dd": {
+   "id": "Hidrolik hoist, kemudi dan attachment.",
+   "en": "Hoist, steering and implement hydraulics.",
+   "zh": "举升、转向及工作装置液压系统。"
+  },
+  "E": {
+   "id": "Diferensial / penggerak akhir",
+   "en": "Differential and final drive",
+   "zh": "差速器及终传动"
+  },
+  "Ed": {
+   "id": "Oli gear untuk gardan dan final drive dengan beban berat.",
+   "en": "Gear oils for axles and final drives under heavy load.",
+   "zh": "用于重载车桥及终传动的齿轮油。"
+  },
+  "F": {
+   "id": "Transmisi",
+   "en": "Transmission",
+   "zh": "变速箱"
+  },
+  "Fd": {
+   "id": "Oli untuk transmisi otomatis dan powershift.",
+   "en": "Fluids for automatic and powershift transmissions.",
+   "zh": "用于自动及动力换挡变速箱的油品。"
+  },
+  "ask": {
+   "id": "Minta jadwal pelumasan",
+   "en": "Ask for a lubrication schedule",
+   "zh": "索取润滑计划"
+  },
+  "msg": {
+   "id": "Saya ingin rekomendasi pelumasan untuk alat tambang kami.",
+   "en": "I would like a lubrication recommendation for our mining equipment.",
+   "zh": "我想获取我们矿山设备的润滑建议。"
+  }
  }
 }

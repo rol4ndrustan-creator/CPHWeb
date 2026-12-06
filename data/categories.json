@@ -86,11 +86,27 @@
     }
    },
    {
+    "key": "coolant",
+    "name": {
+     "en": "Engine coolant",
+     "id": "Coolant mesin",
+     "zh": "发动机冷却液"
+    }
+   },
+   {
     "key": "hydraulic",
     "name": {
      "en": "Hydraulic oils",
      "id": "Oli hidraulik",
      "zh": "液压油"
+    }
+   },
+   {
+    "key": "drivetrain",
+    "name": {
+     "en": "Axle, final drive and transmission oils",
+     "id": "Oli gardan, final drive dan transmisi",
+     "zh": "车桥、终传动及变速箱油"
     }
    },
    {

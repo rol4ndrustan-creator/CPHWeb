@@ -106,10 +106,32 @@ function category(c) {
   </div>
   ${groups.length > 1 ? h`<div class="wrap"><ul class="grp-strip">${groups.map((g) => h`<li><b>${items.filter((p) => p.group === g.key).length}</b><span>${L(g.name)}</span></li>`)}</ul></div>` : ''}
 </header>
+${c.slug === 'lubricants' ? h`<section class="sec light2 lmap-sec"><div class="wrap">${require('../lib/lubemap').lubeMap('lm-cat')}</div></section>` : ''}
 ${browser(c.slug, items, path)}`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: `${C.brandName(p.brand)} ${p.model}`, brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
   return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug) }) };
 }
+
+// Source line and manufacturer data tables (typical properties, sizes, fitment).
+const srcLine = (x) => {
+  if (x.id === 'src-cph-catalog') return t('spec.catalog', { p: x.page });
+  const src = sources.find((y) => y.id === x.id);
+  return src && src.label ? L(src.label) + (x.page ? `, ${x.page}` : '') : '';
+};
+const dataTable = (x, p) => {
+  const src = sources.find((y) => y.id === x.source);
+  const notes = [x.title === 'props' ? t('tbl.typical') : '', x.title === 'sizes' && p.category === 'tires' && p.sizes ? t('tbl.sizesNote') : '', x.note === 'moly' ? t('tbl.moly') : '', x.note === 'fit' ? t('tbl.fitNote') : ''].filter(Boolean);
+  return h`<div class="dtab rv">
+  <h2 class="h-m">${t('tbl.' + x.title)}</h2>
+  <div class="dtab-scroll" tabindex="0" role="region" aria-label="${t('tbl.' + x.title)}: ${p.model}">
+    <table class="dtab-t">
+      <thead><tr>${x.cols.map((c) => h`<th scope="col">${t('col.' + c)}</th>`)}</tr></thead>
+      <tbody>${x.rows.map((r) => h`<tr>${r.map((v, i) => (i === 0 ? h`<th scope="row">${v}</th>` : h`<td>${v}</td>`))}</tr>`)}</tbody>
+    </table>
+  </div>
+  <p class="small muted">${[...notes, src && src.label ? t('tbl.source', { s: L(src.label) }) : ''].filter(Boolean).join(' ')}</p>
+</div>`;
+};
 
 function detail(p) {
   const path = `products/${p.category}/${p.slug}/`;
@@ -149,6 +171,7 @@ function detail(p) {
     <p class="pd-note">${t('spec.onRequestList')} ${t('wa.note')}</p>
   </div>
 </section>
+${(p.tables || []).length ? h`<section class="sec pd-data"><div class="wrap">${p.tables.map((x) => dataTable(x, p))}</div></section>` : ''}
 <section class="sec"><div class="wrap pd-cols">
   <div>
     ${apps.length ? h`<h2 class="h-m" style="margin-bottom:24px">${t('pd.uses')}</h2><ul class="ticks" style="margin-bottom:48px">${apps.map((a) => h`<li>${a}</li>`)}</ul>` : ''}
@@ -162,7 +185,7 @@ function detail(p) {
       ${tds && tds.url && tds.public ? h`<li><a class="link" href="${tds.url}" target="_blank" rel="noopener">${t('spec.tds')}${C.icon('ext')}</a><span class="muted">${tds.title}</span></li>` : ''}
       <li><span>${t('pd.docsRequest')}</span><a class="link" href="${wa.link([t('msg.hello'), t('pd.docsRequest'), `- ${brand} ${p.model}`, `- ${ctx.abs(path)}`])}" target="_blank" rel="noopener" data-wa>WhatsApp${C.icon('arrow')}</a></li>
     </ul>
-    <p class="small muted" style="margin-top:16px">${t('spec.source')}: ${t('spec.catalog', { p: p.source.page })}</p>
+    <p class="small muted" style="margin-top:16px">${t('spec.source')}: ${srcLine(p.source)}</p>
     ${p.industries.length ? h`<h2 class="h-s" style="margin:40px 0 16px">${t('pd.industries')}</h2><ul class="chips">${p.industries.map((i) => h`<li><a href="${require('../lib/indgroups').href(i)}">${L(industries.find((x) => x.slug === i).name)}</a></li>`)}</ul>` : ''}
   </aside>
 </div></section>

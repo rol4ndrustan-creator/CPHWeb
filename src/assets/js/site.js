@@ -594,3 +594,22 @@
   });
   tabs.forEach(function (t, j) { if (j) document.getElementById(t.getAttribute('aria-controls')).hidden = true; });
 })();
+
+/* Mining lubrication map: hotspots act as tabs */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lmap]'), function (m) {
+    var tabs = Array.prototype.slice.call(m.querySelectorAll('[role=tab]'));
+    var show = function (k, focus) {
+      tabs.forEach(function (t, j) { var on = j === k, p = document.getElementById(t.getAttribute('aria-controls')); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on; if (on) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); } });
+      if (focus) tabs[k].focus();
+    };
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? k + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? k - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (n === null) return; e.preventDefault(); show((n + tabs.length) % tabs.length, true);
+      });
+    });
+    show(0);
+  });
+})();
