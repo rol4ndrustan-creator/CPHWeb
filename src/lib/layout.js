@@ -1,6 +1,15 @@
 // Page shell V3: fixed header with mega menus, full-screen mobile sheet, footer, WhatsApp button.
 const { h, raw } = require('./html');
 const ctx = require('./ctx');
+// Asset URL with a short content hash, so a new deploy is never mixed with a cached old file.
+const VER = {};
+const vAsset = (p) => {
+  if (!(p in VER)) {
+    const f = require('path').join(__dirname, '..', 'assets', p);
+    VER[p] = require('fs').existsSync(f) ? require('crypto').createHash('sha1').update(require('fs').readFileSync(f)).digest('hex').slice(0, 8) : '';
+  }
+  return ctx.asset(p) + (VER[p] ? '?v=' + VER[p] : '');
+};
 const SG = require('./svcgroups');
 const IG = require('./indgroups');
 const { L, t, s } = require('./i18n');
@@ -151,7 +160,7 @@ ${Object.keys(ctx.LANGS).map((l) => `<link rel="alternate" hreflang="${ctx.LANGS
 <link rel="preload" href="${ctx.asset('fonts/inter.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${ctx.asset('fonts/jakarta.woff2')}" as="font" type="font/woff2" crossorigin>
 ${ctx.lang === 'zh' ? `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="${zhFont}" rel="stylesheet" media="print" onload="this.media='all'">` : ''}
-<link rel="stylesheet" href="${ctx.asset('css/site.css')}">
+<link rel="stylesheet" href="${vAsset('css/site.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify([org, ...jsonld]).replace(/</g, '\\u003c')}</script>
 </head>
@@ -165,8 +174,8 @@ ${footer(path, waFab)}
 <script src="${ctx.asset('vendor/gsap.min.js')}" defer></script>
 <script src="${ctx.asset('vendor/ScrollTrigger.min.js')}" defer></script>
 <script src="${ctx.asset('vendor/lenis.min.js')}" defer></script>
-<script src="${ctx.asset('js/site.js')}" defer></script>
-${scripts.map((x) => `<script src="${ctx.asset('js/' + x)}" defer></script>`).join('\n')}
+<script src="${vAsset('js/site.js')}" defer></script>
+${scripts.map((x) => `<script src="${vAsset('js/' + x)}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
