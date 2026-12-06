@@ -1928,3 +1928,34 @@ body.hdr-up .subnav { top: 0; }
 @media (prefers-reduced-motion: reduce) { .js .est-i { opacity: 1; transform: none; } }
 .cu:first-child { margin-right: .22em; } [data-num] + .cu { margin-left: .22em; }
 @media (min-width: 1000px) { .est-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Mock tables: every row gets the same column widths, whatever its text */
+.tr > * { min-width: 0; overflow-wrap: break-word; }
+.th > span { overflow-wrap: normal; }
+/* Lubricant recommendation on phones: OEM spec sits under the compartment name */
+@media (max-width: 640px) {
+  .tbl-sel .tr { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 46px; grid-template-areas: "c p d" "s p d"; row-gap: 3px; column-gap: 10px; padding: 10px 8px; }
+  .tbl-sel .tr > :nth-child(1) { grid-area: c; }
+  .tbl-sel .tr > :nth-child(2) { grid-area: s; }
+  .tbl-sel .tr > :nth-child(3) { grid-area: p; }
+  .tbl-sel .tr > :nth-child(4) { grid-area: d; justify-self: end; }
+  .tbl-sel .tr:not(.th) > .mono { font-size: 11px; color: #6E7278; white-space: normal; letter-spacing: 0; }
+  .tbl-sel .th > span { gap: 5px; letter-spacing: .04em; flex-wrap: wrap; }
+  .tbl-sel .th { font-size: 9.5px; }
+  .tbl-sel .th { padding-bottom: 6px; }
+}
+.nw { white-space: nowrap; }
+@media (max-width: 640px) {
+  .th > span { flex-wrap: wrap; gap: 4px; letter-spacing: .03em; }
+  .th { font-size: 9.5px; }
+  .tr { grid-template-columns: 30px minmax(0, 1.15fr) minmax(0, 1fr) 26px auto; }
+  .tread { gap: 5px; } .tread .trk { min-width: 14px; }
+  .tbl-pes .tr { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 26px auto; }
+  .tbl-ps .tr { grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) auto; }
+}
+@media (max-width: 640px) { .tbl-ps .tr .mono { white-space: normal; } }
+@media (max-width: 420px) { .tread .trk { display: none; } }
+@media (max-width: 640px) {
+  .mk-tire .tr { grid-template-columns: 26px 72px minmax(0, 1fr) 24px auto; gap: 6px; }
+  .mk-tire .tr .mono { font-size: 10.5px; letter-spacing: 0; }
+}

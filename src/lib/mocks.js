@@ -6,7 +6,7 @@ const ctx = require('./ctx');
 const W = {
   tireReg: { id: 'Register ban', en: 'Tire register', zh: '轮胎档案' },
   dt6x4: { id: 'Dump truck 6x4 · 10 ban', en: '6x4 dump truck · 10 tires', zh: '6x4自卸车 · 10条轮胎' },
-  pos: { id: 'Posisi', en: 'Pos.', zh: '轮位' },
+  pos: { id: 'Pos.', en: 'Pos.', zh: '轮位' },
   serial: { id: 'Nomor seri', en: 'Serial', zh: '序列号' },
   tread: { id: 'Tapak (mm)', en: 'Tread (mm)', zh: '花纹 (mm)' },
   ok: { id: 'Baik', en: 'Good', zh: '良好' },
@@ -27,7 +27,7 @@ const W = {
   exc: { id: 'Excavator 20 ton', en: '20-tonne excavator', zh: '20吨挖掘机' },
   comp: { id: 'Kompartemen', en: 'Compartment', zh: '部位' },
   oem: { id: 'Syarat OEM', en: 'OEM requirement', zh: 'OEM要求' },
-  prod: { id: 'Rekomendasi', en: 'Recommended', zh: '推荐' },
+  prod: { id: 'Produk', en: 'Product', zh: '推荐产品' },
   cEngine: { id: 'Mesin', en: 'Engine', zh: '发动机' },
   cHyd: { id: 'Hidrolik', en: 'Hydraulics', zh: '液压' },
   cFinal: { id: 'Final drive', en: 'Final drive', zh: '终传动' },
@@ -151,12 +151,13 @@ const M = {
   </div>`,
 
   'lubricant-selection': () => {
+    const nw = (t) => t.replace(/\S*\d\S*-\S+/g, (m) => `<span class="nw">${m}</span>`);
     const rows = [['cEngine', 'SAE 15W-40 · API CK-4', 'pEngine'], ['cHyd', 'ISO VG 46 · AW', 'pHyd'], ['cFinal', 'SAE 80W-90 · API GL-5', 'pGear'], ['cPin', 'NLGI 2 · EP', 'pGrease']];
     return `<div class="mock">
     ${head(l('rec'), l('exc'), `<span class="tag">${l('sampleTag')}</span>`)}
     <div class="tbl tbl-sel" role="presentation">
       <div class="tr th" ${a(1)}><span>${l('comp')}</span><span>${l('oem')} ${mk(1)}</span><span>${l('prod')} ${mk(2)}</span><span>TDS ${mk(3)}</span></div>
-      ${rows.map(([c, s, p], i) => `<div class="tr" ${a(2 + i)}><span class="b">${l(c)}</span><span class="mono">${s}</span><span class="arrow-cell">${l(p)}</span><span><span class="doc-ic">PDF</span></span></div>`).join('')}
+      ${rows.map(([c, s, p], i) => `<div class="tr" ${a(2 + i)}><span class="b">${l(c)}</span><span class="mono">${nw(s)}</span><span class="arrow-cell">${nw(l(p))}</span><span><span class="doc-ic">PDF</span></span></div>`).join('')}
     </div>
     <div class="mock-float mf-doc" ${a(7)}><span class="doc-big"><i></i><i></i><i></i></span><div><p class="mk-t">${l('tds')}</p><p class="mk-s">PDF · SDS</p></div></div>
   </div>`;
