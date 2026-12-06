@@ -1,0 +1,272 @@
+[
+ {
+  "slug": "mini-hydro",
+  "kind": {
+   "en": "Plant study",
+   "id": "Plant study",
+   "zh": "设备研究"
+  },
+  "date": "2026-08",
+  "where": {
+   "en": "Hydropower plant · North Morowali, Central Sulawesi",
+   "id": "Pembangkit mini hydro · Morowali Utara, Sulawesi Tengah",
+   "zh": "小型水电站 · 中苏拉威西北莫罗瓦利"
+  },
+  "title": {
+   "en": "Mini hydro plant: lubrication and temperature check on four turbines",
+   "id": "Mini hydro: pengecekan pelumasan dan temperatur di empat turbin",
+   "zh": "小型水电站：四台水轮机的润滑与温度检查"
+  },
+  "facts": [
+   {
+    "en": "4 turbines, 6.4 MW installed",
+    "id": "4 turbin, kapasitas terpasang 6,4 MW",
+    "zh": "4台水轮机，装机容量6.4兆瓦"
+   },
+   {
+    "en": "Bearing and housing temperatures 28–42.5 °C, below the 70 °C limit",
+    "id": "Temperatur bearing dan housing 28–42,5 °C, di bawah batas 70 °C",
+    "zh": "轴承及壳体温度28–42.5 °C，低于70 °C上限"
+   },
+   {
+    "en": "Clean oil samples from the turbine (ISO VG 46) and governor (ISO VG 68) reservoirs",
+    "id": "Sampel oli diambil dengan metode bersih dari reservoir turbin (ISO VG 46) dan governor (ISO VG 68)",
+    "zh": "按清洁取样法从水轮机（ISO VG 46）和调速器（ISO VG 68）油箱取样"
+   }
+  ],
+  "finding": {
+   "en": "Water leaking at the runner shaft seal, next to the bearing oil line.",
+   "id": "Kebocoran air di seal shaft runner, dekat jalur oli bearing.",
+   "zh": "转轮轴封漏水，紧邻轴承油路。"
+  },
+  "action": {
+   "en": "Repair the seal first, then regular oil analysis and operator training on early leak signs.",
+   "id": "Perbaiki seal terlebih dahulu, lalu analisis oli berkala dan pelatihan operator untuk mengenali tanda kebocoran sejak dini.",
+   "zh": "优先修复油封，随后定期油液分析，并培训操作人员及早识别泄漏迹象。"
+  },
+  "photos": [
+   "hydro-sampling",
+   "hydro-temp-gun",
+   "hydro-oil-sample"
+  ],
+  "products": [
+   "mobil-dte-700"
+  ]
+ },
+ {
+  "slug": "wheel-bearing-trial",
+  "kind": {
+   "en": "Grease trial",
+   "id": "Uji coba grease",
+   "zh": "润滑脂试用"
+  },
+  "date": "2026-08",
+  "where": {
+   "en": "Mining contractor · Konawe, Southeast Sulawesi",
+   "id": "Kontraktor tambang · Konawe, Sulawesi Tenggara",
+   "zh": "矿业承包商 · 东南苏拉威西科纳维"
+  },
+  "title": {
+   "en": "Dump truck front wheel bearings: Mobilgrease XHP 222 trial",
+   "id": "Bearing roda depan dump truck: uji coba Mobilgrease XHP 222",
+   "zh": "自卸车前轮轴承：美孚力富 XHP 222 试用"
+  },
+  "facts": [
+   {
+    "en": "Repeated front wheel bearing failures; pitting on removed bearings",
+    "id": "Bearing roda depan berulang kali pecah; ada pitting di bearing bekas",
+    "zh": "前轮轴承反复损坏，拆下的轴承有点蚀"
+   },
+   {
+    "en": "Old grease black, dry and lumpy: overheated and contaminated",
+    "id": "Grease lama hitam, kering dan menggumpal: kepanasan dan terkontaminasi",
+    "zh": "旧润滑脂发黑、干结成块：过热且受污染"
+   },
+   {
+    "en": "Bearings cleaned and repacked with XHP 222, without diesel",
+    "id": "Bearing dibersihkan dan diisi ulang dengan XHP 222, tanpa solar",
+    "zh": "清洁轴承后重新填充 XHP 222，未使用柴油"
+   }
+  ],
+  "finding": {
+   "en": "Earlier greasing practice was not protecting the bearings.",
+   "id": "Cara greasing sebelumnya belum melindungi bearing.",
+   "zh": "此前的加脂方式未能保护轴承。"
+  },
+  "action": {
+   "en": "Month-one check of the bearings (visual and temperature), then greasing training for technicians and operators.",
+   "id": "Pengecekan bulan pertama (visual dan temperatur), lalu pelatihan greasing untuk teknisi dan operator.",
+   "zh": "第一个月检查轴承（外观及温度），随后为技师和操作人员开展加脂培训。"
+  },
+  "photos": [
+   "bearing-old-grease",
+   "bearing-repack-xhp222",
+   "bearing-refit"
+  ],
+  "products": [
+   "mobilgrease-xhp"
+  ]
+ },
+ {
+  "slug": "stone-crusher",
+  "kind": {
+   "en": "Lubrication audit",
+   "id": "Audit pelumasan",
+   "zh": "润滑审核"
+  },
+  "date": "2025-12",
+  "where": {
+   "en": "Quarry · Moramo, Southeast Sulawesi",
+   "id": "Tambang batu split · Moramo, Sulawesi Tenggara",
+   "zh": "采石场 · 东南苏拉威西莫拉莫"
+  },
+  "title": {
+   "en": "Stone crusher: six lubrication findings in one visit",
+   "id": "Stone crusher: enam temuan pelumasan dalam satu kunjungan",
+   "zh": "碎石机：一次走访发现六项润滑问题"
+  },
+  "facts": [
+   {
+    "en": "Cone crusher rated 750 t/h, running 10 hours a day, 800 L oil reservoir",
+    "id": "Cone crusher 750 ton/jam, beroperasi 10 jam sehari, reservoir oli 800 L",
+    "zh": "圆锥破碎机产能750吨/小时，每天运行10小时，油箱800升"
+   },
+   {
+    "en": "Gearbox filled with SAE 140 oil; the equipment label calls for ISO VG 150",
+    "id": "Gearbox memakai oli SAE 140; label unit meminta ISO VG 150",
+    "zh": "齿轮箱使用 SAE 140 油品，而设备铭牌要求 ISO VG 150"
+   },
+   {
+    "en": "Grease thinned with diesel to fill hand pumps, leaving it dried out",
+    "id": "Grease dicampur solar agar mudah masuk hand pump, sehingga mengering",
+    "zh": "为便于装入手动黄油枪而掺柴油，导致润滑脂干涸"
+   },
+   {
+    "en": "New oil drums stored in the open, lids covered in dust and stones",
+    "id": "Drum oli baru disimpan di area terbuka, tutupnya penuh debu dan batu",
+    "zh": "新油桶露天存放，桶盖上满是灰尘和碎石"
+   }
+  ],
+  "finding": {
+   "en": "No temperature checks, no measured grease volumes and uncapped grease nipples on the conveyor bearings.",
+   "id": "Tidak ada pengukuran temperatur, volume grease tidak diukur, dan nipple bearing conveyor tanpa penutup.",
+   "zh": "未测温、加脂量未计量，输送机轴承黄油嘴没有防尘帽。"
+  },
+  "action": {
+   "en": "Mobilgear 600 XP 150 for the gearbox, nipple caps, covered drum storage, no diesel in grease, and used-oil analysis.",
+   "id": "Mobilgear 600 XP 150 untuk gearbox, penutup nipple, penyimpanan drum tertutup, tanpa solar pada grease, dan analisis oli bekas.",
+   "zh": "齿轮箱改用 Mobilgear 600 XP 150，加装黄油嘴防尘帽，油桶入库遮盖存放，润滑脂不再掺柴油，并开展在用油分析。"
+  },
+  "photos": [
+   "crusher-cone",
+   "crusher-drum-dust",
+   "crusher-dry-grease"
+  ],
+  "products": [
+   "mobilgear-600-xp"
+  ]
+ },
+ {
+  "slug": "excavator",
+  "kind": {
+   "en": "Inspection",
+   "id": "Inspeksi",
+   "zh": "设备检查"
+  },
+  "date": "2026-08",
+  "where": {
+   "en": "Coal stockpile at a power plant · South Konawe, Southeast Sulawesi",
+   "id": "Stockpile batu bara PLTU · Konawe Selatan, Sulawesi Tenggara",
+   "zh": "电厂煤场 · 东南苏拉威西南科纳维"
+  },
+  "title": {
+   "en": "Excavators on 20-hour days: dry pins despite greasing every three days",
+   "id": "Ekskavator 20 jam sehari: pin tetap kering walau di-grease tiap tiga hari",
+   "zh": "每天作业20小时的挖掘机：每三天加脂，销轴仍然干涩"
+  },
+  "facts": [
+   {
+    "en": "3 excavators loading coal, two shifts, 20 hours a day",
+    "id": "3 ekskavator bongkar muat batu bara, dua shift, 20 jam sehari",
+    "zh": "3台挖掘机装卸煤炭，两班倒，每天20小时"
+   },
+   {
+    "en": "Attachment pins and bushings dry and dusty although greased every 3 days",
+    "id": "Pin dan bushing attachment kering dan berdebu walau di-grease tiap 3 hari",
+    "zh": "工作装置销轴和衬套每3天加脂，仍干涩积尘"
+   },
+   {
+    "en": "Engine clean with no leaks; dust building up around the swing motor",
+    "id": "Mesin bersih tanpa kebocoran; debu menumpuk di sekitar motor swing",
+    "zh": "发动机清洁无泄漏，回转马达周围积尘"
+   }
+  ],
+  "finding": {
+   "en": "Grease distribution to the attachment is not reaching the pins.",
+   "id": "Distribusi grease ke attachment belum sampai ke pin.",
+   "zh": "工作装置的润滑脂未能到达销轴。"
+  },
+  "action": {
+   "en": "A moly EP grease for attachment pins, standard storage and handling, oil analysis on the swing gearbox and operator training.",
+   "id": "Grease EP dengan moly untuk pin attachment, penyimpanan dan handling sesuai standar, analisis oli gearbox swing dan pelatihan operator.",
+   "zh": "工作装置销轴改用含二硫化钼的极压润滑脂，规范储存与操作，对回转齿轮箱做油液分析，并培训操作人员。"
+  },
+  "photos": [
+   "excavator-dry-pin",
+   "excavator-bushing"
+  ],
+  "products": [
+   "mobilgrease-xhp"
+  ]
+ },
+ {
+  "slug": "heat-transfer-oil",
+  "kind": {
+   "en": "Oil analysis (MLA)",
+   "id": "Analisis oli (MLA)",
+   "zh": "油液分析（MLA）"
+  },
+  "date": "2026-08",
+  "where": {
+   "en": "Asphalt terminal · Parepare, South Sulawesi",
+   "id": "Terminal aspal curah · Parepare, Sulawesi Selatan",
+   "zh": "沥青码头 · 南苏拉威西巴里巴里"
+  },
+  "title": {
+   "en": "Heat transfer oil still normal after 8 years in service",
+   "id": "Oli pemanas masih normal setelah 8 tahun dipakai",
+   "zh": "导热油使用8年后仍然正常"
+  },
+  "facts": [
+   {
+    "en": "Mobiltherm 605 in an asphalt heating system, 8 years without an oil change",
+    "id": "Mobiltherm 605 di sistem pemanas aspal, 8 tahun tanpa ganti oli",
+    "zh": "沥青加热系统使用 Mobiltherm 605，8年未换油"
+   },
+   {
+    "en": "Viscosity at 40 °C: 30.0 cSt (2024) and 32.2 cSt (2026)",
+    "id": "Viskositas @40 °C: 30,0 cSt (2024) dan 32,2 cSt (2026)",
+    "zh": "40 °C 黏度：30.0 cSt（2024年）、32.2 cSt（2026年）"
+   },
+   {
+    "en": "Wear metals, contaminants and additives all rated normal by the laboratory",
+    "id": "Logam aus, kontaminan dan aditif semuanya dinilai normal oleh laboratorium",
+    "zh": "实验室评定磨损金属、污染物和添加剂均正常"
+   }
+  ],
+  "finding": {
+   "en": "No action needed on the oil.",
+   "id": "Tidak ada tindakan yang perlu dilakukan pada oli.",
+   "zh": "油品无需处理。"
+  },
+  "action": {
+   "en": "Keep the oil in service with monitoring, top up when the level drops and keep the storage area clean.",
+   "id": "Oli tetap dipakai dengan pemantauan, top-up saat level turun, dan jaga kebersihan area penyimpanan.",
+   "zh": "继续使用并监测，液位下降时补油，保持储存区清洁。"
+  },
+  "photos": [
+   "mla-report-trend"
+  ],
+  "products": []
+ }
+]

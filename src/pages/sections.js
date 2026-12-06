@@ -16,6 +16,11 @@ const SHOW = require('../../data/content/svc-show.json');
 const SG = require('../lib/svcgroups');
 const IG = require('../lib/indgroups');
 const GROUPS = SG.GROUPS;
+const CASES = require('../../data/content/cases.json');
+// Service lists come either as {en:[...]} or as [{en:...}]
+const all = (v) => (Array.isArray(v) ? v.map((x) => L(x)) : L(v));
+const first = (v) => all(v)[0];
+const FIELD_BY_GROUP = { lubrication: ['wheel-bearing-trial', 'heat-transfer-oil', 'stone-crusher', 'excavator'], 'site-support': ['mini-hydro', 'stone-crusher', 'excavator'] };
 const BEN_BY_SVC = { 'tire-management': 'data', 'cost-analysis': 'data', 'lubricant-analysis': 'oil', 'field-support': 'field', 'lubricant-selection': 'oem', 'lubrication-management': 'oem', 'engineering-services': 'plan', 'plant-study': 'plan', training: 'field' };
 const nf = (n) => new Intl.NumberFormat(ctx.LANGS[ctx.lang].html).format(n);
 const svcIcon = { 'tire-management': 'gauge', 'lubricant-analysis': 'flask', 'lubricant-selection': 'drop', 'cost-analysis': 'gauge', 'engineering-services': 'cog', 'lubrication-management': 'drop', 'plant-study': 'factory', training: 'users', 'field-support': 'wrench' };
@@ -229,8 +234,38 @@ function servicesHub() {
     <span class="link">${s('common.learnMore')}${C.icon('arrow')}</span>
   </a>`)}</div>
 </div></section>
+<section class="sec" aria-labelledby="fr-h" id="field"><div class="wrap">
+  ${C.sectionHead(s('fr.h'), s('fr.lead'), null, '02 · ' + s('fr.idx'), 'fr-h')}
+  ${require('../lib/field').fieldReports()}
+</div></section>
+<section class="sec light2" aria-labelledby="act-h"><div class="wrap">
+  ${C.sectionHead(s('svc.actH'), s('svc.actLead'), null, '03 · ' + s('svc.actIdx'), 'act-h')}
+  <ul class="svc-act">${services.map((x, n) => { const g = GROUPS.find((gg) => gg.services.includes(x.slug)); return h`<li class="rv rv-d${(n % 3) + 1}">
+    <a href="${u(`services/${g.slug}/`)}#${x.slug}">
+      <span class="ch-ic">${C.icon(svcIcon[x.slug] || 'wrench')}</span>
+      <h3>${L(x.name)}</h3>
+      <dl><div><dt>${s('svc.weDo')}</dt><dd>${first(x.expect)}</dd></div><div><dt>${s('svc.youGet')}</dt><dd>${first(x.outputs)}</dd></div></dl>
+    </a></li>`; })}</ul>
+</div></section>
+<section class="sec graphite grain" aria-labelledby="deliv-h"><div class="wrap">
+  ${C.sectionHead(s('svc.delivH'), s('svc.delivLead'), null, '04 · ' + s('svc.delivIdx'), 'deliv-h')}
+  <div class="svc-deliv">${['tire-management', 'lubricant-analysis', 'cost-analysis', 'training'].map((slug) => { const x = services.find((y) => y.slug === slug); const g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="svc-deliv-i rv" href="${u(`services/${g.slug}/`)}#${slug}">
+    <figure class="mock-stage" data-show role="img" aria-label="${s('svc.sample')}: ${L(SHOW[slug].h)}"><div aria-hidden="true">${raw(mocks(slug))}</div></figure>
+    <span class="svc-deliv-t"><b>${L(x.name)}</b><span>${all(x.outputs).join(' · ')}</span></span>
+  </a>`; })}</div>
+  <p class="small" style="margin-top:20px;opacity:.7">${s('svc.sampleNote')}</p>
+</div></section>
+<section class="sec" aria-labelledby="save-h"><div class="wrap">
+  ${C.sectionHead(s('svc.saveH'), s('svc.proofNote'), null, '05 · ' + s('svc.proofIdx'), 'save-h')}
+  <ul class="svc-proof">${CASES.map((c, n) => h`<li class="rv rv-d${n + 1}"><b>${c.stats[0].v}</b><span>${L(c.stats[0].l)}</span><small>${L(c.headline)} · ${c.product}</small></li>`)}</ul>
+  ${require('../lib/cases').caseStudies({ head: false })}
+  <div class="svc-calc rv">
+    <div><h3>${s('svc.calcH')}</h3><p>${s('svc.calcLead')}</p></div>
+    <p class="actions">${C.btn(s('svc.calcTire'), u('services/tires/') + '#tool', 'red', 'gauge')}${C.btn(s('svc.calcLube'), u('services/lubrication/') + '#tool', 'line', 'drop')}</p>
+  </div>
+</div></section>
 <section class="sec graphite grain"><div class="wrap two">
-  <div><p class="idx rv">${s('svc.howH')}</p><h2 class="h-l rv" style="margin:20px 0 24px">${L(S.workflowH)}</h2><p class="lede rv">${L(S.scope)}</p></div>
+  <div><p class="idx rv">06 · ${s('svc.howH')}</p><h2 class="h-l rv" style="margin:20px 0 24px">${L(S.workflowH)}</h2><p class="lede rv">${L(S.scope)}</p></div>
   <ol class="steps">${L(S.workflow).map((w) => h`<li class="rv">${w}</li>`)}</ol>
 </div></section>`;
   return { path, html: page({ title: s('nav.services'), description: s('svc.lead'), path, section: 'services', body }) };
@@ -330,6 +365,10 @@ function serviceGroup(g, n) {
   <div class="ind-tabs" role="tablist" aria-label="${s('svc.inGroup')}" data-ind-tabs>${sv.map((x, k) => h`<a class="ind-tab" role="tab" id="tab-${x.slug}" href="#${x.slug}" aria-controls="${x.slug}" aria-selected="${k ? 'false' : 'true'}">${C.icon(svcIcon[x.slug] || 'wrench')}<span>${L(x.name)}</span></a>`)}</div>
   <div class="ind-panels">${sv.map(svcPanel)}</div>
 </div></section>
+${FIELD_BY_GROUP[g.slug] ? h`<section class="sec" aria-labelledby="fr-h" id="field"><div class="wrap">
+  ${C.sectionHead(s('fr.h'), s('fr.lead'), null, s('fr.idx'), 'fr-h')}
+  ${require('../lib/field').fieldReports({ only: FIELD_BY_GROUP[g.slug] })}
+</div></section>` : ''}
 <section class="sec dark grain" id="tool"><div class="wrap">
   <div class="tool-head"><p class="idx rv">${s('svc.toolIdx')}</p><h2 class="h-l rv" style="margin:18px 0 14px">${L(g.toolH)}</h2><p class="lede rv" style="max-width:60ch">${L(g.toolLead)}</p></div>
   ${tool(g, msgBase)}

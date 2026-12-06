@@ -1174,6 +1174,81 @@
    "id": "Tiga kelompok layanan",
    "en": "Three service groups",
    "zh": "三类服务"
+  },
+  "proofIdx": {
+   "en": "Published results",
+   "id": "Hasil yang dipublikasikan",
+   "zh": "已公布成果"
+  },
+  "proofNote": {
+   "en": "Results ExxonMobil Lubricants Indonesia published for Mobil lubricants at Indonesian mining sites. They are ExxonMobil's customer figures, not CPH projects. Savings depend on the equipment, maintenance and conditions of each operation.",
+   "id": "Hasil yang dipublikasikan ExxonMobil Lubricants Indonesia untuk pelumas Mobil di site tambang Indonesia. Angka ini milik pelanggan ExxonMobil, bukan proyek CPH. Penghematan bergantung pada unit, perawatan dan kondisi setiap operasi.",
+   "zh": "以下为埃克森美孚润滑油印尼公司公布的美孚润滑油在印尼矿区的应用成果，属于埃克森美孚客户数据，并非 CPH 项目。实际节省取决于各运营的设备、维护和工况。"
+  },
+  "actIdx": {
+   "en": "Key activities",
+   "id": "Aktivitas utama",
+   "zh": "主要工作"
+  },
+  "actH": {
+   "en": "What our team does on site",
+   "id": "Yang dikerjakan tim kami di site",
+   "zh": "我们的团队在现场做什么"
+  },
+  "actLead": {
+   "en": "Each service comes down to work you can check: measurements taken, samples sent, reports reviewed with your team.",
+   "id": "Setiap layanan berujung pada pekerjaan yang bisa Anda cek: pengukuran, sampel yang dikirim, dan laporan yang dibahas bersama tim Anda.",
+   "zh": "每项服务都落实为可核查的工作：现场测量、送检油样、与贵方团队共同审阅报告。"
+  },
+  "weDo": {
+   "en": "We do",
+   "id": "Kami kerjakan",
+   "zh": "我们做"
+  },
+  "youGet": {
+   "en": "You receive",
+   "id": "Anda terima",
+   "zh": "您收到"
+  },
+  "delivIdx": {
+   "en": "Deliverables",
+   "id": "Hasil kerja",
+   "zh": "交付成果"
+  },
+  "delivH": {
+   "en": "What lands on your desk",
+   "id": "Yang Anda terima di meja",
+   "zh": "交到您手上的成果"
+  },
+  "delivLead": {
+   "en": "The formats below show how findings are reported. Figures are illustrative; your reports use your own fleet data.",
+   "id": "Format di bawah menunjukkan cara temuan dilaporkan. Angkanya hanya contoh; laporan Anda memakai data armada Anda sendiri.",
+   "zh": "以下格式展示我们如何呈现结果。数字仅为示意，您的报告将使用贵司自己的车队数据。"
+  },
+  "saveH": {
+   "en": "What better lubrication has saved at Indonesian mines",
+   "id": "Penghematan dari pelumasan yang tepat di tambang Indonesia",
+   "zh": "正确润滑在印尼矿山带来的节省"
+  },
+  "calcH": {
+   "en": "Estimate your own numbers",
+   "id": "Hitung angka Anda sendiri",
+   "zh": "估算您自己的数字"
+  },
+  "calcLead": {
+   "en": "Enter your fleet size, tire prices and oil drain intervals to see a first estimate before we visit.",
+   "id": "Masukkan jumlah unit, harga ban dan interval ganti oli untuk melihat estimasi awal sebelum kami berkunjung.",
+   "zh": "输入车队规模、轮胎价格和换油周期，在我们到访前先看到初步估算。"
+  },
+  "calcTire": {
+   "en": "Tire cost calculator",
+   "id": "Kalkulator biaya ban",
+   "zh": "轮胎成本计算器"
+  },
+  "calcLube": {
+   "en": "Lubrication cost calculator",
+   "id": "Kalkulator biaya pelumasan",
+   "zh": "润滑成本计算器"
   }
  },
  "res": {
@@ -2043,6 +2118,48 @@
    "en": "See the catalog",
    "id": "Lihat katalog",
    "zh": "查看产品目录"
+  }
+ },
+ "fr": {
+  "idx": {
+   "en": "Field reports",
+   "id": "Laporan lapangan",
+   "zh": "现场报告"
+  },
+  "h": {
+   "en": "Recent work from our field reports",
+   "id": "Pekerjaan terbaru dari laporan lapangan kami",
+   "zh": "近期现场报告摘录"
+  },
+  "lead": {
+   "en": "Our lube engineers visit the site, inspect the equipment, take measurements and samples, and write up what they found with a recommendation for each finding. These are summaries of recent reports, with photos taken on the day.",
+   "id": "Lube engineer kami datang ke site, memeriksa unit, mengukur dan mengambil sampel, lalu menuliskan temuan beserta rekomendasi untuk setiap temuan. Berikut ringkasan laporan terbaru, dengan foto yang diambil saat kunjungan.",
+   "zh": "我们的润滑工程师亲赴现场检查设备、测量取样，并针对每项发现给出书面建议。以下为近期报告摘要，照片均摄于现场。"
+  },
+  "finding": {
+   "en": "Key finding",
+   "id": "Temuan utama",
+   "zh": "主要发现"
+  },
+  "action": {
+   "en": "Recommendation",
+   "id": "Rekomendasi",
+   "zh": "建议"
+  },
+  "note": {
+   "en": "Summarised from Engineering Service Notices written by CPH lube engineers together with ExxonMobil Lubricants Indonesia field engineers. Customer names are left out. Full reports go to the customer only.",
+   "id": "Diringkas dari Engineering Service Notice yang disusun lube engineer CPH bersama field engineer ExxonMobil Lubricants Indonesia. Nama pelanggan tidak dicantumkan. Laporan lengkap hanya diberikan kepada pelanggan.",
+   "zh": "摘自 CPH 润滑工程师与埃克森美孚润滑油印尼公司现场工程师共同撰写的工程服务通知（ESN）。客户名称已隐去，完整报告仅提供给客户本人。"
+  },
+  "stat1": {
+   "en": "field reports shown",
+   "id": "laporan lapangan",
+   "zh": "份现场报告"
+  },
+  "stat2": {
+   "en": "site photos from the visits",
+   "id": "foto lapangan dari kunjungan",
+   "zh": "张现场照片"
   }
  }
 }
