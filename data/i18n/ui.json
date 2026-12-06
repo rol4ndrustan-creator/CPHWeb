@@ -26,7 +26,7 @@
  },
  "nav.tools": {
   "en": "Tools & Resources",
-  "id": "Alat & Sumber Daya",
+  "id": "Alat & Referensi",
   "zh": "工具与资源"
  },
  "nav.about": {
@@ -107,7 +107,7 @@
  "wa.availability": {
   "en": "Check availability",
   "id": "Cek ketersediaan",
-  "zh": "查询供货"
+  "zh": "查询库存"
  },
  "wa.recommend": {
   "en": "Get product recommendations",
@@ -156,7 +156,7 @@
  },
  "msg.general": {
   "en": "I would like to talk to your sales team.",
-  "id": "Saya ingin berbicara dengan tim sales.",
+  "id": "Saya ingin berbicara dengan tim sales CPH.",
   "zh": "我想联系贵司销售团队。"
  },
  "msg.page": {
@@ -172,7 +172,7 @@
  "msg.site": {
   "en": "Site / location:",
   "id": "Lokasi site:",
-  "zh": "项目地点："
+  "zh": "现场 / 地点："
  },
  "msg.qty": {
   "en": "Quantity:",
@@ -207,7 +207,7 @@
  "msg.estimate": {
   "en": "These are estimates from my own inputs, not a guaranteed saving.",
   "id": "Ini estimasi dari data saya sendiri, bukan jaminan penghematan.",
-  "zh": "以上为根据我输入的数据得出的估算，并非保证的节省。"
+  "zh": "以上为根据我输入的数据得出的估算，并非保证的节省金额。"
  },
  "btn.details": {
   "en": "View details",
@@ -307,7 +307,7 @@
  "catalog.count": {
   "en": "{n} products",
   "id": "{n} produk",
-  "zh": "共 {n} 个产品"
+  "zh": "共 {n} 款产品"
  },
  "catalog.empty": {
   "en": "No catalog product matches these filters.",
@@ -406,17 +406,17 @@
  },
  "v.highway": {
   "en": "Highway and regional",
-  "id": "Jalan raya dan regional",
-  "zh": "公路及区域"
+  "id": "Jalan raya dan antarkota",
+  "zh": "公路及城际运输"
  },
  "v.mixed": {
   "en": "Mixed on and off road",
-  "id": "Campuran jalan raya dan non-aspal",
+  "id": "Campuran jalan aspal dan non-aspal",
   "zh": "公路与非公路混合"
  },
  "v.offroad": {
   "en": "Off-road, haul road, site",
-  "id": "Off-road, jalan tambang, area kerja",
+  "id": "Off-road, jalan tambang, area proyek",
   "zh": "非公路、矿区道路、工地"
  },
  "v.truck-bus": {
@@ -441,7 +441,7 @@
  },
  "v.hydraulic": {
   "en": "Hydraulic oil",
-  "id": "Oli hidraulik",
+  "id": "Oli hidrolik",
   "zh": "液压油"
  },
  "v.gear": {
@@ -486,7 +486,7 @@
  },
  "v.heavy-duty": {
   "en": "Heavy duty and wheel",
-  "id": "Tugas berat dan roda",
+  "id": "Tugas berat dan hub roda",
   "zh": "重载及轮毂"
  },
  "v.polyurea": {
@@ -502,7 +502,7 @@
  "v.premium": {
   "en": "Premium",
   "id": "Premium",
-  "zh": "高级"
+  "zh": "高端型"
  },
  "v.mf": {
   "en": "Maintenance-free",
@@ -616,8 +616,8 @@
  },
  "spec.approvalsNote": {
   "en": "Approvals stated in the CPH catalog. The current approval letter is checked before quoting.",
-  "id": "Approval tercantum di katalog CPH. Surat approval terbaru dicek sebelum penawaran.",
-  "zh": "批准信息摘自 CPH 目录，报价前会核对最新批准文件。"
+  "id": "Approval sesuai katalog CPH. Surat approval terbaru kami cek sebelum memberi penawaran.",
+  "zh": "认证信息摘自 CPH 目录，报价前会核对最新认证文件。"
  },
  "pd.uses": {
   "en": "Used for",
@@ -651,8 +651,8 @@
  },
  "pd.noDetails": {
   "en": "Sizes and the full description come from the manufacturer's data with your quotation.",
-  "id": "Ukuran dan deskripsi lengkap dari data pabrikan dikirim bersama penawaran.",
-  "zh": "尺寸及完整说明将随报价提供制造商资料。"
+  "id": "Ukuran dan deskripsi lengkap dari data pabrikan kami kirim bersama penawaran.",
+  "zh": "规格和完整说明将根据制造商资料随报价提供。"
  },
  "img.pending": {
   "en": "Product photo to be added",
@@ -662,7 +662,7 @@
  "img.warehouse": {
   "en": "Photographed in a CPH warehouse",
   "id": "Difoto di gudang CPH",
-  "zh": "摄于CPH仓库"
+  "zh": "摄于 CPH 仓库"
  },
  "cmp.title": {
   "en": "Compare products",
@@ -671,7 +671,7 @@
  },
  "cmp.intro": {
   "en": "Choose two to four products from the same category. Differences are marked; no product is ranked above another.",
-  "id": "Pilih dua sampai empat produk dari kategori yang sama. Perbedaan ditandai; tidak ada produk yang diberi peringkat.",
+  "id": "Pilih dua sampai empat produk dari kategori yang sama. Perbedaannya diberi tanda; produk tidak diurutkan dari yang terbaik.",
   "zh": "请从同一类别中选择2至4个产品。差异会被标出，不对产品作优劣排名。"
  },
  "cmp.empty": {
@@ -737,17 +737,17 @@
  "cmp.tray": {
   "en": "{n} selected for comparison",
   "id": "{n} dipilih untuk dibandingkan",
-  "zh": "已选择 {n} 个对比"
+  "zh": "已选 {n} 款产品对比"
  },
  "adv.title": {
   "en": "Product advisor",
-  "id": "Penasihat produk",
-  "zh": "产品顾问"
+  "id": "Pencari produk",
+  "zh": "产品选型助手"
  },
  "adv.intro": {
   "en": "Find catalog products by industry, by equipment or by specification. Every result says how far it is confirmed.",
-  "id": "Cari produk katalog berdasarkan industri, unit atau spesifikasi. Setiap hasil menyebut sejauh mana sudah dikonfirmasi.",
-  "zh": "按行业、设备或规格查找目录产品，每个结果都标明确认程度。"
+  "id": "Cari produk katalog berdasarkan industri, unit atau spesifikasi. Setiap hasil menunjukkan seberapa pasti kecocokannya.",
+  "zh": "按行业、设备或规格查找目录产品，每个结果都会注明确认程度。"
  },
  "adv.byIndustry": {
   "en": "By industry",
@@ -861,7 +861,7 @@
  },
  "adv.req.hydraulicOil": {
   "en": "Hydraulic oil",
-  "id": "Oli hidraulik",
+  "id": "Oli hidrolik",
   "zh": "液压油"
  },
  "adv.st.verified-oem": {
@@ -872,7 +872,7 @@
  "adv.st.secondary": {
   "en": "from a dealer or listing, to confirm",
   "id": "dari dealer atau listing, perlu dikonfirmasi",
-  "zh": "来自经销商或网站，需确认"
+  "zh": "来自经销商或网络信息，待确认"
  },
  "adv.st.conflicting": {
   "en": "sources disagree",
@@ -917,7 +917,7 @@
  "adv.specNote": {
   "en": "Sizes per pattern are not yet in our online data. Matching products are shown as potential until our team confirms the size.",
   "id": "Ukuran per pola belum ada di data online kami. Produk ditampilkan sebagai kemungkinan cocok sampai tim kami mengonfirmasi ukurannya.",
-  "zh": "各花纹的尺寸尚未录入在线数据，在团队确认前结果均显示为可能匹配。"
+  "zh": "各花纹的规格尚未录入在线数据。在我们的团队确认规格之前，结果均显示为“可能匹配”。"
  },
  "adv.why": {
   "en": "Why",
@@ -931,7 +931,7 @@
  },
  "tools.title": {
   "en": "Tools & Resources",
-  "id": "Alat & Sumber Daya",
+  "id": "Alat & Referensi",
   "zh": "工具与资源"
  },
  "calc.inputs": {
@@ -941,7 +941,7 @@
  },
  "calc.advanced": {
   "en": "More inputs",
-  "id": "Input lanjutan",
+  "id": "Data tambahan",
   "zh": "更多输入"
  },
  "calc.results": {
@@ -991,7 +991,7 @@
  },
  "calc.unrealistic": {
   "en": "Check this value: it is outside the usual range.",
-  "id": "Cek nilai ini: di luar kisaran umum.",
+  "id": "Cek kembali nilai ini: di luar kisaran umum.",
   "zh": "请检查此值：超出常见范围。"
  },
  "calc.fill": {
@@ -1001,8 +1001,8 @@
  },
  "foot.about": {
   "en": "Industrial & Fleet Solutions. Tires, lubricants, grease and batteries for operations in Sulawesi and Eastern Indonesia, from five warehouses.",
-  "id": "Industrial & Fleet Solutions. Ban, pelumas, gemuk dan aki untuk operasional di Sulawesi dan Indonesia Timur, dari lima gudang.",
-  "zh": "工业与车队解决方案。为苏拉威西及印尼东部的运营提供轮胎、润滑油、润滑脂和蓄电池，设有五个仓库。"
+  "id": "Solusi Industri & Armada. Ban, pelumas, gemuk dan aki untuk operasional di Sulawesi dan Indonesia Timur, dari lima gudang.",
+  "zh": "工业与车队解决方案。五座仓库，为苏拉威西及印尼东部的客户供应轮胎、润滑油、润滑脂和蓄电池。"
  },
  "foot.network": {
   "en": "Network",
@@ -1091,7 +1091,7 @@
  },
  "tbl.props": {
   "en": "Typical properties",
-  "id": "Sifat khas",
+  "id": "Data tipikal",
   "zh": "典型数据"
  },
  "tbl.sizes": {
@@ -1101,12 +1101,12 @@
  },
  "tbl.fit": {
   "en": "Typical fitment",
-  "id": "Contoh pemakaian",
+  "id": "Pemakaian umum",
   "zh": "常见适配"
  },
  "tbl.typical": {
   "en": "Typical values from the manufacturer. They are not a specification and may vary between batches.",
-  "id": "Nilai khas dari pabrikan, bukan spesifikasi, dan dapat berbeda antar batch.",
+  "id": "Nilai tipikal dari pabrikan, bukan spesifikasi, dan bisa sedikit berbeda antar batch.",
   "zh": "制造商公布的典型值，并非规格，不同批次可能有差异。"
  },
  "tbl.moly": {
@@ -1166,7 +1166,7 @@
  },
  "col.fzg": {
   "en": "FZG fail stage",
-  "id": "FZG fail stage",
+  "id": "Tahap gagal FZG",
   "zh": "FZG 失效级"
  },
  "col.foam": {
@@ -1191,7 +1191,7 @@
  },
  "col.drop": {
   "en": "Dropping point, °C",
-  "id": "Titik leleh, °C",
+  "id": "Titik tetes, °C",
   "zh": "滴点，°C"
  },
  "col.weld": {
@@ -1286,13 +1286,13 @@
  },
  "col.lr": {
   "en": "Load range / ply",
-  "id": "Load range / ply",
+  "id": "Kelas beban / ply",
   "zh": "负荷范围 / 层级"
  },
  "col.si": {
   "en": "Service index",
-  "id": "Indeks layanan",
-  "zh": "使用标识"
+  "id": "Indeks beban & kecepatan",
+  "zh": "负荷/速度指数"
  },
  "col.tread": {
   "en": "Tread depth, mm",
@@ -1316,7 +1316,7 @@
  },
  "col.load": {
   "en": "Max. load single, kg",
-  "id": "Beban maks. tunggal, kg",
+  "id": "Beban maks. (tunggal), kg",
   "zh": "单胎最大负荷，kg"
  },
  "col.ply": {
@@ -1346,7 +1346,7 @@
  },
  "col.base": {
   "en": "Base oil",
-  "id": "Minyak dasar",
+  "id": "Base oil",
   "zh": "基础油"
  },
  "col.color": {

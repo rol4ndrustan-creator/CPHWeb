@@ -519,7 +519,7 @@
   "public": false,
   "label": {
    "en": "CPH fleet list",
-   "id": "Daftar fleet CPH",
+   "id": "Daftar armada CPH",
    "zh": "CPH 车队清单"
   },
   "note": "Never publish prices from this source. Sizes marked * are discontinued and are left out."

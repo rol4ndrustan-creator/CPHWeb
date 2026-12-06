@@ -7,6 +7,8 @@ const brands = require('../../data/brands.json');
 const categories = require('../../data/categories.json');
 
 const brandName = (slug) => (brands.find((b) => b.slug === slug) || { name: slug }).name;
+// "Mobil DTE 10" already carries its brand; "Hankook AH35" needs it added.
+const fullName = (p) => { const b = brandName(p.brand); return p.model.startsWith(b) ? p.model : `${b} ${p.model}`; };
 const groupName = (p) => {
   const c = categories.find((x) => x.slug === p.category);
   const g = c && c.groups.find((x) => x.key === p.group);
@@ -72,10 +74,10 @@ const img = (name, alt, opts = {}) => {
 };
 
 // Product visual: catalogue cut-out on a light plate. Products without an image show a labelled plate.
-const productAlt = (p) => `${brandName(p.brand)} ${p.model}, ${L(p.label)}`;
+const productAlt = (p) => `${fullName(p)}, ${L(p.label)}`;
 const productVisual = (p, size = 'card') => (p.image
   ? img(p.image.src, productAlt(p), size === 'large' ? { eager: true } : {})
-  : h`<span class="pv-plate" role="img" aria-label="${brandName(p.brand)} ${p.model}">${brandName(p.brand)}</span>`);
+  : h`<span class="pv-plate" role="img" aria-label="${fullName(p)}">${brandName(p.brand)}</span>`);
 
 const productUrl = (p, lang) => ctx.url(`products/${p.category}/${p.slug}/`, lang);
 
@@ -99,7 +101,7 @@ const productCard = (p, { filterData = false } = {}) => {
   </div>
   <div class="pc-act">
     <a class="btn btn-line btn-sm" href="${productUrl(p)}"><span>${t('btn.details')}</span></a>
-    <a class="btn btn-wa btn-sm btn-icon" href="${wa.msg.product(p, brandName(p.brand), path)}" target="_blank" rel="noopener" data-wa aria-label="WhatsApp: ${brandName(p.brand)} ${p.model}">${icon('chat')}</a>
+    <a class="btn btn-wa btn-sm btn-icon" href="${wa.msg.product(p, brandName(p.brand), path)}" target="_blank" rel="noopener" data-wa aria-label="WhatsApp: ${fullName(p)}">${icon('chat')}</a>
   </div>
 </article>`;
 };
@@ -131,7 +133,7 @@ const sectionHead = (title, lead, link, idx) => h`<div class="sh sh-split">
   ${link ? h`<p style="margin:20px 0 0"><a class="link" href="${link.href}">${link.label}${icon('arrow')}</a></p>` : ''}</div>
 </div>`;
 
-module.exports = { stock, credit, brandName, groupName, icon, btn, waBtn, img, productVisual, productAlt, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
+module.exports = { stock, credit, brandName, fullName, groupName, icon, btn, waBtn, img, productVisual, productAlt, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
 
 // Intrinsic size of a WebP (VP8, VP8L or VP8X), so width/height attributes match the file.
 function webpSize(rel) {

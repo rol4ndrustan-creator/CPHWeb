@@ -26,19 +26,35 @@
   "photos": [
    {
     "src": "makassar-drum-aisle.webp",
-    "alt": "Red lubricant drums racked three levels high along a central aisle, Makassar warehouse"
+    "alt": {
+     "en": "Red lubricant drums racked three levels high along a central aisle, Makassar warehouse",
+     "id": "Drum pelumas merah tersusun tiga tingkat di sepanjang lorong tengah, gudang Makassar",
+     "zh": "红色润滑油桶沿中间通道堆放三层，望加锡仓库"
+    }
    },
    {
     "src": "makassar-branch-frontage.webp",
-    "alt": "Makassar branch frontage with Dunlop and Mobil signage and delivery trucks in the yard"
+    "alt": {
+     "en": "Makassar branch frontage with Dunlop and Mobil signage and delivery trucks in the yard",
+     "id": "Tampak depan cabang Makassar dengan papan Dunlop dan Mobil serta truk pengiriman di halaman",
+     "zh": "望加锡分公司门面，挂有邓禄普和美孚招牌，院内停着送货卡车"
+    }
    },
    {
     "src": "makassar-tire-aisle.webp",
-    "alt": "Aisle between stacked truck tires, Makassar warehouse"
+    "alt": {
+     "en": "Aisle between stacked truck tires, Makassar warehouse",
+     "id": "Lorong di antara tumpukan ban truk, gudang Makassar",
+     "zh": "卡车轮胎堆垛间的通道，望加锡仓库"
+    }
    },
    {
     "src": "makassar-tire-stacks.webp",
-    "alt": "Truck tires stacked on pallets, Makassar warehouse"
+    "alt": {
+     "en": "Truck tires stacked on pallets, Makassar warehouse",
+     "id": "Ban truk tertumpuk di atas palet, gudang Makassar",
+     "zh": "码放在托盘上的卡车轮胎，望加锡仓库"
+    }
    }
   ],
   "summary": {
@@ -75,23 +91,43 @@
   "photos": [
    {
     "src": "kendari-drum-hall.webp",
-    "alt": "Hall of red lubricant drums on pallets under a steel roof, Kendari warehouse"
+    "alt": {
+     "en": "Hall of red lubricant drums on pallets under a steel roof, Kendari warehouse",
+     "id": "Deretan drum pelumas merah di atas palet di bawah atap baja, gudang Kendari",
+     "zh": "钢结构屋顶下托盘上的红色润滑油桶，肯达里仓库"
+    }
    },
    {
     "src": "kendari-tire-yard.webp",
-    "alt": "Truck tires stacked in rows in the yard outside the Kendari branch building"
+    "alt": {
+     "en": "Truck tires stacked in rows in the yard outside the Kendari branch building",
+     "id": "Ban truk tersusun berjajar di halaman depan gedung cabang Kendari",
+     "zh": "肯达里分公司楼前场地上成排堆放的卡车轮胎"
+    }
    },
    {
     "src": "kendari-tire-racks.webp",
-    "alt": "Truck tires on high racks, Kendari warehouse"
+    "alt": {
+     "en": "Truck tires on high racks, Kendari warehouse",
+     "id": "Ban truk di rak tinggi, gudang Kendari",
+     "zh": "高位货架上的卡车轮胎，肯达里仓库"
+    }
    },
    {
     "src": "kendari-drum-stock.webp",
-    "alt": "Silver Mobil drums stacked on pallets, Kendari warehouse"
+    "alt": {
+     "en": "Silver Mobil drums stacked on pallets, Kendari warehouse",
+     "id": "Drum Mobil perak tertumpuk di atas palet, gudang Kendari",
+     "zh": "托盘上堆放的银色美孚油桶，肯达里仓库"
+    }
    },
    {
     "src": "kendari-pail-stock.webp",
-    "alt": "Red Mobil grease pails stacked on pallets, Kendari warehouse"
+    "alt": {
+     "en": "Red Mobil grease pails stacked on pallets, Kendari warehouse",
+     "id": "Ember gemuk Mobil merah tertumpuk di atas palet, gudang Kendari",
+     "zh": "托盘上堆放的红色美孚润滑脂桶，肯达里仓库"
+    }
    }
   ],
   "summary": {
@@ -129,19 +165,35 @@
   "photos": [
    {
     "src": "palu-warehouse-hall.webp",
-    "alt": "Cartons and tires on pallets inside the Palu warehouse"
+    "alt": {
+     "en": "Cartons and tires on pallets inside the Palu warehouse",
+     "id": "Karton dan ban di atas palet di dalam gudang Palu",
+     "zh": "帕卢仓库内托盘上的纸箱和轮胎"
+    }
    },
    {
     "src": "palu-office-entrance.webp",
-    "alt": "Entrance to the Palu branch office"
+    "alt": {
+     "en": "Entrance to the Palu branch office",
+     "id": "Pintu masuk kantor cabang Palu",
+     "zh": "帕卢分公司办公室入口"
+    }
    },
    {
     "src": "palu-tire-handling.webp",
-    "alt": "Truck tires stacked beside a pallet jack, Palu warehouse"
+    "alt": {
+     "en": "Truck tires stacked beside a pallet jack, Palu warehouse",
+     "id": "Ban truk tertumpuk di samping hand pallet, gudang Palu",
+     "zh": "手动叉车旁堆放的卡车轮胎，帕卢仓库"
+    }
    },
    {
     "src": "palu-carton-pallets.webp",
-    "alt": "Lubricant cartons stacked on pallets, Palu warehouse"
+    "alt": {
+     "en": "Lubricant cartons stacked on pallets, Palu warehouse",
+     "id": "Karton pelumas tertumpuk di atas palet, gudang Palu",
+     "zh": "托盘上堆放的润滑油纸箱，帕卢仓库"
+    }
    }
   ],
   "summary": {
@@ -179,11 +231,19 @@
   "photos": [
    {
     "src": "morowali-office-exterior.webp",
-    "alt": "Morowali office building with Mobil signage at dusk"
+    "alt": {
+     "en": "Morowali office building with Mobil signage at dusk",
+     "id": "Gedung kantor Morowali dengan papan Mobil saat senja",
+     "zh": "黄昏时挂有美孚招牌的莫罗瓦利办公楼"
+    }
    },
    {
     "src": "morowali-warehouse-interior.webp",
-    "alt": "Empty steel-framed warehouse hall with tires on the floor, Morowali"
+    "alt": {
+     "en": "Empty steel-framed warehouse hall with tires on the floor, Morowali",
+     "id": "Gudang berangka baja yang masih lapang dengan ban di lantai, Morowali",
+     "zh": "地面放有轮胎的空旷钢结构仓库，莫罗瓦利"
+    }
    }
   ],
   "summary": {
@@ -220,19 +280,35 @@
   "photos": [
    {
     "src": "jakarta-racking-aisle.webp",
-    "alt": "Tall pallet racking with drums and cartons along a narrow aisle, Jakarta warehouse"
+    "alt": {
+     "en": "Tall pallet racking with drums and cartons along a narrow aisle, Jakarta warehouse",
+     "id": "Rak palet tinggi berisi drum dan karton di sepanjang lorong sempit, gudang Jakarta",
+     "zh": "狭窄通道两侧摆满油桶和纸箱的高位货架，雅加达仓库"
+    }
    },
    {
     "src": "jakarta-warehouse-exterior.webp",
-    "alt": "Jakarta warehouse exterior with red drums and pallets at the loading dock"
+    "alt": {
+     "en": "Jakarta warehouse exterior with red drums and pallets at the loading dock",
+     "id": "Bagian luar gudang Jakarta dengan drum merah dan palet di area bongkar muat",
+     "zh": "雅加达仓库外景，装卸区摆放着红色油桶和托盘"
+    }
    },
    {
     "src": "jakarta-warehouse-yard.webp",
-    "alt": "Trucks loading drums at the Jakarta warehouse"
+    "alt": {
+     "en": "Trucks loading drums at the Jakarta warehouse",
+     "id": "Truk memuat drum di gudang Jakarta",
+     "zh": "卡车在雅加达仓库装载油桶"
+    }
    },
    {
     "src": "jakarta-racking-pallets.webp",
-    "alt": "Pallet racking with lubricant stock, Jakarta warehouse"
+    "alt": {
+     "en": "Pallet racking with lubricant stock, Jakarta warehouse",
+     "id": "Rak palet berisi stok pelumas, gudang Jakarta",
+     "zh": "存放润滑油的托盘货架，雅加达仓库"
+    }
    }
   ],
   "summary": {

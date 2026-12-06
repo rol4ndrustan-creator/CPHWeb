@@ -35,9 +35,9 @@ ${subnav(path)}
     <ol class="ch-list">${s('about.what').map((x) => h`<li class="rv">${x}</li>`)}</ol>
   </div>
   <div class="story-media" style="grid-template-columns:1fr 1fr">
-    <figure class="rv-img" style="grid-column:span 2">${C.img('kendari-drum-hall', 'Lubricant drums in the CPH Kendari warehouse hall')}</figure>
-    <figure class="rv-img rv-d1">${C.img('palu-tire-handling', 'Tire handling at the CPH Palu warehouse')}</figure>
-    <figure class="rv-img rv-d2">${C.img('jakarta-racking-pallets', 'Racked pallets in the CPH Jakarta warehouse')}</figure>
+    <figure class="rv-img" style="grid-column:span 2">${C.img('kendari-drum-hall', L({ en: 'Lubricant drums in the CPH Kendari warehouse hall', id: 'Drum pelumas di gudang CPH Kendari', zh: 'CPH 肯达里仓库内的润滑油桶' }))}</figure>
+    <figure class="rv-img rv-d1">${C.img('palu-tire-handling', L({ en: 'Tire handling at the CPH Palu warehouse', id: 'Penanganan ban di gudang CPH Palu', zh: 'CPH 帕卢仓库的轮胎搬运' }))}</figure>
+    <figure class="rv-img rv-d2">${C.img('jakarta-racking-pallets', L({ en: 'Racked pallets in the CPH Jakarta warehouse', id: 'Palet di rak gudang CPH Jakarta', zh: 'CPH 雅加达仓库的托盘货架' }))}</figure>
   </div>
 </div></section>
 <section class="sec dark grain"><div class="wrap">
@@ -109,7 +109,7 @@ ${subnav(path)}
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('about.facilities'), null, null, '01')}
   <div class="fac">${branches.map((b) => h`<article id="fac-${b.slug}" class="rv">
-    <div class="fac-photos${b.photos.length < 3 ? ' two-up' : ''}">${b.photos.slice(0, 3).map((p) => C.img(p.src.replace('.webp', ''), p.alt))}</div>
+    <div class="fac-photos${b.photos.length < 3 ? ' two-up' : ''}">${b.photos.slice(0, 3).map((p) => C.img(p.src.replace('.webp', ''), L(p.alt)))}</div>
     <div class="fac-body">
       <p class="role">${L(b.role)}</p>
       <h3>${b.city}</h3>
@@ -119,7 +119,7 @@ ${subnav(path)}
         ${company.staff[b.slug] ? h`<div><dt>${s('about.staff')}</dt><dd>${company.staff[b.slug]}</dd></div>` : ''}
         <div><dt>${s('about.province')}</dt><dd style="font-size:var(--t-l)">${L(b.province)}</dd></div>
       </dl>
-      <address style="font-style:normal" class="small">${b.address.map((l, i) => h`${i ? raw('<br>') : ''}${l}`)}</address>
+      <address style="font-style:normal" class="small">${b.address.map((l, i) => h`${i ? raw('<br>') : ''}${l.replace(b.province.en, L(b.province))}`)}</address>
       <p class="actions" style="margin-top:8px">
         ${C.waBtn(s('about.contactBranch', { city: b.city }), wa.link([t('msg.hello'), s('about.waBranch', { city: b.city }), '', `${t('msg.page')}: ${ctx.abs(path)}`]), 'red')}
         <a class="btn btn-line" href="${dir(b)}" target="_blank" rel="noopener">${C.icon('pin')}<span>${s('about.directions')}</span></a>

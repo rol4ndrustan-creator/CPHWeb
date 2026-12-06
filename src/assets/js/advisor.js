@@ -54,8 +54,8 @@
       return p.image ? '<figure class="pv pv-photo"><img src="' + esc(p.image) + '" alt=""></figure>' : '<div class="pv pv-plate pv-' + p.category + '" aria-hidden="true"><span class="pv-model">' + esc(p.model) + '</span></div>';
     }
     function item(p, why, ctxLines) {
-      var wa = window.CPHwa(D.wa, [T['msg.hello'], T['msg.product'], '- ' + p.brand + ' ' + p.model, '- ' + p.url].concat(ctxLines || []).concat(['', T['msg.qty'], T['msg.site']]));
-      return '<li class="res-item">' + visual(p) + '<div><h4><a href="' + esc(p.path) + '">' + esc(p.brand + ' ' + p.model) + '</a></h4><p>' + esc(p.label) + '</p>' +
+      var wa = window.CPHwa(D.wa, [T['msg.hello'], T['msg.product'], '- ' + (p.model.indexOf(p.brand) === 0 ? p.model : p.brand + ' ' + p.model), '- ' + p.url].concat(ctxLines || []).concat(['', T['msg.qty'], T['msg.site']]));
+      return '<li class="res-item">' + visual(p) + '<div><h4><a href="' + esc(p.path) + '">' + esc(p.model.indexOf(p.brand) === 0 ? p.model : p.brand + ' ' + p.model) + '</a></h4><p>' + esc(p.label) + '</p>' +
         (why ? '<p class="res-why"><strong>' + esc(T['adv.why']) + ':</strong> ' + esc(why) + '</p>' : '') + '</div>' +
         '<a class="btn btn-wa btn-sm" href="' + esc(wa) + '" target="_blank" rel="noopener" data-wa>' + esc(T['wa.quote']) + '</a></li>';
     }

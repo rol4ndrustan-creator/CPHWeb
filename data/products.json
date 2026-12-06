@@ -15,8 +15,8 @@
   "withheld": false,
   "label": {
    "en": "Long haul, regional and urban",
-   "id": "Jarak jauh, regional dan dalam kota",
-   "zh": "长途、区域及城市运输"
+   "id": "Jarak jauh, antarkota dan dalam kota",
+   "zh": "长途、城际及城市运输"
   },
   "applications": {
    "en": [],
@@ -88,8 +88,8 @@
   "withheld": false,
   "label": {
    "en": "Long haul, regional and urban",
-   "id": "Jarak jauh, regional dan dalam kota",
-   "zh": "长途、区域及城市运输"
+   "id": "Jarak jauh, antarkota dan dalam kota",
+   "zh": "长途、城际及城市运输"
   },
   "applications": {
    "en": [],
@@ -104,7 +104,7 @@
     "Profile designed with Stiffness Control Contour Theory (SCCT) for handling, braking and durability"
    ],
    "id": [
-    "Tapak lebar untuk jarak tempuh",
+    "Tapak lebar untuk jarak tempuh lebih panjang",
     "Empat alur lurus bergelombang untuk traksi dan pembuangan air",
     "Sipe 3D untuk traksi",
     "Profil SCCT untuk handling, pengereman dan daya tahan"
@@ -481,7 +481,7 @@
   "withheld": false,
   "label": {
    "en": "Regional (inter-city)",
-   "id": "Regional (antar kota)",
+   "id": "Antarkota",
    "zh": "区域（城际）运输"
   },
   "applications": {
@@ -543,7 +543,7 @@
   "withheld": false,
   "label": {
    "en": "Mixed service, highway and unpaved",
-   "id": "Campuran, jalan raya dan non-aspal",
+   "id": "Campuran, jalan aspal dan non-aspal",
    "zh": "混合工况，铺装与非铺装路面"
   },
   "applications": {
@@ -857,8 +857,8 @@
   "withheld": false,
   "label": {
    "en": "Regional",
-   "id": "Regional",
-   "zh": "区域运输"
+   "id": "Antarkota",
+   "zh": "城际运输"
   },
   "applications": {
    "en": [],
@@ -999,8 +999,8 @@
    ],
    "id": [
     "Blok agresif untuk traksi di jalan rusak",
-    "Untuk semua posisi di lumpur dan pasir, dengan jarak jalan raya pendek",
-    "Kompon dingin untuk karkas lebih tangguh"
+    "Untuk semua posisi di lumpur dan pasir, sesekali melintas jalan raya jarak pendek",
+    "Kompon yang tidak cepat panas untuk karkas lebih tangguh"
    ],
    "zh": [
     "粗犷花纹块，在恶劣路面提供牵引力",
@@ -1676,7 +1676,7 @@
   "withheld": false,
   "label": {
    "en": "Loader, earthmover and grader",
-   "id": "Loader, alat angkut tanah dan grader",
+   "id": "Loader, alat pemindah tanah dan grader",
    "zh": "装载机、土方设备及平地机"
   },
   "applications": {
@@ -1973,8 +1973,8 @@
   "withheld": false,
   "label": {
    "en": "Steer, regional",
-   "id": "Steer, regional",
-   "zh": "Steer, regional"
+   "id": "Roda depan (steer), antarkota",
+   "zh": "转向轴，城际运输"
   },
   "applications": {
    "en": [],
@@ -2035,8 +2035,8 @@
   "withheld": false,
   "label": {
    "en": "Drive, on and off road",
-   "id": "Drive, on and off road",
-   "zh": "Drive, on and off road"
+   "id": "Roda penggerak (drive), jalan aspal dan non-aspal",
+   "zh": "驱动轴，公路及非公路"
   },
   "applications": {
    "en": [],
@@ -2097,8 +2097,8 @@
   "withheld": false,
   "label": {
    "en": "All position",
-   "id": "All position",
-   "zh": "All position"
+   "id": "Semua posisi",
+   "zh": "全轮位"
   },
   "applications": {
    "en": [],
@@ -2180,7 +2180,7 @@
     "Lug E4/L4 dalam untuk traksi serta tahan aus dan sayat",
     "Dirancang mengurangi getaran pada kecepatan angkut",
     "Undertread dalam untuk ketahanan tusukan",
-    "Casing dapat di-retread",
+    "Casing bisa divulkanisir",
     "Jejak lebar dan datar untuk stabilitas dan keausan merata"
    ],
    "zh": [
@@ -2279,7 +2279,7 @@
    "id": [
     "Pola lug E3/L3 heavy duty dengan tapak ekstra dalam",
     "Rating casing 2 bintang di seluruh seri 80",
-    "Casing dapat di-retread",
+    "Casing bisa divulkanisir",
     "Kompon undertread tahan panas",
     "Scuff bar melindungi dinding samping dari benturan"
    ],
@@ -2374,7 +2374,7 @@
    "id": [
     "Pola rock lug E3/L3 standar untuk traksi dan tahan sayat",
     "Undertread tebal untuk ketahanan tusukan",
-    "Casing dapat di-retread",
+    "Casing bisa divulkanisir",
     "Jejak lebar dan datar untuk stabilitas dan keausan merata"
    ],
    "zh": [
@@ -2460,7 +2460,7 @@
     "Wide, square footprint spreads load to limit haul-road damage"
    ],
    "id": [
-    "Kedalaman tapak dirancang lebih dingin pada TKPH/TMPH tinggi",
+    "Kedalaman tapak dirancang agar ban tetap lebih dingin pada TKPH/TMPH tinggi",
     "Tapak lebar dan persegi menyebar beban, mengurangi kerusakan jalan angkut"
    ],
    "zh": [
@@ -2531,10 +2531,10 @@
     "Wear- and tear-resistant compound"
    ],
    "id": [
-    "Tapak dengan pembersih lumpur otomatis",
-    "Tie bar tengah mengurangi getaran di jalan aspal",
-    "Lapisan bawah tapak dalam untuk ketahanan tusukan",
-    "Bahan tahan aus dan sobek"
+    "Pola tapak yang membuang lumpur sendiri (self-cleaning)",
+    "Tie bar di tengah mengurangi getaran di jalan aspal",
+    "Undertread dalam untuk ketahanan tusukan",
+    "Kompon tahan aus dan sobek"
    ],
    "zh": [
     "自清泥花纹设计",
@@ -2783,8 +2783,8 @@
   "withheld": false,
   "label": {
    "en": "Off-the-road, 400/60-15.5",
-   "id": "Off-the-road, 400/60-15.5",
-   "zh": "非公路，400/60-15.5"
+   "id": "Ban OTR, 400/60-15.5",
+   "zh": "工程胎，400/60-15.5"
   },
   "applications": {
    "en": [],
@@ -2838,7 +2838,7 @@
   "withheld": false,
   "label": {
    "en": "OTR radial for loaders and earthmovers",
-   "id": "OTR radial untuk loader dan alat angkut tanah",
+   "id": "Radial OTR untuk loader dan alat pemindah tanah",
    "zh": "装载机及土方设备用工程子午胎"
   },
   "applications": {
@@ -2897,7 +2897,7 @@
   "withheld": false,
   "label": {
    "en": "OTR radial, 14.00R25",
-   "id": "OTR radial, 14.00R25",
+   "id": "Ban OTR radial, 14.00R25",
    "zh": "工程子午胎，14.00R25"
   },
   "applications": {
@@ -2956,7 +2956,7 @@
   "withheld": false,
   "label": {
    "en": "Loader, earthmover and grader, 17.5-25",
-   "id": "Loader, alat angkut tanah dan grader, 17.5-25",
+   "id": "Loader, alat pemindah tanah dan grader, 17.5-25",
    "zh": "装载机、土方设备及平地机，17.5-25"
   },
   "applications": {
@@ -3114,7 +3114,7 @@
   "withheld": false,
   "label": {
    "en": "Truck radial, 315/80R22.5",
-   "id": "Truk radial, 315/80R22.5",
+   "id": "Radial truk, 315/80R22.5",
    "zh": "卡车子午胎，315/80R22.5"
   },
   "applications": {
@@ -3167,7 +3167,7 @@
   "withheld": false,
   "label": {
    "en": "Truck radial, 11R22.5 tubeless",
-   "id": "Truk radial, 11R22.5 tubeless",
+   "id": "Radial truk, 11R22.5 tubeless",
    "zh": "卡车子午胎，11R22.5 无内胎"
   },
   "applications": {
@@ -3337,7 +3337,7 @@
   "withheld": true,
   "label": {
    "en": "High-pressure, high-temperature hydraulic systems",
-   "id": "Sistem hidraulik tekanan dan suhu tinggi",
+   "id": "Sistem hidrolik tekanan dan suhu tinggi",
    "zh": "高压高温液压系统"
   },
   "applications": {
@@ -3348,7 +3348,7 @@
     "Systems needing high load-carrying capacity and anti-wear protection"
    ],
    "id": [
-    "Sistem hidraulik industri dan alat berat bertekanan dan bersuhu tinggi",
+    "Sistem hidrolik industri dan alat berat bertekanan dan bersuhu tinggi",
     "Sistem yang rawan endapan",
     "Sistem dengan start dingin dan suhu operasi tinggi",
     "Sistem yang membutuhkan daya dukung beban dan perlindungan anti-aus tinggi"
@@ -3366,7 +3366,7 @@
     "Zinc-free formulation with low deposit formation"
    ],
    "id": [
-    "Efisiensi hidraulik",
+    "Efisiensi hidrolik",
     "Formula bebas seng dengan pembentukan endapan rendah"
    ],
    "zh": [
@@ -3468,7 +3468,7 @@
   "withheld": true,
   "label": {
    "en": "Hydraulic systems prone to deposits",
-   "id": "Sistem hidraulik rawan endapan",
+   "id": "Sistem hidrolik rawan endapan",
    "zh": "易生沉积物的液压系统"
   },
   "applications": {
@@ -3478,9 +3478,9 @@
     "Systems where small amounts of water cannot be avoided"
    ],
    "id": [
-    "Sistem hidraulik yang rawan endapan dan lumpur dengan oli konvensional",
+    "Sistem hidrolik yang rawan endapan dan lumpur dengan oli konvensional",
     "Sistem yang membutuhkan daya dukung beban tinggi",
-    "Sistem dengan sedikit air yang tidak dapat dihindari"
+    "Sistem yang tidak terhindar dari sedikit kandungan air"
    ],
    "zh": [
     "使用传统油品易产生沉积和油泥的液压系统",
@@ -3588,7 +3588,7 @@
   "withheld": false,
   "label": {
    "en": "General hydraulic systems",
-   "id": "Sistem hidraulik umum",
+   "id": "Sistem hidrolik umum",
    "zh": "通用液压系统"
   },
   "applications": {
@@ -3602,7 +3602,7 @@
     "Sistem dengan pompa roda gigi, vane, piston radial dan aksial",
     "Sistem roda gigi dan bearing yang butuh sifat anti-aus ringan",
     "Kondisi kontaminasi atau kebocoran yang tidak terhindarkan",
-    "Kondisi dengan sedikit air"
+    "Kondisi yang tidak terhindar dari sedikit kandungan air"
    ],
    "zh": [
     "齿轮泵、叶片泵、径向及轴向柱塞泵系统",
@@ -3903,7 +3903,7 @@
    ],
    "id": [
     "Roda gigi industri untuk konveyor, agitator, pengering, ekstruder, kipas, mixer, press, pompa dan screen",
-    "Perlengkapan kelautan: propulsi, sentrifugal, derek, turning gear, pompa, elevator",
+    "Roda gigi kapal: propulsi utama, sentrifugal, mesin dek seperti derek, turning gear, pompa, elevator dan rudder carrier",
     "Kopling poros dan gearbox beban berat kecepatan rendah"
    ],
    "zh": [
@@ -4081,7 +4081,7 @@
    ],
    "id": [
     "Ketahanan korosi",
-    "Daya pompa suhu rendah",
+    "Mudah dipompa pada suhu rendah",
     "Kontrol sludge dan varnish"
    ],
    "zh": [
@@ -4189,7 +4189,7 @@
    "id": [
     "Peralatan diesel naturally aspirated dan turbo dari pabrikan Jepang, Eropa dan Amerika",
     "Truk ringan dan berat di jalan raya",
-    "Konstruksi, tambang, penggalian dan pertanian"
+    "Industri off-highway: konstruksi, tambang, quarry dan pertanian"
    ],
    "zh": [
     "日系、欧系和美系自然吸气及涡轮增压柴油设备",
@@ -4285,7 +4285,7 @@
    "id": [
     "Alat berat bermesin diesel dari pabrikan terkemuka",
     "Truk ringan dan berat di jalan raya",
-    "Armada truk, konstruksi, penggalian dan pertanian"
+    "Armada truk, konstruksi, quarry dan pertanian"
    ],
    "zh": [
     "主流制造商的柴油工程机械",
@@ -4451,9 +4451,9 @@
    ],
    "id": [
     "Turbin uap darat dan laut, turbin air dan sistem sirkulasi turbin gas",
-    "Bearing biasa dan rol serta roda gigi poros paralel",
+    "Bearing luncur, bearing gelinding dan roda gigi poros paralel yang beroperasi terus-menerus",
     "Turbin dengan pelumasan percikan, rendam atau ring oiling",
-    "Pompa hidraulik beban sedang"
+    "Pompa hidrolik beban sedang"
    ],
    "zh": [
     "陆用及船用汽轮机、水轮机及燃气轮机循环系统",
@@ -4794,7 +4794,7 @@
     "Konsumsi oli rendah"
    ],
    "zh": [
-    "换油周期长",
+    "油品寿命长",
     "控制燃烧室和活塞沉积",
     "机油消耗低"
    ]
@@ -4942,7 +4942,7 @@
     "Rod mill tanpa puntiran",
     "Unit roda gigi spur, bevel, heliks dan herringbone beban sedang",
     "Sistem sirkulasi",
-    "Vacuoline 525, 528, 533 juga untuk sistem hidraulik viskositas tinggi anti-aus"
+    "Vacuoline 525, 528, 533 juga untuk sistem hidrolik viskositas tinggi anti-aus"
    ],
    "zh": [
     "无扭转线材轧机",
@@ -5105,7 +5105,7 @@
    ],
    "id": [
     "API CI-4",
-    "Kompatibilitas biodiesel diuji dengan CEC L-109-14 memakai B100 sawit"
+    "Kompatibel dengan biodiesel, diuji sesuai CEC L-109-14 memakai B100 dari sawit"
    ],
    "zh": [
     "API CI-4",
@@ -5925,7 +5925,7 @@
    "zh": [
     "XHP 461：船舶、底盘部件及农机",
     "XHP 462：毛毯辊、湿部、压榨部轴承，一般工厂、船舶、底盘及农机",
-    "XHP 462 Moly：铲斗销及第五轮"
+    "XHP 462 Moly：铲斗销轴及牵引座（第五轮）"
    ]
   },
   "features": {
@@ -5945,7 +5945,7 @@
     "抗水冲刷和喷淋",
     "粘附性与内聚性强",
     "防锈防腐",
-    "XHP 462 Moly 含 3% 二硫化钼，适用于铲斗销和牵引鞍座"
+    "XHP 462 Moly 含 3% 二硫化钼，适用于铲斗销轴和牵引座（第五轮）"
    ]
   },
   "tds": "src-mobil-xhp220",
@@ -6219,7 +6219,7 @@
    "id": [
     "Ketahanan air sangat baik",
     "Membentuk lapisan pelindung pada bagian yang terbuka",
-    "Pengental kalsium, minyak dasar mineral",
+    "Pengental kalsium, base oil mineral",
     "Suhu kerja −5 °C hingga +75 °C"
    ],
    "zh": [
@@ -6361,8 +6361,8 @@
     "Operating range −5 °C to 70 °C"
    ],
    "id": [
-    "Pengental sabun kalsium, titik leleh minimum 90 °C",
-    "Aditif penambah daya lekat, bekerja baik pada permukaan kasar",
+    "Pengental sabun kalsium, titik tetes minimal 90 °C",
+    "Aditif penambah daya lekat agar gemuk tetap menempel di permukaan kasar",
     "Melindungi bagian yang saling bergesekan dan mencegah karat",
     "Tahan air",
     "Suhu kerja −5 °C hingga 70 °C"
@@ -6642,7 +6642,7 @@
   "withheld": false,
   "label": {
    "en": "Dry (maintenance-free) batteries for trucks and buses",
-   "id": "Aki kering (maintenance free) untuk truk dan bus",
+   "id": "Aki kering (bebas perawatan) untuk truk dan bus",
    "zh": "卡车和客车用免维护（干式）蓄电池"
   },
   "applications": {
@@ -7001,7 +7001,7 @@
     "ProMileage technology spreads load evenly under acceleration, braking and cornering for mileage"
    ],
    "id": [
-    "Pelindung kebocoran pada dinding samping",
+    "Pelindung dinding samping dari tusukan",
     "Blok tapak besar hasil rekayasa 3D untuk traksi off-road tanpa mengorbankan kenyamanan di jalan",
     "Tapak dan lug bahu bersama-sama menambah traksi di medan keras",
     "Mengeluarkan lumpur dan batu serta melindungi alur dari batu",
@@ -7832,7 +7832,7 @@
    "id": [
     "Kain denier tinggi untuk casing yang kuat",
     "Tahan sayatan dan tusukan",
-    "Kekakuan lapisan bertingkat"
+    "Kekakuan lapisan (ply) bertingkat"
    ],
    "zh": [
     "高旦尼尔帘布，胎体坚固",
@@ -7924,9 +7924,9 @@
     "Strong casing that can be retreaded several times"
    ],
    "id": [
-    "Telapak ban tebal",
-    "Komposisi tahan sayatan dan tusukan",
-    "Casing kuat, dapat divulkanisir berkali-kali"
+    "Tapak tebal",
+    "Kompon tahan sayatan dan tusukan",
+    "Casing kuat, bisa divulkanisir berkali-kali"
    ],
    "zh": [
     "胎面厚",
@@ -8191,8 +8191,8 @@
   "withheld": false,
   "label": {
    "en": "Radial, regional, all positions",
-   "id": "Radial, regional, semua posisi",
-   "zh": "子午线胎，区域运输，全轮位"
+   "id": "Radial, antarkota, semua posisi",
+   "zh": "子午线胎，城际运输，全轮位"
   },
   "applications": {
    "en": [],
@@ -8289,8 +8289,8 @@
   "withheld": false,
   "label": {
    "en": "Regional, steer position",
-   "id": "Regional, posisi kemudi",
-   "zh": "区域运输，转向轮"
+   "id": "Antarkota, roda depan (steer)",
+   "zh": "城际运输，转向轮"
   },
   "applications": {
    "en": [],

@@ -107,7 +107,7 @@ function category(c) {
 </header>
 ${c.slug === 'lubricants' ? h`<section class="sec light2 lmap-sec"><div class="wrap">${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}</div></section>` : ''}
 ${browser(c.slug, items, path)}`;
-  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: `${C.brandName(p.brand)} ${p.model}`, brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
   return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug) }) };
 }
 
@@ -184,7 +184,7 @@ ${require('../lib/cases').CASES.some((x) => x.products.includes(p.slug)) ? h`<se
     <h2 class="h-s" style="margin-bottom:16px">${t('pd.docs')}</h2>
     <ul class="addr">
       ${tds && tds.url && tds.public ? h`<li><a class="link" href="${tds.url}" target="_blank" rel="noopener">${t('spec.tds')}${C.icon('ext')}</a><span class="muted">${tds.title}</span></li>` : ''}
-      <li><span>${t('pd.docsRequest')}</span><a class="link" href="${wa.link([t('msg.hello'), t('pd.docsRequest'), `- ${brand} ${p.model}`, `- ${ctx.abs(path)}`])}" target="_blank" rel="noopener" data-wa>WhatsApp${C.icon('arrow')}</a></li>
+      <li><span>${t('pd.docsRequest')}</span><a class="link" href="${wa.link([t('msg.hello'), t('pd.docsRequest'), `- ${C.fullName(p)}`, `- ${ctx.abs(path)}`])}" target="_blank" rel="noopener" data-wa>WhatsApp${C.icon('arrow')}</a></li>
     </ul>
     <p class="small muted" style="margin-top:16px">${t('spec.source')}: ${srcLine(p.source)}</p>
     ${p.industries.length ? h`<h2 class="h-s" style="margin:40px 0 16px">${t('pd.industries')}</h2><ul class="chips">${p.industries.map((i) => h`<li><a href="${require('../lib/indgroups').href(i)}">${L(industries.find((x) => x.slug === i).name)}</a></li>`)}</ul>` : ''}
@@ -193,9 +193,9 @@ ${require('../lib/cases').CASES.some((x) => x.products.includes(p.slug)) ? h`<se
 ${related.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHead(t('pd.related'), null, { href: ctx.url(`products/${cat.slug}/`), label: L(cat.name) })}<div class="pgrid">${related.map((r) => C.productCard(r))}</div></div></section>` : ''}`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: s('nav.home'), href: '' }, ...cr].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: ctx.abs(c.href) })) },
-    { '@context': 'https://schema.org', '@type': 'Product', name: `${brand} ${p.model}`, brand: { '@type': 'Brand', name: brand }, category: L(cat.name), description: L(p.label), url: ctx.abs(path), ...(p.image ? { image: ctx.site + ctx.asset('img/' + p.image.src) } : {}) },
+    { '@context': 'https://schema.org', '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: brand }, category: L(cat.name), description: L(p.label), url: ctx.abs(path), ...(p.image ? { image: ctx.site + ctx.asset('img/' + p.image.src) } : {}) },
   ];
-  return { path, html: page({ title: `${brand} ${p.model}`, description: `${brand} ${p.model}: ${L(p.label)}. ${t('catalog.notStock')}`, path, section: 'products', body, jsonld: ld, ctaMsg: wa.msg.product(p, brand, path), ogImage: p.image ? ctx.site + ctx.asset('img/' + p.image.src) : null }) };
+  return { path, html: page({ title: C.fullName(p), description: `${C.fullName(p)}: ${L(p.label)}. ${t('catalog.notStock')}`, path, section: 'products', body, jsonld: ld, ctaMsg: wa.msg.product(p, brand, path), ogImage: p.image ? ctx.site + ctx.asset('img/' + p.image.src) : null }) };
 }
 
 module.exports = () => [catalog(), ...categories.map(category), ...products.map(detail)];

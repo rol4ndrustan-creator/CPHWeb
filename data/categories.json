@@ -13,8 +13,8 @@
     "key": "tbr-longhaul",
     "name": {
      "en": "Truck & bus radial: long haul and regional",
-     "id": "Radial truk & bus: jarak jauh dan regional",
-     "zh": "卡客车子午线胎：长途及区域"
+     "id": "Radial truk & bus: jarak jauh dan antarkota",
+     "zh": "卡客车子午线胎：长途及城际"
     }
    },
    {
@@ -29,7 +29,7 @@
     "key": "tbr-other",
     "name": {
      "en": "Truck & bus radial: application to confirm",
-     "id": "Radial truk & bus: aplikasi dikonfirmasi",
+     "id": "Radial truk & bus: aplikasi perlu dikonfirmasi",
      "zh": "卡客车子午线胎：用途待确认"
     }
    },
@@ -61,7 +61,7 @@
     "key": "otr",
     "name": {
      "en": "Off-the-road: mining and earthmoving",
-     "id": "Off-the-road: tambang dan alat angkut tanah",
+     "id": "Off-the-road (OTR): tambang dan pemindahan tanah",
      "zh": "工程胎：矿山及土方"
     }
    },
@@ -105,7 +105,7 @@
     "key": "hydraulic",
     "name": {
      "en": "Hydraulic oils",
-     "id": "Oli hidraulik",
+     "id": "Oli hidrolik",
      "zh": "液压油"
     }
    },
@@ -181,7 +181,7 @@
     "key": "heavy-duty",
     "name": {
      "en": "Heavy-duty and wheel grease",
-     "id": "Gemuk tugas berat dan roda",
+     "id": "Gemuk tugas berat dan hub roda",
      "zh": "重载及轮毂润滑脂"
     }
    }
@@ -202,7 +202,7 @@
     "name": {
      "en": "Premium series",
      "id": "Seri premium",
-     "zh": "高级系列"
+     "zh": "高端系列"
     }
    },
    {

@@ -371,8 +371,8 @@ function contact() {
   </div>
   <aside>
     <h2 class="h-m rv" style="margin-bottom:20px">${L(K.branchesH)}</h2>
-    <ul class="addr">${branches.map((b) => h`<li class="rv"><strong>${b.city}</strong><span class="muted">${L(b.role)}</span><span>${b.address.join(', ')}</span><a class="link" href="${dir(b)}" target="_blank" rel="noopener">${s('about.directions')}${C.icon('ext')}</a></li>`)}</ul>
-    <figure class="rv-img" style="margin-top:32px">${C.img('morowali-office-exterior', 'CPH Morowali office')}</figure>
+    <ul class="addr">${branches.map((b) => h`<li class="rv"><strong>${b.city}</strong><span class="muted">${L(b.role)}</span><span>${b.address.map((l) => l.replace(b.province.en, L(b.province))).join(', ')}</span><a class="link" href="${dir(b)}" target="_blank" rel="noopener">${s('about.directions')}${C.icon('ext')}</a></li>`)}</ul>
+    <figure class="rv-img" style="margin-top:32px">${C.img('morowali-office-exterior', L({ en: 'CPH Morowali office', id: 'Kantor CPH Morowali', zh: 'CPH 莫罗瓦利办公室' }))}</figure>
   </aside>
 </div></section>`;
   return { path, html: page({ title: L(K.title), description: L(K.lead), path, section: 'contact', body, noCta: true }) };

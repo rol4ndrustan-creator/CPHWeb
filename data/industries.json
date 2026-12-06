@@ -33,7 +33,7 @@
   },
   "intro": {
    "en": "Haul roads in Sulawesi's nickel belt are wet, abrasive and steep. Tire choice depends on payload, haul distance and speed; engine and hydraulic oils have to cope with dust, heat and long shifts.",
-   "id": "Jalan angkut di sabuk nikel Sulawesi basah, abrasif dan curam. Pilihan ban bergantung pada muatan, jarak dan kecepatan angkut; oli mesin dan hidraulik harus tahan debu, panas dan shift panjang.",
+   "id": "Jalan hauling di sabuk nikel Sulawesi basah, abrasif dan curam. Pilihan ban tergantung muatan, jarak dan kecepatan angkut; oli mesin dan hidrolik harus tahan debu, panas dan shift kerja yang panjang.",
    "zh": "苏拉威西镍矿带的运输道路潮湿、磨蚀性强且坡度大。轮胎选择取决于载重、运距和车速；发动机油和液压油需耐受粉尘、高温和长班次。"
   },
   "equipment": {
@@ -73,7 +73,7 @@
    "id": [
     "Ukuran ban, ply rating dan posisi per unit",
     "Kondisi jalan angkut, jarak siklus dan kecepatan",
-    "Oli mesin, hidraulik dan transmisi sesuai manual OEM",
+    "Oli mesin, hidrolik dan transmisi sesuai manual OEM",
     "Gemuk untuk pin bucket dan fifth wheel",
     "Pengiriman ke site di Morowali, Kendari atau Kolaka"
    ],
@@ -81,40 +81,40 @@
     "每台设备的轮胎尺寸、层级和位置",
     "运输道路状况、循环距离和车速",
     "按OEM手册的发动机油、液压油和变速箱油",
-    "铲斗销和第五轮用润滑脂",
+    "铲斗销轴和牵引座（第五轮）用润滑脂",
     "送货至莫罗瓦利、肯达里或科拉卡矿区"
    ]
   },
   "environment": {
    "en": "Wet, steep haul roads cut through laterite and rock. Trucks run long shifts loaded uphill and empty downhill, and heavy rain turns roads to mud within an hour.",
-   "id": "Jalan angkut basah dan curam membelah laterit dan batuan. Truk berjalan shift panjang, bermuatan saat menanjak dan kosong saat menurun, dan hujan deras mengubah jalan menjadi lumpur dalam satu jam.",
-   "zh": "潮湿陡峭的运输道路穿过红土和岩石。卡车长班次运行，满载上坡、空载下坡，大雨一小时内就能让路面变成泥浆。"
+   "id": "Jalan hauling yang basah dan curam membelah tanah laterit dan batuan. Truk bekerja dalam shift panjang: menanjak dengan muatan, menurun dalam keadaan kosong. Hujan deras bisa mengubah jalan menjadi lumpur dalam satu jam.",
+   "zh": "运输道路潮湿陡峭，穿行于红土和岩层之间。卡车长时间轮班作业，满载上坡、空载下坡；一场大雨不到一小时就能把路面变成泥浆。"
   },
   "challenges": [
    {
     "en": "Cuts and impact damage from rock on the road and at the loading face",
-    "id": "Luka sobek dan benturan dari batu di jalan dan front muat",
+    "id": "Ban sobek dan rusak akibat benturan batu di jalan dan di front loading",
     "zh": "路面和装载面的岩石造成割伤和冲击损伤"
    },
    {
     "en": "Heat build-up in tires on long loaded hauls",
     "id": "Panas berlebih pada ban saat angkut bermuatan jarak jauh",
-    "zh": "长距离满载运输导致轮胎生热"
+    "zh": "长距离满载运输时轮胎过热"
    },
    {
     "en": "Dust and water ingress into hydraulics, final drives and pins",
-    "id": "Debu dan air masuk ke hidraulik, final drive dan pin",
+    "id": "Debu dan air masuk ke hidrolik, final drive dan pin",
     "zh": "粉尘和水进入液压系统、终传动和销轴"
    }
   ],
   "tireApps": {
    "en": "Bias and radial dump-truck tires with deep, cut-resistant treads; OTR tires for loaders and graders matched to TKPH and haul length.",
    "id": "Ban dump truck bias dan radial dengan tapak dalam dan tahan sobek; ban OTR untuk loader dan grader disesuaikan dengan TKPH dan jarak angkut.",
-   "zh": "花纹深、抗割的斜交和子午线自卸车轮胎；装载机和平地机工程胎按 TKPH 和运距匹配。"
+   "zh": "自卸车用花纹深、抗割的斜交胎和子午线胎；装载机和平地机工程胎按 TKPH 和运距选配。"
   },
   "lubeApps": {
    "en": "Heavy-duty diesel engine oil, hydraulic oil that holds viscosity when hot, and water-resistant grease for pins and bushings.",
-   "id": "Oli mesin diesel tugas berat, oli hidraulik yang menjaga viskositas saat panas, dan gemuk tahan air untuk pin dan bushing.",
+   "id": "Oli mesin diesel tugas berat, oli hidrolik yang menjaga viskositas saat panas, dan gemuk tahan air untuk pin dan bushing.",
    "zh": "重负荷柴油机油、高温下保持粘度的液压油，以及用于销轴和衬套的抗水润滑脂。"
   }
  },
@@ -150,7 +150,7 @@
   },
   "intro": {
    "en": "Smelters run mobile fleets and plant machinery side by side: loaders and internal trucks, kilns, gearboxes, compressors and conveyors. Each needs its own lubricant, matched to the maker's specification.",
-   "id": "Smelter mengoperasikan armada bergerak dan mesin pabrik bersamaan: loader dan truk internal, kiln, gearbox, kompresor dan konveyor. Masing-masing butuh pelumas sendiri sesuai spesifikasi pabrikan.",
+   "id": "Smelter menjalankan armada dan mesin pabrik sekaligus: loader dan truk internal, kiln, gearbox, kompresor dan konveyor. Masing-masing butuh pelumas sendiri yang sesuai spesifikasi pabrikan.",
    "zh": "冶炼厂同时运行移动车队和工厂设备：装载机、厂内卡车、回转窑、齿轮箱、压缩机和输送机，各自需要符合制造商规格的润滑油。"
   },
   "equipment": {
@@ -210,7 +210,7 @@
   "challenges": [
    {
     "en": "Hot slag and sharp debris on yard surfaces",
-    "id": "Slag panas dan serpihan tajam di permukaan area kerja",
+    "id": "Slag panas dan serpihan tajam di area kerja",
     "zh": "场地表面的热渣和尖锐碎屑"
    },
    {
@@ -226,7 +226,7 @@
   ],
   "tireApps": {
    "en": "Cut-resistant bias tires for slag and ore yards; radial truck tires for internal transport between plants.",
-   "id": "Ban bias tahan sobek untuk area slag dan bijih; ban truk radial untuk transportasi internal antar pabrik.",
+   "id": "Ban bias tahan sobek untuk area slag dan bijih; ban truk radial untuk angkutan antar pabrik di dalam kawasan.",
    "zh": "用于渣场和矿石堆场的抗割斜交胎；用于厂区之间内部运输的子午线卡车胎。"
   },
   "lubeApps": {
@@ -268,7 +268,7 @@
   },
   "intro": {
    "en": "Distribution fleets are costed per kilometre. Tire pattern by axle, engine oil by drain interval and batteries by fitment all show up in that number.",
-   "id": "Armada distribusi dihitung per kilometer. Pola ban per sumbu, oli mesin per interval ganti dan aki per fitment semuanya memengaruhi angka itu.",
+   "id": "Biaya armada distribusi dihitung per kilometer. Pola ban di tiap sumbu, interval ganti oli mesin dan pilihan aki semuanya tercermin di angka itu.",
    "zh": "配送车队按每公里成本核算，各轴的轮胎花纹、机油换油周期和蓄电池选型都会体现在这个数字上。"
   },
   "equipment": {
@@ -305,7 +305,7 @@
    "id": [
     "Ukuran ban per posisi sumbu",
     "Rute dan porsi jalan aspal",
-    "Muatan rata-rata per trip",
+    "Muatan rata-rata per rit",
     "Grade oli mesin dan interval ganti saat ini",
     "Lokasi depo untuk pengiriman"
    ],
@@ -319,7 +319,7 @@
   },
   "environment": {
    "en": "Tractor heads, rigid trucks and light trucks cover the Trans Sulawesi road, port access roads and city deliveries, often overloaded on mixed asphalt and gravel.",
-   "id": "Tractor head, truk rigid dan truk ringan melayani jalan Trans Sulawesi, akses pelabuhan dan pengiriman dalam kota, sering bermuatan lebih di aspal dan kerikil campuran.",
+   "id": "Tractor head, truk rigid dan truk ringan melintasi jalan Trans Sulawesi, jalan akses pelabuhan dan rute dalam kota, sering kelebihan muatan di jalan aspal bercampur kerikil.",
    "zh": "牵引车、单体卡车和轻卡往返于跨苏拉威西公路、港口通道及城市配送，常在沥青与碎石混合路面超载运行。"
   },
   "challenges": [
@@ -341,13 +341,13 @@
   ],
   "tireApps": {
    "en": "Radial steer, drive and trailer tires for long haul and regional work; mixed-service patterns for trucks that leave the asphalt.",
-   "id": "Ban radial steer, drive dan trailer untuk jarak jauh dan regional; pola campuran untuk truk yang keluar dari aspal.",
-   "zh": "用于长途和区域运输的子午线转向轮、驱动轮和挂车轮胎；适用于驶离铺装路面卡车的混合花纹。"
+   "id": "Ban radial untuk posisi steer, drive dan trailer di rute jarak jauh dan antarkota; pola campuran untuk truk yang juga masuk jalan non-aspal.",
+   "zh": "用于长途和城际运输的子午线转向胎、驱动胎和挂车胎；经常驶离铺装路面的卡车可选混合花纹。"
   },
   "lubeApps": {
    "en": "Mobil Delvac heavy-duty engine oils, gear oils for axles and transmissions, and wheel-bearing grease.",
    "id": "Oli mesin Mobil Delvac tugas berat, oli gear untuk gardan dan transmisi, dan gemuk bearing roda.",
-   "zh": "美孚德威重负荷发动机油、车桥和变速箱齿轮油，以及轮毂轴承润滑脂。"
+   "zh": "美孚黑霸王（Mobil Delvac）重负荷柴油机油、车桥和变速箱齿轮油，以及轮毂轴承润滑脂。"
   }
  },
  {
@@ -371,7 +371,7 @@
   "name": {
    "en": "Construction and stone crushing",
    "id": "Konstruksi dan stone crusher",
-   "zh": "建筑与碎石"
+   "zh": "建筑与碎石加工"
   },
   "h1": {
    "en": "Products for construction sites and crushers",
@@ -418,7 +418,7 @@
     "Jenis dan model alat",
     "Kondisi tanah: batu, lumpur, campuran",
     "Ukuran ban",
-    "Oli gear dan hidraulik yang dipakai",
+    "Oli gear dan hidrolik yang dipakai",
     "Lokasi dan durasi proyek"
    ],
    "zh": [
@@ -431,13 +431,13 @@
   },
   "environment": {
    "en": "Quarries, stone crushers and road projects run excavators, loaders and dump trucks on broken rock, with crushers and screens that vibrate all day.",
-   "id": "Quarry, stone crusher dan proyek jalan menjalankan ekskavator, loader dan dump truck di atas batu pecah, dengan crusher dan screen yang bergetar sepanjang hari.",
+   "id": "Quarry, stone crusher dan proyek jalan mengoperasikan ekskavator, loader dan dump truck di atas batu pecah, sementara crusher dan screen bergetar sepanjang hari.",
    "zh": "采石场、碎石厂和道路项目在碎石上运行挖掘机、装载机和自卸车，破碎机和振动筛全天振动。"
   },
   "challenges": [
    {
     "en": "Sidewall and tread cuts from sharp crushed stone",
-    "id": "Luka dinding dan tapak ban dari batu pecah yang tajam",
+    "id": "Sobek pada dinding dan tapak ban akibat batu pecah yang tajam",
     "zh": "锋利碎石造成的胎侧和胎面割伤"
    },
    {
@@ -447,7 +447,7 @@
    },
    {
     "en": "Dust in engine air and hydraulic systems",
-    "id": "Debu di sistem udara mesin dan hidraulik",
+    "id": "Debu masuk ke saluran udara mesin dan sistem hidrolik",
     "zh": "发动机进气和液压系统中的粉尘"
    }
   ],
@@ -458,7 +458,7 @@
   },
   "lubeApps": {
    "en": "Engine and hydraulic oils for excavators and loaders, extreme-pressure gear oil and grease for crushers and screens.",
-   "id": "Oli mesin dan hidraulik untuk ekskavator dan loader, oli gear dan gemuk extreme-pressure untuk crusher dan screen.",
+   "id": "Oli mesin dan hidrolik untuk ekskavator dan loader, oli gear dan gemuk extreme-pressure untuk crusher dan screen.",
    "zh": "挖掘机和装载机用发动机油和液压油；破碎机和振动筛用极压齿轮油和润滑脂。"
   }
  },
@@ -494,7 +494,7 @@
   },
   "intro": {
    "en": "Hydraulic systems, gearboxes, compressors, bearings and machine tools each have a maker's requirement. We start from that requirement and work to the product.",
-   "id": "Sistem hidraulik, gearbox, kompresor, bearing dan mesin perkakas masing-masing punya persyaratan pabrikan. Kami mulai dari persyaratan itu lalu ke produk.",
+   "id": "Sistem hidrolik, gearbox, kompresor, bearing dan mesin perkakas masing-masing punya persyaratan dari pabrikannya. Kami berangkat dari persyaratan itu untuk memilih produk.",
    "zh": "液压系统、齿轮箱、压缩机、轴承和机床都有制造商要求，我们从这些要求出发选择产品。"
   },
   "equipment": {
@@ -507,7 +507,7 @@
     "Conveyors"
    ],
    "id": [
-    "Press hidraulik dan power pack",
+    "Press hidrolik dan power pack",
     "Gearbox industri tertutup",
     "Kompresor udara rotary screw",
     "Bearing motor listrik",
@@ -545,19 +545,19 @@
   },
   "environment": {
    "en": "Plants run hydraulic presses, compressors, gearboxes and machine tools, often in hot, humid halls, with forklifts moving material between lines.",
-   "id": "Pabrik menjalankan press hidraulik, kompresor, gearbox dan mesin perkakas, sering di ruang panas dan lembap, dengan forklift memindahkan material antar lini.",
+   "id": "Pabrik menjalankan press hidrolik, kompresor, gearbox dan mesin perkakas, sering di ruang panas dan lembap, dengan forklift memindahkan material antar lini.",
    "zh": "工厂运行液压机、压缩机、齿轮箱和机床，车间常常高温潮湿，叉车在生产线之间搬运物料。"
   },
   "challenges": [
    {
     "en": "Varnish and sludge in hydraulic systems running hot",
-    "id": "Varnish dan endapan di sistem hidraulik yang panas",
+    "id": "Varnish dan endapan di sistem hidrolik yang panas",
     "zh": "高温液压系统中的漆膜和油泥"
    },
    {
     "en": "Compressor oil carry-over and short drain intervals",
-    "id": "Oli kompresor terbawa dan interval ganti pendek",
-    "zh": "压缩机油携带及换油周期短"
+    "id": "Oli kompresor terbawa ke udara (carry-over) dan interval ganti yang pendek",
+    "zh": "压缩机跑油及换油周期短"
    },
    {
     "en": "Food-grade or low-odour requirements in some lines",
@@ -567,12 +567,12 @@
   ],
   "tireApps": {
    "en": "Forklift and industrial tires on request; truck tires for plant logistics.",
-   "id": "Ban forklift dan industri sesuai permintaan; ban truk untuk logistik pabrik.",
+   "id": "Ban forklift dan ban industri bisa disediakan sesuai permintaan; ban truk untuk logistik pabrik.",
    "zh": "叉车及工业轮胎可按需供应；厂内物流用卡车轮胎。"
   },
   "lubeApps": {
    "en": "Mobil DTE hydraulic and circulating oils, Rarus compressor oils, Vactra slideway oils, SHC synthetic gear oils and bearing greases.",
-   "id": "Oli hidraulik dan sirkulasi Mobil DTE, oli kompresor Rarus, oli slideway Vactra, oli gear sintetis SHC dan gemuk bearing.",
+   "id": "Oli hidrolik dan sirkulasi Mobil DTE, oli kompresor Rarus, oli slideway Vactra, oli gear sintetis SHC dan gemuk bearing.",
    "zh": "美孚 DTE 液压油和循环油、Rarus 压缩机油、Vactra 导轨油、SHC 合成齿轮油及轴承润滑脂。"
   }
  },
@@ -607,7 +607,7 @@
   },
   "intro": {
    "en": "Turbines and gas engines are lubricated to the equipment maker's approval list. Send the asset type and OEM requirement; we check which documented products fit.",
-   "id": "Turbin dan mesin gas dilumasi sesuai daftar approval pabrikan. Kirim jenis aset dan persyaratan OEM; kami cek produk terdokumentasi yang sesuai.",
+   "id": "Turbin dan mesin gas harus memakai oli yang ada di daftar approval pabrikannya. Kirim jenis aset dan persyaratan OEM; kami cek produk mana yang terdokumentasi sesuai.",
    "zh": "涡轮机和燃气发动机须按设备制造商的批准清单选油。请提供设备类型和OEM要求，我们核对有文件支持的适用产品。"
   },
   "equipment": {
@@ -622,7 +622,7 @@
     "Turbin uap, gas dan air",
     "Genset mesin gas (Jenbacher, MAN, MTU)",
     "Genset diesel",
-    "Gearbox dan sistem hidraulik",
+    "Gearbox dan sistem hidrolik",
     "Kipas cooling tower"
    ],
    "zh": [
@@ -655,7 +655,7 @@
   },
   "environment": {
    "en": "Diesel and gas generating sets, steam and gas turbines run long hours at steady load, often in remote sites where an unplanned stop is expensive.",
-   "id": "Genset diesel dan gas, turbin uap dan gas berjalan berjam-jam pada beban tetap, sering di lokasi terpencil di mana berhenti mendadak sangat mahal.",
+   "id": "Genset diesel dan gas serta turbin uap dan gas beroperasi berjam-jam pada beban tetap, sering di lokasi terpencil, tempat unit yang berhenti mendadak menimbulkan biaya besar.",
    "zh": "柴油和燃气发电机组、汽轮机和燃气轮机长时间稳定负荷运行，常位于偏远地区，非计划停机代价高昂。"
   },
   "challenges": [
@@ -667,12 +667,12 @@
    {
     "en": "Turbine oil life and water contamination",
     "id": "Umur oli turbin dan kontaminasi air",
-    "zh": "汽轮机油寿命和水污染"
+    "zh": "涡轮机油寿命及进水污染"
    },
    {
     "en": "Following engine-maker oil approvals (Jenbacher, MAN, MTU)",
     "id": "Mengikuti approval oli pembuat mesin (Jenbacher, MAN, MTU)",
-    "zh": "遵循发动机厂商的油品认证（颜巴赫、曼恩、MTU）"
+    "zh": "遵循发动机厂商的油品认证（颜巴赫、MAN、MTU）"
    }
   ],
   "tireApps": {
@@ -682,8 +682,8 @@
   },
   "lubeApps": {
    "en": "Mobil Pegasus gas engine oils, Jenbacher-approved oils, Mobil DTE turbine oils and heavy-duty diesel engine oils, with oil analysis to set drain intervals.",
-   "id": "Oli mesin gas Mobil Pegasus, oli berapproval Jenbacher, oli turbin Mobil DTE dan oli mesin diesel tugas berat, dengan analisis oli untuk menentukan interval ganti.",
-   "zh": "美孚 Pegasus 燃气发动机油、颜巴赫认证油品、美孚 DTE 汽轮机油和重负荷柴油机油，并通过油液分析确定换油周期。"
+   "id": "Oli mesin gas Mobil Pegasus, oli yang disetujui Jenbacher, oli turbin Mobil DTE dan oli mesin diesel tugas berat, dengan analisis oli untuk menentukan interval ganti.",
+   "zh": "美孚 Pegasus 燃气发动机油、颜巴赫认证油品、美孚 DTE 涡轮机油和重负荷柴油机油，并通过油液分析确定换油周期。"
   }
  },
  {
@@ -715,7 +715,7 @@
   },
   "intro": {
    "en": "Estate roads change with the season. Haul trucks and tractors work far from the workshop, so tire choice and greasing practice matter more.",
-   "id": "Jalan kebun berubah mengikuti musim. Truk angkut dan traktor bekerja jauh dari bengkel, sehingga pilihan ban dan praktik pelumasan makin penting.",
+   "id": "Kondisi jalan kebun berubah mengikuti musim. Truk angkut dan traktor bekerja jauh dari bengkel, jadi pilihan ban dan kebiasaan pelumasan makin menentukan.",
    "zh": "种植园道路随季节变化，运输车和拖拉机远离维修点作业，因此轮胎选择和加脂做法更为重要。"
   },
   "equipment": {
@@ -777,18 +777,18 @@
    {
     "en": "Spare stock far from the nearest city",
     "id": "Stok cadangan jauh dari kota terdekat",
-    "zh": "备件库存远离最近的城市"
+    "zh": "距离城市远，备件补货不便"
    }
   ],
   "tireApps": {
    "en": "Mixed-service and lug-pattern truck tires for estate roads; loader tires for mill yards.",
-   "id": "Ban truk pola campuran dan lug untuk jalan kebun; ban loader untuk area pabrik kelapa sawit.",
+   "id": "Ban truk pola campuran dan lug untuk jalan kebun; ban loader untuk area pabrik kelapa sawit (PKS).",
    "zh": "适用于种植园道路的混合花纹和横沟花纹卡车胎；油厂场地用装载机轮胎。"
   },
   "lubeApps": {
    "en": "Engine oil for trucks and tractors, gear oil, and water-resistant grease; turbine and gear oils for mill equipment.",
    "id": "Oli mesin untuk truk dan traktor, oli gear, dan gemuk tahan air; oli turbin dan gear untuk peralatan pabrik.",
-   "zh": "卡车和拖拉机用发动机油、齿轮油和抗水润滑脂；油厂设备用汽轮机油和齿轮油。"
+   "zh": "卡车和拖拉机用发动机油、齿轮油和抗水润滑脂；油厂设备用涡轮机油和齿轮油。"
   }
  },
  {
@@ -819,7 +819,7 @@
   },
   "intro": {
    "en": "Terminal equipment works in salt air and water spray, in stop-start cycles. Grease water resistance and tire construction are the first questions.",
-   "id": "Alat terminal bekerja di udara laut dan semprotan air, dengan siklus stop-start. Ketahanan air gemuk dan konstruksi ban adalah pertanyaan pertama.",
+   "id": "Alat di terminal bekerja di udara bergaram dan cipratan air, dengan siklus berhenti-jalan. Yang pertama perlu dicek adalah ketahanan gemuk terhadap air dan konstruksi bannya.",
    "zh": "码头设备在盐雾和水汽中频繁启停作业，润滑脂的抗水性和轮胎结构是首要考虑。"
   },
   "equipment": {
@@ -841,7 +841,7 @@
     "正面吊",
     "叉车",
     "码头牵引车",
-    "汽车起重机",
+    "移动式起重机",
     "船舶甲板机械"
    ]
   },
@@ -854,7 +854,7 @@
    ],
    "id": [
     "Jenis alat dan ukuran ban",
-    "Produk gear, hidraulik dan gemuk yang dipakai",
+    "Produk gear, hidrolik dan gemuk yang dipakai",
     "Paparan air dan garam",
     "Lokasi terminal"
    ],
@@ -867,13 +867,13 @@
   },
   "environment": {
    "en": "Reach stackers, terminal tractors and forklifts make short, slow, heavily loaded moves with constant turning on concrete, in salt air.",
-   "id": "Reach stacker, terminal tractor dan forklift melakukan perpindahan pendek, lambat dan bermuatan berat dengan belokan terus-menerus di beton, di udara asin.",
+   "id": "Reach stacker, terminal tractor dan forklift bergerak jarak pendek, pelan dan bermuatan berat, sambil terus berbelok di lantai beton dalam udara bergaram.",
    "zh": "正面吊、码头牵引车和叉车在混凝土地面上短距离、低速、重载作业并频繁转向，空气含盐。"
   },
   "challenges": [
    {
     "en": "Scrubbing wear from tight turns under load",
-    "id": "Keausan gesek dari belokan tajam saat bermuatan",
+    "id": "Ban aus tergerus saat berbelok tajam dengan muatan",
     "zh": "重载急转弯造成的拖磨"
    },
    {
@@ -883,7 +883,7 @@
    },
    {
     "en": "High hydraulic loads on lifting equipment",
-    "id": "Beban hidraulik tinggi pada alat angkat",
+    "id": "Beban hidrolik tinggi pada alat angkat",
     "zh": "起重设备的高液压负荷"
    }
   ],
@@ -894,7 +894,7 @@
   },
   "lubeApps": {
    "en": "Hydraulic oils for lifting equipment, heavy-duty engine oil, and grease that resists water washout.",
-   "id": "Oli hidraulik untuk alat angkat, oli mesin tugas berat, dan gemuk tahan bilasan air.",
+   "id": "Oli hidrolik untuk alat angkat, oli mesin tugas berat, dan gemuk tahan bilasan air.",
    "zh": "起重设备用液压油、重负荷发动机油和抗水冲刷润滑脂。"
   }
  },
@@ -982,7 +982,7 @@
    {
     "en": "One standard product list across many models",
     "id": "Satu daftar produk standar untuk banyak model",
-    "zh": "多种机型统一的产品清单"
+    "zh": "一份标准产品清单覆盖多种机型"
    },
    {
     "en": "Fast turnaround between contracts",
@@ -1002,8 +1002,8 @@
   },
   "lubeApps": {
    "en": "A short list of engine, hydraulic and gear oils that covers most of the fleet, plus multipurpose grease.",
-   "id": "Daftar pendek oli mesin, hidraulik dan gear yang mencakup sebagian besar armada, ditambah gemuk serbaguna.",
-   "zh": "覆盖大部分车队的少量发动机油、液压油和齿轮油，以及通用润滑脂。"
+   "id": "Daftar pendek oli mesin, hidrolik dan gear yang mencakup sebagian besar armada, ditambah gemuk serbaguna.",
+   "zh": "少数几种发动机油、液压油和齿轮油即可覆盖大部分车队，另加通用润滑脂。"
   }
  }
 ]

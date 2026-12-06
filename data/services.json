@@ -30,7 +30,7 @@
     "逐条记录胎面深度、气压、磨损形态和损伤",
     "轮胎档案：设备编号、序列号、位置、装胎日期、公里数或小时数、拆胎原因",
     "积累足够数据后，按胎型和路线计算每公里或每小时成本",
-    "安全问题上报给合格技术人员"
+    "安全隐患及时上报给具备资质的技术人员"
    ]
   },
   "inputs": {
@@ -72,7 +72,7 @@
   },
   "limits": {
    "en": "Inspection records what is observed; it is not a failure diagnosis. On-site coverage is agreed per location.",
-   "id": "Inspeksi mencatat apa yang terlihat; bukan diagnosis kegagalan. Cakupan di lokasi disepakati per site.",
+   "id": "Inspeksi hanya mencatat yang terlihat dan bukan diagnosis penyebab kerusakan. Cakupan layanan di lokasi disepakati per site.",
    "zh": "巡检记录观察结果，不构成失效诊断。现场服务范围按地点商定。"
   }
  },
@@ -83,12 +83,12 @@
   "name": {
    "en": "Mobil Lubricant Analysis (MLA)",
    "id": "Mobil Lubricant Analysis (MLA)",
-   "zh": "美孚润滑油分析 (MLA)"
+   "zh": "美孚润滑油分析（MLA）"
   },
   "summary": {
    "en": "Oil sampling through the Mobil Lubricant Analysis program, with a review of each report and the follow-up written down.",
-   "id": "Pengambilan sampel oli melalui program Mobil Lubricant Analysis, dengan review setiap laporan dan tindak lanjut tertulis.",
-   "zh": "通过美孚润滑油分析计划取样，审阅每份报告并书面记录后续措施。"
+   "id": "Pengambilan sampel oli lewat program Mobil Lubricant Analysis; setiap laporan kami tinjau dan tindak lanjutnya dicatat tertulis.",
+   "zh": "通过美孚润滑油分析（MLA）计划取样，逐份审阅报告，并书面记录后续措施。"
   },
   "expect": {
    "en": [
@@ -276,7 +276,7 @@
    },
    {
     "en": "Oil change records, top-up volumes and current prices",
-    "id": "Catatan ganti oli, volume tambahan dan harga saat ini",
+    "id": "Catatan ganti oli, volume top-up dan harga saat ini",
     "zh": "换油记录、补加量及当前价格"
    }
   ],
@@ -305,7 +305,7 @@
   "name": {
    "en": "Planned Engineering Services (PES)",
    "id": "Planned Engineering Services (PES)",
-   "zh": "计划性工程服务 (PES)"
+   "zh": "计划性工程服务（PES）"
   },
   "summary": {
    "en": "An agreed inspection schedule with documented findings, an action register and periodic review.",
@@ -338,7 +338,7 @@
    "id": [
     "Daftar aset",
     "Riwayat perawatan",
-    "Kontak person di site"
+    "Narahubung di site"
    ],
    "zh": [
     "设备清单",
@@ -376,11 +376,11 @@
   "name": {
    "en": "Total Lubrication Management (TLM)",
    "id": "Total Lubrication Management (TLM)",
-   "zh": "全面润滑管理 (TLM)"
+   "zh": "全面润滑管理（TLM）"
   },
   "summary": {
    "en": "A review of lubricant selection, storage, handling, monitoring and training on your site, with actions in priority order.",
-   "id": "Review pemilihan, penyimpanan, penanganan, pemantauan dan pelatihan pelumas di site Anda, dengan tindakan berurutan prioritas.",
+   "id": "Tinjauan pemilihan, penyimpanan, penanganan, pemantauan dan pelatihan pelumas di site Anda, dengan daftar tindakan sesuai urutan prioritas.",
    "zh": "评估现场润滑油的选型、储存、搬运、监测和培训，并按优先级列出措施。"
   },
   "expect": {
@@ -424,7 +424,7 @@
    ],
    "id": [
     "Laporan temuan dengan tindakan prioritas",
-    "Lubrication chart per area"
+    "Bagan pelumasan per area"
    ],
    "zh": [
     "含优先措施的评估报告",
@@ -496,7 +496,7 @@
   "limits": {
    "en": "No savings figure is stated without an agreed baseline and measurement period.",
    "id": "Tidak ada angka penghematan tanpa baseline dan periode pengukuran yang disepakati.",
-   "zh": "未约定基准和衡量期间前不给出节省数字。"
+   "zh": "在约定基准和衡量期间之前，不给出任何节省数字。"
   }
  },
  {
@@ -506,7 +506,7 @@
   "name": {
    "en": "Lubrication clinics and training",
    "id": "Klinik pelumasan dan pelatihan",
-   "zh": "润滑讲座与培训"
+   "zh": "润滑技术讲座与培训"
   },
   "summary": {
    "en": "Sessions for maintenance staff on lubrication practice and the products on your site.",
@@ -622,7 +622,7 @@
     "Rekomendasi langkah berikutnya"
    ],
    "zh": [
-    "访问记录",
+    "现场走访记录",
     "后续建议"
    ]
   },

@@ -11,7 +11,7 @@ const msg = {
   general: (path) => link([t('msg.hello'), t('msg.general'), '', pageLine(path)]),
   product: (p, brandName, path, kind = 'quote') => link([
     t('msg.hello'), kind === 'availability' ? t('msg.availability') : t('msg.product'),
-    `- ${brandName} ${p.model}`, `- ${L(p.label)}`, `- ${ctx.abs(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company'),
+    `- ${p.model.startsWith(brandName) ? p.model : `${brandName} ${p.model}`}`, `- ${L(p.label)}`, `- ${ctx.abs(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company'),
   ]),
   service: (name, path) => link([t('msg.hello'), t('msg.service'), `- ${name}`, '', pageLine(path), '', t('msg.company'), t('msg.site')]),
   industry: (name, path) => link([t('msg.hello'), t('msg.general'), `${t('msg.industry')}: ${name}`, '', pageLine(path), '', t('msg.company'), t('msg.site')]),

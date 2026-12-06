@@ -12,7 +12,7 @@ const W = {
   ok: { id: 'Baik', en: 'Good', zh: '良好' },
   watch: { id: 'Pantau', en: 'Watch', zh: '关注' },
   replace: { id: 'Ganti', en: 'Replace', zh: '更换' },
-  safety: { id: 'Temuan keselamatan', en: 'Safety finding', zh: '安全问题' },
+  safety: { id: 'Temuan keselamatan', en: 'Safety finding', zh: '安全隐患' },
   safetyT: { id: 'P8 tapak 3,4 mm. Diteruskan ke tim teknis.', en: 'P8 tread 3.4 mm. Escalated to the technical team.', zh: 'P8 花纹 3.4 mm，已上报技术团队。' },
   mla: { id: 'Laporan analisis oli', en: 'Oil analysis report', zh: '油品分析报告' },
   engine: { id: 'Mesin · DT-07 · sampel #6', en: 'Engine · DT-07 · sample #6', zh: '发动机 · DT-07 · 第6次取样' },
@@ -29,11 +29,11 @@ const W = {
   oem: { id: 'Syarat OEM', en: 'OEM requirement', zh: 'OEM要求' },
   prod: { id: 'Rekomendasi', en: 'Recommended', zh: '推荐' },
   cEngine: { id: 'Mesin', en: 'Engine', zh: '发动机' },
-  cHyd: { id: 'Hidraulik', en: 'Hydraulics', zh: '液压' },
+  cHyd: { id: 'Hidrolik', en: 'Hydraulics', zh: '液压' },
   cFinal: { id: 'Final drive', en: 'Final drive', zh: '终传动' },
   cPin: { id: 'Pin & bushing', en: 'Pins & bushings', zh: '销轴与衬套' },
   pEngine: { id: 'Oli mesin diesel 15W-40', en: 'Diesel engine oil 15W-40', zh: '柴油机油 15W-40' },
-  pHyd: { id: 'Oli hidraulik VG 46', en: 'Hydraulic oil VG 46', zh: '液压油 VG 46' },
+  pHyd: { id: 'Oli hidrolik VG 46', en: 'Hydraulic oil VG 46', zh: '液压油 VG 46' },
   pGear: { id: 'Oli gardan 80W-90', en: 'Gear oil 80W-90', zh: '齿轮油 80W-90' },
   pGrease: { id: 'Gemuk EP NLGI 2', en: 'EP grease NLGI 2', zh: 'EP润滑脂 NLGI 2' },
   tds: { id: 'Lembar data teknis', en: 'Technical data sheet', zh: '技术数据表' },
@@ -72,7 +72,7 @@ const W = {
   t2: { id: 'Pakai pompa berfilter saat transfer', en: 'Use a filtered pump for transfers', zh: '转运使用带滤芯的油泵' },
   t3: { id: 'Rampingkan 14 jenis oli menjadi 8', en: 'Cut 14 oil types down to 8', zh: '油品从14种精简到8种' },
   psT: { id: 'Peluang perbaikan', en: 'Improvement opportunities', zh: '改进机会' },
-  psSub: { id: 'Studi pabrik · 3 aset', en: 'Plant study · 3 assets', zh: '工厂研究 · 3台设备' },
+  psSub: { id: 'Studi pabrik · 3 aset', en: 'Plant study · 3 assets', zh: '工厂调研 · 3台设备' },
   opp: { id: 'Peluang', en: 'Opportunity', zh: '机会' },
   base: { id: 'Baseline', en: 'Baseline', zh: '基线' },
   measure: { id: 'Cara ukur', en: 'Measured by', zh: '衡量方法' },
@@ -219,7 +219,7 @@ const M = {
     ${head(l('trT'), '', `<span class="tag">${l('sampleTag')}</span>`)}
     <div class="chips-row" ${a(1)}>${chip('info', l('onsite'))}${mk(2)}${chip('info', l('lang'))}${mk(3)}</div>
     <ol class="agenda">${ses.map(([k, m], i) => `<li ${a(2 + i)}><span class="ag-n">${String(i + 1).padStart(2, '0')}</span><span class="b">${l(k)}${i === 1 ? mk(1) : ''}</span><span class="mono">${m} ${l('min')}</span></li>`).join('')}</ol>
-    <div class="mock-float mf-units" ${a(7)}><p class="mk-l">${l('units')}</p><p class="mk-t">Excavator · Dump truck · Genset</p></div>
+    <div class="mock-float mf-units" ${a(7)}><p class="mk-l">${l('units')}</p><p class="mk-t">${({ en: 'Excavator · Dump truck · Genset', id: 'Ekskavator · Dump truck · Genset', zh: '挖掘机 · 自卸车 · 发电机组' })[ctx.lang] || 'Excavator · Dump truck · Genset'}</p></div>
   </div>`;
   },
 

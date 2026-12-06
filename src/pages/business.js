@@ -29,7 +29,7 @@ const WORKSHOPS = [
 const maps = (w) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Bengkel ${w.name.replace(/ \(.*\)/, '')}, ${w.address}`)}`;
 
 const WS = {
-  eyebrow: T('Since 1972 · Makassar', 'Sejak 1972 · Makassar', '始于1972 · 望加锡'),
+  eyebrow: T('Since 1972 · Makassar', 'Sejak 1972 · Makassar', '始于1972年 · 望加锡'),
   h1a: T('Your car and truck,', 'Mobil dan truk Anda,', '您的轿车和卡车，'),
   h1b: T('handled in one stop.', 'beres dalam satu tempat.', '一站式搞定。'),
   lead: T('Bengkel Mahaputra is where CPH began. Five workshops in Makassar fit tyres, change oil, replace batteries, service AC and repair cars and trucks, with parts and tyres supplied straight from the CPH warehouse.',
@@ -38,57 +38,57 @@ const WS = {
   book: T('Book on WhatsApp', 'Booking lewat WhatsApp', 'WhatsApp 预约'),
   find: T('Find the nearest workshop', 'Cari bengkel terdekat', '查找最近门店'),
   chips: [T('Tyres', 'Ban', '轮胎'), T('Wheel alignment', 'Spooring', '四轮定位'), T('Oil change', 'Ganti oli', '换油'), T('Batteries', 'Aki', '蓄电池'), T('AC service', 'Servis AC', '空调'), T('Car wash', 'Cuci mobil', '洗车')],
-  stats: [['5', T('Workshops in Makassar', 'Bengkel di Makassar', '望加锡门店')], ['70+', T('Technicians', 'Teknisi', '技师')], ['100+', T('Professionals on the team', 'Tenaga profesional', '专业人员')], ['2019', T('MURI record: largest workshop company', 'Rekor MURI: perusahaan bengkel terluas', 'MURI纪录：面积最大的汽修企业')]],
-  marquee: [T('Tyre fitting', 'Pasang ban', '轮胎安装'), T('3D wheel alignment for trucks', 'Spooring 3D truk', '卡车3D定位'), T('Balancing', 'Balancing', '动平衡'), T('Nitrogen', 'Nitrogen', '充氮'), T('Oil change', 'Ganti oli', '换油'), T('Battery delivery', 'Antar aki', '蓄电池送货'), T('AC service', 'Servis AC', '空调维修'), T('Engine scanning', 'Scanning mesin', '发动机检测'), T('Tune-up', 'Tune-up', '调校'), T('Brakes and clutch', 'Rem dan kopling', '制动与离合'), T('Car wash', 'Cuci mobil', '洗车'), T('Window film', 'Kaca film', '贴膜')],
+  stats: [['5', T('Workshops in Makassar', 'Bengkel di Makassar', '望加锡门店')], ['70+', T('Technicians', 'Teknisi', '技师')], ['100+', T('Professionals on the team', 'Tenaga profesional di tim', '专业人员')], ['2019', T('MURI record: largest workshop company', 'Rekor MURI: perusahaan bengkel terbesar', 'MURI 纪录：规模最大的汽修企业')]],
+  marquee: [T('Tyre fitting', 'Pasang ban', '轮胎安装'), T('3D wheel alignment for trucks', 'Spooring 3D truk', '卡车 3D 四轮定位'), T('Balancing', 'Balancing', '动平衡'), T('Nitrogen', 'Nitrogen', '充氮'), T('Oil change', 'Ganti oli', '换油'), T('Battery delivery', 'Antar aki', '蓄电池送货'), T('AC service', 'Servis AC', '空调维修'), T('Engine scanning', 'Scanning mesin', '发动机检测'), T('Tune-up', 'Tune-up', '发动机调校'), T('Brakes and clutch', 'Rem dan kopling', '制动与离合'), T('Car wash', 'Cuci mobil', '洗车'), T('Window film', 'Kaca film', '车窗贴膜')],
   whyIdx: T('Why Mahaputra', 'Kenapa Mahaputra', '为何选择 Mahaputra'),
-  whyH: T('Why drivers and fleets come back', 'Kenapa pelanggan dan armada kembali lagi', '车主和车队为何一再光顾'),
+  whyH: T('Why drivers and fleets come back', 'Kenapa pelanggan dan pemilik armada terus kembali', '车主和车队为何一再光顾'),
   why: [
     ['wrench', T('Everything in one visit', 'Semua dalam satu kunjungan', '一次到店全搞定'), T('Tyres, oil, batteries, AC, repair and a wash in one place. No driving between shops.', 'Ban, oli, aki, AC, perbaikan dan cuci di satu tempat. Tidak perlu pindah-pindah bengkel.', '轮胎、机油、蓄电池、空调、维修和洗车一处完成，无需多处奔波。')],
     ['box', T('Stock from the distributor', 'Stok langsung dari distributor', '经销商直供库存'), T('Tyres, oil and batteries come from the CPH warehouse: Dunlop, Hankook, Michelin, Mobil, GS Astra and more.', 'Ban, oli dan aki dipasok dari gudang CPH: Dunlop, Hankook, Michelin, Mobil, GS Astra dan lainnya.', '轮胎、机油和蓄电池来自 CPH 仓库：邓禄普、韩泰、米其林、美孚、GS Astra 等。')],
-    ['truck', T('Trucks too', 'Truk juga bisa', '卡车同样可修'), T('Truck tyre fitting and 3D wheel alignment for trucks, from the team that supplies Sulawesi fleets.', 'Pasang ban truk dan spooring 3D untuk truk, dari tim yang memasok armada di Sulawesi.', '卡车轮胎安装及卡车3D定位，由服务苏拉威西车队的团队完成。')],
-    ['users', T('A large, trained team', 'Tim besar dan terlatih', '规模化专业团队'), T('More than 100 people, including 70 technicians, across five workshops.', 'Lebih dari 100 tenaga profesional, termasuk 70 teknisi, di lima bengkel.', '五家门店共100多名专业人员，其中技师70名。')],
+    ['truck', T('Trucks too', 'Truk juga bisa', '卡车也能修'), T('Truck tyre fitting and 3D wheel alignment for trucks, from the team that supplies Sulawesi fleets.', 'Pasang ban truk dan spooring 3D untuk truk, dari tim yang memasok armada di Sulawesi.', '卡车轮胎安装及卡车3D定位，由服务苏拉威西车队的团队完成。')],
+    ['users', T('A large, trained team', 'Tim besar dan terlatih', '规模大、训练有素的团队'), T('More than 100 people, including 70 technicians, across five workshops.', 'Lebih dari 100 tenaga profesional, termasuk 70 teknisi, di lima bengkel.', '五家门店共100多名专业人员，其中技师70名。')],
     ['clipboard', T('Over 50 years of workshop work', 'Lebih dari 50 tahun pengalaman', '50余年维修经验'), T('Serving Makassar since 1972. The workshop grew into CPH, a distributor across Sulawesi.', 'Melayani Makassar sejak 1972. Bengkel ini tumbuh menjadi CPH, distributor di seluruh Sulawesi.', '自1972年起服务望加锡，并由此发展为覆盖苏拉威西的经销商 CPH。')],
-    ['shield', T('Comfortable while you wait', 'Nyaman selama menunggu', '等候舒适'), T('Customer waiting room and prayer room (musholla) on site.', 'Tersedia ruang tunggu pelanggan dan musholla.', '设有客户休息室和祈祷室。')],
+    ['shield', T('Comfortable while you wait', 'Nyaman selama menunggu', '等候舒适'), T('Customer waiting room and prayer room (musholla) on site.', 'Tersedia ruang tunggu pelanggan dan musholla.', '设有客户休息室和祈祷室（musholla）。')],
   ],
   galH: T('Inside the workshops', 'Suasana bengkel', '门店实景'),
-  gal: [['workshop/pitgo-frontage', T('Mahaputra Alauddin, Pit & Go', 'Mahaputra Alauddin, Pit & Go', 'Mahaputra Alauddin（Pit & Go）')], ['workshop/hertasning-entrance', T('Mahaputra Hertasning: service, oil and car wash', 'Mahaputra Hertasning: servis, oli dan cuci mobil', 'Mahaputra Hertasning：保养、换油、洗车')], ['workshop/service-yard', T('Service bays and forecourt', 'Area servis dan halaman', '服务工位与前场')], ['workshop/dunlop-showroom', T('Tyre showroom', 'Showroom ban', '轮胎展厅')]],
+  gal: [['workshop/pitgo-frontage', T('Mahaputra Alauddin, Pit & Go', 'Mahaputra Alauddin, Pit & Go', 'Mahaputra Alauddin（Pit & Go）')], ['workshop/hertasning-entrance', T('Mahaputra Hertasning: service, oil and car wash', 'Mahaputra Hertasning: servis, oli dan cuci mobil', 'Mahaputra Hertasning：保养、换油、洗车')], ['workshop/service-yard', T('Service bays and forecourt', 'Area servis dan halaman depan', '维修工位与门前场地')], ['workshop/dunlop-showroom', T('Tyre showroom', 'Showroom ban', '轮胎展厅')]],
   prodIdx: T('What we fit', 'Yang kami pasang', '可安装产品'),
   prodH: T('Products we fit and sell', 'Produk yang kami pasang dan jual', '我们安装和销售的产品'),
   prodLead: T('A few of the tyres, oils and batteries in stock. Ask the workshop for your size.', 'Sebagian ban, oli dan aki yang tersedia. Tanyakan ukuran Anda ke bengkel.', '部分在售轮胎、机油和蓄电池。请向门店咨询您需要的规格。'),
   prodAll: T('See the full catalogue', 'Lihat katalog lengkap', '查看完整目录'),
-  planIdx: T('Plan your service', 'Rencanakan servis', '预约规划'),
-  planH: T('Get a time and an estimate in one message', 'Dapatkan jadwal dan estimasi dalam satu pesan', '一条消息获取时间和报价'),
-  planLead: T('Choose your vehicle, the work you need and a workshop. We prepare a WhatsApp message to that workshop. Replacing tyres? Send a photo of the size on the sidewall and we check stock and price.', 'Pilih kendaraan, pekerjaan yang dibutuhkan dan bengkel. Kami siapkan pesan WhatsApp ke bengkel tersebut. Mau ganti ban? Kirim foto ukuran di dinding ban, kami cek stok dan harganya.', '选择车辆、所需服务和门店，我们会生成发给该门店的 WhatsApp 消息。需要换胎？发送胎侧规格照片，我们为您查库存和价格。'),
+  planIdx: T('Plan your service', 'Rencanakan servis', '规划保养'),
+  planH: T('Get a time and an estimate in one message', 'Jadwal dan estimasi biaya dalam satu pesan', '一条消息，同时获取预约时间和费用估算'),
+  planLead: T('Choose your vehicle, the work you need and a workshop. We prepare a WhatsApp message to that workshop. Replacing tyres? Send a photo of the size on the sidewall and we check stock and price.', 'Pilih kendaraan, pekerjaan yang dibutuhkan dan bengkel. Kami siapkan pesan WhatsApp untuk bengkel itu. Mau ganti ban? Kirim foto ukuran yang tertulis di dinding ban, nanti kami cek stok dan harganya.', '选择车辆、所需服务和门店，我们会生成发给该门店的 WhatsApp 消息。需要换胎？发送胎侧规格照片，我们为您查库存和价格。'),
   perks: [T('Reply with an available time', 'Dibalas dengan jadwal yang tersedia', '回复可预约时间'), T('Estimate before work starts', 'Estimasi sebelum pekerjaan dimulai', '施工前先报价'), T('Tyre size check from a photo', 'Cek ukuran ban dari foto', '凭照片核对轮胎规格')],
   fVeh: T('Vehicle', 'Kendaraan', '车辆'),
   veh: [T('Car / MPV', 'Mobil / MPV', '轿车 / MPV'), T('SUV / 4x4', 'SUV / 4x4', 'SUV / 四驱'), T('Pickup / van', 'Pikap / van', '皮卡 / 厢式车'), T('Truck / bus', 'Truk / bus', '卡车 / 客车')],
   fModel: T('Make and model (optional)', 'Merek dan tipe (opsional)', '品牌和车型（可选）'),
-  fSvc: T('What do you need?', 'Butuh apa?', '需要什么服务？'),
+  fSvc: T('What do you need?', 'Butuh servis apa?', '需要什么服务？'),
   svcOpt: [T('Tyres', 'Ban', '轮胎'), T('Wheel alignment and balancing', 'Spooring dan balancing', '定位和动平衡'), T('Oil change', 'Ganti oli', '换油'), T('Battery', 'Aki', '蓄电池'), T('AC service', 'Servis AC', '空调'), T('General service / repair', 'Servis umum / perbaikan', '保养 / 维修'), T('Car wash', 'Cuci mobil', '洗车')],
   fWs: T('Workshop', 'Bengkel', '门店'),
   fDate: T('Preferred day', 'Hari yang diinginkan', '希望日期'),
   fName: T('Your name', 'Nama Anda', '您的姓名'),
   fErr: T('Choose at least one service.', 'Pilih minimal satu layanan.', '请至少选择一项服务。'),
   fBtn: T('Open WhatsApp to the workshop', 'Buka WhatsApp ke bengkel', '打开 WhatsApp 联系门店'),
-  fNote: T('Nothing is sent until you press send in WhatsApp.', 'Pesan tidak terkirim sampai Anda menekan kirim di WhatsApp.', '在 WhatsApp 中点击发送之前不会发送任何内容。'),
+  fNote: T('Nothing is sent until you press send in WhatsApp.', 'Pesan baru terkirim setelah Anda menekan kirim di WhatsApp.', '在 WhatsApp 中点击发送之前，消息不会发出。'),
   mHello: T('Hello Bengkel Mahaputra', 'Halo Bengkel Mahaputra', '您好，Mahaputra 汽修厂'),
   mWant: T('I would like to book a service.', 'Saya ingin booking servis.', '我想预约服务。'),
   mTyre: T('(I will send a photo of the tyre size.)', '(Saya akan kirim foto ukuran ban.)', '（我会发送轮胎规格照片。）'),
   locIdx: T('Locations', 'Lokasi', '门店'),
   locH: T('Five workshops across Makassar', 'Lima bengkel di Makassar', '望加锡五家门店'),
-  locLead: T('Each workshop answers its own WhatsApp. Pick the nearest one.', 'Setiap bengkel punya WhatsApp sendiri. Pilih yang terdekat.', '每家门店有独立的 WhatsApp，请选择离您最近的门店。'),
+  locLead: T('Each workshop answers its own WhatsApp. Pick the nearest one.', 'Setiap bengkel punya nomor WhatsApp sendiri. Pilih yang paling dekat.', '每家门店有独立的 WhatsApp，请选择离您最近的门店。'),
   waBranch: T('WhatsApp this workshop', 'WhatsApp bengkel ini', 'WhatsApp 联系该门店'),
   call: T('Call', 'Telepon', '致电'),
   dir: T('Directions', 'Petunjuk arah', '路线'),
   faqH: T('Questions', 'Pertanyaan', '常见问题'),
   faq: [
-    [T('What are the opening hours?', 'Jam buka bengkel?', '营业时间？'), T('All workshops open at 08.00 and close at 17.00. Bandara and Hertasning also open on Sunday; Bandang and Pettarani are closed on Sunday. For Alauddin on Sunday, ask on WhatsApp.', 'Semua bengkel buka pukul 08.00 dan tutup 17.00. Bandara dan Hertasning juga buka hari Minggu; Bandang dan Pettarani tutup hari Minggu. Untuk Alauddin di hari Minggu, tanyakan via WhatsApp.', '所有门店 08:00 开门、17:00 关门。Bandara 和 Hertasning 周日营业；Bandang 和 Pettarani 周日休息。Alauddin 周日营业情况请通过 WhatsApp 咨询。')],
+    [T('What are the opening hours?', 'Jam berapa bengkel buka?', '营业时间是几点？'), T('All workshops open at 08.00 and close at 17.00. Bandara and Hertasning also open on Sunday; Bandang and Pettarani are closed on Sunday. For Alauddin on Sunday, ask on WhatsApp.', 'Semua bengkel buka pukul 08.00 dan tutup 17.00. Bandara dan Hertasning juga buka hari Minggu; Bandang dan Pettarani tutup hari Minggu. Untuk Alauddin di hari Minggu, tanyakan via WhatsApp.', '所有门店 08:00 开门、17:00 关门。Bandara 和 Hertasning 周日营业；Bandang 和 Pettarani 周日休息。Alauddin 周日营业情况请通过 WhatsApp 咨询。')],
     [T('Do you service trucks?', 'Apakah bisa servis truk?', '可以维修卡车吗？'), T('Yes. Truck tyre fitting and 3D wheel alignment for trucks are available. Ask on WhatsApp which workshop suits your vehicle.', 'Bisa. Tersedia pasang ban truk dan spooring 3D untuk truk. Tanyakan via WhatsApp bengkel mana yang sesuai untuk kendaraan Anda.', '可以。提供卡车轮胎安装和卡车3D定位。请通过 WhatsApp 咨询适合您车辆的门店。')],
     [T('Do I need to book?', 'Perlu booking dulu?', '需要预约吗？'), T('Booking on WhatsApp lets the workshop prepare a time and check stock for your size before you arrive.', 'Booking lewat WhatsApp membantu bengkel menyiapkan jadwal dan mengecek stok ukuran Anda sebelum datang.', '通过 WhatsApp 预约，门店可提前安排时间并核对您所需规格的库存。')],
     [T('Can I buy online?', 'Bisa beli online?', '可以网上购买吗？'), T('Bengkel Mahaputra also sells on Tokopedia.', 'Bengkel Mahaputra juga berjualan di Tokopedia.', 'Mahaputra 汽修厂也在 Tokopedia 开店。')],
   ],
   tokped: T('Open the Tokopedia store', 'Buka toko Tokopedia', '打开 Tokopedia 店铺'),
-  ctaH: T('Book your next service', 'Booking servis berikutnya', '预约下一次保养'),
+  ctaH: T('Book your next service', 'Jadwalkan servis berikutnya', '预约下一次保养'),
   ctaLead: T('Message the workshop team. We reply with a time.', 'Kirim pesan ke tim bengkel. Kami balas dengan jadwal.', '给门店团队发消息，我们会回复预约时间。'),
   note: T('Branch numbers and hours are from the CPH website; services and team size from the CPH company profile. Please confirm on WhatsApp before you visit.', 'Nomor dan jam buka cabang dari situs CPH; layanan dan jumlah tim dari profil perusahaan CPH. Mohon konfirmasi lewat WhatsApp sebelum datang.', '门店电话和营业时间来自 CPH 网站，服务项目和团队规模来自 CPH 公司简介。到店前请通过 WhatsApp 确认。'),
 };
@@ -193,9 +193,9 @@ function retail() {
     <p class="rv" style="margin-top:24px"><a class="link" href="${u('products/')}">${s('biz.seeCat')}${C.icon('arrow')}</a></p>
   </div>
   <div class="story-media" style="grid-template-columns:1fr 1fr">
-    <figure class="rv-img" style="grid-column:span 2">${C.img('makassar-tire-aisle', 'Tyre stock in the CPH Makassar warehouse')}</figure>
-    <figure class="rv-img rv-d1">${C.img('palu-carton-stock', 'Lubricant cartons in the CPH Palu warehouse')}</figure>
-    <figure class="rv-img rv-d2">${C.img('kendari-drum-stock', 'Lubricant drums in the CPH Kendari warehouse')}</figure>
+    <figure class="rv-img" style="grid-column:span 2">${C.img('makassar-tire-aisle', L({ en: 'Tyre stock in the CPH Makassar warehouse', id: 'Stok ban di gudang CPH Makassar', zh: 'CPH 望加锡仓库的轮胎库存' }))}</figure>
+    <figure class="rv-img rv-d1">${C.img('palu-carton-stock', L({ en: 'Lubricant cartons in the CPH Palu warehouse', id: 'Karton pelumas di gudang CPH Palu', zh: 'CPH 帕卢仓库的润滑油纸箱' }))}</figure>
+    <figure class="rv-img rv-d2">${C.img('kendari-drum-stock', L({ en: 'Lubricant drums in the CPH Kendari warehouse', id: 'Drum pelumas di gudang CPH Kendari', zh: 'CPH 肯达里仓库的润滑油桶' }))}</figure>
   </div>
 </div></section>
 <section class="sec dark grain"><div class="wrap two">

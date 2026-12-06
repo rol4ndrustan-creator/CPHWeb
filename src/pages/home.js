@@ -60,9 +60,9 @@ function story() {
     </div>
   </div>
   <div class="story-media" data-grow>
-    <figure class="rv-img">${C.img('makassar-tire-aisle', 'Truck tires stacked along an aisle in the CPH Makassar warehouse')}</figure>
-    <figure class="rv-img rv-d1">${C.img('makassar-branch-frontage', 'CPH Makassar branch frontage with delivery trucks')}</figure>
-    <figure class="rv-img rv-d2">${C.img('morowali-office-exterior', 'CPH Morowali office and warehouse')}</figure>
+    <figure class="rv-img">${C.img('makassar-tire-aisle', L({ en: 'Truck tires stacked along an aisle in the CPH Makassar warehouse', id: 'Ban truk tersusun di sepanjang lorong gudang CPH Makassar', zh: 'CPH 望加锡仓库通道旁堆放的卡车轮胎' }))}</figure>
+    <figure class="rv-img rv-d1">${C.img('makassar-branch-frontage', L({ en: 'CPH Makassar branch frontage with delivery trucks', id: 'Tampak depan cabang CPH Makassar dengan truk pengiriman', zh: 'CPH 望加锡分公司门面及送货卡车' }))}</figure>
+    <figure class="rv-img rv-d2">${C.img('morowali-office-exterior', L({ en: 'CPH Morowali office and warehouse', id: 'Kantor dan gudang CPH Morowali', zh: 'CPH 莫罗瓦利办公室及仓库' }))}</figure>
   </div>
 </div></section>`;
 }
