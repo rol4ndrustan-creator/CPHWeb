@@ -505,5 +505,95 @@
    "zh": "Champoil 官网"
   },
   "note": "Only the Wheel Power section is used."
+ },
+ {
+  "id": "src-cph-fleet-list",
+  "title": "CPH fleet price list for light-vehicle tyres (internal; only pattern names, sizes and pattern images used)",
+  "manufacturer": "PT Catur Putraharmonis",
+  "url": null,
+  "type": "internal-records",
+  "covers": "Hankook Dynapro and Dunlop Grandtrek sizes supplied to fleets",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-internal",
+  "public": false,
+  "label": {
+   "en": "CPH fleet list",
+   "id": "Daftar fleet CPH",
+   "zh": "CPH 车队清单"
+  },
+  "note": "Never publish prices from this source. Sizes marked * are discontinued and are left out."
+ },
+ {
+  "id": "src-hankook-id-web",
+  "title": "Hankook Tire Indonesia product pages",
+  "manufacturer": "Hankook Tire & Technology",
+  "url": "https://www.hankooktire.com/id/id/",
+  "type": "manufacturer-web",
+  "covers": "Pattern features and product images",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": true,
+  "label": {
+   "en": "Hankook Indonesia website",
+   "id": "Situs Hankook Indonesia",
+   "zh": "韩泰印尼官网"
+  },
+  "note": null
+ },
+ {
+  "id": "src-dunlop-id-web",
+  "title": "Dunlop Indonesia product pages (PT Sumi Rubber Indonesia)",
+  "manufacturer": "Sumitomo Rubber / Dunlop",
+  "url": "https://www.dunlop.co.id/en/tires/ban-mobil/dunlop/by-category/suv-4wd",
+  "type": "manufacturer-web",
+  "covers": "Pattern descriptions, size tables and product images",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": true,
+  "label": {
+   "en": "Dunlop Indonesia website",
+   "id": "Situs Dunlop Indonesia",
+   "zh": "邓禄普印尼官网"
+  },
+  "note": null
+ },
+ {
+  "id": "src-mrf-tbb",
+  "title": "MRF truck and bus bias tyre catalogue",
+  "manufacturer": "MRF Ltd",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "M77 and Muscle Miler sizes, tread depth, load and rim",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "MRF TBB catalogue",
+   "id": "Katalog TBB MRF",
+   "zh": "MRF 斜交胎目录"
+  },
+  "note": null
+ },
+ {
+  "id": "src-apollo-leaflet",
+  "title": "Apollo Tyres Indonesia leaflets (bias commercial and Endurace radial)",
+  "manufacturer": "Apollo Tyres",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "AWR-HD, XPR HD, Minelug, Endurace MA326 and Endurace RA features and size data",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "Apollo leaflet",
+   "id": "Leaflet Apollo",
+   "zh": "Apollo 宣传页"
+  },
+  "note": null
  }
 ]

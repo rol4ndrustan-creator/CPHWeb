@@ -1358,5 +1358,20 @@
   "en": "Limits published by the manufacturer.",
   "id": "Batas nilai yang dipublikasikan pabrikan.",
   "zh": "制造商公布的限值。"
+ },
+ "v.lv-radial": {
+  "en": "Light vehicle radial",
+  "id": "Radial kendaraan ringan",
+  "zh": "轻型车子午线胎"
+ },
+ "v.light-vehicle": {
+  "en": "4x4, SUV, pickup and van",
+  "id": "4x4, SUV, pikap dan van",
+  "zh": "四驱车、SUV、皮卡及厢式车"
+ },
+ "col.psi": {
+  "en": "Pressure, psi",
+  "id": "Tekanan, psi",
+  "zh": "气压，psi"
  }
 }

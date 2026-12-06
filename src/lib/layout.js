@@ -26,7 +26,7 @@ const NAV = [
   { key: 'contact', href: 'contact/' },
 ];
 const SUB = {
-  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]],
+  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/workshop/', s('nav.workshop')], ['about/retail/', s('nav.retail')]],
   products: () => [['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)])],
   industries: () => [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]), ['industries/', s('nav.allIndustries')]],
   services: () => [...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]), ['services/', s('nav.allServices')]],

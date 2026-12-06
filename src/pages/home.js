@@ -113,7 +113,7 @@ function support() {
 }
 
 function brandWall() {
-  const order = ['mobil', 'hankook', 'westlake', 'dunlop', 'maxam', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'exxonmobil'];
+  const order = ['mobil', 'hankook', 'westlake', 'dunlop', 'maxam', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'mrf', 'apollo', 'exxonmobil'];
   const list = order.map((slug) => brands.find((b) => b.slug === slug) || (slug === 'exxonmobil' ? null : null)).filter(Boolean);
   return h`<section class="sec white" aria-labelledby="br-h"><div class="wrap">
   ${C.sectionHead(s('home.brandsH'), s('home.brandsLead'), null, '05 · ' + s('home.brandsH'))}

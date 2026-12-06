@@ -1600,3 +1600,14 @@ html:not(.js) .mock, html:not(.js) .mock [data-a], html:not(.js) .mk { opacity: 
 .cs-more p { margin: 10px 0 0; font-size: var(--t-s); color: var(--steel); }
 .cs-disc { max-width: 80ch; margin: 0; }
 @media (max-width: 767px) { .cs-grid { grid-template-columns: 1fr; } .cs-card { padding: 22px 18px; } }
+
+/* Bengkel Mahaputra and retail pages */
+@media (min-width: 760px) { .biz-svc { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .biz-svc { grid-template-columns: repeat(4, 1fr); } }
+.biz-loc { list-style: none; border-top: 1px solid var(--line-d); }
+.biz-loc li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-d); }
+.biz-loc strong { display: block; font: 600 var(--t-l)/1.2 var(--f-display); }
+.biz-loc small { display: block; margin-top: 4px; font-size: var(--t-s); color: var(--mid); }
+.biz-loc .link { white-space: nowrap; flex: none; }
+.ch-list a { color: inherit; text-decoration: none; }
+.ch-list a:hover { color: var(--red); }

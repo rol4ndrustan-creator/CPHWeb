@@ -14,7 +14,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 // Phase 2 (equipment advisor, comparison, calculators) is kept in the repo but not
 // published until its data is verified. Build it locally with PHASE2=1.
 const PHASE2 = process.env.PHASE2 === '1';
-const gens = ['home', 'products', 'about', 'sections', 'resources', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
+const gens = ['home', 'products', 'about', 'business', 'sections', 'resources', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
 let total = 0; let ROUTES = []; const STUBS = new Set();
 for (const lang of Object.keys(ctx.LANGS)) {
   ctx.lang = lang;

@@ -89,6 +89,16 @@
    "en": "Close",
    "id": "Tutup",
    "zh": "关闭"
+  },
+  "workshop": {
+   "en": "Bengkel Mahaputra",
+   "id": "Bengkel Mahaputra",
+   "zh": "Mahaputra 汽修厂"
+  },
+  "retail": {
+   "en": "Supply for shops",
+   "id": "Pasokan untuk toko",
+   "zh": "门店供货"
   }
  },
  "home": {
@@ -531,9 +541,9 @@
  },
  "catIntro": {
   "tires": {
-   "en": "Radial and bias truck and bus tires, light-truck tires and off-the-road tires for haul trucks, loaders and graders. Hankook, Westlake, Dunlop and MAXAM.",
-   "id": "Ban truk dan bus radial dan bias, ban truk ringan, dan ban off-the-road untuk dump truck, loader dan grader. Hankook, Westlake, Dunlop dan MAXAM.",
-   "zh": "子午线和斜交卡客车轮胎、轻卡轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括韩泰、西湖、邓禄普和 MAXAM。"
+   "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Hankook, Westlake, Dunlop, MAXAM, Apollo and MRF.",
+   "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pikap dan van, serta ban off-the-road untuk dump truck, loader dan grader. Hankook, Westlake, Dunlop, MAXAM, Apollo dan MRF.",
+   "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括韩泰、西湖、邓禄普、MAXAM、阿波罗和 MRF。"
   },
   "lubricants": {
    "en": "Mobil engine, hydraulic, gear, turbine, gas engine, compressor and slideway oils for mobile fleets and fixed plant.",
@@ -1674,6 +1684,325 @@
    "id": "Bukti performa",
    "en": "Proof of performance",
    "zh": "实绩证明"
+  }
+ },
+ "biz": {
+  "wsTitle": {
+   "en": "Bengkel Mahaputra: car and truck workshops in Makassar",
+   "id": "Bengkel Mahaputra: bengkel mobil dan truk di Makassar",
+   "zh": "Mahaputra 汽修厂：望加锡的轿车及卡车维修"
+  },
+  "wsH1": {
+   "en": "Bengkel Mahaputra",
+   "id": "Bengkel Mahaputra",
+   "zh": "Mahaputra 汽修厂"
+  },
+  "wsLead": {
+   "en": "CPH began in 1972 as Bengkel Mahaputra. The workshops still run in Makassar, serving cars and trucks with tyres, oil, batteries, AC and general repair.",
+   "id": "CPH berawal tahun 1972 sebagai Bengkel Mahaputra. Bengkelnya masih beroperasi di Makassar, melayani mobil dan truk: ban, oli, aki, AC dan perbaikan umum.",
+   "zh": "CPH 于1972年以 Mahaputra 汽修厂起步。汽修厂至今仍在望加锡营业，为轿车和卡车提供轮胎、机油、蓄电池、空调及综合维修服务。"
+  },
+  "fWs": {
+   "en": "Workshops in Makassar",
+   "id": "Bengkel di Makassar",
+   "zh": "望加锡门店"
+  },
+  "fTech": {
+   "en": "Technicians",
+   "id": "Teknisi",
+   "zh": "技师"
+  },
+  "fOpen": {
+   "en": "Opening time",
+   "id": "Jam buka",
+   "zh": "营业时间"
+  },
+  "fSince": {
+   "en": "Since",
+   "id": "Sejak",
+   "zh": "创立于"
+  },
+  "svcH": {
+   "en": "Services",
+   "id": "Layanan",
+   "zh": "服务项目"
+  },
+  "svcLead": {
+   "en": "One-stop service for cars and trucks. Ask on WhatsApp which location handles your vehicle.",
+   "id": "Servis satu atap untuk mobil dan truk. Tanyakan lewat WhatsApp lokasi mana yang menangani kendaraan Anda.",
+   "zh": "轿车和卡车一站式服务。请通过 WhatsApp 询问哪家门店适合您的车辆。"
+  },
+  "svc": [
+   {
+    "h": {
+     "en": "Tyres and wheels",
+     "id": "Ban dan roda",
+     "zh": "轮胎及车轮"
+    },
+    "items": [
+     {
+      "en": "Car and truck tyre fitting",
+      "id": "Pemasangan ban mobil dan truk",
+      "zh": "轿车及卡车轮胎安装"
+     },
+     {
+      "en": "Wheel alignment, including 3D alignment for trucks",
+      "id": "Spooring, termasuk spooring 3D untuk truk",
+      "zh": "四轮定位，含卡车3D定位"
+     },
+     {
+      "en": "Balancing and tyre rotation",
+      "id": "Balancing dan rotasi ban",
+      "zh": "动平衡及轮胎换位"
+     },
+     {
+      "en": "Nitrogen filling",
+      "id": "Pengisian nitrogen",
+      "zh": "充氮气"
+     },
+     {
+      "en": "Puncture repair and wheel fitting",
+      "id": "Tambal ban dan pemasangan velg",
+      "zh": "补胎及轮毂安装"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Oil and batteries",
+     "id": "Oli dan aki",
+     "zh": "机油及蓄电池"
+    },
+    "items": [
+     {
+      "en": "Engine, gear and transmission oil change",
+      "id": "Ganti oli mesin, gardan dan transmisi",
+      "zh": "更换发动机油、齿轮油及变速箱油"
+     },
+     {
+      "en": "Oil flushing",
+      "id": "Flushing oli",
+      "zh": "机油清洗"
+     },
+     {
+      "en": "Battery replacement, delivery and trade-in",
+      "id": "Ganti aki, antar aki dan tukar tambah",
+      "zh": "蓄电池更换、送货及以旧换新"
+     },
+     {
+      "en": "Battery check and top-up",
+      "id": "Cek dan tambah air aki",
+      "zh": "蓄电池检测及补液"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Repair and maintenance",
+     "id": "Perbaikan dan perawatan",
+     "zh": "维修保养"
+    },
+    "items": [
+     {
+      "en": "General repair and tune-up",
+      "id": "Perbaikan umum dan tune-up",
+      "zh": "综合维修及调校"
+     },
+     {
+      "en": "Engine scanning",
+      "id": "Scanning mesin",
+      "zh": "发动机电脑检测"
+     },
+     {
+      "en": "Brakes, clutch and under-car work",
+      "id": "Rem, kopling dan kaki-kaki",
+      "zh": "制动、离合器及底盘"
+     },
+     {
+      "en": "Electrical and AC service",
+      "id": "Kelistrikan dan servis AC",
+      "zh": "电路及空调维修"
+     },
+     {
+      "en": "Spare parts sales",
+      "id": "Penjualan suku cadang",
+      "zh": "配件销售"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Care and accessories",
+     "id": "Perawatan dan aksesori",
+     "zh": "美容及配件"
+    },
+    "items": [
+     {
+      "en": "Car wash, engine wash and vacuum",
+      "id": "Cuci mobil, cuci mesin dan vakum",
+      "zh": "洗车、发动机清洗及吸尘"
+     },
+     {
+      "en": "Polishing",
+      "id": "Poles",
+      "zh": "抛光"
+     },
+     {
+      "en": "Window film installation",
+      "id": "Pemasangan kaca film",
+      "zh": "贴膜"
+     },
+     {
+      "en": "GPS installation",
+      "id": "Pemasangan GPS",
+      "zh": "安装GPS"
+     }
+    ]
+   }
+  ],
+  "locH": {
+   "en": "Locations",
+   "id": "Lokasi",
+   "zh": "门店地址"
+  },
+  "locLead": {
+   "en": "Five workshops in Makassar. Customer waiting room and prayer room (musholla).",
+   "id": "Lima bengkel di Makassar. Tersedia ruang tunggu pelanggan dan musholla.",
+   "zh": "望加锡共五家门店，设有客户休息室及祈祷室。"
+  },
+  "directions": {
+   "en": "Directions",
+   "id": "Petunjuk arah",
+   "zh": "路线"
+  },
+  "ctaH": {
+   "en": "Book a service",
+   "id": "Booking servis",
+   "zh": "预约服务"
+  },
+  "ctaLead": {
+   "en": "Send your vehicle, the service you need and your preferred location. We reply with a time.",
+   "id": "Kirim jenis kendaraan, servis yang dibutuhkan dan lokasi pilihan. Kami balas dengan jadwal.",
+   "zh": "请发送车型、所需服务及首选门店，我们会回复预约时间。"
+  },
+  "ctaBtn": {
+   "en": "Book on WhatsApp",
+   "id": "Booking lewat WhatsApp",
+   "zh": "通过 WhatsApp 预约"
+  },
+  "waWs": {
+   "en": "I would like to book a service at Bengkel Mahaputra.",
+   "id": "Saya ingin booking servis di Bengkel Mahaputra.",
+   "zh": "我想在 Mahaputra 汽修厂预约服务。"
+  },
+  "wsNote": {
+   "en": "Services, locations and hours are from the CPH company profile. Please confirm on WhatsApp before you visit.",
+   "id": "Layanan, lokasi dan jam buka diambil dari profil perusahaan CPH. Mohon konfirmasi lewat WhatsApp sebelum datang.",
+   "zh": "服务项目、门店及营业时间摘自 CPH 公司简介，到店前请通过 WhatsApp 确认。"
+  },
+  "rtTitle": {
+   "en": "Supply for tyre, oil and battery shops",
+   "id": "Pasokan untuk toko ban, oli dan aki",
+   "zh": "轮胎、机油及蓄电池门店供货"
+  },
+  "rtH1": {
+   "en": "Supply for shops and workshops",
+   "id": "Pasokan untuk toko dan bengkel",
+   "zh": "门店及修理厂供货"
+  },
+  "rtLead": {
+   "en": "Besides fleets and industry, CPH supplies tyre, oil and battery shops and independent workshops from its branches in Sulawesi.",
+   "id": "Selain armada dan industri, CPH memasok toko ban, oli dan aki serta bengkel umum dari cabang-cabangnya di Sulawesi.",
+   "zh": "除车队和工业客户外，CPH 还从苏拉威西各分公司向轮胎、机油、蓄电池门店及独立修理厂供货。"
+  },
+  "whatH": {
+   "en": "What we supply",
+   "id": "Yang kami pasok",
+   "zh": "供货范围"
+  },
+  "what": [
+   {
+    "en": "Car, 4x4, SUV, pickup and van tyres",
+    "id": "Ban mobil, 4x4, SUV, pikap dan van",
+    "zh": "轿车、四驱车、SUV、皮卡及厢式车轮胎"
+   },
+   {
+    "en": "Light truck, truck and bus tyres",
+    "id": "Ban truk ringan, truk dan bus",
+    "zh": "轻卡、卡车及客车轮胎"
+   },
+   {
+    "en": "Engine oils, lubricants and grease",
+    "id": "Oli mesin, pelumas dan gemuk",
+    "zh": "发动机油、润滑油及润滑脂"
+   },
+   {
+    "en": "Car and commercial vehicle batteries",
+    "id": "Aki mobil dan kendaraan niaga",
+    "zh": "轿车及商用车蓄电池"
+   }
+  ],
+  "howH": {
+   "en": "How to order",
+   "id": "Cara memesan",
+   "zh": "订购流程"
+  },
+  "how": [
+   {
+    "en": "Send your shop name, city and the brands, sizes and quantities you need on WhatsApp.",
+    "id": "Kirim nama toko, kota, serta merek, ukuran dan jumlah yang dibutuhkan lewat WhatsApp.",
+    "zh": "通过 WhatsApp 发送店名、城市及所需品牌、规格和数量。"
+   },
+   {
+    "en": "We confirm stock and prices from the nearest branch.",
+    "id": "Kami konfirmasi stok dan harga dari cabang terdekat.",
+    "zh": "我们从最近的分公司确认库存和价格。"
+   },
+   {
+    "en": "We agree delivery or pick-up, then confirm the order.",
+    "id": "Kami sepakati pengiriman atau pengambilan, lalu konfirmasi pesanan.",
+    "zh": "商定送货或自提后确认订单。"
+   }
+  ],
+  "rtCtaH": {
+   "en": "Become a CPH shop customer",
+   "id": "Jadi pelanggan toko CPH",
+   "zh": "成为 CPH 门店客户"
+  },
+  "rtCtaLead": {
+   "en": "Prices and stock change often, so we quote per order.",
+   "id": "Harga dan stok sering berubah, jadi kami beri penawaran per pesanan.",
+   "zh": "价格和库存经常变动，我们按单报价。"
+  },
+  "rtBtn": {
+   "en": "Ask on WhatsApp",
+   "id": "Tanya lewat WhatsApp",
+   "zh": "通过 WhatsApp 咨询"
+  },
+  "waRt": {
+   "en": "I run a shop and would like to buy from CPH.",
+   "id": "Saya punya toko dan ingin membeli dari CPH.",
+   "zh": "我经营一家门店，想从 CPH 采购。"
+  },
+  "shopName": {
+   "en": "Shop name",
+   "id": "Nama toko",
+   "zh": "店名"
+  },
+  "city": {
+   "en": "City",
+   "id": "Kota",
+   "zh": "城市"
+  },
+  "items": {
+   "en": "Items needed",
+   "id": "Barang yang dibutuhkan",
+   "zh": "所需商品"
+  },
+  "seeCat": {
+   "en": "See the catalogue",
+   "id": "Lihat katalog",
+   "zh": "查看产品目录"
   }
  }
 }

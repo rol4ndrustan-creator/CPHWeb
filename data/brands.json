@@ -163,5 +163,27 @@
   "status": "hold",
   "note": "In catalog p.21, omitted from owner roster. Held from public listing.",
   "logo": "brands/aeolus.webp"
+ },
+ {
+  "slug": "mrf",
+  "name": "MRF",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": false,
+  "status": "confirmed",
+  "note": "Added from CPH sales records (pattern names only).",
+  "logo": "brands/mrf.webp"
+ },
+ {
+  "slug": "apollo",
+  "name": "Apollo",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": false,
+  "status": "confirmed",
+  "note": "Added from CPH sales records (pattern names only). No logo file yet.",
+  "logo": null
  }
 ]

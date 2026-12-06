@@ -17,7 +17,7 @@ const fmt = (n) => n.toLocaleString(ctx.lang === 'id' ? 'id-ID' : 'en-US');
 const area = branches.reduce((a, b) => a + (b.area.value || 0), 0);
 const crumb = (label, href) => [{ label: s('nav.about'), href: 'about/' }, ...(href ? [{ label, href }] : [])];
 const subnav = (cur) => h`<nav class="subnav" aria-label="${s('nav.about')}"><div class="wrap"><ul>
-  ${[['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]].map(([href, label]) => h`<li><a href="${u(href)}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
+  ${[['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/workshop/', s('nav.workshop')], ['about/retail/', s('nav.retail')]].map(([href, label]) => h`<li><a href="${u(href)}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
 </ul></div></nav>`;
 
 function awards() {

@@ -42,6 +42,14 @@
     }
    },
    {
+    "key": "lv",
+    "name": {
+     "en": "Light vehicle: 4x4, SUV, pickup and van",
+     "id": "Kendaraan ringan: 4x4, SUV, pikap dan van",
+     "zh": "轻型车：四驱、SUV、皮卡及厢式车"
+    }
+   },
+   {
     "key": "tbb",
     "name": {
      "en": "Truck & bus bias: medium and heavy",
