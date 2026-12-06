@@ -433,5 +433,41 @@
    "zh": "CPH 销售记录"
   },
   "note": "Never publish prices, customers or stock from this source."
+ },
+ {
+  "id": "src-maxam-2025",
+  "title": "MAXAM Tire Databook 2025",
+  "manufacturer": "MAXAM Tire",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "OTR, construction and industrial patterns, sizes and load data",
+  "accessed": "2026-12-06",
+  "version": "2025",
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "MAXAM Databook 2025",
+   "id": "Databook MAXAM 2025",
+   "zh": "MAXAM 轮胎手册 2025"
+  },
+  "note": null
+ },
+ {
+  "id": "src-cph-photo-tires",
+  "title": "Photographs of Westlake MR881 and MX882 tyres supplied by CPH",
+  "manufacturer": "PT Catur Putraharmonis",
+  "url": null,
+  "type": "photograph",
+  "covers": "MR881 and MX882 tread photos",
+  "accessed": "2026-12-06",
+  "version": null,
+  "status": "primary-internal",
+  "public": false,
+  "label": {
+   "en": "CPH photo",
+   "id": "Foto CPH",
+   "zh": "CPH 照片"
+  },
+  "note": "MR881 original carries a third-party watermark; only the area below it is used."
  }
 ]

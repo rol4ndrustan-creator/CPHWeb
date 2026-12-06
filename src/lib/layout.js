@@ -15,7 +15,7 @@ const products = require('../../data/products.json').filter((p) => p.publish ===
 
 const u = (p) => ctx.url(p);
 const count = (slug) => products.filter((p) => p.category === slug).length;
-const heroProduct = { tires: 'tires/ms401', lubricants: 'lubricants/mobil-delvac-modern-15w-40-super-defense', grease: 'grease/mobilgrease-xhp', batteries: 'batteries/gs-astra-maintenance-free' };
+const heroProduct = { tires: 'tires/ms405', lubricants: 'lubricants/mobil-delvac-modern-15w-40-super-defense', grease: 'grease/mobilgrease-xhp', batteries: 'batteries/gs-astra-maintenance-free' };
 const catImg = (slug) => { const p = products.find((x) => x.id === heroProduct[slug]); return p && p.image ? ctx.asset('img/' + p.image.src) : ''; };
 
 const NAV = [

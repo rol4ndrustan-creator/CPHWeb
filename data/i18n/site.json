@@ -498,6 +498,16 @@
    "id": "Gambar produk dari katalog CPH.",
    "zh": "产品图片来自 CPH 产品目录。"
   },
+  "photoNoteMfr": {
+   "en": "Product image from the manufacturer's brochure.",
+   "id": "Gambar produk dari brosur pabrikan.",
+   "zh": "产品图片来自制造商手册。"
+  },
+  "photoNoteCph": {
+   "en": "Product photo supplied by CPH.",
+   "id": "Foto produk dari CPH.",
+   "zh": "产品照片由 CPH 提供。"
+  },
   "sizes": {
    "en": "Sizes in the CPH catalogue",
    "id": "Ukuran di katalog CPH",

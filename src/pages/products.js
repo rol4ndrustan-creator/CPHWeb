@@ -147,7 +147,7 @@ function detail(p) {
     <figure class="pd-stage rv-img">
       <span class="ghost" aria-hidden="true">${p.model.replace(/^Mobil(grease)?\s/, '').split(' ').slice(0, 2).join(' ')}</span>
       ${C.productVisual(p, 'large')}
-      ${p.image ? h`<figcaption>${s('common.photoNote')}</figcaption>` : ''}
+      ${p.image ? h`<figcaption>${s(p.image.source === 'src-cph-catalog' ? 'common.photoNote' : /photo/.test(p.image.source) ? 'common.photoNoteCph' : 'common.photoNoteMfr')}</figcaption>` : ''}
     </figure>
   </div>
   <div class="pd-info">

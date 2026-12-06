@@ -93,10 +93,10 @@ test.describe('navigation', () => {
 
   test('language switch keeps the page and its filters', async ({ page }) => {
     await page.goto('en/products/tires/?brand=maxam');
-    await expect(page.locator('[data-cat-count]')).toHaveText(/\b6\b/);
+    await expect(page.locator('[data-cat-count]')).toHaveText(/\b7\b/);
     await page.locator('.hdr .lang a[hreflang="id"]').click();
     await expect(page).toHaveURL(/\/id\/products\/tires\/\?brand=maxam/);
-    await expect(page.locator('[data-cat-count]')).toHaveText(/\b6\b/);
+    await expect(page.locator('[data-cat-count]')).toHaveText(/\b7\b/);
   });
 });
 
@@ -104,17 +104,17 @@ test.describe('catalogue', () => {
   test('brand filter, search, empty state and clear', async ({ page }) => {
     await page.goto('en/products/tires/');
     const count = page.locator('[data-cat-count]');
-    await expect(count).toHaveText(/37/);
+    await expect(count).toHaveText(/35/);
     await page.locator('input[name="brand"][value="maxam"]').check();
-    await expect(count).toHaveText(/\b6\b/);
+    await expect(count).toHaveText(/\b7\b/);
     await expect(page).toHaveURL(/brand=maxam/);
     await page.locator('[data-q]').fill('ms4');
-    await expect(count).toHaveText(/\b2\b/);
+    await expect(count).toHaveText(/\b1\b/);
     await page.locator('[data-q]').fill('zzzz-no-such-model');
     await expect(page.locator('[data-empty]')).toBeVisible();
     await expect(page.locator('[data-empty] a[href*="wa.me"]')).toBeVisible();
     await page.locator('[data-empty] [data-clear]').click();
-    await expect(count).toHaveText(/37/);
+    await expect(count).toHaveText(/35/);
   });
 
   test('industry filter from the URL on the all-products page', async ({ page }) => {
@@ -144,7 +144,7 @@ test.describe('catalogue', () => {
 
 test.describe('WhatsApp', () => {
   test('every WhatsApp link uses the official number and a decodable message', async ({ page }) => {
-    for (const p of ['', 'products/tires/ms401/', 'industries/', 'services/tires/', 'about/network/']) {
+    for (const p of ['', 'products/tires/ms405/', 'industries/', 'services/tires/', 'about/network/']) {
       await page.goto(`en/${p}`);
       const hrefs = await page.locator('a[href*="wa.me"]').evaluateAll((a) => a.map((x) => x.href));
       expect(hrefs.length, p).toBeGreaterThan(0);
@@ -157,11 +157,11 @@ test.describe('WhatsApp', () => {
   });
 
   test('product message carries brand, model and page URL in the page language', async ({ page }) => {
-    await page.goto('id/products/tires/ms401/');
+    await page.goto('id/products/tires/ms405/');
     const href = await page.locator('.pd-info a[href*="wa.me"]').first().getAttribute('href');
     const msg = new URL(href).searchParams.get('text');
-    expect(msg.toLowerCase()).toContain('maxam ms401');
-    expect(msg).toContain('/id/products/tires/ms401/');
+    expect(msg.toLowerCase()).toContain('maxam ms405');
+    expect(msg).toContain('/id/products/tires/ms405/');
   });
 
   test('contact message builder requires a need and opens WhatsApp', async ({ page }) => {
