@@ -179,6 +179,7 @@ function indTool(g) {
 }
 
 function industryGroup(g, n) {
+  if (g.slug === 'mining-construction') return require('./mining-preview')();
   const path = `industries/${g.slug}/`;
   const list = g.industries.map((x) => industries.find((y) => y.slug === x));
   const msg = wa.msg.industry(L(g.name), path);
