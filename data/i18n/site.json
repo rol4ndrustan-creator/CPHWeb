@@ -1126,9 +1126,9 @@
    "zh": "问题"
   },
   "getH": {
-   "id": "Yang Anda dapat",
-   "en": "What you get",
-   "zh": "您将获得"
+   "en": "What you receive",
+   "id": "Yang Anda terima",
+   "zh": "您会收到什么"
   },
   "sample": {
    "id": "Contoh tampilan",
@@ -1249,6 +1249,46 @@
    "en": "Lubrication cost calculator",
    "id": "Kalkulator biaya pelumasan",
    "zh": "润滑成本计算器"
+  },
+  "doH": {
+   "en": "What we do on site",
+   "id": "Yang kami kerjakan di lokasi",
+   "zh": "我们在现场做什么"
+  },
+  "pfEbp": {
+   "en": "Estimated saving from a real proposal",
+   "id": "Estimasi penghematan dari proposal nyata",
+   "zh": "真实方案中的预估节省"
+  },
+  "pfField": {
+   "en": "Measured on site",
+   "id": "Hasil ukur di lokasi",
+   "zh": "现场实测"
+  },
+  "pfFind": {
+   "en": "Found on real sites",
+   "id": "Temuan di site nyata",
+   "zh": "真实现场的发现"
+  },
+  "pfYear": {
+   "en": "per year",
+   "id": "per tahun",
+   "zh": "每年"
+  },
+  "estH": {
+   "en": "Savings our engineers estimated for real customers",
+   "id": "Penghematan yang dihitung engineer kami untuk pelanggan nyata",
+   "zh": "我们的工程师为真实客户测算的节省"
+  },
+  "estLead": {
+   "en": "From our Engineering Benefit Proposals, 2024–2026, prepared with ExxonMobil Lubricants Indonesia. Each figure is a projection made before a trial, not a measured result. Customer names withheld.",
+   "id": "Dari Engineering Benefit Proposal kami, 2024–2026, disusun bersama ExxonMobil Lubricants Indonesia. Setiap angka adalah proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+   "zh": "摘自我们2024–2026年与埃克森美孚润滑油印尼公司共同编写的工程效益方案。各数字均为试用前的预估，并非实测结果。客户名称已隐去。"
+  },
+  "pubH": {
+   "en": "Results ExxonMobil has published",
+   "id": "Hasil yang dipublikasikan ExxonMobil",
+   "zh": "埃克森美孚公布的成果"
   }
  },
  "res": {

@@ -257,6 +257,17 @@ function servicesHub() {
 </div></section>
 <section class="sec" aria-labelledby="save-h"><div class="wrap">
   ${C.sectionHead(s('svc.saveH'), s('svc.proofNote'), null, '05 · ' + s('svc.proofIdx'), 'save-h')}
+  <div class="est-block">
+    <h3 class="est-h rv">${s('svc.estH')}</h3>
+    <p class="est-lead rv">${s('svc.estLead')}</p>
+    <div class="est-grid">${Object.entries(REAL).filter(([, r]) => r.proof.money).map(([slug, r], k) => { const pf = r.proof, m = money(pf.money), c = pf.cmp, g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="est-i" data-pf href="${u(`services/${g.slug}/`)}#${slug}" style="--i:${k}">
+      <b class="est-n">${countUp(m.v, m.d, m.pre, m.suf)}</b><span class="est-y">${s('svc.pfYear')}</span>
+      <strong>${L(pf.h)}</strong>
+      <span class="est-c">${L(c.l)}: ${num(c.a.v)} → ${num(c.b.v)}${L(c.u) ? ' ' + L(c.u) : ''}</span>
+      <span class="est-go">${L(services.find((y) => y.slug === slug).name)}${C.icon('arrow')}</span>
+    </a>`; })}</div>
+  </div>
+  <h3 class="est-h rv" style="margin-top:56px">${s('svc.pubH')}</h3>
   <ul class="svc-proof">${CASES.map((c, n) => h`<li class="rv rv-d${n + 1}"><b>${c.stats[0].v}</b><span>${L(c.stats[0].l)}</span><small>${L(c.headline)} · ${c.product}</small></li>`)}</ul>
   ${require('../lib/cases').caseStudies({ head: false })}
   <div class="svc-calc rv">
@@ -271,23 +282,64 @@ function servicesHub() {
   return { path, html: page({ title: s('nav.services'), description: s('svc.lead'), path, section: 'services', body }) };
 }
 
-// One tab per service in the group: headline, problem, numbered points and the sample deliverable.
+// One tab per service in the group: the problem, what we do on site, what you receive,
+// the sample deliverable, and one real figure from a field report or benefit proposal.
+const REAL = require('../../data/content/svc-real.json');
+const LOC = { en: 'en-US', id: 'id-ID', zh: 'zh-CN' };
+const num = (n, d = 0) => new Intl.NumberFormat(LOC[ctx.lang], { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+// Rupiah in millions, written the way each language says it.
+function money(m) {
+  if (ctx.lang === 'zh') return m >= 100 ? { v: m / 100, d: 2, pre: '', suf: ' 亿印尼盾' } : { v: m * 100, d: 0, pre: '', suf: ' 万印尼盾' };
+  if (m >= 1000) return { v: m / 1000, d: 2, pre: 'Rp ', suf: ctx.lang === 'id' ? ' miliar' : ' billion' };
+  return { v: m, d: m < 10 ? 2 : 1, pre: 'Rp ', suf: ctx.lang === 'id' ? ' juta' : ' million' };
+}
+const countUp = (v, d, pre = '', suf = '') => h`${pre ? h`<small class="cu">${pre}</small>` : ''}<span data-num="${v}" data-dec="${d}">${num(v, d)}</span>${suf ? h`<small class="cu">${suf}</small>` : ''}`;
+
+function proof(pf) {
+  if (pf.type === 'finding') return h`<aside class="pf pf-find" data-pf>
+    <div class="pf-head"><p class="pf-tag">${s('svc.pfFind')}</p><h3>${L(pf.h)}</h3></div>
+    <ul class="pf-list">${pf.items.map((x, k) => h`<li style="--i:${k}">${C.icon('info')}<span>${L(x)}</span></li>`)}</ul>
+    <p class="pf-src">${L(pf.src)}</p>
+  </aside>`;
+  const c = pf.cmp, max = Math.max(c.a.v, c.b.v), u = L(c.u);
+  const bar = (x, cls) => h`<div class="pf-row ${cls}"><span class="pf-rl">${L(x.l)}</span><span class="pf-track"><i style="--w:${(x.v / max * 100).toFixed(1)}%"></i></span><b>${countUp(x.v, c.dec)}${u ? ' ' + u : ''}</b></div>`;
+  const m = pf.money ? money(pf.money) : null;
+  return h`<aside class="pf ${pf.type === 'ebp' ? 'pf-ebp' : 'pf-field'}" data-pf>
+    <div class="pf-head">
+      <p class="pf-tag">${pf.type === 'ebp' ? s('svc.pfEbp') : s('svc.pfField')}</p>
+      <h3>${L(pf.h)}</h3>
+      ${m ? h`<p class="pf-big"><b>${countUp(m.v, m.d, m.pre, m.suf)}</b><span>${s('svc.pfYear')}</span></p>` : ''}
+      ${pf.note ? h`<p class="pf-note">${L(pf.note)}</p>` : ''}
+    </div>
+    <div class="pf-body">
+      <p class="pf-cl">${L(c.l)}</p>
+      <div class="pf-cmp">${bar(c.a, 'a')}${bar(c.b, 'b')}</div>
+      <ul class="pf-stats">${pf.stats.map((x) => h`<li><b>${countUp(x.n, x.dec || 0)}${L(x.u) ? h`<small> ${L(x.u)}</small>` : ''}</b><span>${L(x.l)}</span></li>`)}</ul>
+    </div>
+    <p class="pf-src">${L(pf.src)}</p>
+  </aside>`;
+}
+
 function svcPanel(x, n) {
   const S = PG.solutions;
-  const sh = SHOW[x.slug];
-  return h`<div class="ind-panel svc-show" id="${x.slug}" role="tabpanel" aria-labelledby="tab-${x.slug}" data-ind-panel data-show>
+  const sh = SHOW[x.slug], r = REAL[x.slug];
+  return h`<div class="ind-panel svc-show svc-real" id="${x.slug}" role="tabpanel" aria-labelledby="tab-${x.slug}" data-ind-panel data-show>
   <div class="svc-show-copy">
     <p class="idx">${String(n + 1).padStart(2, '0')} · ${L(x.name)}</p>
-    <h2 class="h-l" style="margin:18px 0 28px">${L(sh.h)}</h2>
+    <h2 class="h-l" style="margin:18px 0 24px">${L(sh.h)}</h2>
     <div class="svc-prob"><p class="k">${s('svc.probH')}</p><p>${L(sh.p)}</p></div>
-    <p class="k" style="margin:28px 0 12px">${s('svc.getH')}</p>
-    <ol class="svc-pts">${sh.pts.map((pt, k) => h`<li data-pt="${k + 1}" tabindex="0"><span class="pt-n">${k + 1}</span><span>${L(pt)}</span></li>`)}</ol>
+    <p class="k svc-k">${s('svc.doH')}</p>
+    <ol class="svc-do">${r.do.map((d, k) => h`<li style="--i:${k}"><span class="pt-n">${k + 1}</span><span>${L(d)}</span></li>`)}</ol>
+    <p class="k svc-k">${s('svc.getH')}</p>
+    <ul class="svc-get">${r.get.map(([tt, dd], k) => h`<li style="--i:${k}"><span class="ch-ic sm">${C.icon('doc')}</span><span><strong>${L(tt)}</strong><small>${L(dd)}</small></span></li>`)}</ul>
     <p class="small muted" style="margin-top:20px"><strong>${L(S.limitsH)}:</strong> ${L(x.limits)}</p>
   </div>
   <figure class="mock-stage" role="img" aria-label="${s('svc.sample')}: ${L(sh.h)}">
     <div aria-hidden="true">${raw(mocks(x.slug))}</div>
+    <ol class="svc-pts svc-key">${sh.pts.map((pt, k) => h`<li data-pt="${k + 1}" tabindex="0"><span class="pt-n">${k + 1}</span><span>${L(pt)}</span></li>`)}</ol>
     <figcaption>${s('svc.sampleNote')}</figcaption>
   </figure>
+  ${proof(r.proof)}
 </div>`;
 }
 

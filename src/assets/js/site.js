@@ -621,3 +621,25 @@ window.CPHpub = function (href) {
     show(0);
   });
 })();
+
+/* =====================================================================
+   Service proof cards: bars grow and figures count up once in view.
+   The final numbers are already in the HTML; this only animates them.
+   ===================================================================== */
+(function () {
+  var cards = document.querySelectorAll('[data-pf]'); if (!cards.length) return;
+  var lang = document.documentElement.lang || 'id';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function (v, d) { return new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v); };
+  var run = function (card) {
+    card.classList.add('pf-in');
+    if (calm) return;
+    card.querySelectorAll('[data-num]').forEach(function (el) {
+      var to = +el.getAttribute('data-num'), d = +el.getAttribute('data-dec') || 0, t0 = performance.now(), dur = 1600;
+      (function f(t) { var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, d); if (p < 1) requestAnimationFrame(f); })(t0);
+    });
+  };
+  if (!('IntersectionObserver' in window)) { cards.forEach(run); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { threshold: 0.3 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
