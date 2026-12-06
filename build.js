@@ -35,9 +35,20 @@ fs.writeFileSync(path.join(OUT, 'index.html'), `<!doctype html><html lang="id"><
 <script>var l=(navigator.language||'id').toLowerCase();location.replace('${ctx.base}'+(l.indexOf('zh')===0?'zh-cn':l.indexOf('en')===0?'en':'id')+'/');</script>
 <meta http-equiv="refresh" content="2; url=${ctx.base}id/"></head><body><p><a href="${ctx.base}id/">Bahasa Indonesia</a> · <a href="${ctx.base}en/">English</a> · <a href="${ctx.base}zh-cn/">简体中文</a></p></body></html>`);
 
+// Old addresses (the /v2/ and /v3/ previews, V2 "solutions" and "tools", v1 "request-a-quote")
+// are sent to their current page from 404.html. A path that maps to itself stays on the 404 page, so there is no loop.
+const redirectJs = String.raw`(function(){var b=${JSON.stringify(ctx.base)},p=location.pathname;if(p.indexOf(b)!==0)return;
+var r=p.slice(b.length),n=r.replace(/index\.html$/,'').replace(/^v[23]\//,'')
+.replace(/^(zh|cn|zh-hans)(\/|$)/,'zh-cn$2')
+.replace(/^(id|en|zh-cn)\/solutions(\/|$)/,'$1/services$2')
+.replace(/^(id|en|zh-cn)\/tools(\/.*)?$/,'$1/resources/')
+.replace(/^(id|en|zh-cn)\/request-a-quote\/?$/,'$1/contact/');
+if(n&&!/^(id|en|zh-cn)(\/|$)/.test(n))n='id/'+n;
+if(n&&!/\/$/.test(n)&&!/\.[a-z0-9]+$/i.test(n))n+='/';
+if(n!==r)location.replace(b+n+location.search+location.hash)})();`;
 // 404 in all three languages on one page, in the site's look.
 ctx.lang = 'id';
-fs.writeFileSync(path.join(OUT, '404.html'), `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | CPH</title><meta name="robots" content="noindex"><link rel="stylesheet" href="${ctx.asset('css/site.css')}"></head>
+fs.writeFileSync(path.join(OUT, '404.html'), `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | CPH</title><meta name="robots" content="noindex"><script>${redirectJs}</script><link rel="stylesheet" href="${ctx.asset('css/site.css')}"></head>
 <body><main class="ph grain" style="min-height:100vh;display:grid;align-content:center"><div class="wrap">
 <a href="${ctx.base}id/"><img src="${ctx.asset('img/cph-logo.png')}" alt="PT Catur Putraharmonis" width="160" style="filter:brightness(0) invert(1);margin-bottom:48px"></a>
 <p class="idx">Error 404</p><h1>Halaman tidak ditemukan.</h1><p class="lede">Page not found. 页面不存在。</p>
