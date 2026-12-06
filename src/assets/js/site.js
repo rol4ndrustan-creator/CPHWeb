@@ -342,15 +342,22 @@
 })();
 
 /* =====================================================================
-   Service diagrams and industry savings simulator
+   Service samples and industry savings simulator
    ===================================================================== */
 (function () {
   var d = document, all = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
   var io = 'IntersectionObserver' in window;
-  all('.ill').forEach(function (s) {
-    if (!io) { s.classList.add('ill-in'); return; }
-    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { s.classList.add('ill-in'); o.disconnect(); } }, { threshold: 0.3 });
-    o.observe(s);
+  all('[data-show]').forEach(function (s) {
+    if (!io) { s.classList.add('show-in'); } else {
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { s.classList.add('show-in'); o.disconnect(); } }, { threshold: 0.25 });
+      o.observe(s);
+    }
+    // Pointing at a numbered point lights up the matching marker(s) in the sample
+    all.call(null, '[data-show] [data-pt]').filter(function (li) { return s.contains(li); }).forEach(function (li) {
+      var n = li.getAttribute('data-pt'), on = function (v) { li.classList.toggle('on', v); s.querySelectorAll('.mk[data-n="' + n + '"]').forEach(function (m) { m.classList.toggle('on', v); }); };
+      li.addEventListener('mouseenter', function () { on(true); }); li.addEventListener('mouseleave', function () { on(false); });
+      li.addEventListener('focus', function () { on(true); }); li.addEventListener('blur', function () { on(false); });
+    });
   });
   // Saving = 1 - 1 / (1 + x): a longer life or interval spreads the same cost over more km, hours or months.
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

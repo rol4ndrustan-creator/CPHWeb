@@ -1,0 +1,263 @@
+{
+ "tire-management": {
+  "h": {
+   "id": "Tahu biaya per km setiap ban, bukan hanya harga belinya",
+   "en": "Know what every tire costs per kilometre, not just what it cost to buy",
+   "zh": "了解每条轮胎的每公里成本，而不只是采购价"
+  },
+  "p": {
+   "id": "Ban sering diganti tanpa catatan: mana yang awet, mana yang rusak duluan, dan kenapa.",
+   "en": "Tires get replaced without a record of which lasted, which failed early, and why.",
+   "zh": "轮胎常在没有记录的情况下更换：哪条耐用、哪条先坏、原因是什么，都无从得知。"
+  },
+  "pts": [
+   {
+    "id": "Setiap ban tercatat per posisi dan nomor seri",
+    "en": "Every tire recorded by position and serial number",
+    "zh": "每条轮胎按轮位和序列号记录"
+   },
+   {
+    "id": "Kedalaman tapak dan tekanan dipantau tiap kunjungan",
+    "en": "Tread depth and pressure tracked at every visit",
+    "zh": "每次巡检跟踪花纹深度和气压"
+   },
+   {
+    "id": "Temuan keselamatan ditandai dan diteruskan",
+    "en": "Safety findings flagged and escalated",
+    "zh": "安全问题标记并上报"
+   }
+  ]
+ },
+ "lubricant-analysis": {
+  "h": {
+   "id": "Baca kondisi mesin dari sampel olinya",
+   "en": "Read the condition of each machine from its oil",
+   "zh": "从油样读懂设备状况"
+  },
+  "p": {
+   "id": "Keausan dan kontaminasi tidak terlihat dari luar sampai unit berhenti.",
+   "en": "Wear and contamination cannot be seen from outside until a unit stops.",
+   "zh": "磨损和污染从外部看不出来，直到设备停机。"
+  },
+  "pts": [
+   {
+    "id": "Tren logam aus, sampel demi sampel",
+    "en": "Wear metal trend, sample by sample",
+    "zh": "逐次油样的磨损金属趋势"
+   },
+   {
+    "id": "Silikon (debu) di atas batas langsung terlihat",
+    "en": "Silicon (dust) above the limit stands out",
+    "zh": "硅（粉尘）超限一目了然"
+   },
+   {
+    "id": "Tindakan dicatat dan dicek di sampel berikutnya",
+    "en": "The action is written down and checked at the next sample",
+    "zh": "措施记录在案，并在下次取样时复查"
+   }
+  ]
+ },
+ "lubricant-selection": {
+  "h": {
+   "id": "Produk yang tepat untuk setiap kompartemen, sesuai manual OEM",
+   "en": "The right product for every compartment, per the OEM manual",
+   "zh": "每个部位都用对油，符合OEM手册"
+  },
+  "p": {
+   "id": "Satu oli dipakai untuk semuanya, atau spesifikasi di manual tidak pernah dicek.",
+   "en": "One oil ends up in everything, or the manual’s specification never gets checked.",
+   "zh": "一种油到处用，或从不核对手册规格。"
+  },
+  "pts": [
+   {
+    "id": "Syarat OEM per kompartemen",
+    "en": "OEM requirement per compartment",
+    "zh": "各部位的OEM要求"
+   },
+   {
+    "id": "Rekomendasi produk yang memenuhi syarat itu",
+    "en": "A recommended product that meets it",
+    "zh": "满足要求的推荐产品"
+   },
+   {
+    "id": "Lembar data teknis untuk tiap produk",
+    "en": "A technical data sheet for each product",
+    "zh": "每款产品的技术数据表"
+   }
+  ]
+ },
+ "cost-analysis": {
+  "h": {
+   "id": "Ban termurah belum tentu paling hemat per km",
+   "en": "The cheapest tire is not always the cheapest per kilometre",
+   "zh": "最便宜的轮胎，每公里未必最省"
+  },
+  "p": {
+   "id": "Keputusan beli sering hanya melihat harga per ban.",
+   "en": "Buying decisions often look only at the price per tire.",
+   "zh": "采购决策往往只看单条价格。"
+  },
+  "pts": [
+   {
+    "id": "Harga dan biaya servis dijumlahkan",
+    "en": "Price and service costs added together",
+    "zh": "价格与服务费用相加"
+   },
+   {
+    "id": "Dibagi umur nyata dari catatan Anda",
+    "en": "Divided by the real life from your records",
+    "zh": "除以您记录中的实际寿命"
+   },
+   {
+    "id": "Hasilnya biaya per km atau per jam yang bisa dibandingkan",
+    "en": "The result is a cost per km or per hour you can compare",
+    "zh": "得出可比较的每公里或每小时成本"
+   }
+  ]
+ },
+ "engineering-services": {
+  "h": {
+   "id": "Setiap temuan inspeksi punya penanggung jawab dan status",
+   "en": "Every inspection finding has an owner and a status",
+   "zh": "每项检查发现都有负责人和状态"
+  },
+  "p": {
+   "id": "Hasil inspeksi tercatat di kertas, lalu hilang sebelum ditindaklanjuti.",
+   "en": "Inspection results end up on paper and get lost before anyone acts on them.",
+   "zh": "检查结果写在纸上，还没处理就丢了。"
+  },
+  "pts": [
+   {
+    "id": "Jadwal inspeksi yang disepakati",
+    "en": "An agreed inspection schedule",
+    "zh": "商定的检查计划"
+   },
+   {
+    "id": "Temuan tercatat dengan penanggung jawab",
+    "en": "Findings recorded with an owner",
+    "zh": "发现记录并指定负责人"
+   },
+   {
+    "id": "Status direview sampai selesai",
+    "en": "Status reviewed until closed",
+    "zh": "持续复查直至关闭"
+   }
+  ]
+ },
+ "lubrication-management": {
+  "h": {
+   "id": "Praktik pelumasan di site Anda, dinilai dan diurutkan prioritasnya",
+   "en": "Lubrication practice on your site, assessed and put in priority order",
+   "zh": "评估现场润滑做法，并排出优先顺序"
+  },
+  "p": {
+   "id": "Terlalu banyak jenis oli, drum terbuka, dan kotoran masuk saat transfer.",
+   "en": "Too many oil types, open drums, and dirt getting in during transfer.",
+   "zh": "油品种类太多、油桶敞口、转运时混入污染。"
+  },
+  "pts": [
+   {
+    "id": "Lima area dinilai, dari pemilihan sampai pelatihan",
+    "en": "Five areas assessed, from selection to training",
+    "zh": "评估从选型到培训的五个方面"
+   },
+   {
+    "id": "Celah terbesar langsung terlihat",
+    "en": "The biggest gaps are easy to see",
+    "zh": "最大差距一目了然"
+   },
+   {
+    "id": "Tindakan diurutkan dari yang paling penting",
+    "en": "Actions ranked from the most important",
+    "zh": "措施按重要性排序"
+   }
+  ]
+ },
+ "plant-study": {
+  "h": {
+   "id": "Peluang perbaikan yang bisa diukur, bukan sekadar saran",
+   "en": "Improvements you can measure, not just advice",
+   "zh": "可衡量的改进机会，而非泛泛建议"
+  },
+  "p": {
+   "id": "Rekomendasi tanpa baseline tidak bisa dibuktikan hasilnya.",
+   "en": "A recommendation without a baseline can never prove its result.",
+   "zh": "没有基线的建议，无法证明效果。"
+  },
+  "pts": [
+   {
+    "id": "Aset dan praktik pelumasan ditinjau di lokasi",
+    "en": "Assets and lubrication practice reviewed on site",
+    "zh": "现场查看设备和润滑做法"
+   },
+   {
+    "id": "Setiap peluang punya baseline",
+    "en": "Each opportunity has a baseline",
+    "zh": "每个机会都有基线"
+   },
+   {
+    "id": "Cara ukur disepakati sebelum mulai",
+    "en": "How it is measured is agreed before starting",
+    "zh": "开始前商定衡量方法"
+   }
+  ]
+ },
+ "training": {
+  "h": {
+   "id": "Tim Anda paham produk dan praktik pelumasan di unitnya sendiri",
+   "en": "Your team learns the products and lubrication practice on its own equipment",
+   "zh": "让团队掌握自家设备的产品和润滑做法"
+  },
+  "p": {
+   "id": "Pelatihan umum jarang cocok dengan unit dan produk yang benar-benar dipakai.",
+   "en": "Generic training rarely matches the equipment and products actually in use.",
+   "zh": "通用培训很少贴合实际使用的设备和产品。"
+  },
+  "pts": [
+   {
+    "id": "Materi disusun dari unit dan produk Anda",
+    "en": "Content built from your equipment and products",
+    "zh": "内容基于您的设备和产品"
+   },
+   {
+    "id": "Klinik atau workshop di lokasi",
+    "en": "A clinic or workshop on site",
+    "zh": "现场讲座或研讨"
+   },
+   {
+    "id": "Bahasa disepakati sebelumnya",
+    "en": "Language agreed in advance",
+    "zh": "事先商定授课语言"
+   }
+  ]
+ },
+ "field-support": {
+  "h": {
+   "id": "Masalah ban atau pelumas ditelusuri bersama tim Anda",
+   "en": "Tire and lubricant problems worked through with your team",
+   "zh": "与您的团队一起排查轮胎或润滑问题"
+  },
+  "p": {
+   "id": "Saat commissioning atau ada masalah, tim site butuh orang yang paham produknya.",
+   "en": "At commissioning or when something goes wrong, the site team needs someone who knows the product.",
+   "zh": "调试或出现问题时，现场团队需要懂产品的人。"
+  },
+  "pts": [
+   {
+    "id": "Permintaan lewat WhatsApp",
+    "en": "Request by WhatsApp",
+    "zh": "通过WhatsApp提出需求"
+   },
+   {
+    "id": "Penelusuran di lapangan bersama tim",
+    "en": "Investigation on site with your team",
+    "zh": "与团队一起现场排查"
+   },
+   {
+    "id": "Catatan temuan dan langkah lanjut",
+    "en": "Notes on findings and next steps",
+    "zh": "记录发现和后续步骤"
+   }
+  ]
+ }
+}

@@ -837,6 +837,16 @@
    "id": "Simulasi matematis untuk ilustrasi, bukan janji hasil. Angka nyata dihitung dari data unit Anda.",
    "en": "A mathematical illustration, not a promised result. Real figures are worked out from your unit data.",
    "zh": "数学示意，并非结果承诺。实际数字需根据您的设备数据计算。"
+  },
+  "stBranchesT": {
+   "id": "cabang yang melayani",
+   "en": "branches that serve it",
+   "zh": "服务网点"
+  },
+  "stProductsFor": {
+   "id": "produk di katalog untuk industri ini",
+   "en": "products in the catalogue for this industry",
+   "zh": "款本行业适用产品"
   }
  },
  "svc": {
@@ -959,6 +969,26 @@
    "id": "industri yang memakai layanan ini",
    "en": "industries that use this service",
    "zh": "个行业使用此服务"
+  },
+  "probH": {
+   "id": "Masalahnya",
+   "en": "The problem",
+   "zh": "问题"
+  },
+  "getH": {
+   "id": "Yang Anda dapat",
+   "en": "What you get",
+   "zh": "您得到什么"
+  },
+  "sample": {
+   "id": "Contoh tampilan",
+   "en": "Sample view",
+   "zh": "示例"
+  },
+  "sampleNote": {
+   "id": "Contoh tampilan dengan data ilustrasi. Isi sebenarnya dari unit dan catatan Anda.",
+   "en": "A sample view with illustrative data. The real one is filled from your units and records.",
+   "zh": "示例界面，数据仅作示意。实际内容来自您的设备和记录。"
   }
  },
  "res": {
