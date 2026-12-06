@@ -586,9 +586,9 @@
  },
  "catIntro": {
   "tires": {
-   "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Hankook, Westlake, Dunlop, MAXAM, Apollo and MRF.",
-   "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pikap dan van, serta ban off-the-road untuk dump truck, loader dan grader. Hankook, Westlake, Dunlop, MAXAM, Apollo dan MRF.",
-   "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括韩泰、西湖、邓禄普、MAXAM、阿波罗和 MRF。"
+   "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Hankook, Michelin, Dunlop, Westlake, MAXAM, Maxima, Apollo and MRF.",
+   "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pick-up dan van, serta ban off-the-road untuk dump truck, loader dan grader. Hankook, Michelin, Dunlop, Westlake, MAXAM, Maxima, Apollo dan MRF.",
+   "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括韩泰、米其林、邓禄普、西湖、MAXAM、Maxima、阿波罗和 MRF。"
   },
   "lubricants": {
    "en": "Mobil engine, hydraulic, gear, turbine, gas engine, compressor and slideway oils for mobile fleets and fixed plant.",
@@ -2083,7 +2083,7 @@
   "what": [
    {
     "en": "Car, 4x4, SUV, pickup and van tires",
-    "id": "Ban mobil, 4x4, SUV, pikap dan van",
+    "id": "Ban mobil, 4x4, SUV, pick-up dan van",
     "zh": "轿车、四驱车、SUV、皮卡及厢式车轮胎"
    },
    {

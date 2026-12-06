@@ -6,7 +6,7 @@ const geo = require('../lib/geo');
 
 const EQ_CATS = {
   'passenger-car': { en: 'Passenger cars', id: 'Mobil penumpang', zh: '乘用车' },
-  pickup: { en: 'Pickup trucks', id: 'Pikap', zh: '皮卡' },
+  pickup: { en: 'Pickup trucks', id: 'Pick-up', zh: '皮卡' },
   'light-truck': { en: 'Light trucks', id: 'Truk ringan', zh: '轻型卡车' },
   'heavy-truck': { en: 'Heavy trucks', id: 'Truk berat', zh: '重型卡车' },
   'dump-truck': { en: 'Dump trucks', id: 'Dump truck', zh: '自卸车' },

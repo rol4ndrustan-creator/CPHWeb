@@ -88,10 +88,12 @@
  {
   "slug": "maxima",
   "name": "Maxima",
-  "categories": [],
+  "categories": [
+   "tires"
+  ],
   "inRoster": true,
   "status": "pending",
-  "note": "Category not stated in sources. Confirm.",
+  "note": "Off-the-road tyres (per brand logo). No catalog pages.",
   "logo": "brands/maxima.webp"
  },
  {

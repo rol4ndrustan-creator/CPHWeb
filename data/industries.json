@@ -283,7 +283,7 @@
     "Tractor head dan trailer",
     "Truk rigid 4x2 dan 6x4",
     "Truk ringan",
-    "Pikap",
+    "Pick-up",
     "Forklift di depo"
    ],
    "zh": [
@@ -729,7 +729,7 @@
     "Truk angkut TBS",
     "Traktor",
     "Wheel loader",
-    "Truk ringan dan pikap"
+    "Truk ringan dan pick-up"
    ],
    "zh": [
     "鲜果串运输车",
@@ -941,7 +941,7 @@
     "Generators"
    ],
    "id": [
-    "Pikap dan SUV",
+    "Pick-up dan SUV",
     "Truk ringan",
     "Ekskavator dan loader sewaan",
     "Genset"
@@ -975,7 +975,7 @@
   },
   "environment": {
    "en": "Rental fleets of pickups, light trucks, excavators and loaders go out to different customers and sites, and come back with very different wear.",
-   "id": "Armada rental pikap, truk ringan, ekskavator dan loader dikirim ke berbagai pelanggan dan site, lalu kembali dengan keausan yang sangat berbeda.",
+   "id": "Armada rental pick-up, truk ringan, ekskavator dan loader dikirim ke berbagai pelanggan dan site, lalu kembali dengan keausan yang sangat berbeda.",
    "zh": "租赁车队的皮卡、轻卡、挖掘机和装载机派往不同客户和现场，回场时磨损差异很大。"
   },
   "challenges": [

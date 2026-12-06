@@ -72,7 +72,7 @@ const WS = {
   planLead: T('Choose your vehicle, the work you need and a workshop. We prepare a WhatsApp message to that workshop. Replacing tires? Send a photo of the size on the sidewall and we check stock and price.', 'Pilih kendaraan, pekerjaan yang dibutuhkan dan bengkel. Kami siapkan pesan WhatsApp untuk bengkel itu. Mau ganti ban? Kirim foto ukuran yang tertulis di dinding ban, nanti kami cek stok dan harganya.', '选择车辆、所需服务和门店，我们会生成发给该门店的 WhatsApp 消息。需要换胎？发送胎侧规格照片，我们为您查库存和价格。'),
   perks: [T('Reply with an available time', 'Dibalas dengan jadwal yang tersedia', '回复可预约时间'), T('Estimate before work starts', 'Estimasi sebelum pekerjaan dimulai', '施工前先报价'), T('Tire size check from a photo', 'Cek ukuran ban dari foto', '凭照片核对轮胎规格')],
   fVeh: T('Vehicle', 'Kendaraan', '车辆'),
-  veh: [T('Car / MPV', 'Mobil / MPV', '轿车 / MPV'), T('SUV / 4x4', 'SUV / 4x4', 'SUV / 四驱'), T('Pickup / van', 'Pikap / van', '皮卡 / 厢式车'), T('Truck / bus', 'Truk / bus', '卡车 / 客车')],
+  veh: [T('Car / MPV', 'Mobil / MPV', '轿车 / MPV'), T('SUV / 4x4', 'SUV / 4x4', 'SUV / 四驱'), T('Pickup / van', 'Pick-up / van', '皮卡 / 厢式车'), T('Truck / bus', 'Truk / bus', '卡车 / 客车')],
   fModel: T('Make and model (optional)', 'Merek dan tipe (opsional)', '品牌和车型（可选）'),
   fSvc: T('What do you need?', 'Butuh servis apa?', '需要什么服务？'),
   svcOpt: [T('Tires', 'Ban', '轮胎'), T('Wheel alignment and balancing', 'Spooring dan balancing', '定位和动平衡'), T('Oil change', 'Ganti oli', '换油'), T('Battery', 'Aki', '蓄电池'), T('AC service', 'Servis AC', '空调'), T('General service / repair', 'Servis umum / perbaikan', '保养 / 维修'), T('Car wash', 'Cuci mobil', '洗车')],
