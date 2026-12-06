@@ -437,7 +437,7 @@
   Array.prototype.forEach.call(forms, function (f) {
     // Inputs show thousands separators; only the digits count
     var v = function (k) { var i = f.querySelector('[data-k="' + k + '"]'); if (!i) return NaN; var d = i.value.replace(/[^\d]/g, ''); return d ? +d : NaN; };
-    f.querySelectorAll('input[data-k]').forEach(function (i) {
+    f.querySelectorAll('input[data-k]:not([type=range])').forEach(function (i) {
       i.addEventListener('input', function () {
         var d = i.value.replace(/[^\d]/g, ''), pos = i.value.length - i.selectionEnd;
         i.value = d ? fmt(+d) : ''; var c = Math.max(0, i.value.length - pos); i.setSelectionRange(c, c);
@@ -447,7 +447,7 @@
     var bar = function (k, pct) { var b = f.querySelector('[data-bar="' + k + '"]'); if (b) b.style.width = Math.max(2, Math.min(100, pct)) + '%'; };
     var send = f.querySelector('[data-send]');
     var head = decodeURIComponent(f.getAttribute('data-msg') || '');
-    var label = function (k) { var i = f.querySelector('[data-k="' + k + '"]'); return i ? i.closest('label').querySelector('span').textContent.replace(/\s*\((Rp|IDR)\)/, '') : k; };
+    var label = function (k) { var i = f.querySelector('[data-k="' + k + '"]'); return i ? i.closest('label').querySelector('span').firstChild.textContent.trim().replace(/\s*\((Rp|IDR)\)/, '') : k; };
     var cpk = function (x) { return 'Rp ' + fmt(x, x < 10 ? 2 : 0); };
     var setSave = function (diff, base) {
       var up = diff >= 0, el = o('sv'); el.parentNode.classList.toggle('neg', !up);
@@ -495,6 +495,56 @@
           o('y2').parentNode.querySelector('em').textContent + ': ' + rp(y2),
           '', location.href.split('#')[0]]);
       };
+    } else if (f.getAttribute('data-calc') === 'down') {
+      // Cost of unplanned stops: value of one lost hour x hours per stop x stops a year
+      run = function () {
+        var per = v('val') * v('hrs'), y1 = per * v('n'), cut = v('cut') / 100, n2 = v('n') * (1 - cut), y2 = per * n2;
+        tween(o('per'), per, rp); tween(o('n2'), n2, function (x) { return fmt(x, 1); });
+        tween(o('y1'), y1, rp); tween(o('y2'), y2, rp);
+        var m = Math.max(y1, y2); bar('a', y1 / m * 100); bar('b', y2 / m * 100);
+        setSave(y1 - y2, y1);
+        send.href = waLink(f, [head,
+          label('val') + ': ' + rp(v('val')), label('hrs') + ': ' + fmt(v('hrs')), label('n') + ': ' + fmt(v('n')),
+          label('cut') + ': ' + fmt(v('cut')) + '%', o('per').closest('.co').querySelector('span').textContent + ': ' + rp(per),
+          '', location.href.split('#')[0]]);
+      };
+    } else if (f.getAttribute('data-calc') === 'budget') {
+      // Yearly tyre budget: tyres worn out a year = units x tyres x km / life
+      run = function () {
+        var t1 = v('n') * v('t') * v('km') / v('life'), t2 = t1 / (1 + v('up') / 100);
+        var y1 = t1 * v('price'), y2 = t2 * v('price');
+        tween(o('t1'), t1, function (x) { return fmt(x); }); tween(o('t2'), t2, function (x) { return fmt(x); });
+        tween(o('y1'), y1, rp); tween(o('y2'), y2, rp);
+        var m = Math.max(y1, y2); bar('a', y1 / m * 100); bar('b', y2 / m * 100);
+        setSave(y1 - y2, y1);
+        send.href = waLink(f, [head,
+          label('n') + ': ' + fmt(v('n')) + ', ' + label('t') + ': ' + fmt(v('t')),
+          label('km') + ': ' + fmt(v('km')) + ', ' + label('life') + ': ' + fmt(v('life')),
+          label('price') + ': ' + rp(v('price')), label('up') + ': ' + fmt(v('up')) + '%',
+          '', location.href.split('#')[0]]);
+      };
+    } else if (f.querySelector('[data-unit]')) {
+      // Fleet needs builder: units with quantities, what is needed, site
+      var pre2 = f.querySelector('[data-preview]'), err2 = f.querySelector('[data-err]');
+      f.addEventListener('input', function (e) { if (e.target.hasAttribute('data-qty')) { var c = e.target.closest('label').querySelector('[data-unit]'); c.checked = !!e.target.value.trim(); } });
+      run = function () {
+        var units = Array.prototype.filter.call(f.querySelectorAll('[data-unit]'), function (c) { return c.checked; }).map(function (c) { var q = c.closest('label').querySelector('[data-qty]').value.replace(/\D/g, ''); return '• ' + c.value + (q ? ' × ' + q : ''); });
+        var needs = Array.prototype.filter.call(f.querySelectorAll('[data-need]'), function (c) { return c.checked; }).map(function (c) { return '• ' + c.value; });
+        var r = function (k) { var i = f.querySelector('[data-r="' + k + '"]'); return i ? i.value.trim() : ''; };
+        var lines = [f.getAttribute('data-head')];
+        if (units.length) lines.push('', f.getAttribute('data-l-units') + ':');
+        lines = lines.concat(units);
+        if (needs.length) lines.push('', f.getAttribute('data-l-need') + ':');
+        lines = lines.concat(needs);
+        lines.push('', f.getAttribute('data-l-site') + ': ' + r('site'));
+        if (r('company')) lines.push(f.getAttribute('data-l-company') + ': ' + r('company'));
+        if (r('notes')) lines.push('', r('notes'));
+        lines.push('', f.getAttribute('data-page'));
+        var ok = units.length + needs.length > 0;
+        pre2.textContent = lines.join('\n'); err2.hidden = ok;
+        send.classList.toggle('is-off', !ok); send.href = ok ? waLink(f, lines) : '#';
+      };
+      send.addEventListener('click', function (e) { if (send.classList.contains('is-off')) { e.preventDefault(); err2.hidden = false; } });
     } else {
       var pre = f.querySelector('[data-preview]'), err = f.querySelector('[data-err]');
       run = function () {
@@ -515,6 +565,8 @@
     }
     var jump = f.querySelector('[data-jump]');
     if (jump) jump.addEventListener('click', function (e) { e.preventDefault(); f.querySelector('.calc-out').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    var ro = function () { f.querySelectorAll('[data-ro]').forEach(function (x) { var i = f.querySelector('[data-k="' + x.getAttribute('data-ro') + '"]'); x.textContent = i.value + '%'; i.style.setProperty('--p', (i.value / i.max * 100) + '%'); }); };
+    ro(); f.addEventListener('input', ro);
     f.addEventListener('input', run); f.addEventListener('change', run);
     // First run when the tool scrolls into view, so the numbers visibly count up
     if ('IntersectionObserver' in window) {

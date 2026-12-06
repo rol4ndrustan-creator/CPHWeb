@@ -907,6 +907,26 @@
    "id": "Sama untuk semua industri",
    "en": "The same for every industry",
    "zh": "所有行业通用"
+  },
+  "grpIdx": {
+   "id": "Tiga kelompok industri",
+   "en": "Three industry groups",
+   "zh": "三类行业"
+  },
+  "inGroup": {
+   "id": "Industri di halaman ini",
+   "en": "Industries on this page",
+   "zh": "本页行业"
+  },
+  "toolBtn": {
+   "id": "Coba alatnya",
+   "en": "Try the tool",
+   "zh": "试用工具"
+  },
+  "nextGroup": {
+   "id": "Kelompok industri berikutnya",
+   "en": "Next industry group",
+   "zh": "下一行业类别"
   }
  },
  "svc": {
@@ -1368,6 +1388,138 @@
    "id": "Biaya oli dan interval ganti (dari kalkulator di website)",
    "en": "Oil cost and drain interval (from the website calculator)",
    "zh": "油品成本与换油周期（来自网站计算器）"
+  }
+ },
+ "calc3": {
+  "dVal": {
+   "id": "Nilai produksi hilang per jam berhenti (Rp)",
+   "en": "Production value lost per hour stopped (Rp)",
+   "zh": "每停机一小时的产值损失（印尼盾）"
+  },
+  "dHrs": {
+   "id": "Lama rata-rata sekali berhenti (jam)",
+   "en": "Average length of a stoppage (hours)",
+   "zh": "每次停机平均时长（小时）"
+  },
+  "dN": {
+   "id": "Berhenti tak terencana per tahun",
+   "en": "Unplanned stoppages per year",
+   "zh": "每年非计划停机次数"
+  },
+  "dCut": {
+   "id": "Jika jumlah berhenti turun",
+   "en": "If stoppages fall by",
+   "zh": "如果停机次数减少"
+  },
+  "dPer": {
+   "id": "Biaya per kejadian",
+   "en": "Cost per stoppage",
+   "zh": "每次停机成本"
+  },
+  "dYear": {
+   "id": "Biaya berhenti per tahun",
+   "en": "Stoppage cost per year",
+   "zh": "每年停机成本"
+  },
+  "now": {
+   "id": "Sekarang",
+   "en": "Now",
+   "zh": "当前"
+  },
+  "after": {
+   "id": "Sesudah",
+   "en": "After",
+   "zh": "之后"
+  },
+  "dNote": {
+   "id": "Pelumasan hanya salah satu penyebab berhenti. Pakai angka dari catatan perawatan Anda.",
+   "en": "Lubrication is only one cause of stoppages. Use the figures from your maintenance records.",
+   "zh": "润滑只是停机原因之一。请使用您维修记录中的数据。"
+  },
+  "bUnits": {
+   "id": "Jumlah unit",
+   "en": "Number of units",
+   "zh": "车辆数量"
+  },
+  "bTyres": {
+   "id": "Ban per unit",
+   "en": "Tires per unit",
+   "zh": "每车轮胎数"
+  },
+  "bKm": {
+   "id": "Km per unit per tahun",
+   "en": "Km per unit per year",
+   "zh": "每车每年公里数"
+  },
+  "bLife": {
+   "id": "Umur rata-rata ban (km)",
+   "en": "Average tire life (km)",
+   "zh": "轮胎平均寿命（公里）"
+  },
+  "bPrice": {
+   "id": "Harga per ban (Rp)",
+   "en": "Price per tire (Rp)",
+   "zh": "单条价格（印尼盾）"
+  },
+  "bUp": {
+   "id": "Jika umur ban naik",
+   "en": "If tire life increases by",
+   "zh": "如果轮胎寿命提高"
+  },
+  "bNeed": {
+   "id": "Ban dibutuhkan per tahun",
+   "en": "Tires needed per year",
+   "zh": "每年所需轮胎"
+  },
+  "bCost": {
+   "id": "Anggaran ban per tahun",
+   "en": "Tire budget per year",
+   "zh": "每年轮胎预算"
+  },
+  "nUnits": {
+   "id": "Unit di armada Anda",
+   "en": "Units in your fleet",
+   "zh": "您的车队设备"
+  },
+  "nQty": {
+   "id": "Jumlah",
+   "en": "Qty",
+   "zh": "数量"
+  },
+  "nNeed": {
+   "id": "Yang Anda perlukan",
+   "en": "What you need",
+   "zh": "所需产品"
+  },
+  "nTech": {
+   "id": "Layanan teknis",
+   "en": "Technical services",
+   "zh": "技术服务"
+  },
+  "msgFleet": {
+   "id": "Halo CPH, kebutuhan armada kami:",
+   "en": "Hello CPH, our fleet needs:",
+   "zh": "您好CPH，我们的车队需求："
+  },
+  "lUnits": {
+   "id": "Unit",
+   "en": "Units",
+   "zh": "设备"
+  },
+  "lNeed": {
+   "id": "Kebutuhan",
+   "en": "Needs",
+   "zh": "需求"
+  },
+  "msgDown": {
+   "id": "Biaya berhenti mesin (dari kalkulator di website)",
+   "en": "Stoppage cost (from the website calculator)",
+   "zh": "停机成本（来自网站计算器）"
+  },
+  "msgBudget": {
+   "id": "Anggaran ban armada (dari kalkulator di website)",
+   "en": "Fleet tire budget (from the website calculator)",
+   "zh": "车队轮胎预算（来自网站计算器）"
   }
  }
 }
