@@ -33,10 +33,19 @@ window.CPHpub = function (href) {
 
   /* ---------- Mega menus: hover on desktop, click/keyboard everywhere ---------- */
   $$('[data-mega]').forEach(function (item) {
-    var link = $('.nav-link', item), timer;
-    function open(v) { $$('[data-mega].open').forEach(function (o) { if (o !== item) { o.classList.remove('open'); $('.nav-link', o).setAttribute('aria-expanded', 'false'); } }); item.classList.toggle('open', v); link.setAttribute('aria-expanded', v ? 'true' : 'false'); }
-    item.addEventListener('mouseenter', function () { if (!fine) return; clearTimeout(timer); timer = setTimeout(function () { open(true); }, 90); });
-    item.addEventListener('mouseleave', function () { clearTimeout(timer); timer = setTimeout(function () { open(false); }, 160); });
+    var link = $('.nav-link', item);
+    item._t = null;
+    // Opening one menu closes the others and cancels their pending timers;
+    // closing a menu only ever touches itself.
+    function open(v) {
+      if (v) $$('[data-mega]').forEach(function (o) { if (o !== item) { clearTimeout(o._t); o.classList.remove('open'); $('.nav-link', o).setAttribute('aria-expanded', 'false'); } });
+      item.classList.toggle('open', v); link.setAttribute('aria-expanded', v ? 'true' : 'false');
+    }
+    // Moving from one open menu to the next switches at once; from closed, a short delay avoids flicker.
+    function hover() { if (!fine) return; clearTimeout(item._t); if (item.classList.contains('open')) return; item._t = setTimeout(function () { open(true); }, $('[data-mega].open') ? 0 : 80); }
+    item.addEventListener('mouseenter', hover);
+    item.addEventListener('mousemove', hover); // re-arms if the header slid in under a resting pointer
+    item.addEventListener('mouseleave', function () { clearTimeout(item._t); item._t = setTimeout(function () { open(false); }, 200); });
     link.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); open(true); var a = $('.mega a', item); if (a) a.focus(); } });
     item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) open(false); });
   });

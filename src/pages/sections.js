@@ -23,7 +23,7 @@ const first = (v) => all(v)[0];
 const FIELD_BY_GROUP = { tires: ['haul-road-tires', 'dual-tire-cuts'], lubrication: ['wheel-bearing-trial', 'heat-transfer-oil', 'stone-crusher', 'excavator'], 'site-support': ['mini-hydro', 'stone-crusher', 'excavator'] };
 const BEN_BY_SVC = { 'tire-management': 'data', 'cost-analysis': 'data', 'lubricant-analysis': 'oil', 'field-support': 'field', 'lubricant-selection': 'oem', 'lubrication-management': 'oem', 'engineering-services': 'plan', 'plant-study': 'plan', training: 'field' };
 const nf = (n) => new Intl.NumberFormat(ctx.LANGS[ctx.lang].html).format(n);
-const svcIcon = { 'tire-management': 'gauge', 'lubricant-analysis': 'flask', 'lubricant-selection': 'drop', 'cost-analysis': 'gauge', 'engineering-services': 'cog', 'lubrication-management': 'drop', 'plant-study': 'factory', training: 'users', 'field-support': 'wrench' };
+const svcIcon = SG.ICON;
 // Icon for an operating challenge, chosen from its English wording.
 const chIcon = (en) => [[/heat|temperature|hot/i, 'thermo'], [/dust|water|moisture|contamin|ingress|humid|salt|corros/i, 'drop'], [/cut|impact|rock|puncture|damage/i, 'shield'],
   [/load|overload|weight|heavy/i, 'mountain'], [/downtime|stop|outage|continuous|24/i, 'gauge'], [/stock|supply|lead time|delivery|availability/i, 'box'], [/fuel|cost|budget/i, 'gauge'], [/road|distance|route|haul/i, 'route']]
@@ -36,7 +36,7 @@ const pad = (n) => String(n).padStart(2, '0');
 // ---------------- Industries ----------------
 // One page for all industries: a selector shows only what differs per industry
 // (problem, equipment, products, services, branches); what is shared appears once.
-const IND_ICON = { mining: 'mountain', smelters: 'flame', logistics: 'truck', construction: 'cog', manufacturing: 'factory', power: 'bolt', plantation: 'leaf', ports: 'anchor', rental: 'key' };
+const IND_ICON = IG.ICON;
 
 function indPanel(i, n) {
   const items = products.filter((p) => p.industries.includes(i.slug));

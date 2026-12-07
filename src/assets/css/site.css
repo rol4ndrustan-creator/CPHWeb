@@ -168,7 +168,7 @@ dl, dd { margin: 0; }
 .mega { position: absolute; left: 0; right: 0; top: var(--hdr); background: var(--graphite); color: #fff; border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d);
   clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .5s var(--ease), visibility 0s .5s; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
 .nav-item.open .mega { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .5s var(--ease), visibility 0s; }
-.mega-in { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; padding: 36px 0 40px; }
+.mega-in { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; padding-top: 36px; padding-bottom: 40px; }
 .mega h3 { font: 500 var(--t-xs)/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 18px; }
 .mega ul { list-style: none; display: grid; gap: 2px; }
 .mega li a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; text-decoration: none; color: #DADBDD; border-bottom: 1px solid var(--line-d); font-size: var(--t-s); transition: color .2s, padding .3s var(--ease); }
@@ -184,6 +184,22 @@ dl, dd { margin: 0; }
 .mega-feat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; transition: transform .8s var(--ease), opacity .4s; }
 .mega-feat:hover img { transform: scale(1.05); opacity: .85; }
 .mega-feat span { position: absolute; left: 16px; bottom: 14px; right: 16px; font: 600 var(--t-xl)/1.1 var(--f-display); color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.mega-feat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,13,15,.75), rgba(12,13,15,0) 55%); pointer-events: none; }
+.mega-feat span { z-index: 1; }
+/* Industries and services: three lists with icons, then a photo that follows the hovered column. */
+.mega-in.mega-4 { grid-template-columns: repeat(3, 1fr) 1.15fr; gap: 32px; }
+.mega h3 a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.mega h3 a:hover { color: #fff; }
+.mega h3 .i { width: 15px; height: 15px; color: var(--red); }
+.mega .mi { display: inline-flex; align-items: center; gap: 10px; }
+.mega .mi .i { width: 17px; height: 17px; flex: none; color: rgba(255,255,255,.5); transition: color .2s; }
+.mega li a:hover .mi .i { color: var(--red); }
+.mega-feat.mega-swap img { opacity: 0; transition: opacity .45s var(--ease), transform .8s var(--ease); }
+.mega-feat.mega-swap img.on { opacity: .8; }
+.mega-in:has([data-mfeat]:hover) .mega-feat.mega-swap img.on { opacity: 0; }
+.mega-in:has([data-mfeat="0"]:hover) .mega-feat.mega-swap img:nth-of-type(1),
+.mega-in:has([data-mfeat="1"]:hover) .mega-feat.mega-swap img:nth-of-type(2),
+.mega-in:has([data-mfeat="2"]:hover) .mega-feat.mega-swap img:nth-of-type(3) { opacity: .8; transform: scale(1.03); }
 
 /* Mobile sheet */
 .sheet { position: fixed; inset: 0; z-index: 99; background: var(--ink); color: #fff; padding: calc(var(--hdr) + 16px) var(--gut) 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px;

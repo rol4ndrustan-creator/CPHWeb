@@ -24,6 +24,8 @@ const products = require('../../data/products.json').filter((p) => p.publish ===
 
 const u = (p) => ctx.url(p);
 const heroProduct = { tires: 'tires/ms405', lubricants: 'lubricants/mobil-delvac-modern-15w-40-super-defense', grease: 'grease/mobilgrease-xhp', batteries: 'batteries/gs-astra-maintenance-free' };
+// Brands with the most live products, for the Products menu.
+const TOP_BRANDS = Object.entries(products.reduce((m, p) => { m[p.brand] = (m[p.brand] || 0) + 1; return m; }, {})).sort((x, y) => y[1] - x[1]).slice(0, 6);
 const catImg = (slug) => { const p = products.find((x) => x.id === heroProduct[slug]); return p && p.image ? ctx.asset('img/' + p.image.src) : ''; };
 
 const NAV = [
@@ -45,15 +47,15 @@ const list = (items) => h`<ul>${items.map(([href, label, n]) => h`<li><a href="$
 
 const MEGA = {
   about: () => h`<div><h3>${s('nav.about')}</h3>${list(SUB.about())}</div>
-    <a class="mega-feat" href="${u('about/network/')}">${C.img('kendari-drum-hall', '')}<span>${s('nav.network')}</span></a>
-    <a class="mega-feat" href="${u('about/history/')}">${C.img('makassar-branch-frontage', '')}<span>${s('nav.history')} · 1972</span></a>`,
+    <a class="mega-feat" href="${u('about/network/')}">${C.img('kendari-drum-hall', '')}<span class="tc">${s('nav.network')}</span></a>
+    <a class="mega-feat" href="${u('about/history/')}">${C.img('makassar-branch-frontage', '')}<span class="tc">${s('nav.history')} · 1972</span></a>`,
   products: () => h`<div><h3>${s('nav.products')}</h3><ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><strong>${L(c.name)}</strong><img src="${catImg(c.slug)}" alt="" loading="lazy"></a></li>`)}</ul></div>
-    <div><h3>${s('nav.allProducts')}</h3>${list([['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)])])}</div>
-    <a class="mega-feat" href="${u('products/tires/')}">${C.img('kendari-tire-racks', '')}<span>${L(categories[0].name)}</span></a>`,
-  industries: () => h`${IG.GROUPS.map((g) => h`<div><h3><a href="${u(`industries/${g.slug}/`)}">${L(g.short)}</a></h3><ul>${g.industries.map((x) => h`<li><a href="${IG.href(x)}"><span>${L(industries.find((y) => y.slug === x).name)}</span></a></li>`)}</ul></div>`)}
-    <a class="mega-feat" href="${u('industries/')}">${C.img('kendari-tire-yard', '')}<span>${s('nav.allIndustries')}</span></a>`,
-  services: () => h`${SG.GROUPS.map((g) => h`<div><h3><a href="${u(`services/${g.slug}/`)}">${L(g.short)}</a></h3><ul>${g.services.map((x) => h`<li><a href="${SG.href(x)}"><span>${L(services.find((y) => y.slug === x).name)}</span></a></li>`)}</ul></div>`)}
-    <a class="mega-feat" href="${u('services/tires/')}">${C.img('makassar-tire-aisle', '')}<span>${L(SG.GROUPS[0].name)}</span></a>`,
+    <div><h3>${s('home.brandsH')}</h3>${list(TOP_BRANDS.map(([b, n]) => [`products/?brand=${b}`, C.brandName(b), n]))}</div>
+    <a class="mega-feat" href="${u('products/')}">${C.img('field/tyre-haul-road', '')}<span class="tc">${s('nav.allProducts')}</span></a>`,
+  industries: () => h`${IG.GROUPS.map((g, n) => h`<div data-mfeat="${n}"><h3><a href="${u(`industries/${g.slug}/`)}">${C.icon(g.icon)}${L(g.short)}</a></h3><ul>${g.industries.map((x) => h`<li><a href="${IG.href(x)}"><span class="mi">${C.icon(IG.ICON[x])}${L(industries.find((y) => y.slug === x).name)}</span></a></li>`)}</ul></div>`)}
+    <a class="mega-feat mega-swap" href="${u('industries/')}">${['stock/ind-construction', 'stock/ind-smelters', 'stock/ind-ports'].map((src, n) => C.img(src, '', { cls: n ? '' : 'on' }))}<span class="tc">${s('nav.allIndustries')}</span></a>`,
+  services: () => h`${SG.GROUPS.map((g, n) => h`<div data-mfeat="${n}"><h3><a href="${u(`services/${g.slug}/`)}">${C.icon(g.icon)}${L(g.short)}</a></h3><ul>${g.services.map((x) => h`<li><a href="${SG.href(x)}"><span class="mi">${C.icon(SG.ICON[x])}${L(services.find((y) => y.slug === x).name)}</span></a></li>`)}</ul></div>`)}
+    <a class="mega-feat mega-swap" href="${u('services/')}">${['field/dual-pressure', 'field/hydro-oil-sample', 'field/hydro-sampling'].map((src, n) => C.img(src, '', { cls: n ? '' : 'on' }))}<span class="tc">${s('nav.allServices')}</span></a>`,
 };
 
 const langSwitch = (path) => h`<ul class="lang" aria-label="Language">
@@ -68,7 +70,7 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
       <ul class="nav-list">
         ${NAV.map((n) => h`<li class="nav-item"${n.mega ? raw(' data-mega') : ''}>
           <a class="nav-link" href="${u(n.href)}"${n.key === section ? raw(' aria-current="page"') : ''}${n.mega ? raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`) : ''}>${s('nav.' + n.key)}${n.mega ? C.icon('chev') : ''}</a>
-          ${n.mega ? h`<div class="mega" id="mega-${n.key}"><div class="wrap mega-in">${MEGA[n.mega]()}</div></div>` : ''}
+          ${n.mega ? h`<div class="mega" id="mega-${n.key}"><div class="wrap mega-in${n.mega === 'industries' || n.mega === 'services' ? ' mega-4' : ''}">${MEGA[n.mega]()}</div></div>` : ''}
         </li>`)}
       </ul>
     </nav>
