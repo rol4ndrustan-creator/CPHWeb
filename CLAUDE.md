@@ -1,0 +1,67 @@
+<!-- BEGIN:handover-brief -->
+# Project brief: PT Catur Putraharmonis (CPH) website
+
+Repo: `rol4ndrustan-creator/CPHWeb` (public)
+Live: https://rol4ndrustan-creator.github.io/CPHWeb/id/ (also `/en/`, `/zh-cn/`)
+
+## What it is
+
+Corporate and catalogue site for PT Catur Putraharmonis, a Makassar distributor (since 1972, Bengkel Mahaputra) of tires and lubricants first, grease and batteries second, plus technical services (tire management, Mobil Lubricant Analysis, PES, TLM, plant studies, training, field support). Audience: procurement, maintenance and fleet managers at mines, smelters, nickel parks, logistics, construction, plants, ports and plantations in Sulawesi and Eastern Indonesia, including Chinese-speaking buyers.
+
+## Branches (important)
+
+| Branch | Role |
+|---|---|
+| `claude/bold-keller-gf3rop` | **Source of the live site.** All work starts from here. |
+| `claude/cph-v2` | **Deploy branch.** Holds `DEPLOY_SOURCE` (one commit hash) and the Pages workflow. |
+| `claude/sharp-dijkstra-ago4fe`, `claude/laughing-lovelace-2ackhb` | Older v1 work and session branches. Not live. |
+
+The repo's default branch (`claude/sharp-dijkstra-ago4fe`) is NOT the live source. A new session must check out `claude/bold-keller-gf3rop` first.
+
+## Deploy (only when Roland says "deploy")
+
+1. Push the finished commit to `claude/bold-keller-gf3rop` (fast-forward).
+2. On `claude/cph-v2`, write that full commit hash into `DEPLOY_SOURCE`, commit "Deploy <hash>", push.
+3. The "Deploy site to GitHub Pages" workflow builds that commit with `BASE=/CPHWeb/ INDEX=1` and publishes it. Watch the run until `completed success`.
+Rollback = write an older hash into `DEPLOY_SOURCE`. Details: `DEPLOYMENT_GUIDE.md`.
+
+## Stack and commands
+
+Plain Node static generator, no framework. Three languages: Bahasa Indonesia (default), English, Simplified Chinese.
+
+```bash
+npm ci --ignore-scripts
+BASE=/CPHWeb/ node build.js                 # validates data/, builds dist/
+PREFIX=/CPHWeb PORT=4175 node serve.js      # http://localhost:4175/CPHWeb/id/
+npx playwright test --trace off             # 60 tests: templates, links, WhatsApp, overflow, axe
+```
+
+A local preview without the right `BASE`/`PREFIX` pair loads without CSS. Always build and serve with matching paths.
+
+## Where things live
+
+- `data/*.json`: products, brands, industries, industry groups, services, service groups, branches, photos (stock credits in `data/photos.json`).
+- `data/i18n/site.json`, `data/i18n/ui.json`, `data/content/*.json`: all copy, three languages.
+- `src/pages/*.js`: page generators (`home`, `products`, `about`, `business`, `sections`, `resources`).
+- `src/lib/layout.js`: header, mega menus, footer. `src/lib/titlecase.js`: build-time Title Case for h1–h4 and `class="tc"` elements (EN/ID minor-word lists; Chinese untouched). Fix heading case there, not by editing every string.
+- `src/lib/indgroups.js` / `svcgroups.js`: groups plus the shared icon map per industry and service.
+- `src/assets/css/site.css`: the whole design system. `src/assets/js/site.js`: menus, motion, map.
+- Docs: `PRODUCT.md`, `DESIGN_SYSTEM.md`, `CPH_KNOWLEDGE_BASE.md`, `PRODUCT_DATA_SCHEMA.md`, `DEPLOYMENT_GUIDE.md`, `QA_REPORT.md`, `SEO_IMPLEMENTATION.md`, `PHASE_2_ROADMAP.md`.
+
+## Rules that do not bend
+
+- Every call to action opens WhatsApp +62 811-4150-3957 with a prepared message. No prices, carts, forms that send automatically, or stock claims.
+- Only products with `publish: "live"` appear. Every spec needs a source id (`scripts/validate.js` enforces it).
+- Nothing invented: products, approvals, customers, savings.
+- Design "Industrial Precision": near-black and paper, CPH red #C8102E for actions, WhatsApp green #0E7A3F, Plus Jakarta Sans display + Inter body, pill buttons, real CPH photos.
+- Headings Title Case (handled by `titlecase.js`); sub-lines and descriptions sentence case.
+
+## State at handover (2026-12-07)
+
+Live commit `d2ceef1`. Recent work:
+- Title Case on all headings (build step).
+- Home industries block uses industry photos (quarry, smelter, port) instead of warehouse shots.
+- Mega menus: hover bug fixed (closing one menu no longer closes the next); Products menu lists top brands instead of repeating the categories; Industries and Services menus have an icon per item and a photo that follows the hovered column; menu content keeps the page gutter.
+
+Open items: customer logo permissions, optional custom domain (`www.catur-putraharmonis.com`, steps in DEPLOYMENT_GUIDE.md), Phase 2 tools (unpublished, `PHASE2=1`). The industry and service page heads (`C.pageHead`) still use warehouse photos as background; Roland may want those changed next.
+<!-- END:handover-brief -->
