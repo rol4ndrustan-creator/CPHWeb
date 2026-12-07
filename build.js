@@ -7,6 +7,7 @@ const { execFileSync } = require('child_process');
 execFileSync(process.execPath, [path.join(__dirname, 'scripts/validate.js')], { stdio: 'inherit' });
 
 const ctx = require('./src/lib/ctx');
+const titleCase = require('./src/lib/titlecase');
 ctx.base = process.env.BASE || '/';
 const OUT = path.join(__dirname, 'dist');
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -25,7 +26,7 @@ for (const lang of Object.keys(ctx.LANGS)) {
     if (p.stub) STUBS.add(p.path);
     const file = path.join(OUT, ctx.LANGS[lang].path, p.path, 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, p.html);
+    fs.writeFileSync(file, titleCase(p.html, lang));
     total++;
   }
   ROUTES = [...seen].filter((r) => !STUBS.has(r));

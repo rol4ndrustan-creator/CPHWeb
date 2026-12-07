@@ -93,8 +93,8 @@ function industriesSwitch() {
   return h`<section class="sec" aria-labelledby="ind-h"><div class="wrap">
   ${C.sectionHead(s('home.industriesH'), s('home.industriesLead'), null, '03 · ' + s('nav.industries'), 'ind-h')}
   <div class="ind-switch" data-ind>
-    <ul class="ind-list ind-list-g">${G.map(({ g, list }, n) => h`<li><a href="${u(`industries/${g.slug}/`)}" data-ind-key="${n}"${n === 0 ? raw(' class="on"') : ''}><strong>${L(g.name)}</strong><small>${list.map((i) => L(i.name)).join(' · ')}</small>${C.icon('arrow')}</a></li>`)}</ul>
-    <div class="ind-stage" data-grow aria-hidden="true">${G.map(({ g, list }, n) => h`<figure class="${n === 0 ? 'on' : ''}" data-ind-fig="${n}">${C.img((C.stock(`ind-${list[0].slug}`) || { src: list[0].photo }).src, '')}<figcaption><b>${L(g.toolH)}</b><p>${L(g.lead)}</p></figcaption></figure>`)}</div>
+    <ul class="ind-list ind-list-g">${G.map(({ g, list }, n) => h`<li><a href="${u(`industries/${g.slug}/`)}" data-ind-key="${n}"${n === 0 ? raw(' class="on"') : ''}><strong class="tc">${L(g.name)}</strong><small>${list.map((i) => L(i.name)).join(' · ')}</small>${C.icon('arrow')}</a></li>`)}</ul>
+    <div class="ind-stage" data-grow aria-hidden="true">${G.map(({ g, list }, n) => h`<figure class="${n === 0 ? 'on' : ''}" data-ind-fig="${n}">${C.img((list.map((i) => C.stock(`ind-${i.slug}`)).find(Boolean) || { src: list[0].photo }).src, '')}<figcaption><b class="tc">${L(g.toolH)}</b><p>${L(g.lead)}</p></figcaption></figure>`)}</div>
   </div>
 </div></section>`;
 }
@@ -109,7 +109,7 @@ function support() {
   </div>
   <ol class="svc-groups">${SG.GROUPS.map((g, n) => h`<li class="rv rv-d${n + 1}"><a href="${u(`services/${g.slug}/`)}">
     <span class="n">0${n + 1}</span>
-    <span><strong>${L(g.name)}</strong><small>${g.services.map((x) => L(services.find((y) => y.slug === x).name)).join(' · ')}</small><em>${C.icon(g.tool === 'request' ? 'chat' : 'gauge')}${g.tool === 'request' ? s('svc.reqBtn') : s('svc.toolBtn')}</em></span>
+    <span><strong class="tc">${L(g.name)}</strong><small>${g.services.map((x) => L(services.find((y) => y.slug === x).name)).join(' · ')}</small><em>${C.icon(g.tool === 'request' ? 'chat' : 'gauge')}${g.tool === 'request' ? s('svc.reqBtn') : s('svc.toolBtn')}</em></span>
     ${C.icon('arrow')}</a></li>`)}</ol>
 </div></section>`;
 }
