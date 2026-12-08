@@ -204,7 +204,20 @@ const GUIDE = {
   open: T('Open the guide', 'Buka panduan', '打开指南'),
   tires: [T('Range', 'Rangkaian', '产品系列'), T('Reading a tyre', 'Cara membaca ban', '读懂轮胎'), T('Technology', 'Teknologi', '技术'), T('Fitment by car', 'Ukuran ban per mobil', '按车型查规格')],
 };
-const GUIDE_LINKS = { tires: ['', 'reading-a-tyre/', 'technology/', 'fitment/'] };
+GUIDE.lubricants = [T('Range', 'Rangkaian', '产品系列'), T('Know your oil', 'Kenali oli', '认识机油')];
+const GUIDE_LINKS = { tires: ['', 'reading-a-tyre/', 'technology/', 'fitment/'], lubricants: ['', 'know-your-oil/'] };
+const FIND = {
+  h: T('Find oil and tyres by car', 'Cari oli dan ban per mobil', '按车型查找机油和轮胎'),
+  lead: T('Type your customer’s car. You see Mobil’s recommended oil and the Dunlop or Falken tyres in its factory size, then send the order on WhatsApp.', 'Ketik mobil pelanggan Anda. Anda langsung melihat oli rekomendasi Mobil dan ban Dunlop atau Falken untuk ukuran bawaannya, lalu kirim pesanan lewat WhatsApp.', '输入顾客的车型，即可看到美孚推荐的机油和符合原厂规格的 Dunlop 或 Falken 轮胎，然后通过 WhatsApp 下单。'),
+};
+function findBlock() {
+  const R = require('./retail');
+  if (!R.hasFinder()) return '';
+  return h`<section class="sec fd-sec" aria-labelledby="rt-find"><div class="wrap">
+  <div class="sh sh-split"><div><h2 class="rv" id="rt-find">${L(FIND.h)}</h2></div><div><p class="lede rv rv-d1">${L(FIND.lead)}</p></div></div>
+  ${require('./retail/finder').block('about/retail/', { id: 'cari' })}
+</div></section>`;
+}
 function guides() {
   const list = retailLines();
   if (!list.length) return '';
@@ -226,6 +239,7 @@ function retail() {
   const catHref = ['products/tires/', 'products/tires/', 'products/lubricants/', 'products/batteries/'];
   const body = h`${C.pageHead({ crumbs: crumb(s('nav.retail'), path), h1: s('biz.rtH1'), lead: s('biz.rtLead'), photo: 'makassar-tire-stacks', actions: C.waBtn(s('biz.rtBtn'), waLink, 'red') })}
 ${subnav(path)}
+${findBlock()}
 ${guides()}
 <section class="sec"><div class="wrap two">
   <div>
@@ -248,7 +262,7 @@ ${guides()}
     <p class="small muted rv" style="margin-top:16px">${s('biz.rtCtaLead')}</p>
   </div>
 </div></section>`;
-  return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink }) };
+  return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink, scripts: ['retail.js'] }) };
 }
 
 module.exports = () => [workshop(), retail()];

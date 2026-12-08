@@ -37,22 +37,23 @@
   "brands": [
    "mobil"
   ],
-  "publish": "planned",
+  "publish": "live",
   "name": {
-   "en": "Mobil 1 and Mobil Super",
-   "id": "Mobil 1 dan Mobil Super",
-   "zh": "美孚1号与美孚速霸"
+   "en": "Mobil oils",
+   "id": "Oli Mobil",
+   "zh": "美孚机油"
   },
   "category": {
-   "en": "Passenger car engine oils",
-   "id": "Oli mesin mobil penumpang",
-   "zh": "乘用车机油"
+   "en": "Car and light diesel engine oils, transmission fluids",
+   "id": "Oli mesin mobil dan diesel ringan, oli transmisi",
+   "zh": "轿车及轻型柴油机油、变速箱油"
   },
   "summary": {
-   "en": "Planned.",
-   "id": "Direncanakan.",
-   "zh": "计划中。"
-  }
+   "en": "Pick a car and see the oil Mobil recommends for it. Mobil 1, Mobil Super, Mobil Special, Delvac and the transmission fluids, explained simply.",
+   "id": "Pilih mobil dan lihat oli yang direkomendasikan Mobil. Mobil 1, Mobil Super, Mobil Special, Delvac dan oli transmisi, dijelaskan dengan sederhana.",
+   "zh": "选择车型，即可查看美孚推荐的机油。美孚 1 号、美孚速霸、Mobil Special、Delvac 及变速箱油，简明说明。"
+  },
+  "photo": "retail/mobil-1/bottle/lineup-mobil-1"
  },
  {
   "slug": "batteries",

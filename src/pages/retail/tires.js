@@ -6,7 +6,7 @@ const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L, s } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, zhNote, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, TX } = require('./common');
 
 const X = {
   range: T('Range', 'Rangkaian', '产品系列'),
@@ -93,6 +93,9 @@ const X = {
   fullTable: T('Full size table', 'Tabel ukuran lengkap', '完整规格表'),
   photo: T('Photos: Dunlop Indonesia (dunlop.co.id).', 'Foto: Dunlop Indonesia (dunlop.co.id).', '图片：Dunlop 印度尼西亚（dunlop.co.id）。'),
   more: T('+{n} more', '+{n} lagi', '另有 {n} 款'),
+  sheetH: T('Catalogue page', 'Halaman katalog', '目录页'),
+  sheetLead: T('The maker’s own page for this tyre, with the tread, compound and construction pictures. Tap to enlarge.', 'Halaman resmi pabrikan untuk ban ini, dengan gambar telapak, kompon dan konstruksi. Ketuk untuk memperbesar.', '厂商对此轮胎的官方介绍页，含花纹、胶料和结构图。点击放大。'),
+  sheetLeadShared: T('The maker’s catalogue pages that cover this tyre. Tap to enlarge.', 'Halaman katalog pabrikan yang memuat ban ini. Ketuk untuk memperbesar.', '厂商目录中包含此轮胎的页面。点击放大。'),
   noOff: T('No current Dunlop or Falken product page.', 'Tidak ada halaman produk Dunlop atau Falken saat ini.', '目前没有 Dunlop 或 Falken 产品页面。'),
 };
 const f = (o, vars = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
@@ -262,6 +265,10 @@ ${zhNote() ? h`<div class="wrap">${zhNote()}</div>` : ''}
     ${p.sellingPoints && p.sellingPoints.length ? h`<h2 class="rt-h3">${L(X.whoH)}</h2><ul class="rt-list">${p.sellingPoints.map((c) => h`<li>${L(c)}</li>`)}</ul>` : ''}
   </div>
 </div></section>
+${p.sheets.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-sheet"><div class="wrap">
+  <div class="rt-head"><h2 id="p-sheet">${L(X.sheetH)}</h2><p>${L(p.sheets.length > 1 || p.segment === 'moto' ? X.sheetLeadShared : X.sheetLead)}</p></div>
+  ${sheets(p.sheets, X.sheetH)}
+</div></section>` : ''}
 <section class="sec sec-tight rt rt-band" id="p-sizes" aria-labelledby="p-sizes-h"><div class="wrap">
   <div class="rt-head"><h2 id="p-sizes-h">${L(X.sizesH)}</h2><p>${f(X.sizesN, { n: p.sizes.length })}. ${L(X.sizesChipsLead)} ${L(TX.notPromise)}</p></div>
   <ul class="rt-chips">${chips}</ul>

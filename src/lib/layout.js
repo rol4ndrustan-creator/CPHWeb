@@ -39,7 +39,7 @@ const NAV = [
 ];
 const SUB = {
   about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]],
-  partners: () => [['about/retail/', s('nav.retail')], ['about/workshop/', s('nav.workshop')], ...RETAIL().map((l) => [`about/retail/${l.slug}/`, L(l.name)]), ['about/retail/#join', s('nav.join')]],
+  partners: () => [['about/retail/', s('nav.retail')], ['about/workshop/', s('nav.workshop')], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCar')]] : []), ...RETAIL().map((l) => [`about/retail/${l.slug}/`, L(l.name)]), ['about/retail/#join', s('nav.join')]],
   products: () => [['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)])],
   industries: () => [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]), ['industries/', s('nav.allIndustries')]],
   services: () => [...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]), ['services/', s('nav.allServices')]],
@@ -49,10 +49,11 @@ const list = (items) => h`<ul>${items.map(([href, label, n]) => h`<li><a href="$
 
 // Toko brand guides that are live (data/retail/lines.json), for the Partnership menu.
 const RETAIL = () => require('../../data/retail/lines.json').filter((l) => l.publish === 'live');
+const FINDER = () => require('../pages/retail').hasFinder();
 
 const MEGA = {
   partners: () => h`<div><h3>${s('nav.partners')}</h3><p class="mega-big"><a href="${u('about/retail/')}">${s('nav.partnersShops')}</a></p>${list([['about/retail/', s('nav.retail')], ['about/workshop/', s('nav.workshop')], ['about/retail/#join', s('nav.join')]])}</div>
-    <div><h3>${s('nav.guides')}</h3><ul>${RETAIL().map((l) => h`<li><a href="${u(`about/retail/${l.slug}/`)}"><span>${L(l.name)}<small class="mega-sub">${L(l.category)}</small></span></a></li>`)}</ul></div>
+    <div><h3>${s('nav.guides')}</h3>${FINDER() ? h`<p class="mega-find"><a href="${u('about/retail/find-by-car/')}">${C.icon('search')}<span>${s('nav.findCar')}</span></a></p>` : ''}<ul>${RETAIL().map((l) => h`<li><a href="${u(`about/retail/${l.slug}/`)}"><span>${L(l.name)}<small class="mega-sub">${L(l.category)}</small></span></a></li>`)}</ul></div>
     <a class="mega-feat" href="${u('about/retail/')}">${C.img('workshop/pitgo-frontage', '')}<span class="tc">${s('nav.grow')}</span></a>`,
   about: () => h`<div><h3>${s('nav.about')}</h3>${list(SUB.about())}</div>
     <a class="mega-feat" href="${u('about/network/')}">${C.img('kendari-drum-hall', '')}<span class="tc">${s('nav.network')}</span></a>

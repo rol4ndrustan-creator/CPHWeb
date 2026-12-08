@@ -142,7 +142,7 @@ const enriched = patterns.map((p) => {
     if (!e.fits.find((f) => f.size === s.key && f.slug === p.slug)) e.fits.push({ size: s.key, sizeLabel: (s.spec[0] && s.spec[0].size) || s.size, slug: p.slug, name: p.name, brand: p.brand });
   }));
   const im = IMAGES.patterns[p.slug] || {};
-  return { ...localise(p), tire: im.tire ? `retail/dunlop-falken/tire/${p.slug}` : null, scene: `retail/dunlop-falken/scene/${im.scene || IMAGES.segments[p.segment]}`, off, sizes, oem: OEM.includes(p.official), segmentInfo: SEGMENTS.find((x) => x.key === p.segment) };
+  return { ...localise(p), tire: im.tire ? `retail/dunlop-falken/tire/${p.slug}` : null, scene: `retail/dunlop-falken/scene/${im.scene || IMAGES.segments[p.segment]}`, off, sizes, oem: OEM.includes(p.official), segmentInfo: SEGMENTS.find((x) => x.key === p.segment), sheets: (IMAGES.sheets[p.slug] || []).map((x) => `retail/dunlop-falken/sheet/${x}`) };
 }).filter((p) => p.sizes.length);
 
 const vehicles = [...vehicleIndex.values()]
@@ -158,7 +158,7 @@ enriched.filter((p) => p.segment !== 'moto').forEach((p) => p.sizes.forEach((s) 
 }));
 
 module.exports = {
-  SEGMENTS: SEGMENTS.map((x) => ({ ...x, scene: `retail/dunlop-falken/scene/${IMAGES.segments[x.key]}` })), HERO: `retail/dunlop-falken/scene/${IMAGES.hero}`, SOURCE_IDS, patterns: enriched, technology: techL, vehicles, stock, bySize, sizeKey,
+  SEGMENTS: SEGMENTS.map((x) => ({ ...x, scene: `retail/dunlop-falken/scene/${IMAGES.segments[x.key]}` })), HERO: `retail/dunlop-falken/scene/${IMAGES.hero}`, SOURCE_IDS, TECH_SHEETS: IMAGES.techSheets.map((x) => `retail/dunlop-falken/sheet/${x}`), patterns: enriched, technology: techL, vehicles, stock, bySize, sizeKey,
   techById: (id) => techL.find((t) => t.id === id),
   patternBySlug: (slug) => enriched.find((p) => p.slug === slug),
 };

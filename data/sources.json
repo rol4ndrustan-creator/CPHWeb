@@ -703,5 +703,23 @@
    "zh": "dunlop.co.id"
   },
   "note": "Vehicle make names inferred from the model names; the site gives make numbers only."
+ },
+ {
+  "id": "src-mobil-4w-2026",
+  "title": "Mobil 4W product presentation 2026 (passenger car and light diesel range, transmission fluids, FAQ, recommendation table by car model)",
+  "manufacturer": "ExxonMobil",
+  "url": null,
+  "type": "manufacturer-catalog",
+  "covers": "Product specifications and approvals, claims with their test basis, transmission fluid guidance, Mobil recommendation per car model; product cut-outs, test photos and slide pictures used on the toko Mobil pages",
+  "accessed": "2026-12-08",
+  "version": "2026",
+  "status": "primary-manufacturer",
+  "public": false,
+  "label": {
+   "en": "Mobil 4W presentation 2026",
+   "id": "Presentasi Mobil 4W 2026",
+   "zh": "美孚 4W 产品资料 2026"
+  },
+  "note": "Supplied to CPH by ExxonMobil. Slide 3 (star ratings) is not used."
  }
 ]

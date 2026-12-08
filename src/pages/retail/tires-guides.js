@@ -5,13 +5,15 @@ const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, tabs, sourceList, zhNote, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, tabs, sourceList, sheets, zhNote, linePage, TX } = require('./common');
 
 // Standard load index values (ETRTO/JATMA) for the range found in tyre stock lists.
 const LI = { 33: 115, 34: 118, 35: 121, 36: 125, 37: 128, 38: 132, 39: 136, 40: 140, 41: 145, 42: 150, 43: 155, 44: 160, 45: 165, 46: 170, 47: 175, 48: 180, 49: 185, 50: 190, 51: 195, 52: 200, 53: 206, 54: 212, 55: 218, 56: 224, 57: 230, 58: 236, 59: 243, 60: 250, 61: 257, 62: 265, 63: 272, 64: 280, 65: 290, 66: 300, 67: 307, 68: 315, 69: 325, 70: 335, 71: 345, 72: 355, 73: 365, 74: 375, 75: 387, 76: 400, 77: 412, 78: 425, 79: 437, 80: 450, 81: 462, 82: 475, 83: 487, 84: 500, 85: 515, 86: 530, 87: 545, 88: 560, 89: 580, 90: 600, 91: 615, 92: 630, 93: 650, 94: 670, 95: 690, 96: 710, 97: 730, 98: 750, 99: 775, 100: 800, 101: 825, 102: 850, 103: 875, 104: 900, 105: 925, 106: 950, 107: 975, 108: 1000, 109: 1030, 110: 1060, 111: 1090, 112: 1120, 113: 1150, 114: 1180, 115: 1215, 116: 1250, 117: 1285, 118: 1320, 119: 1360, 120: 1400, 121: 1450, 122: 1500, 123: 1550 };
 const SPEED = [['L', 120], ['M', 130], ['N', 140], ['P', 150], ['Q', 160], ['R', 170], ['S', 180], ['T', 190], ['H', 210], ['V', 240], ['W', 270], ['Y', 300]];
 
 const G = {
+  sheetsH: T('Technology pages from the catalogues', 'Halaman teknologi dari katalog', '目录中的技术页'),
+  sheetsLead: T('Dunlop and Falken explain their technology best in their own pictures. Tap a page to enlarge it.', 'Gambar teknologi paling jelas dari katalog Dunlop dan Falken sendiri. Ketuk halaman untuk memperbesar.', 'Dunlop 与 Falken 目录中的原图最能说明其技术。点击页面放大。'),
   rH1: T('Reading a tyre', 'Cara membaca ban', '读懂轮胎'),
   rLead: T('Everything needed to sell the right replacement is printed on the sidewall. Read the old tyre first, then match size, load index and speed symbol.', 'Semua yang diperlukan untuk menjual ban pengganti yang tepat tercetak di dinding samping. Baca ban lama dulu, lalu samakan ukuran, indeks beban dan simbol kecepatan.', '选对替换胎所需的信息都印在胎侧上。先读旧胎，再核对规格、载重指数和速度符号。'),
   sizeH: T('The size: 215/55 R17 94V', 'Ukuran: 215/55 R17 94V', '规格：215/55 R17 94V'),
@@ -168,6 +170,10 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
     const body = h`
 ${zhNote() ? h`<div class="wrap">${zhNote()}</div>` : ''}
 <section class="sec sec-tight rt"><div class="wrap"><ul class="rt-jump">${groups.map(([g, n]) => h`<li><a href="#g-${g}">${L(n)}</a></li>`)}</ul></div></section>
+<section class="sec sec-tight rt rt-band" aria-labelledby="h-sheets"><div class="wrap">
+  <div class="rt-head"><h2 id="h-sheets">${L(G.sheetsH)}</h2><p>${L(G.sheetsLead)}</p></div>
+  ${sheets([...R.TECH_SHEETS, ...['maxx050-1', 'blue-2', 'enasave-1', 'at5-1', 'direzza-1', 'mx34-2'].map((x) => `retail/dunlop-falken/sheet/${x}`)], G.sheetsH)}
+</div></section>
 ${groups.map(([g, n]) => h`<section class="sec sec-tight rt" id="g-${g}" aria-labelledby="h-g-${g}"><div class="wrap">
   <div class="rt-head"><h2 id="h-g-${g}">${L(n)}</h2></div>
   <div class="rt-tech">${R.technology.filter((x) => x.group === g).map((x) => {

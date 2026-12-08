@@ -48,6 +48,10 @@ const sourceList = (ids, extra = []) => {
 </details></div></section>`;
 };
 
+// Catalogue pages as pictures: a row of thumbnails, each opens the full page in a zoomable viewer
+// (retail.js). Without script the link opens the image file itself.
+const sheets = (list, label) => (list && list.length ? h`<ul class="rt-sheets" aria-label="${L(label)}">${list.map((x, i) => h`<li><a href="${ctx.asset(`img/${x}.webp`)}" data-sheet aria-label="${L(label)} ${i + 1}/${list.length}">${C.img(x, '', { sizes: '(max-width: 760px) 100vw, 50vw' })}<span class="rt-sheet-zoom" aria-hidden="true">${C.icon('search')}</span></a></li>`)}</ul>` : '');
+
 const zhNote = () => (ctx.lang === 'zh' ? h`<p class="rt-langnote">${TX.zhNote.zh}</p>` : '');
 
 // A page in a brand line: the site layout with the line's head, tabs and closing call to action.
@@ -56,4 +60,4 @@ const linePage = ({ line, path, title, description, head, headHtml, tabsHtml, bo
   html: page({ title, description, path, section: 'partners', body: h`${headHtml || C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
 });
 
-module.exports = { T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, zhNote, linePage, pageLine, TX };
+module.exports = { T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, pageLine, TX };

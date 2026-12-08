@@ -249,5 +249,164 @@
    "tire": true,
    "scene": "d404"
   }
- }
+ },
+ "sheets": {
+  "direzza-dz102": [
+   "direzza-1"
+  ],
+  "enasave-ec300-plus": [
+   "enasave-1"
+  ],
+  "enasave-ec350-plus": [
+   "enasave-1"
+  ],
+  "grandtrek-at5": [
+   "at5-1"
+  ],
+  "sp-lt5": [
+   "commercial-1"
+  ],
+  "sp-van-01": [
+   "commercial-1"
+  ],
+  "sp10": [
+   "commercial-1"
+  ],
+  "sp-sport-lm705": [
+   "lm705-1"
+  ],
+  "sp-sport-maxx-050-plus": [
+   "maxx050-1"
+  ],
+  "sp-touring-r1": [
+   "touring-1"
+  ],
+  "sp320": [
+   "truck-1"
+  ],
+  "sp571": [
+   "truck-1"
+  ],
+  "sp343": [
+   "sp343-1"
+  ],
+  "blue-response-tg": [
+   "blue-1",
+   "blue-2"
+  ],
+  "geomax-en92": [
+   "en92-1",
+   "en92-2"
+  ],
+  "geomax-mx34": [
+   "mx34-1",
+   "mx34-2"
+  ],
+  "falken-ziex-ze310r": [
+   "falken-06"
+  ],
+  "falken-sincera-sn832i": [
+   "falken-07"
+  ],
+  "falken-wildpeak-at3wa": [
+   "falken-08"
+  ],
+  "grandtrek-at20": [
+   "grandtrek-1"
+  ],
+  "grandtrek-at22": [
+   "grandtrek-1"
+  ],
+  "grandtrek-at25": [
+   "grandtrek-1"
+  ],
+  "grandtrek-mt2": [
+   "grandtrek-1"
+  ],
+  "grandtrek-st20": [
+   "grandtrek-1"
+  ],
+  "grandtrek-st30": [
+   "grandtrek-1"
+  ],
+  "d102": [
+   "moto-1",
+   "moto-2"
+  ],
+  "d107": [
+   "moto-1",
+   "moto-2"
+  ],
+  "d108": [
+   "moto-1",
+   "moto-2"
+  ],
+  "d115": [
+   "moto-1",
+   "moto-2"
+  ],
+  "d404": [
+   "moto-1",
+   "moto-2"
+  ],
+  "d604": [
+   "moto-1",
+   "moto-2"
+  ],
+  "d605": [
+   "moto-1",
+   "moto-2"
+  ],
+  "d952": [
+   "moto-1",
+   "moto-2"
+  ],
+  "geomax-mx53": [
+   "moto-1",
+   "moto-2"
+  ],
+  "gpr-300": [
+   "moto-1",
+   "moto-2"
+  ],
+  "gt601": [
+   "moto-1",
+   "moto-2"
+  ],
+  "k950": [
+   "moto-1",
+   "moto-2"
+  ],
+  "scootsmart": [
+   "moto-1",
+   "moto-2"
+  ],
+  "sportmax-alpha-13": [
+   "moto-1",
+   "moto-2"
+  ],
+  "sportmax-q5a": [
+   "moto-1",
+   "moto-2"
+  ],
+  "tt900": [
+   "moto-1",
+   "moto-2"
+  ],
+  "tt901": [
+   "moto-1",
+   "moto-2"
+  ],
+  "tt902": [
+   "moto-1",
+   "moto-2"
+  ],
+  "tt93gp": [
+   "moto-1",
+   "moto-2"
+  ]
+ },
+ "techSheets": [
+  "falken-10"
+ ]
 }
