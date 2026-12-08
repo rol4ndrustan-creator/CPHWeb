@@ -101,9 +101,9 @@
    "zh": "门店供货"
   },
   "partners": {
-   "en": "Partnership",
-   "id": "Kemitraan",
-   "zh": "合作伙伴"
+   "en": "For shops",
+   "id": "Untuk Toko",
+   "zh": "门店专区"
   },
   "partnersShops": {
    "en": "Shops & workshops",
@@ -129,6 +129,41 @@
    "en": "Find by car: oil, tyres, battery, parts",
    "id": "Cari per mobil: oli, ban, aki, suku cadang",
    "zh": "按车型查找：机油、轮胎、蓄电池、配件"
+  },
+  "indsvc": {
+   "en": "Industries & Services",
+   "id": "Industri & Layanan",
+   "zh": "行业与服务"
+  },
+  "findCarShort": {
+   "en": "Find by car",
+   "id": "Cari per mobil",
+   "zh": "按车型查找"
+  },
+  "productGuides": {
+   "en": "Product guides",
+   "id": "Panduan produk",
+   "zh": "产品指南"
+  },
+  "catTyres": {
+   "en": "Tyres",
+   "id": "Ban",
+   "zh": "轮胎"
+  },
+  "catOil": {
+   "en": "Oil",
+   "id": "Oli",
+   "zh": "机油"
+  },
+  "catBattery": {
+   "en": "Batteries",
+   "id": "Aki",
+   "zh": "蓄电池"
+  },
+  "catParts": {
+   "en": "Parts",
+   "id": "Suku cadang",
+   "zh": "配件"
   }
  },
  "home": {

@@ -197,18 +197,6 @@ ${subnav(path)}
   return { path, html: page({ title: s('biz.wsTitle'), description: L(WS.lead), path, section: 'partners', body, noCta: true, waFab: waMain, scripts: ['workshop.js'] }) };
 }
 
-// Brand guides for shops: one card per live line in data/retail/lines.json (about/retail/<line>/).
-const GUIDE = {
-  h: T('Product knowledge for shops', 'Pengetahuan produk untuk toko', '门店产品知识'),
-  lead: T('Brand by brand: what each product is for, how to read it, and which size or type fits which vehicle. More brands are added one at a time.', 'Per merek: kegunaan setiap produk, cara membacanya, dan ukuran atau tipe yang cocok untuk setiap kendaraan. Merek lain ditambahkan satu per satu.', '按品牌介绍：每款产品的用途、如何读懂规格，以及哪种规格或型号适合哪种车辆。其他品牌将陆续加入。'),
-  open: T('Open the guide', 'Buka panduan', '打开指南'),
-  tires: [T('Range', 'Rangkaian', '产品系列'), T('Reading a tyre', 'Cara membaca ban', '读懂轮胎'), T('Technology', 'Teknologi', '技术'), T('Fitment by car', 'Ukuran ban per mobil', '按车型查规格')],
-};
-GUIDE.lubricants = [T('Range', 'Rangkaian', '产品系列'), T('Know your oil', 'Kenali oli', '认识机油')];
-GUIDE.batteries = [T('Range', 'Rangkaian', '产品系列'), T('By vehicle', 'Per kendaraan', '按车型'), T('Know your battery', 'Kenali aki', '认识蓄电池')];
-GUIDE.parts = [T('Range', 'Rangkaian', '产品系列'), T('Filters', 'Filter', '滤清器'), T('Batteries', 'Aki', '蓄电池')];
-// Sub-pages shown as chips under each guide; a path starting with about/ is used as it is.
-const GUIDE_LINKS = { tires: ['', 'reading-a-tyre/', 'technology/', 'fitment/'], lubricants: ['', 'know-your-oil/'], batteries: ['', 'by-vehicle/', 'about/retail/battery-guide/'], parts: ['', 'filters/', 'battery/'] };
 const FIND = {
   h: T('Find by car', 'Cari per mobil', '按车型查找'),
   lead: T('Type your customer’s car. You see the oil, tyres, battery and parts that fit it, then send the order on WhatsApp.', 'Ketik mobil pelanggan Anda. Anda langsung melihat oli, ban, aki dan suku cadang yang cocok, lalu kirim pesanan lewat WhatsApp.', '输入顾客的车型，即可看到适配的机油、轮胎、蓄电池和配件，然后通过 WhatsApp 下单。'),
@@ -218,27 +206,35 @@ function findBlock() {
   if (!R.hasFinder()) return '';
   return h`<section class="sec sec-tight" aria-label="${L(FIND.h)}"><div class="wrap">${require('./retail/finder').launcher()}</div></section>`;
 }
-function guides() {
-  const list = retailLines();
-  if (!list.length) return '';
-  return h`<section class="sec sec-tight" aria-labelledby="rt-guides"><div class="wrap">
-  <div class="sh sh-split"><div><p class="idx rv">01</p><h2 class="rv" id="rt-guides">${L(GUIDE.h)}</h2></div><div><p class="lede rv rv-d1">${L(GUIDE.lead)}</p></div></div>
-  <ul class="rt-lines">${list.map((l) => h`<li class="rt-line rv">
-    <a class="rt-line-main" href="${u(`about/retail/${l.slug}/`)}">
-      ${l.photo ? h`<span class="rt-line-img">${C.img(l.photo, '')}${l.showcase ? h`<span class="rt-line-show">${l.showcase.map((x) => C.img(x, ''))}</span>` : ''}</span>` : ''}
-      <span class="rt-line-txt"><small>${L(l.category)}</small><strong class="tc">${L(l.name)}</strong><span>${L(l.summary)}</span><span class="link">${L(GUIDE.open)}${C.icon('arrow')}</span></span>
-    </a>
-    ${GUIDE_LINKS[l.kind] ? h`<ul class="chips">${GUIDE_LINKS[l.kind].slice(1).map((p, i) => h`<li><a href="${u(p.startsWith('about/') ? p : `about/retail/${l.slug}/${p}`)}">${L(GUIDE[l.kind][i + 1])}</a></li>`)}</ul>` : ''}
-  </li>`)}</ul>
+// Shop hub, by category: Ban, Oli, Aki, Suku cadang, each with its brands; general guides in one row.
+const HUB = {
+  catH: T('What we supply to shops', 'Yang kami pasok untuk toko', '我们为门店供应的产品'),
+  guidesLead: T('General know-how, one page each.', 'Pengetahuan umum, satu halaman per topik.', '通用知识，每个主题一页。'),
+};
+function categories() {
+  const K = require('./retail/catalog');
+  const cats = K.byCategory();
+  if (!cats.length) return '';
+  return h`<section class="sec sec-tight" aria-labelledby="hub-cats"><div class="wrap">
+  <h2 class="pf-h" id="hub-cats">${L(HUB.catH)}</h2>
+  <div class="hub-cats">${cats.map((c) => h`<section class="hub-cat rv"><h3>${C.icon(c.icon)}${c.name}</h3><ul>${c.lines.map((x) => h`<li><a href="${u(x.href)}">${(x.line && x.line.photo) || x.photo ? h`<span class="hub-img">${C.img((x.line && x.line.photo) || x.photo, '', { sizes: '96px' })}</span>` : h`<span class="hub-img hub-img-none">${C.icon(c.icon)}</span>`}<span><strong>${x.line ? L(x.line.name) : L(x.label)}</strong>${x.line ? h`<small>${L(x.line.category)}</small>` : ''}</span>${C.icon('arrow')}</a></li>`)}</ul></section>`)}</div>
 </div></section>`;
 }
-
+function guides() {
+  const G = require('./retail/catalog').GUIDES();
+  if (!G.length) return '';
+  return h`<section class="sec sec-tight pf-alt" id="guides" aria-labelledby="hub-guides"><div class="wrap">
+  <div class="pf-hrow"><h2 class="pf-h" id="hub-guides">${s('nav.productGuides')}</h2><p class="muted small">${L(HUB.guidesLead)}</p></div>
+  <ul class="hub-guides">${G.map(([href, title, sub, icon]) => h`<li><a href="${u(href)}">${C.icon(icon)}<span><strong>${L(title)}</strong><small>${L(sub)}</small></span></a></li>`)}</ul>
+</div></section>`;
+}
 function retail() {
   const path = 'about/retail/';
   const waLink = wa.link([t('msg.hello'), s('biz.waRt'), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${s('biz.items')}: `, '', pageLine(path)]);
   const body = h`${C.pageHead({ crumbs: crumb(s('nav.retail'), path), h1: s('biz.rtH1'), lead: s('biz.rtLead'), photo: 'makassar-tire-stacks', actions: C.waBtn(s('biz.rtBtn'), waLink, 'red') })}
 ${subnav(path)}
 ${findBlock()}
+${categories()}
 ${guides()}
 <section class="sec dark grain" id="join"><div class="wrap two">
   <div><p class="idx rv">02</p><h2 class="h-l rv" style="margin-top:20px">${s('biz.howH')}</h2></div>
@@ -251,4 +247,4 @@ ${guides()}
   return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink, scripts: ['retail.js'] }) };
 }
 
-module.exports = () => [workshop(), retail()];
+module.exports = Object.assign(() => [workshop(), retail()], { guidesBlock: guides });

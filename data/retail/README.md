@@ -39,3 +39,10 @@ Product-knowledge pages for shop customers, under `about/retail/<line>/`. One fo
 ## Find by car
 
 `src/pages/retail/finder.js` joins Mobil's car table with Dunlop fitment, then adds the GS Astra and INCOE battery rows and the Aspira part rows whose vehicle text names the car's model word (`modelWord`). Each row keeps its own model text and years, so the shop sees which version a row is for. Battery-list cars that neither Mobil nor Dunlop names are added as cars of their own.
+
+## Hankook & Laufenn (kind `tyrecat`)
+
+- Stock: `data/retail/hankook-laufenn/hankook-stock.txt` and `laufenn-stock.txt`, one line per size: `size<TAB>pattern code`. A new code must be added to `patterns.js` first, or the build stops.
+- `patterns.js`: name, `use` (car, suv, 4x4, van), and `tag`/`pts`/`bars` only when a source has them (Hankook Indonesia site, Hankook US catalogue for type labels, Laufenn Indonesia site). Leave them out rather than write them.
+- Cars per pattern come from the Dunlop fitment list by size (`carsFor`), so the pages and the finder use one car database.
+- Photos: Laufenn side view `lXXX.webp` and cut-away `lXXX-cut.webp`. Hankook photos still to be added (set `img` in patterns.js when they are).
