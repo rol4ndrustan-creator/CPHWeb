@@ -1,0 +1,490 @@
+{
+ "name": "PT Catur Putraharmonis",
+ "short": "CPH",
+ "legalNameNote": "Sources alternate between \"Catur Putraharmonis\" and \"Catur Putra Harmonis\". Confirm registered spelling for legal footer.",
+ "origin": {
+  "year": 1972,
+  "text": "Bengkel Mahaputra, a workshop in Makassar, South Sulawesi",
+  "status": "confirmed"
+ },
+ "email": {
+  "value": "support@catur-putraharmonis.com",
+  "status": "confirmed"
+ },
+ "website": "www.catur-putraharmonis.com",
+ "phone": {
+  "value": null,
+  "status": "pending",
+  "note": "Head office phone and verified WhatsApp not yet supplied."
+ },
+ "mandarinContact": {
+  "value": null,
+  "status": "pending",
+  "note": "Designated Mandarin-speaking salesperson to be named. Chinese enquiries route to this person."
+ },
+ "social": {
+  "value": [
+   "@capumoni",
+   "@bengkelmahaputra"
+  ],
+  "status": "pending",
+  "note": "Confirm platform and whether these handles are current."
+ },
+ "vision": {
+  "en": "To be the preferred partner in driving productivity and value creation for our customers’ operations.",
+  "id": "Menjadi mitra pilihan dalam mendorong produktivitas dan penciptaan nilai bagi operasional pelanggan.",
+  "zh": "成为推动客户运营生产力与价值创造的首选合作伙伴。"
+ },
+ "mission": {
+  "en": "Deliver integrated solutions that enhance productivity and output, supported by reliable product availability, flexible commercial options, and continuous innovation to meet evolving customer needs.",
+  "id": "Memberikan solusi terintegrasi yang meningkatkan produktivitas dan hasil, didukung ketersediaan produk yang andal, opsi komersial yang fleksibel, dan inovasi berkelanjutan sesuai kebutuhan pelanggan.",
+  "zh": "提供提升生产力和产出的综合解决方案，以可靠的产品供应、灵活的商务方案和持续创新满足客户不断变化的需求。"
+ },
+ "values": [
+  {
+   "letter": "C",
+   "name": {
+    "en": "Creativity",
+    "id": "Kreativitas",
+    "zh": "创造力"
+   }
+  },
+  {
+   "letter": "A",
+   "name": {
+    "en": "Adaptability",
+    "id": "Adaptabilitas",
+    "zh": "适应力"
+   }
+  },
+  {
+   "letter": "T",
+   "name": {
+    "en": "Trustworthy",
+    "id": "Terpercaya",
+    "zh": "诚信可靠"
+   }
+  },
+  {
+   "letter": "U",
+   "name": {
+    "en": "Unity",
+    "id": "Kesatuan",
+    "zh": "团结"
+   }
+  },
+  {
+   "letter": "R",
+   "name": {
+    "en": "Results-driven",
+    "id": "Berorientasi hasil",
+    "zh": "结果导向"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "year": "1972",
+   "text": {
+    "en": "Starts as Bengkel Mahaputra, a car workshop in Makassar.",
+    "id": "Berawal sebagai Bengkel Mahaputra, bengkel mobil di Makassar.",
+    "zh": "以 Mahaputra 汽修厂起步于望加锡。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
+  },
+  {
+   "year": "1993",
+   "text": {
+    "en": "Main branch opens in Kendari, Southeast Sulawesi.",
+    "id": "Cabang utama dibuka di Kendari, Sulawesi Tenggara.",
+    "zh": "在东南苏拉威西肯达里开设主要分公司。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
+  },
+  {
+   "year": "1996",
+   "text": {
+    "en": "PT Catur Putraharmonis registered as a distributor and workshop company, headquartered in Makassar.",
+    "id": "PT Catur Putraharmonis terdaftar sebagai perusahaan distributor dan bengkel, berkantor pusat di Makassar.",
+    "zh": "PT Catur Putraharmonis 注册为经销及维修企业，总部设于望加锡。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
+  },
+  {
+   "year": "2005",
+   "text": {
+    "en": "Main branch opens in Palu, Central Sulawesi.",
+    "id": "Cabang utama dibuka di Palu, Sulawesi Tengah.",
+    "zh": "在中苏拉威西帕卢开设主要分公司。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
+  },
+  {
+   "year": "2011",
+   "text": {
+    "en": "MURI record for the largest workshop company by floor area. Fifth workshop branch opens in Makassar.",
+    "id": "Mencatat rekor MURI sebagai perusahaan bengkel terluas. Cabang bengkel kelima dibuka di Makassar.",
+    "zh": "获印尼纪录博物馆（MURI）认证为占地面积最大的汽修企业；望加锡第五家修理厂开业。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
+  },
+  {
+   "year": "2012",
+   "text": {
+    "en": "Bengkel Mahaputra installs 3D wheel alignment for trucks, the only one in Makassar at the time.",
+    "id": "Bengkel Mahaputra memasang spooring 3D untuk truk, satu-satunya di Makassar saat itu.",
+    "zh": "Mahaputra 修理厂引进卡车3D四轮定位设备，为当时望加锡唯一一台。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile"
+  },
+  {
+   "year": "2017",
+   "text": {
+    "en": "Bengkel Mahaputra appointed Ford RMA Service Partner (FRSP).",
+    "id": "Bengkel Mahaputra ditunjuk sebagai Ford RMA Service Partner (FRSP).",
+    "zh": "Mahaputra 修理厂成为 Ford RMA 服务合作伙伴（FRSP）。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile"
+  },
+  {
+   "year": "2018",
+   "text": {
+    "en": "Bengkel Mahaputra becomes a Hyundai Authorized Workshop (AWS).",
+    "id": "Bengkel Mahaputra menjadi bengkel resmi Hyundai (Authorized Workshop/AWS).",
+    "zh": "Mahaputra 修理厂成为现代（Hyundai）授权维修站（AWS）。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile"
+  },
+  {
+   "year": "2020",
+   "text": {
+    "en": "Three best-distributor awards from supplier partners in one year.",
+    "id": "Tiga penghargaan distributor terbaik dari prinsipal dalam satu tahun.",
+    "zh": "同年获得三项品牌方“最佳经销商”奖项。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
+  },
+  {
+   "year": "2026",
+   "text": {
+    "en": "Branch and warehouse open at Bahomoleo, Morowali, Central Sulawesi, next to the nickel industrial area.",
+    "id": "Cabang dan gudang dibuka di Bahomoleo, Morowali, Sulawesi Tengah, dekat kawasan industri nikel.",
+    "zh": "在中苏拉威西莫罗瓦利 Bahomoleo 设立分公司及仓库，毗邻镍工业区。"
+   },
+   "status": "confirmed",
+   "source": "src-cph-profile-2025v3"
+  }
+ ],
+ "timelineNote": "Milestones from COMPANY PROFILE CPH 2025 v3 (slide \"Our Journey of Growth & Service\"). The deck dates Morowali 2026; earlier data said 2025. Owner to confirm.",
+ "whatsapp": {
+  "number": "+62 811-4150-3957",
+  "wa": "6281141503957",
+  "status": "confirmed"
+ },
+ "recognition": {
+  "status": "confirmed",
+  "source": "src-cph-profile",
+  "note": "Awards as listed in the CPH company profile (award pages) and the 2025 profile deck. Award names kept as printed by each awarding company; spelling errors on the plaques corrected.",
+  "muri": {
+   "en": "Museum Rekor Indonesia (MURI) record: largest workshop company by floor area",
+   "id": "Rekor Museum Rekor Indonesia (MURI): perusahaan bengkel terluas",
+   "zh": "印尼纪录博物馆（MURI）纪录：占地面积最大的汽修企业"
+  },
+  "items": [
+   {
+    "by": "Hankook",
+    "awards": [
+     {
+      "t": "Best TBR Growth",
+      "y": 2022
+     },
+     {
+      "t": "Best TBR Amount",
+      "y": 2021
+     },
+     {
+      "t": "Best PCR Growth",
+      "y": 2021
+     },
+     {
+      "t": "Best of the Best",
+      "y": 2021
+     },
+     {
+      "t": "The Best TBR Sales, Runner-up",
+      "y": 2018
+     },
+     {
+      "t": "Market Share Leader, 1st Winner",
+      "y": 2015
+     },
+     {
+      "t": "The Best Growth Sell In, 1st Winner",
+      "y": 2015
+     },
+     {
+      "t": "The Best Sell Out, 1st Winner",
+      "y": 2015
+     }
+    ],
+    "logo": "brands/hankook.webp",
+    "color": "#E8501F",
+    "ink": "#B23A0E"
+   },
+   {
+    "by": "Dunlop (PT Sumi Rubber Indonesia)",
+    "awards": [
+     {
+      "t": "1st Best Performance Distributor",
+      "y": 2020
+     },
+     {
+      "t": "1st Best Increasing Sell In",
+      "y": 2020
+     },
+     {
+      "t": "1st Best Increasing SP Sport LM704",
+      "y": 2020
+     },
+     {
+      "t": "1st Best Increasing 4WD",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing Sell In MC Big On Road & Off Road",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing OEM",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing Sell In MC Big & MC Small",
+      "y": 2020
+     },
+     {
+      "t": "2nd Best Increasing Buying Shop",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Increasing Sell Out",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Increasing PCR 17 Inch Up",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Sell In DGX-01",
+      "y": 2020
+     },
+     {
+      "t": "3rd Best Sales SP Sport LM704",
+      "y": 2018
+     },
+     {
+      "t": "2nd Best Increasing Sales Out MC Big",
+      "y": 2018
+     },
+     {
+      "t": "The Best 2nd Achievement Sales Amount Growth",
+      "y": 2017
+     },
+     {
+      "t": "Best Sales Achievement",
+      "y": 2017
+     },
+     {
+      "t": "Best Sales Unit of TB-3",
+      "y": 2010
+     },
+     {
+      "t": "Best Achievement 3",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Amount 2",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Unit of FM 901-2",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Unit (Radial) 1",
+      "y": 2010
+     },
+     {
+      "t": "Best Sales Group Distributor I, II and III",
+      "y": 2006
+     }
+    ],
+    "logo": "brands/dunlop.webp",
+    "color": "#F2B705",
+    "ink": "#7A5C00"
+   },
+   {
+    "by": "ExxonMobil",
+    "awards": [
+     {
+      "t": "4W Best Distributor in Business Performance",
+      "y": 2021
+     },
+     {
+      "t": "Best IL Distributor Performance",
+      "y": 2020
+     },
+     {
+      "t": "Best CVL Distributor Performance",
+      "y": 2020
+     },
+     {
+      "t": "Industrial Event Initiative, Indonesia Sales Conference",
+      "y": 2019
+     },
+     {
+      "t": "Best IL Distributor, Mining Sector",
+      "y": 2018
+     },
+     {
+      "t": "Circle of Excellence",
+      "y": 2017
+     },
+     {
+      "t": "Best B2C Distributor",
+      "y": 2017
+     },
+     {
+      "t": "Circle of Excellence Award",
+      "y": 2006
+     }
+    ],
+    "logo": "brands/exxonmobil.webp",
+    "color": "#D8202B",
+    "ink": "#D8202B"
+   },
+   {
+    "by": "Michelin",
+    "awards": [
+     {
+      "t": "1st Team Challenge",
+      "y": 2019
+     },
+     {
+      "t": "Best Achievement TOMI 3",
+      "y": 2018
+     },
+     {
+      "t": "Passionate Winner for the Best Commitment, TOMI Expert",
+      "y": 2014
+     }
+    ],
+    "logo": "brands/michelin.webp",
+    "color": "#27509B",
+    "ink": "#27509B"
+   },
+   {
+    "by": "Astra Otoparts",
+    "awards": [
+     {
+      "t": "Best Performance Product Incoe AMB",
+      "y": 2019
+     },
+     {
+      "t": "Best Performance Product GS AMB (Kendari)",
+      "y": 2019
+     },
+     {
+      "t": "Best Sales in Non-Battery 4W Parts",
+      "y": 2018
+     },
+     {
+      "t": "The Best Dealer Performance, Category A Rank 2",
+      "y": 2009
+     },
+     {
+      "t": "The Best Selling Growth Product GS Hybrid",
+      "y": 2003
+     }
+    ],
+    "logo": "brands/gs-astra.webp",
+    "color": "#0057A8",
+    "ink": "#0057A8"
+   },
+   {
+    "by": "Eptyres.com",
+    "awards": [
+     {
+      "t": "The Most Improved UHPT Distributor",
+      "y": 2011
+     },
+     {
+      "t": "2nd The Best Radial Distributor",
+      "y": 2007
+     }
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
+   },
+   {
+    "by": "MRF Tyres",
+    "awards": [
+     {
+      "t": "Best Achievement",
+      "y": 2018
+     }
+    ],
+    "logo": "brands/mrf.webp",
+    "color": "#C8102E",
+    "ink": "#C8102E"
+   },
+   {
+    "by": "PT Astra Komponen Indonesia",
+    "awards": [
+     {
+      "t": "2nd Place, Salesman Contest",
+      "y": 2002
+     }
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
+   },
+   {
+    "by": "Kalla Aspal",
+    "awards": [
+     {
+      "t": "Recognition of Good Cooperation & Valuable Support",
+      "y": 2021
+     }
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
+   },
+   {
+    "by": "KPP Madya",
+    "awards": [
+     {
+      "t": "Inspiring Taxpayer",
+      "y": 2012
+     }
+    ],
+    "color": "#6B7280",
+    "ink": "#6B7280"
+   }
+  ]
+ },
+ "staff": {
+  "makassar": 100,
+  "kendari": 45,
+  "source": "src-cph-profile-2025v3"
+ }
+}

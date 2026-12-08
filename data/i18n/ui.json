@@ -1,0 +1,1377 @@
+{
+ "lang.name": {
+  "en": "English",
+  "id": "Bahasa Indonesia",
+  "zh": "简体中文"
+ },
+ "lang.short": {
+  "en": "EN",
+  "id": "ID",
+  "zh": "中文"
+ },
+ "nav.products": {
+  "en": "Products",
+  "id": "Produk",
+  "zh": "产品"
+ },
+ "nav.industries": {
+  "en": "Industries",
+  "id": "Industri",
+  "zh": "行业应用"
+ },
+ "nav.solutions": {
+  "en": "Solutions & Services",
+  "id": "Solusi & Layanan",
+  "zh": "解决方案与服务"
+ },
+ "nav.tools": {
+  "en": "Tools & Resources",
+  "id": "Alat & Referensi",
+  "zh": "工具与资源"
+ },
+ "nav.about": {
+  "en": "About CPH",
+  "id": "Tentang CPH",
+  "zh": "关于我们"
+ },
+ "nav.contact": {
+  "en": "Contact Sales",
+  "id": "Hubungi Sales",
+  "zh": "联系销售"
+ },
+ "nav.menu": {
+  "en": "Menu",
+  "id": "Menu",
+  "zh": "菜单"
+ },
+ "nav.close": {
+  "en": "Close menu",
+  "id": "Tutup menu",
+  "zh": "关闭菜单"
+ },
+ "nav.skip": {
+  "en": "Skip to content",
+  "id": "Langsung ke konten",
+  "zh": "跳至正文"
+ },
+ "nav.home": {
+  "en": "Home",
+  "id": "Beranda",
+  "zh": "首页"
+ },
+ "util.hq": {
+  "en": "Head office Makassar, warehouses in Kendari, Palu, Morowali and Jakarta",
+  "id": "Kantor pusat Makassar, gudang di Kendari, Palu, Morowali dan Jakarta",
+  "zh": "总部位于望加锡，在肯达里、帕卢、莫罗瓦利和雅加达设有仓库"
+ },
+ "cat.tires": {
+  "en": "Tires",
+  "id": "Ban",
+  "zh": "轮胎"
+ },
+ "cat.lubricants": {
+  "en": "Lubricants",
+  "id": "Pelumas",
+  "zh": "润滑油"
+ },
+ "cat.grease": {
+  "en": "Grease",
+  "id": "Gemuk",
+  "zh": "润滑脂"
+ },
+ "cat.batteries": {
+  "en": "Batteries",
+  "id": "Aki",
+  "zh": "蓄电池"
+ },
+ "cat.all": {
+  "en": "All products",
+  "id": "Semua produk",
+  "zh": "全部产品"
+ },
+ "wa.contact": {
+  "en": "Contact Sales",
+  "id": "Hubungi Sales",
+  "zh": "联系销售"
+ },
+ "wa.quote": {
+  "en": "Ask for a quotation",
+  "id": "Minta penawaran",
+  "zh": "索取报价"
+ },
+ "wa.technical": {
+  "en": "Discuss with our technical team",
+  "id": "Diskusi dengan tim teknis",
+  "zh": "咨询技术团队"
+ },
+ "wa.availability": {
+  "en": "Check availability",
+  "id": "Cek ketersediaan",
+  "zh": "查询库存"
+ },
+ "wa.recommend": {
+  "en": "Get product recommendations",
+  "id": "Minta rekomendasi produk",
+  "zh": "获取产品推荐"
+ },
+ "wa.savings": {
+  "en": "Discuss cost savings",
+  "id": "Diskusikan penghematan biaya",
+  "zh": "讨论降本方案"
+ },
+ "wa.comparison": {
+  "en": "Discuss this comparison on WhatsApp",
+  "id": "Diskusikan perbandingan ini di WhatsApp",
+  "zh": "在 WhatsApp 讨论此对比"
+ },
+ "wa.results": {
+  "en": "Discuss these results on WhatsApp",
+  "id": "Diskusikan hasil ini di WhatsApp",
+  "zh": "在 WhatsApp 讨论计算结果"
+ },
+ "wa.short": {
+  "en": "WhatsApp",
+  "id": "WhatsApp",
+  "zh": "WhatsApp"
+ },
+ "wa.note": {
+  "en": "Opens WhatsApp with a prepared message. Nothing is sent until you press send.",
+  "id": "Membuka WhatsApp dengan pesan yang sudah disiapkan. Pesan baru terkirim setelah Anda menekan kirim.",
+  "zh": "将打开 WhatsApp 并填好消息，您确认后才会发送。"
+ },
+ "msg.hello": {
+  "en": "Hello CPH,",
+  "id": "Halo CPH,",
+  "zh": "您好，CPH："
+ },
+ "msg.product": {
+  "en": "I would like a quotation for this product:",
+  "id": "Saya ingin minta penawaran untuk produk ini:",
+  "zh": "我想询问以下产品的报价："
+ },
+ "msg.availability": {
+  "en": "Please check availability for:",
+  "id": "Mohon cek ketersediaan untuk:",
+  "zh": "请帮忙查询以下产品的供货："
+ },
+ "msg.general": {
+  "en": "I would like to talk to your sales team.",
+  "id": "Saya ingin berbicara dengan tim sales CPH.",
+  "zh": "我想联系贵司销售团队。"
+ },
+ "msg.page": {
+  "en": "Page",
+  "id": "Halaman",
+  "zh": "页面"
+ },
+ "msg.company": {
+  "en": "Company:",
+  "id": "Perusahaan:",
+  "zh": "公司："
+ },
+ "msg.site": {
+  "en": "Site / location:",
+  "id": "Lokasi site:",
+  "zh": "现场 / 地点："
+ },
+ "msg.qty": {
+  "en": "Quantity:",
+  "id": "Jumlah:",
+  "zh": "数量："
+ },
+ "msg.industry": {
+  "en": "Industry",
+  "id": "Industri",
+  "zh": "行业"
+ },
+ "msg.service": {
+  "en": "I would like to discuss this service:",
+  "id": "Saya ingin mendiskusikan layanan ini:",
+  "zh": "我想咨询以下服务："
+ },
+ "msg.compare": {
+  "en": "I compared these products on your website:",
+  "id": "Saya membandingkan produk berikut di website Anda:",
+  "zh": "我在贵司网站对比了以下产品："
+ },
+ "msg.equipment": {
+  "en": "I need products for this equipment:",
+  "id": "Saya membutuhkan produk untuk unit ini:",
+  "zh": "我需要以下设备适用的产品："
+ },
+ "msg.calc": {
+  "en": "I used your cost calculator. My scenario:",
+  "id": "Saya memakai kalkulator biaya di website Anda. Skenario saya:",
+  "zh": "我使用了贵司的成本计算器，我的情景如下："
+ },
+ "msg.estimate": {
+  "en": "These are estimates from my own inputs, not a guaranteed saving.",
+  "id": "Ini estimasi dari data saya sendiri, bukan jaminan penghematan.",
+  "zh": "以上为根据我输入的数据得出的估算，并非保证的节省金额。"
+ },
+ "btn.details": {
+  "en": "View details",
+  "id": "Lihat detail",
+  "zh": "查看详情"
+ },
+ "btn.compare": {
+  "en": "Compare",
+  "id": "Bandingkan",
+  "zh": "对比"
+ },
+ "btn.compareAdd": {
+  "en": "Add to compare",
+  "id": "Tambah ke perbandingan",
+  "zh": "加入对比"
+ },
+ "btn.compareOn": {
+  "en": "In comparison",
+  "id": "Dalam perbandingan",
+  "zh": "已加入对比"
+ },
+ "btn.compareOpen": {
+  "en": "Open comparison",
+  "id": "Buka perbandingan",
+  "zh": "打开对比"
+ },
+ "btn.clear": {
+  "en": "Clear",
+  "id": "Hapus",
+  "zh": "清除"
+ },
+ "btn.reset": {
+  "en": "Reset",
+  "id": "Atur ulang",
+  "zh": "重置"
+ },
+ "btn.print": {
+  "en": "Print summary",
+  "id": "Cetak ringkasan",
+  "zh": "打印摘要"
+ },
+ "btn.viewAll": {
+  "en": "View all products",
+  "id": "Lihat semua produk",
+  "zh": "查看全部产品"
+ },
+ "btn.filters": {
+  "en": "Filters",
+  "id": "Filter",
+  "zh": "筛选"
+ },
+ "btn.applyFilters": {
+  "en": "Show results",
+  "id": "Tampilkan hasil",
+  "zh": "显示结果"
+ },
+ "btn.grid": {
+  "en": "Grid view",
+  "id": "Tampilan grid",
+  "zh": "网格视图"
+ },
+ "btn.list": {
+  "en": "List view",
+  "id": "Tampilan daftar",
+  "zh": "列表视图"
+ },
+ "btn.read": {
+  "en": "Read the guide",
+  "id": "Baca panduan",
+  "zh": "阅读指南"
+ },
+ "btn.open": {
+  "en": "Open",
+  "id": "Buka",
+  "zh": "打开"
+ },
+ "btn.advisor": {
+  "en": "Find products for my equipment",
+  "id": "Cari produk untuk unit saya",
+  "zh": "按设备查找产品"
+ },
+ "catalog.title": {
+  "en": "Product catalog",
+  "id": "Katalog produk",
+  "zh": "产品目录"
+ },
+ "catalog.intro": {
+  "en": "Tires, lubricants, grease and batteries from the CPH catalog. Sizes, packs and availability are confirmed by our sales team.",
+  "id": "Ban, pelumas, gemuk dan aki dari katalog CPH. Ukuran, kemasan dan ketersediaan dikonfirmasi oleh tim sales kami.",
+  "zh": "CPH 目录中的轮胎、润滑油、润滑脂和蓄电池。规格、包装和供货由销售团队确认。"
+ },
+ "catalog.search": {
+  "en": "Search model, brand or application",
+  "id": "Cari model, merek atau aplikasi",
+  "zh": "搜索型号、品牌或用途"
+ },
+ "catalog.count": {
+  "en": "{n} products",
+  "id": "{n} produk",
+  "zh": "共 {n} 款产品"
+ },
+ "catalog.empty": {
+  "en": "No catalog product matches these filters.",
+  "id": "Tidak ada produk katalog yang cocok dengan filter ini.",
+  "zh": "没有符合筛选条件的目录产品。"
+ },
+ "catalog.emptyHelp": {
+  "en": "The catalog does not list everything CPH can source. Send the size or specification on WhatsApp and our team will check.",
+  "id": "Katalog tidak memuat semua produk yang bisa CPH sediakan. Kirim ukuran atau spesifikasi lewat WhatsApp, tim kami akan mengecek.",
+  "zh": "目录并未列出 CPH 可供应的全部产品。请通过 WhatsApp 发送尺寸或规格，我们会为您查询。"
+ },
+ "catalog.notStock": {
+  "en": "A catalog listing is not a stock commitment.",
+  "id": "Produk di katalog belum tentu tersedia di stok.",
+  "zh": "列入目录不代表有现货。"
+ },
+ "f.brand": {
+  "en": "Brand",
+  "id": "Merek",
+  "zh": "品牌"
+ },
+ "f.industry": {
+  "en": "Industry",
+  "id": "Industri",
+  "zh": "行业"
+ },
+ "f.construction": {
+  "en": "Construction",
+  "id": "Konstruksi",
+  "zh": "结构"
+ },
+ "f.terrain": {
+  "en": "Operating terrain",
+  "id": "Medan operasi",
+  "zh": "使用路况"
+ },
+ "f.vehicle": {
+  "en": "Vehicle or equipment",
+  "id": "Kendaraan atau alat",
+  "zh": "车辆或设备"
+ },
+ "f.type": {
+  "en": "Type",
+  "id": "Jenis",
+  "zh": "类型"
+ },
+ "f.viscosity": {
+  "en": "Viscosity",
+  "id": "Viskositas",
+  "zh": "粘度"
+ },
+ "f.base": {
+  "en": "Base oil",
+  "id": "Base oil",
+  "zh": "基础油"
+ },
+ "f.thickener": {
+  "en": "Thickener",
+  "id": "Pengental",
+  "zh": "稠化剂"
+ },
+ "f.series": {
+  "en": "Series",
+  "id": "Seri",
+  "zh": "系列"
+ },
+ "f.category": {
+  "en": "Category",
+  "id": "Kategori",
+  "zh": "类别"
+ },
+ "v.tbr": {
+  "en": "Truck & bus radial (TBR)",
+  "id": "Radial truk & bus (TBR)",
+  "zh": "卡客车子午线胎 (TBR)"
+ },
+ "v.tbb": {
+  "en": "Truck & bus bias (TBB)",
+  "id": "Bias truk & bus (TBB)",
+  "zh": "卡客车斜交胎 (TBB)"
+ },
+ "v.lt-nylon": {
+  "en": "Light truck, nylon",
+  "id": "Truk ringan, nylon",
+  "zh": "轻卡尼龙胎"
+ },
+ "v.otr": {
+  "en": "Off-the-road (OTR)",
+  "id": "Off-the-road (OTR)",
+  "zh": "工程胎 (OTR)"
+ },
+ "v.construction": {
+  "en": "Construction equipment",
+  "id": "Alat konstruksi",
+  "zh": "工程机械"
+ },
+ "v.highway": {
+  "en": "Highway and regional",
+  "id": "Jalan raya dan antarkota",
+  "zh": "公路及城际运输"
+ },
+ "v.mixed": {
+  "en": "Mixed on and off road",
+  "id": "Campuran jalan aspal dan non-aspal",
+  "zh": "公路与非公路混合"
+ },
+ "v.offroad": {
+  "en": "Off-road, haul road, site",
+  "id": "Off-road, jalan tambang, area proyek",
+  "zh": "非公路、矿区道路、工地"
+ },
+ "v.truck-bus": {
+  "en": "Trucks and buses",
+  "id": "Truk dan bus",
+  "zh": "卡车及客车"
+ },
+ "v.light-truck": {
+  "en": "Light trucks",
+  "id": "Truk ringan",
+  "zh": "轻型卡车"
+ },
+ "v.haul-loader": {
+  "en": "Haul trucks, loaders, graders",
+  "id": "Dump truck tambang, loader, grader",
+  "zh": "矿用卡车、装载机、平地机"
+ },
+ "v.engine": {
+  "en": "Diesel engine oil",
+  "id": "Oli mesin diesel",
+  "zh": "柴油机油"
+ },
+ "v.hydraulic": {
+  "en": "Hydraulic oil",
+  "id": "Oli hidrolik",
+  "zh": "液压油"
+ },
+ "v.gear": {
+  "en": "Industrial gear oil",
+  "id": "Oli gear industri",
+  "zh": "工业齿轮油"
+ },
+ "v.turbine": {
+  "en": "Turbine oil",
+  "id": "Oli turbin",
+  "zh": "涡轮机油"
+ },
+ "v.gas-engine": {
+  "en": "Gas engine oil",
+  "id": "Oli mesin gas",
+  "zh": "燃气发动机油"
+ },
+ "v.compressor": {
+  "en": "Compressor oil",
+  "id": "Oli kompresor",
+  "zh": "压缩机油"
+ },
+ "v.circulating": {
+  "en": "Circulating oil",
+  "id": "Oli sirkulasi",
+  "zh": "循环油"
+ },
+ "v.slideway": {
+  "en": "Slideway oil",
+  "id": "Oli slideway",
+  "zh": "导轨油"
+ },
+ "v.synthetic": {
+  "en": "Synthetic",
+  "id": "Sintetis",
+  "zh": "合成"
+ },
+ "v.mineral": {
+  "en": "Mineral",
+  "id": "Mineral",
+  "zh": "矿物"
+ },
+ "v.heavy-duty": {
+  "en": "Heavy duty and wheel",
+  "id": "Tugas berat dan hub roda",
+  "zh": "重载及轮毂"
+ },
+ "v.polyurea": {
+  "en": "Polyurea",
+  "id": "Poliurea",
+  "zh": "聚脲"
+ },
+ "v.lithium complex": {
+  "en": "Lithium complex",
+  "id": "Lithium kompleks",
+  "zh": "复合锂基"
+ },
+ "v.premium": {
+  "en": "Premium",
+  "id": "Premium",
+  "zh": "高端型"
+ },
+ "v.mf": {
+  "en": "Maintenance-free",
+  "id": "Bebas perawatan",
+  "zh": "免维护"
+ },
+ "v.hybrid": {
+  "en": "Hybrid",
+  "id": "Hybrid",
+  "zh": "混合型"
+ },
+ "spec.title": {
+  "en": "Specifications",
+  "id": "Spesifikasi",
+  "zh": "技术规格"
+ },
+ "spec.construction": {
+  "en": "Construction",
+  "id": "Konstruksi",
+  "zh": "结构"
+ },
+ "spec.sizes": {
+  "en": "Sizes",
+  "id": "Ukuran",
+  "zh": "尺寸"
+ },
+ "spec.type": {
+  "en": "Lubricant type",
+  "id": "Jenis pelumas",
+  "zh": "润滑油类型"
+ },
+ "spec.base": {
+  "en": "Base oil",
+  "id": "Base oil",
+  "zh": "基础油"
+ },
+ "spec.viscosity": {
+  "en": "Viscosity",
+  "id": "Viskositas",
+  "zh": "粘度"
+ },
+ "spec.api": {
+  "en": "API categories (data sheet)",
+  "id": "Kategori API (lembar data)",
+  "zh": "API 等级（数据表）"
+ },
+ "spec.standard": {
+  "en": "Standard",
+  "id": "Standar",
+  "zh": "标准"
+ },
+ "spec.greaseType": {
+  "en": "Grease type",
+  "id": "Jenis gemuk",
+  "zh": "润滑脂类型"
+ },
+ "spec.thickener": {
+  "en": "Thickener",
+  "id": "Pengental",
+  "zh": "稠化剂"
+ },
+ "spec.nlgi": {
+  "en": "NLGI grade",
+  "id": "Grade NLGI",
+  "zh": "NLGI 等级"
+ },
+ "spec.baseVisc": {
+  "en": "Base oil viscosity",
+  "id": "Viskositas base oil",
+  "zh": "基础油粘度"
+ },
+ "spec.series": {
+  "en": "Series",
+  "id": "Seri",
+  "zh": "系列"
+ },
+ "spec.application": {
+  "en": "Primary application",
+  "id": "Aplikasi utama",
+  "zh": "主要用途"
+ },
+ "spec.onRequest": {
+  "en": "Confirmed with your quotation",
+  "id": "Dikonfirmasi saat penawaran",
+  "zh": "随报价确认"
+ },
+ "spec.onRequestList": {
+  "en": "Confirmed with your quotation: sizes, load and speed ratings, packs and documents not shown above.",
+  "id": "Dikonfirmasi saat penawaran: ukuran, load dan speed rating, kemasan dan dokumen yang belum tercantum di atas.",
+  "zh": "随报价确认：上表未列出的尺寸、负荷与速度等级、包装及文件。"
+ },
+ "spec.source": {
+  "en": "Source",
+  "id": "Sumber",
+  "zh": "来源"
+ },
+ "spec.catalog": {
+  "en": "CPH catalog, page {p}",
+  "id": "Katalog CPH, halaman {p}",
+  "zh": "CPH 目录第 {p} 页"
+ },
+ "spec.tds": {
+  "en": "Manufacturer data sheet",
+  "id": "Lembar data pabrikan",
+  "zh": "制造商数据表"
+ },
+ "spec.withheld": {
+  "en": "The manufacturer publishes performance figures for this product. We send them with the data sheet, together with their test conditions.",
+  "id": "Pabrikan menerbitkan angka performa produk ini. Kami kirimkan bersama lembar data dan kondisi pengujiannya.",
+  "zh": "制造商公布了该产品的性能数据，我们会连同测试条件随数据表一并提供。"
+ },
+ "spec.approvalsNote": {
+  "en": "Approvals stated in the CPH catalog. The current approval letter is checked before quoting.",
+  "id": "Approval sesuai katalog CPH. Surat approval terbaru kami cek sebelum memberi penawaran.",
+  "zh": "认证信息摘自 CPH 目录，报价前会核对最新认证文件。"
+ },
+ "pd.uses": {
+  "en": "Used for",
+  "id": "Digunakan untuk",
+  "zh": "适用于"
+ },
+ "pd.features": {
+  "en": "From the manufacturer's catalog",
+  "id": "Dari katalog pabrikan",
+  "zh": "制造商目录说明"
+ },
+ "pd.industries": {
+  "en": "Industries",
+  "id": "Industri",
+  "zh": "行业"
+ },
+ "pd.related": {
+  "en": "Related products",
+  "id": "Produk terkait",
+  "zh": "相关产品"
+ },
+ "pd.docs": {
+  "en": "Documents",
+  "id": "Dokumen",
+  "zh": "文件"
+ },
+ "pd.docsRequest": {
+  "en": "Data sheet and safety data sheet available on request",
+  "id": "Lembar data dan SDS tersedia atas permintaan",
+  "zh": "数据表及安全数据表可索取"
+ },
+ "pd.noDetails": {
+  "en": "Sizes and the full description come from the manufacturer's data with your quotation.",
+  "id": "Ukuran dan deskripsi lengkap dari data pabrikan kami kirim bersama penawaran.",
+  "zh": "规格和完整说明将根据制造商资料随报价提供。"
+ },
+ "img.pending": {
+  "en": "Product photo to be added",
+  "id": "Foto produk menyusul",
+  "zh": "产品照片待补充"
+ },
+ "img.warehouse": {
+  "en": "Photographed in a CPH warehouse",
+  "id": "Difoto di gudang CPH",
+  "zh": "摄于 CPH 仓库"
+ },
+ "cmp.title": {
+  "en": "Compare products",
+  "id": "Bandingkan produk",
+  "zh": "产品对比"
+ },
+ "cmp.intro": {
+  "en": "Choose two to four products from the same category. Differences are marked; no product is ranked above another.",
+  "id": "Pilih dua sampai empat produk dari kategori yang sama. Perbedaannya diberi tanda; produk tidak diurutkan dari yang terbaik.",
+  "zh": "请从同一类别中选择2至4个产品。差异会被标出，不对产品作优劣排名。"
+ },
+ "cmp.empty": {
+  "en": "Add at least two products from the catalog to compare them.",
+  "id": "Tambahkan minimal dua produk dari katalog untuk dibandingkan.",
+  "zh": "请从目录中至少添加两个产品进行对比。"
+ },
+ "cmp.mixed": {
+  "en": "Products from different categories cannot be compared. Keep one category.",
+  "id": "Produk dari kategori berbeda tidak bisa dibandingkan. Pilih satu kategori.",
+  "zh": "不同类别的产品无法对比，请保留一个类别。"
+ },
+ "cmp.max": {
+  "en": "Up to four products can be compared.",
+  "id": "Maksimal empat produk dapat dibandingkan.",
+  "zh": "最多可对比4个产品。"
+ },
+ "cmp.add": {
+  "en": "Add a product",
+  "id": "Tambah produk",
+  "zh": "添加产品"
+ },
+ "cmp.remove": {
+  "en": "Remove",
+  "id": "Hapus",
+  "zh": "移除"
+ },
+ "cmp.same": {
+  "en": "Same",
+  "id": "Sama",
+  "zh": "相同"
+ },
+ "cmp.diff": {
+  "en": "Different specification",
+  "id": "Spesifikasi berbeda",
+  "zh": "规格不同"
+ },
+ "cmp.verify": {
+  "en": "Requires verification",
+  "id": "Perlu verifikasi",
+  "zh": "需核实"
+ },
+ "cmp.match": {
+  "en": "Matches selected requirement",
+  "id": "Sesuai kebutuhan yang dipilih",
+  "zh": "符合所选要求"
+ },
+ "cmp.notSuitable": {
+  "en": "Not suitable for the selected requirement",
+  "id": "Tidak sesuai kebutuhan yang dipilih",
+  "zh": "不符合所选要求"
+ },
+ "cmp.onlyDiff": {
+  "en": "Show differences only",
+  "id": "Tampilkan perbedaan saja",
+  "zh": "仅显示差异"
+ },
+ "cmp.note": {
+  "en": "Similar viscosity, size or capacity does not make two products interchangeable. Check the equipment maker's requirement.",
+  "id": "Viskositas, ukuran atau kapasitas yang mirip tidak berarti produk bisa saling menggantikan. Cek kebutuhan pabrikan unit.",
+  "zh": "粘度、尺寸或容量相近并不代表可以互换，请以设备制造商要求为准。"
+ },
+ "cmp.tray": {
+  "en": "{n} selected for comparison",
+  "id": "{n} dipilih untuk dibandingkan",
+  "zh": "已选 {n} 款产品对比"
+ },
+ "adv.title": {
+  "en": "Product advisor",
+  "id": "Pencari produk",
+  "zh": "产品选型助手"
+ },
+ "adv.intro": {
+  "en": "Find catalog products by industry, by equipment or by specification. Every result says how far it is confirmed.",
+  "id": "Cari produk katalog berdasarkan industri, unit atau spesifikasi. Setiap hasil menunjukkan seberapa pasti kecocokannya.",
+  "zh": "按行业、设备或规格查找目录产品，每个结果都会注明确认程度。"
+ },
+ "adv.byIndustry": {
+  "en": "By industry",
+  "id": "Berdasarkan industri",
+  "zh": "按行业"
+ },
+ "adv.byEquipment": {
+  "en": "By equipment",
+  "id": "Berdasarkan unit",
+  "zh": "按设备"
+ },
+ "adv.bySpec": {
+  "en": "By specification",
+  "id": "Berdasarkan spesifikasi",
+  "zh": "按规格"
+ },
+ "adv.category": {
+  "en": "Equipment category",
+  "id": "Kategori unit",
+  "zh": "设备类别"
+ },
+ "adv.manufacturer": {
+  "en": "Manufacturer",
+  "id": "Pabrikan",
+  "zh": "制造商"
+ },
+ "adv.model": {
+  "en": "Model",
+  "id": "Model",
+  "zh": "型号"
+ },
+ "adv.year": {
+  "en": "Year or generation",
+  "id": "Tahun atau generasi",
+  "zh": "年份或代次"
+ },
+ "adv.config": {
+  "en": "Engine or configuration",
+  "id": "Mesin atau konfigurasi",
+  "zh": "发动机或配置"
+ },
+ "adv.conditions": {
+  "en": "Operating conditions",
+  "id": "Kondisi operasi",
+  "zh": "工况"
+ },
+ "adv.need": {
+  "en": "Product needed",
+  "id": "Produk yang dibutuhkan",
+  "zh": "所需产品"
+ },
+ "adv.select": {
+  "en": "Select",
+  "id": "Pilih",
+  "zh": "请选择"
+ },
+ "adv.other": {
+  "en": "Other or not listed",
+  "id": "Lainnya / tidak ada di daftar",
+  "zh": "其他 / 未列出"
+ },
+ "adv.typeModel": {
+  "en": "Type the model",
+  "id": "Ketik model",
+  "zh": "输入型号"
+ },
+ "adv.find": {
+  "en": "Show suitable products",
+  "id": "Tampilkan produk yang sesuai",
+  "zh": "显示适用产品"
+ },
+ "adv.verified": {
+  "en": "Verified compatibility",
+  "id": "Kecocokan terverifikasi",
+  "zh": "已验证匹配"
+ },
+ "adv.potential": {
+  "en": "Potential match, needs technical confirmation",
+  "id": "Kemungkinan cocok, perlu konfirmasi teknis",
+  "zh": "可能匹配，需技术确认"
+ },
+ "adv.insufficient": {
+  "en": "Insufficient equipment data",
+  "id": "Data unit belum cukup",
+  "zh": "设备数据不足"
+ },
+ "adv.none": {
+  "en": "No verified match yet.",
+  "id": "Belum ada kecocokan terverifikasi.",
+  "zh": "暂无已验证的匹配。"
+ },
+ "adv.noneHelp": {
+  "en": "Send the details to our technical team. The equipment you selected is already in the message.",
+  "id": "Kirim detail ke tim teknis kami. Unit yang Anda pilih sudah tercantum di pesan.",
+  "zh": "请将信息发送给技术团队，所选设备已写入消息。"
+ },
+ "adv.requirement": {
+  "en": "Documented requirement",
+  "id": "Kebutuhan terdokumentasi",
+  "zh": "已记录的要求"
+ },
+ "adv.req.tire": {
+  "en": "Tire size",
+  "id": "Ukuran ban",
+  "zh": "轮胎尺寸"
+ },
+ "adv.req.engineOil": {
+  "en": "Engine oil",
+  "id": "Oli mesin",
+  "zh": "发动机油"
+ },
+ "adv.req.hydraulicOil": {
+  "en": "Hydraulic oil",
+  "id": "Oli hidrolik",
+  "zh": "液压油"
+ },
+ "adv.st.verified-oem": {
+  "en": "from the manufacturer's document",
+  "id": "dari dokumen pabrikan",
+  "zh": "来自制造商文件"
+ },
+ "adv.st.secondary": {
+  "en": "from a dealer or listing, to confirm",
+  "id": "dari dealer atau listing, perlu dikonfirmasi",
+  "zh": "来自经销商或网络信息，待确认"
+ },
+ "adv.st.conflicting": {
+  "en": "sources disagree",
+  "id": "sumber berbeda",
+  "zh": "来源不一致"
+ },
+ "adv.st.missing": {
+  "en": "not yet documented",
+  "id": "belum terdokumentasi",
+  "zh": "尚未记录"
+ },
+ "adv.tireSize": {
+  "en": "Tire size",
+  "id": "Ukuran ban",
+  "zh": "轮胎尺寸"
+ },
+ "adv.tireSizeHelp": {
+  "en": "As marked on the sidewall, for example 11.00-20 or 29.5R25",
+  "id": "Sesuai tulisan di dinding ban, contoh 11.00-20 atau 29.5R25",
+  "zh": "以胎侧标记为准，例如 11.00-20 或 29.5R25"
+ },
+ "adv.visc": {
+  "en": "Viscosity grade",
+  "id": "Grade viskositas",
+  "zh": "粘度等级"
+ },
+ "adv.oem": {
+  "en": "OEM or API specification",
+  "id": "Spesifikasi OEM atau API",
+  "zh": "OEM 或 API 规格"
+ },
+ "adv.voltage": {
+  "en": "Voltage and capacity",
+  "id": "Tegangan dan kapasitas",
+  "zh": "电压和容量"
+ },
+ "adv.nlgi": {
+  "en": "NLGI grade and application",
+  "id": "Grade NLGI dan aplikasi",
+  "zh": "NLGI 等级及用途"
+ },
+ "adv.specNote": {
+  "en": "Sizes per pattern are not yet in our online data. Matching products are shown as potential until our team confirms the size.",
+  "id": "Ukuran per pola belum ada di data online kami. Produk ditampilkan sebagai kemungkinan cocok sampai tim kami mengonfirmasi ukurannya.",
+  "zh": "各花纹的规格尚未录入在线数据。在我们的团队确认规格之前，结果均显示为“可能匹配”。"
+ },
+ "adv.why": {
+  "en": "Why",
+  "id": "Alasan",
+  "zh": "原因"
+ },
+ "adv.count": {
+  "en": "{n} products",
+  "id": "{n} produk",
+  "zh": "{n} 个产品"
+ },
+ "tools.title": {
+  "en": "Tools & Resources",
+  "id": "Alat & Referensi",
+  "zh": "工具与资源"
+ },
+ "calc.inputs": {
+  "en": "Your figures",
+  "id": "Data Anda",
+  "zh": "您的数据"
+ },
+ "calc.advanced": {
+  "en": "More inputs",
+  "id": "Data tambahan",
+  "zh": "更多输入"
+ },
+ "calc.results": {
+  "en": "Results",
+  "id": "Hasil",
+  "zh": "结果"
+ },
+ "calc.current": {
+  "en": "Current",
+  "id": "Saat ini",
+  "zh": "当前"
+ },
+ "calc.alternative": {
+  "en": "Alternative",
+  "id": "Alternatif",
+  "zh": "替代方案"
+ },
+ "calc.formula": {
+  "en": "How it is calculated",
+  "id": "Cara perhitungan",
+  "zh": "计算方法"
+ },
+ "calc.disclaimer": {
+  "en": "Scenario estimate from your own inputs. It is not a guaranteed saving or a product recommendation.",
+  "id": "Estimasi skenario dari data Anda sendiri. Bukan jaminan penghematan atau rekomendasi produk.",
+  "zh": "根据您输入数据得出的情景估算，并非保证的节省或产品推荐。"
+ },
+ "calc.invalid": {
+  "en": "Enter a number above zero.",
+  "id": "Masukkan angka di atas nol.",
+  "zh": "请输入大于零的数字。"
+ },
+ "calc.negative": {
+  "en": "The alternative costs more in this scenario.",
+  "id": "Pada skenario ini alternatif lebih mahal.",
+  "zh": "在此情景下替代方案成本更高。"
+ },
+ "calc.savingYear": {
+  "en": "Difference per year",
+  "id": "Selisih per tahun",
+  "zh": "每年差额"
+ },
+ "calc.savingPct": {
+  "en": "Difference",
+  "id": "Selisih",
+  "zh": "差额比例"
+ },
+ "calc.unrealistic": {
+  "en": "Check this value: it is outside the usual range.",
+  "id": "Cek kembali nilai ini: di luar kisaran umum.",
+  "zh": "请检查此值：超出常见范围。"
+ },
+ "calc.fill": {
+  "en": "Fill in the required figures to see results.",
+  "id": "Isi data wajib untuk melihat hasil.",
+  "zh": "请填写必填数据以查看结果。"
+ },
+ "foot.about": {
+  "en": "Industrial & Fleet Solutions. Tires, lubricants, grease and batteries for operations in Sulawesi and Eastern Indonesia, from five warehouses.",
+  "id": "Solusi Industri & Armada. Ban, pelumas, gemuk dan aki untuk operasional di Sulawesi dan Indonesia Timur, dari lima gudang.",
+  "zh": "工业与车队解决方案。五座仓库，为苏拉威西及印尼东部的客户供应轮胎、润滑油、润滑脂和蓄电池。"
+ },
+ "foot.network": {
+  "en": "Network",
+  "id": "Jaringan",
+  "zh": "网点"
+ },
+ "foot.company": {
+  "en": "Company",
+  "id": "Perusahaan",
+  "zh": "公司"
+ },
+ "foot.rights": {
+  "en": "All rights reserved.",
+  "id": "Hak cipta dilindungi.",
+  "zh": "版权所有。"
+ },
+ "foot.brands": {
+  "en": "Product names and brands are trademarks of their owners.",
+  "id": "Nama produk dan merek adalah merek dagang pemiliknya.",
+  "zh": "产品名称及品牌为其所有者的商标。"
+ },
+ "mega.byCategory": {
+  "en": "By category",
+  "id": "Per kategori",
+  "zh": "按类别"
+ },
+ "mega.tools": {
+  "en": "Find and compare",
+  "id": "Cari dan bandingkan",
+  "zh": "查找与对比"
+ },
+ "mega.calculators": {
+  "en": "Cost calculators",
+  "id": "Kalkulator biaya",
+  "zh": "成本计算器"
+ },
+ "mega.knowledge": {
+  "en": "Knowledge center",
+  "id": "Pusat pengetahuan",
+  "zh": "知识中心"
+ },
+ "home.since": {
+  "en": "Since 1972",
+  "id": "Sejak 1972",
+  "zh": "始于1972年"
+ },
+ "common.models": {
+  "en": "{n} models",
+  "id": "{n} model",
+  "zh": "{n} 个型号"
+ },
+ "common.optional": {
+  "en": "optional",
+  "id": "opsional",
+  "zh": "选填"
+ },
+ "common.required": {
+  "en": "required",
+  "id": "wajib",
+  "zh": "必填"
+ },
+ "common.all": {
+  "en": "All",
+  "id": "Semua",
+  "zh": "全部"
+ },
+ "adv.whyIndustry": {
+  "en": "The CPH catalog lists it for {ind} work. Size or grade is confirmed against your units.",
+  "id": "Katalog CPH mencantumkannya untuk pekerjaan {ind}. Ukuran atau grade dicocokkan dengan unit Anda.",
+  "zh": "CPH 目录将其列为{ind}用途，尺寸或等级将根据您的设备确认。"
+ },
+ "v.coolant": {
+  "en": "Engine coolant",
+  "id": "Coolant mesin",
+  "zh": "发动机冷却液"
+ },
+ "v.axle": {
+  "en": "Axle and final drive oil",
+  "id": "Oli gardan dan final drive",
+  "zh": "车桥及终传动油"
+ },
+ "v.transmission": {
+  "en": "Transmission oil",
+  "id": "Oli transmisi",
+  "zh": "变速箱油"
+ },
+ "tbl.props": {
+  "en": "Typical properties",
+  "id": "Data tipikal",
+  "zh": "典型数据"
+ },
+ "tbl.sizes": {
+  "en": "Sizes and data",
+  "id": "Ukuran dan data",
+  "zh": "规格及数据"
+ },
+ "tbl.fit": {
+  "en": "Typical fitment",
+  "id": "Pemakaian umum",
+  "zh": "常见适配"
+ },
+ "tbl.typical": {
+  "en": "Typical values from the manufacturer. They are not a specification and may vary between batches.",
+  "id": "Nilai tipikal dari pabrikan, bukan spesifikasi, dan bisa sedikit berbeda antar batch.",
+  "zh": "制造商公布的典型值，并非规格，不同批次可能有差异。"
+ },
+ "tbl.moly": {
+  "en": "XHP 462 Moly contains 3% molybdenum disulfide; maximum operating temperature 140 °C.",
+  "id": "XHP 462 Moly mengandung 3% molibdenum disulfida; suhu kerja maksimum 140 °C.",
+  "zh": "XHP 462 Moly 含 3% 二硫化钼，最高工作温度 140 °C。"
+ },
+ "tbl.fitNote": {
+  "en": "Fitments as listed by GS Astra. Check the battery currently fitted to your unit before ordering.",
+  "id": "Pemakaian sesuai daftar GS Astra. Cek aki yang terpasang di unit Anda sebelum memesan.",
+  "zh": "适配信息摘自 GS Astra。下单前请核对设备现用蓄电池。"
+ },
+ "tbl.source": {
+  "en": "Data: {s}",
+  "id": "Data: {s}",
+  "zh": "数据来源：{s}"
+ },
+ "tbl.sizesNote": {
+  "en": "Sizes we supply. Other sizes in the manufacturer range on request.",
+  "id": "Ukuran yang kami pasok. Ukuran lain dari pabrikan bisa ditanyakan.",
+  "zh": "我们供应的规格。制造商其他规格可询价。"
+ },
+ "col.grade": {
+  "en": "Grade",
+  "id": "Grade",
+  "zh": "牌号"
+ },
+ "col.kv40": {
+  "en": "Viscosity 40 °C, cSt",
+  "id": "Viskositas 40 °C, cSt",
+  "zh": "40 °C 粘度，cSt"
+ },
+ "col.kv100": {
+  "en": "Viscosity 100 °C, cSt",
+  "id": "Viskositas 100 °C, cSt",
+  "zh": "100 °C 粘度，cSt"
+ },
+ "col.vi": {
+  "en": "Viscosity index",
+  "id": "Indeks viskositas",
+  "zh": "粘度指数"
+ },
+ "col.flash": {
+  "en": "Flash point, °C",
+  "id": "Titik nyala, °C",
+  "zh": "闪点，°C"
+ },
+ "col.pour": {
+  "en": "Pour point, °C",
+  "id": "Titik tuang, °C",
+  "zh": "倾点，°C"
+ },
+ "col.tbn": {
+  "en": "TBN, mg KOH/g",
+  "id": "TBN, mg KOH/g",
+  "zh": "TBN，mg KOH/g"
+ },
+ "col.fzg": {
+  "en": "FZG fail stage",
+  "id": "Tahap gagal FZG",
+  "zh": "FZG 失效级"
+ },
+ "col.foam": {
+  "en": "Foam, Seq. I, ml",
+  "id": "Busa, Seq. I, ml",
+  "zh": "泡沫，程序 I，ml"
+ },
+ "col.demul": {
+  "en": "Demulsibility, min",
+  "id": "Demulsibilitas, menit",
+  "zh": "抗乳化，分钟"
+ },
+ "col.cu": {
+  "en": "Copper corrosion",
+  "id": "Korosi tembaga",
+  "zh": "铜片腐蚀"
+ },
+ "col.nlgi": {
+  "en": "NLGI",
+  "id": "NLGI",
+  "zh": "NLGI"
+ },
+ "col.drop": {
+  "en": "Dropping point, °C",
+  "id": "Titik tetes, °C",
+  "zh": "滴点，°C"
+ },
+ "col.weld": {
+  "en": "4-ball weld load, kg",
+  "id": "Beban las 4-ball, kg",
+  "zh": "四球烧结负荷，kg"
+ },
+ "col.pen": {
+  "en": "Penetration, 0.1 mm",
+  "id": "Penetrasi, 0,1 mm",
+  "zh": "锥入度，0.1 mm"
+ },
+ "col.timken": {
+  "en": "Timken OK load, lb",
+  "id": "Beban Timken OK, lb",
+  "zh": "Timken OK 负荷，lb"
+ },
+ "col.bvi": {
+  "en": "Base oil VI",
+  "id": "VI base oil",
+  "zh": "基础油粘度指数"
+ },
+ "col.ratio": {
+  "en": "Coolant / water",
+  "id": "Coolant / air",
+  "zh": "冷却液 / 水"
+ },
+ "col.boil": {
+  "en": "Boiling point, °C",
+  "id": "Titik didih, °C",
+  "zh": "沸点，°C"
+ },
+ "col.freeze": {
+  "en": "Freezing point, °C",
+  "id": "Titik beku, °C",
+  "zh": "冰点，°C"
+ },
+ "col.density": {
+  "en": "Density",
+  "id": "Densitas",
+  "zh": "密度"
+ },
+ "col.ph": {
+  "en": "pH",
+  "id": "pH",
+  "zh": "pH"
+ },
+ "col.alk": {
+  "en": "Reserve alkalinity",
+  "id": "Cadangan alkalinitas",
+  "zh": "储备碱度"
+ },
+ "col.type": {
+  "en": "Type",
+  "id": "Tipe",
+  "zh": "型号"
+ },
+ "col.code": {
+  "en": "Code",
+  "id": "Kode",
+  "zh": "代号"
+ },
+ "col.ah": {
+  "en": "Capacity, Ah",
+  "id": "Kapasitas, Ah",
+  "zh": "容量，Ah"
+ },
+ "col.dims": {
+  "en": "L × W × H, mm",
+  "id": "P × L × T, mm",
+  "zh": "长 × 宽 × 高，mm"
+ },
+ "col.cca": {
+  "en": "CCA",
+  "id": "CCA",
+  "zh": "CCA"
+ },
+ "col.unit": {
+  "en": "Unit",
+  "id": "Unit",
+  "zh": "设备"
+ },
+ "col.battery": {
+  "en": "Battery",
+  "id": "Aki",
+  "zh": "蓄电池"
+ },
+ "col.size": {
+  "en": "Size",
+  "id": "Ukuran",
+  "zh": "规格"
+ },
+ "col.lr": {
+  "en": "Load range / ply",
+  "id": "Kelas beban / ply",
+  "zh": "负荷范围 / 层级"
+ },
+ "col.si": {
+  "en": "Service index",
+  "id": "Indeks beban & kecepatan",
+  "zh": "负荷/速度指数"
+ },
+ "col.tread": {
+  "en": "Tread depth, mm",
+  "id": "Kedalaman tapak, mm",
+  "zh": "花纹深度，mm"
+ },
+ "col.rim": {
+  "en": "Rim",
+  "id": "Pelek",
+  "zh": "轮辋"
+ },
+ "col.od": {
+  "en": "Overall diameter, mm",
+  "id": "Diameter luar, mm",
+  "zh": "外直径，mm"
+ },
+ "col.sw": {
+  "en": "Section width, mm",
+  "id": "Lebar penampang, mm",
+  "zh": "断面宽，mm"
+ },
+ "col.load": {
+  "en": "Max. load single, kg",
+  "id": "Beban maks. (tunggal), kg",
+  "zh": "单胎最大负荷，kg"
+ },
+ "col.ply": {
+  "en": "Ply",
+  "id": "Ply",
+  "zh": "层级"
+ },
+ "col.tra": {
+  "en": "TRA code",
+  "id": "Kode TRA",
+  "zh": "TRA 代码"
+ },
+ "col.kpa": {
+  "en": "Pressure, kPa",
+  "id": "Tekanan, kPa",
+  "zh": "气压，kPa"
+ },
+ "col.optemp": {
+  "en": "Operating temperature, °C",
+  "id": "Suhu kerja, °C",
+  "zh": "工作温度，°C"
+ },
+ "col.thick": {
+  "en": "Thickener",
+  "id": "Pengental",
+  "zh": "稠化剂"
+ },
+ "col.base": {
+  "en": "Base oil",
+  "id": "Base oil",
+  "zh": "基础油"
+ },
+ "col.color": {
+  "en": "Colour",
+  "id": "Warna",
+  "zh": "颜色"
+ },
+ "tbl.limits": {
+  "en": "Limits published by the manufacturer.",
+  "id": "Batas nilai yang dipublikasikan pabrikan.",
+  "zh": "制造商公布的限值。"
+ },
+ "v.lv-radial": {
+  "en": "Light vehicle radial",
+  "id": "Radial kendaraan ringan",
+  "zh": "轻型车子午线胎"
+ },
+ "v.light-vehicle": {
+  "en": "4x4, SUV, pickup and van",
+  "id": "4x4, SUV, pick-up dan van",
+  "zh": "四驱车、SUV、皮卡及厢式车"
+ },
+ "col.psi": {
+  "en": "Pressure, psi",
+  "id": "Tekanan, psi",
+  "zh": "气压，psi"
+ }
+}

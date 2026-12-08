@@ -1,0 +1,62 @@
+{
+ "ind-smelters": {
+  "src": "stock/ind-smelters",
+  "alt": "Molten metal poured from a ladle at a metallurgical furnace",
+  "title": "Metallurgical Furnace in Guwahati, Assam.jpg",
+  "author": "Donvikro",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metallurgical_Furnace_in_Guwahati,_Assam.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "svc-cost-analysis": {
+  "src": "stock/svc-cost-analysis",
+  "alt": "Truck tractor in a fleet maintenance workshop",
+  "title": "Truck Repair - panoramio.jpg",
+  "author": "BEAR RV",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Truck_Repair_-_panoramio.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-construction": {
+  "src": "stock/ind-construction",
+  "alt": "Excavator loading a mobile crusher at a stone quarry",
+  "title": "Excavator, Callow Rock Quarry - geograph.org.uk - 5964712.jpg",
+  "author": "Derek Harper",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Excavator,_Callow_Rock_Quarry_-_geograph.org.uk_-_5964712.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-plantation": {
+  "src": "stock/ind-plantation",
+  "alt": "Oil palm plantation on hillsides with an estate road",
+  "title": "Kunak-District Sabah Oil-palm-plantation-01.jpg",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kunak-District_Sabah_Oil-palm-plantation-01.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-ports": {
+  "src": "stock/ind-ports",
+  "alt": "Ship-to-shore container cranes at a port terminal",
+  "title": "Red Hook Container Terminal New York September 2016 002.jpg",
+  "author": "King of Hearts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Hook_Container_Terminal_New_York_September_2016_002.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "svc-tire-management": {
+  "src": "stock/svc-tire-management",
+  "alt": "Technicians mounting a heavy truck tire on a tire changer",
+  "title": "Fire truck, MHE shop drives Spangdahlem's heavy equipment forward (6207372).jpg",
+  "author": "U.S. Air Force photo by Airman 1st Class Branden Rae",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Fire_truck,_MHE_shop_drives_Spangdahlem%27s_heavy_equipment_forward_(6207372).jpg",
+  "source": "Wikimedia Commons"
+ }
+}

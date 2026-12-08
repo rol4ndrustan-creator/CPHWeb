@@ -1,96 +1,201 @@
-// One product page: the whole catalog as a filterable list. Each row opens in place
-// to show applications, catalog notes, the specification and the RFQ actions.
+// Catalogue, category landing pages and product detail pages.
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
-const { page } = require('../lib/layout');
+const { L, t, s } = require('../lib/i18n');
+const wa = require('../lib/wa');
 const C = require('../lib/components');
-const categories = require('../data/categories');
-const products = require('../data/products');
-const industries = require('../data/industries');
+const { page, catImg, catDims } = require('../lib/layout');
+const products = require('../../data/products.json').filter((p) => p.publish === 'live');
+const categories = require('../../data/categories.json');
+const industries = require('../../data/industries.json');
+const sources = require('../../data/sources.json');
 
-const LABELS = {
-  construction: 'Construction', size_range: 'Sizes', tread_pattern: 'Pattern', ply_rating: 'Ply rating', load_index: 'Load index', speed_symbol: 'Speed symbol', tread_depth_mm: 'Tread depth', tube_type: 'Tube type',
-  product_type: 'Type', viscosity_grades: 'Viscosity grades', api_acea: 'API / ACEA', oem_approvals: 'Approvals', base_oil: 'Base oil', packaging: 'Packs',
-  nlgi: 'NLGI grade', thickener: 'Thickener', operating_temperature: 'Temperature range',
-  voltage: 'Voltage', capacity_ah: 'Capacity', cca: 'Cold cranking amps', terminal_layout: 'Terminal layout', technology: 'Technology',
+// Facets per scope. A facet is shown only when it has two or more values and
+// covers at least half the products in that scope (so filters never look empty).
+const FACETS = {
+  all: ['category', 'brand', 'industry'],
+  tires: ['brand', 'construction', 'terrain', 'vehicle', 'industry'],
+  lubricants: ['brand', 'type', 'viscosity', 'base', 'industry'],
+  grease: ['brand', 'type', 'thickener', 'industry'],
+  batteries: ['brand', 'series'],
 };
-const groupName = (p) => (categories.find((c) => c.slug === p.category).groups.find((g) => g.key === p.group) || {}).name || '';
-const indShort = (s) => (industries.find((i) => i.slug === s) || { short: s }).short;
+const valueOf = (p, f) => {
+  if (f === 'category') return [p.category];
+  if (f === 'brand') return [p.brand];
+  if (f === 'industry') return p.industries;
+  const v = p.facets[f];
+  return v ? [v] : [];
+};
+const facetLabel = (f, v) => {
+  if (f === 'category') return L(categories.find((c) => c.slug === v).name);
+  if (f === 'brand') return C.brandName(v);
+  if (f === 'industry') return L(industries.find((i) => i.slug === v).name);
+  try { return t(`v.${v}`); } catch (e) { return v; }
+};
 
-module.exports = function productsPage() {
-  const items = products.filter(C.visible);
-  const brandsUsed = [...new Set(items.map((p) => p.brand))];
+function facets(scope, items) {
+  return FACETS[scope].map((f) => {
+    const counts = {};
+    let covered = 0;
+    items.forEach((p) => { const vs = valueOf(p, f); if (vs.length) covered++; vs.forEach((v) => { counts[v] = (counts[v] || 0) + 1; }); });
+    const vals = Object.keys(counts);
+    if (vals.length < 2 || covered / items.length < 0.5) return '';
+    return h`<fieldset class="facet" data-facet="${f}">
+      <legend>${t('f.' + f)}</legend>
+      ${vals.sort((a, b) => counts[b] - counts[a]).map((v) => h`<label class="chk"><input type="checkbox" name="${f}" value="${v}"><span>${facetLabel(f, v)}</span><small>${counts[v]}</small></label>`)}
+    </fieldset>`;
+  });
+}
 
-  const row = (p) => {
-    const spec = { ...p.spec };
-    if (p.sizes) spec.size_range = p.sizes.join(', ');
-    const known = Object.entries(spec).filter(([, v]) => v);
-    const unknown = Object.entries(spec).filter(([, v]) => !v).map(([k]) => LABELS[k] || k);
-    return h`<li class="pf-item" id="${p.slug}" data-category="${p.category}" data-brand="${p.brand}" data-industries="${p.industries.join('|')}" data-text="${[p.model, C.brandName(p.brand), p.applicationLabel, groupName(p), p.tags.join(' ')].join(' ').toLowerCase()}">
-  <details>
-    <summary>
-      <span class="pf-model">${p.model}</span>
-      <span class="pf-brand">${C.brandName(p.brand)}</span>
-      <span class="pf-app">${p.applicationLabel}</span>
-      <svg class="pf-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-    </summary>
-    <div class="pf-body">
-      <div class="pf-col">
-        <p class="pf-group">${groupName(p)}</p>
-        ${p.applications.length ? h`<h3>Used for</h3><ul class="pf-list">${p.applications.map((a) => h`<li>${a}</li>`)}</ul>` : ''}
-        ${p.features.length ? h`<h3>From the catalog</h3><ul class="pf-list">${p.features.map((a) => h`<li>${a}</li>`)}</ul>` : ''}
-        ${!p.applications.length && !p.features.length ? h`<p>Sizes and the full description come from the manufacturer’s data with your quotation.</p>` : ''}
-        ${p.withheld ? h`<p class="t-small muted">The maker publishes performance figures for this product. We send them with the data sheet, next to the test conditions they come from.</p>` : ''}
-      </div>
-      <div class="pf-col">
-        ${known.length ? h`<dl class="pf-spec">${known.map(([k, v]) => h`<div><dt>${LABELS[k] || k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
-        <p class="t-small muted">On request: ${unknown.join(', ').toLowerCase()}, data sheet${p.category === 'tires' ? '' : ' and safety data sheet'}.</p>
-        ${p.industries.length ? h`<p class="t-small">Industries: ${p.industries.map(indShort).join(', ')}</p>` : ''}
-        <div class="btn-row">
-          <button type="button" class="btn btn--secondary btn-add" data-rfq-add data-id="${p.id}" data-model="${p.model}" data-brand="${C.brandName(p.brand)}" data-category="${p.category}" aria-pressed="false"><span class="when-off">Add to RFQ list</span><span class="when-on">In your RFQ list</span></button>
-          <a class="link" href="${ctx.url(`request-a-quote/?product=${encodeURIComponent(p.id)}`)}">Request a quote for ${p.model}</a>
-        </div>
-        <p class="t-small muted">Katalog CPH, page ${p.source.page} ${C.review(p.source.note, 'Verify')}</p>
-      </div>
-    </div>
-  </details>
-</li>`;
-  };
+const tabs = (current) => h`<nav class="cat-tabs" aria-label="${t('f.category')}">
+  <a href="${ctx.url('products/')}"${current === 'all' ? raw(' aria-current="page"') : ''}>${t('cat.all')}</a>
+  ${categories.map((c) => h`<a href="${ctx.url(`products/${c.slug}/`)}"${current === c.slug ? raw(' aria-current="page"') : ''}>${L(c.name)}</a>`)}
+</nav>`;
 
-  const body = h`
-<section class="section pf-head" aria-labelledby="pf-h">
-  <div class="wrap">
-    <div class="section-head section-head--row">
-      <h1 id="pf-h">Product finder</h1>
-      <p>${items.length} models from the CPH catalog. Open a row for its uses and specification, then add it to your RFQ list. A listing is not a stock promise: availability comes with the quotation. Car, motorcycle and light-truck tyres for shops are in the <a href="${ctx.url('dunlop-falken/')}">Dunlop &amp; Falken range</a>.</p>
-    </div>
-    <div class="pf-filters" data-finder-controls>
-      <div class="pf-cats" role="group" aria-label="Category">
-        <button type="button" data-cat="" aria-pressed="true">All <span>${items.length}</span></button>
-        ${categories.map((c) => h`<button type="button" data-cat="${c.slug}" aria-pressed="false">${c.name} <span>${items.filter((p) => p.category === c.slug).length}</span></button>`)}
+// The filterable grid shared by the catalogue and each category page.
+function browser(scope, items, path) {
+  return h`<section class="sec" style="padding-top:clamp(32px,4vw,56px)" data-catalog><div class="wrap">
+  ${tabs(scope)}
+  <div class="cat-layout">
+    <aside class="cat-filters" id="filters" aria-label="${t('btn.filters')}" data-filters>
+      <div class="cf-head"><h2>${t('btn.filters')}</h2><button type="button" class="link" data-clear>${t('btn.clear')}</button><button type="button" class="cf-close" data-filters-close aria-label="${s('nav.close')}">${C.icon('close')}</button></div>
+      ${facets(scope, items)}
+      <button type="button" class="btn btn-red cf-apply" data-filters-close><span>${t('btn.applyFilters')}</span></button>
+    </aside>
+    <div>
+      <div class="cat-bar">
+        <div class="search"><label class="sr-only" for="cq">${t('catalog.search')}</label>${C.icon('search')}<input id="cq" type="search" placeholder="${t('catalog.search')}" autocomplete="off" data-q></div>
+        <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
+        <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
       </div>
-      <div class="pf-selects">
-        <div class="field"><label for="pf-q">Search</label><input id="pf-q" type="search" placeholder="MS401, Delvac, bucket pins" autocomplete="off" data-q></div>
-        <div class="field"><label for="pf-brand">Brand</label><select id="pf-brand" data-brand-select><option value="">All brands</option>${brandsUsed.map((b) => h`<option value="${b}">${C.brandName(b)}</option>`)}</select></div>
-        <div class="field"><label for="pf-ind">Industry</label><select id="pf-ind" data-ind-select><option value="">All industries</option>${industries.map((i) => h`<option value="${i.slug}">${i.name}</option>`)}</select></div>
+      <div class="pgrid" data-grid>${items.map((p) => C.productCard(p, { filterData: true }))}</div>
+      <div class="empty" data-empty hidden>
+        <h2 class="h-m">${t('catalog.empty')}</h2>
+        <p class="muted">${t('catalog.emptyHelp')}</p>
+        <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub(path)}`]), 'wa')}</p>
       </div>
+      <p class="small muted" style="margin-top:20px">${t('catalog.notStock')}</p>
     </div>
   </div>
-</section>
-<section class="section pf-results" aria-label="Products">
-  <div class="wrap">
-    <p class="pf-count" role="status" data-count>${items.length} models</p>
-    <ul class="pf" role="list" data-list>${items.map(row)}</ul>
-    <div class="pf-empty" data-empty hidden>
-      <h2>No catalog model matches</h2>
-      <p>The catalog does not list everything we can source. Send the size or specification and we will check.</p>
-      <a class="btn btn--primary" href="${ctx.url('request-a-quote/')}">Send a specification</a>
+</div></section>`;
+}
+
+function catalog() {
+  const path = 'products/';
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.products'), href: path }], h1: t('catalog.title'), lead: t('catalog.intro'), photo: 'kendari-tire-racks', cls: 'dark' })}
+${browser('all', products, path)}`;
+  return { path, html: page({ title: t('catalog.title'), description: t('catalog.intro'), path, section: 'products', body, scripts: ['catalog.js'] }) };
+}
+
+function category(c) {
+  const path = `products/${c.slug}/`;
+  const items = products.filter((p) => p.category === c.slug);
+  const brands = [...new Set(items.map((p) => C.brandName(p.brand)))];
+  const groups = c.groups.filter((g) => items.some((p) => p.group === g.key));
+  const body = h`<header class="ph dark grain cat-ph">
+  <div class="ph-bg" data-parallax>${C.img(c.photo || 'kendari-tire-racks', '', { eager: true, sizes: '100vw' })}</div>
+  <div class="wrap cat-hero">
+    <div>
+      ${C.crumbs([{ label: s('nav.products'), href: 'products/' }, { label: L(c.name), href: path }])}
+      <p class="idx rise">${brands.join(' · ')}</p>
+      <h1 class="rise">${L(c.name)}</h1>
+      <p class="lede rise rise-d1">${s('catIntro.' + c.slug)}</p>
+      <div class="actions rise rise-d2">${C.waBtn(s('common.waStock'), wa.link([t('msg.hello'), t('msg.availability'), `- ${L(c.name)}`, '', `${t('msg.page')}: ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]), 'red')}</div>
     </div>
+    <div class="cat-hero-img rise rise-d2"><img src="${catImg(c.slug)}" alt=""${catDims(c.slug)} fetchpriority="high"></div>
+  </div>
+</header>
+${c.slug === 'lubricants' ? h`<section class="sec light2 lmap-sec"><div class="wrap">${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}</div></section>` : ''}
+${browser(c.slug, items, path)}`;
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
+  return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug) }) };
+}
+
+// Source line and manufacturer data tables (typical properties, sizes, fitment).
+const srcLine = (x) => {
+  if (x.id === 'src-cph-catalog') return t('spec.catalog', { p: x.page });
+  const src = sources.find((y) => y.id === x.id);
+  return src && src.label ? L(src.label) + (x.page ? `, ${x.page}` : '') : '';
+};
+const cell = (v) => (v && typeof v === 'object' ? L(v) : v);
+const dataTable = (x, p) => {
+  const src = sources.find((y) => y.id === x.source);
+  const notes = [x.title === 'props' && x.note !== 'limits' ? t('tbl.typical') : '', x.note === 'limits' ? t('tbl.limits') : '', x.title === 'sizes' && p.category === 'tires' && p.sizes ? t('tbl.sizesNote') : '', x.note === 'moly' ? t('tbl.moly') : '', x.note === 'fit' ? t('tbl.fitNote') : ''].filter(Boolean);
+  return h`<div class="dtab rv">
+  <h2 class="h-m">${t('tbl.' + x.title)}</h2>
+  <div class="dtab-scroll" tabindex="0" role="region" aria-label="${t('tbl.' + x.title)}: ${p.model}">
+    <table class="dtab-t">
+      <thead><tr>${x.cols.map((c) => h`<th scope="col">${t('col.' + c)}</th>`)}</tr></thead>
+      <tbody>${x.rows.map((r) => h`<tr>${r.map((v, i) => (i === 0 ? h`<th scope="row">${cell(v)}</th>` : h`<td>${cell(v)}</td>`))}</tr>`)}</tbody>
+    </table>
+  </div>
+  <p class="small muted">${[...notes, src && src.label ? t('tbl.source', { s: L(src.label) }) : ''].filter(Boolean).join(' ')}</p>
+</div>`;
+};
+
+function detail(p) {
+  const path = `products/${p.category}/${p.slug}/`;
+  const cat = categories.find((c) => c.slug === p.category);
+  const brand = C.brandName(p.brand);
+  const sameGroup = products.filter((x) => x.category === p.category && x.group === p.group && x.id !== p.id);
+  const related = [...sameGroup, ...products.filter((x) => x.category === p.category && x.group !== p.group && x.id !== p.id)].slice(0, 4);
+  const tds = p.tds && sources.find((x) => x.id === p.tds);
+  const apps = L(p.applications); const feats = L(p.features);
+  const cr = [{ label: s('nav.products'), href: 'products/' }, { label: L(cat.name), href: `products/${cat.slug}/` }, { label: p.model, href: path }];
+  const body = h`<section class="wrap pd">
+  <div class="pd-media">
+    <figure class="pd-stage rv-img">
+      <span class="ghost" aria-hidden="true">${p.model.replace(/^Mobil(grease)?\s/, '').split(' ').slice(0, 2).join(' ')}</span>
+      ${C.productVisual(p, 'large')}
+      ${p.image ? h`<figcaption>${s(p.image.source === 'src-cph-catalog' ? 'common.photoNote' : /photo/.test(p.image.source) ? 'common.photoNoteCph' : 'common.photoNoteMfr')}</figcaption>` : ''}
+    </figure>
+  </div>
+  <div class="pd-info">
+    ${C.crumbs(cr)}
+    <p class="pd-brand">${brand} · ${C.groupName(p)}</p>
+    <h1 class="pd-title">${p.model}</h1>
+    <p class="lede">${L(p.label)}</p>
+    <div class="actions" style="margin-bottom:32px">
+      ${C.waBtn(s('common.waQuote'), wa.msg.product(p, brand, path), 'red')}
+      ${C.waBtn(s('common.waStock'), wa.msg.product(p, brand, path, 'availability'), 'line')}
+    </div>
+    <table class="spec">
+      <caption>${t('spec.title')}</caption>
+      <tbody>
+        <tr><th scope="row">${t('spec.application')}</th><td>${L(p.label)}</td></tr>
+        ${p.specs.map((x) => h`<tr><th scope="row">${t('spec.' + x.key)}</th><td>${C.specValue(x)}</td></tr>`)}
+        <tr><th scope="row">${t('f.industry')}</th><td>${p.industries.map((i) => L(industries.find((x) => x.slug === i).name)).join(', ') || '—'}</td></tr>
+      </tbody>
+    </table>
+    ${p.sizes && p.sizes.length ? h`<table class="sizes" style="margin-bottom:24px"><caption class="sr-only">${s('common.sizes')}</caption><thead><tr><th scope="col">${s('common.sizes')}</th></tr></thead><tbody>${p.sizes.map((z) => h`<tr><td>${z}</td></tr>`)}</tbody></table>` : ''}
+    <p class="pd-note">${t('spec.onRequestList')} ${t('wa.note')}</p>
   </div>
 </section>
-`;
-  return [{
-    path: 'products/',
-    html: page({ title: 'Product finder: tires, lubricants, grease and batteries | CPH', description: 'Search Hankook, Westlake, Maxam, Dunlop tires, Mobil lubricants and greases, GS Astra and Incoe batteries from the CPH catalog. Request a quotation.', path: 'products/', section: 'products', body, scripts: ['finder.js'] }),
-  }];
-};
+${(p.tables || []).length ? h`<section class="sec pd-data"><div class="wrap">${p.tables.map((x) => dataTable(x, p))}</div></section>` : ''}
+${require('../lib/cases').CASES.some((x) => x.products.includes(p.slug)) ? h`<section class="sec pd-data"><div class="wrap">${require('../lib/cases').caseStudies({ slug: p.slug, head: false })}</div></section>` : ''}
+<section class="sec"><div class="wrap pd-cols">
+  <div>
+    ${apps.length ? h`<h2 class="h-m" style="margin-bottom:24px">${t('pd.uses')}</h2><ul class="ticks" style="margin-bottom:48px">${apps.map((a) => h`<li>${a}</li>`)}</ul>` : ''}
+    ${feats.length ? h`<h2 class="h-m" style="margin-bottom:24px">${t('pd.features')}</h2><ul class="ticks">${feats.map((a) => h`<li>${a}</li>`)}</ul>` : ''}
+    ${!apps.length && !feats.length ? h`<p class="lede">${t('pd.noDetails')}</p>` : ''}
+    ${p.withheld ? h`<p class="pd-note">${t('spec.withheld')}</p>` : ''}
+  </div>
+  <aside>
+    <h2 class="h-s" style="margin-bottom:16px">${t('pd.docs')}</h2>
+    <ul class="addr">
+      ${tds && tds.url && tds.public ? h`<li><a class="link" href="${tds.url}" target="_blank" rel="noopener">${t('spec.tds')}${C.icon('ext')}</a><span class="muted">${tds.title}</span></li>` : ''}
+      <li><span>${t('pd.docsRequest')}</span><a class="link" href="${wa.link([t('msg.hello'), t('pd.docsRequest'), `- ${C.fullName(p)}`, `- ${ctx.pub(path)}`])}" target="_blank" rel="noopener" data-wa>WhatsApp${C.icon('arrow')}</a></li>
+    </ul>
+    <p class="small muted" style="margin-top:16px">${t('spec.source')}: ${srcLine(p.source)}</p>
+    ${p.industries.length ? h`<h2 class="h-s" style="margin:40px 0 16px">${t('pd.industries')}</h2><ul class="chips">${p.industries.map((i) => h`<li><a href="${require('../lib/indgroups').href(i)}">${L(industries.find((x) => x.slug === i).name)}</a></li>`)}</ul>` : ''}
+  </aside>
+</div></section>
+${related.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHead(t('pd.related'), null, { href: ctx.url(`products/${cat.slug}/`), label: L(cat.name) })}<div class="pgrid">${related.map((r) => C.productCard(r))}</div></div></section>` : ''}`;
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: s('nav.home'), href: '' }, ...cr].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: ctx.abs(c.href) })) },
+    { '@context': 'https://schema.org', '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: brand }, category: L(cat.name), description: L(p.label), url: ctx.abs(path), ...(p.image ? { image: ctx.site + ctx.asset('img/' + p.image.src) } : {}) },
+  ];
+  return { path, html: page({ title: C.fullName(p), description: `${C.fullName(p)}: ${L(p.label)}. ${t('catalog.notStock')}`, path, section: 'products', body, jsonld: ld, ctaMsg: wa.msg.product(p, brand, path), ogImage: p.image ? ctx.site + ctx.asset('img/' + p.image.src) : null }) };
+}
+
+module.exports = () => [catalog(), ...categories.map(category), ...products.map(detail)];

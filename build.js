@@ -1,47 +1,65 @@
-// Static build. Usage:
-//   node build.js            review/mockup build (shows "To confirm" markers)
-//   node build.js --prod     production build (drops pending/proposal items and markers)
-//   BASE=/cph/ node build.js deploy under a sub-path
+// Static build for all three languages.
+//   node build.js                 build into dist/ for base "/"
+//   BASE=/CPHWeb/v2/ node build.js  build for a sub-path (GitHub Pages preview)
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
+execFileSync(process.execPath, [path.join(__dirname, 'scripts/validate.js')], { stdio: 'inherit' });
+
 const ctx = require('./src/lib/ctx');
-
-ctx.review = !process.argv.includes('--prod');
+const titleCase = require('./src/lib/titlecase');
 ctx.base = process.env.BASE || '/';
-ctx.lang = 'en'; // 'id' and 'zh-cn' after design approval
-
 const OUT = path.join(__dirname, 'dist');
 fs.rmSync(OUT, { recursive: true, force: true });
 
-const generators = ['home', 'products', 'rfq', 'retail'].map((n) => require(`./src/pages/${n}`));
-const pages = generators.flatMap((g) => g());
-
-const paths = new Set();
-for (const p of pages) {
-  if (paths.has(p.path)) throw new Error(`Duplicate route ${p.path}`);
-  paths.add(p.path);
-  const file = path.join(OUT, ctx.lang, p.path, 'index.html');
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, p.html);
+// Phase 2 (equipment advisor, comparison, calculators) is kept in the repo but not
+// published until its data is verified. Build it locally with PHASE2=1.
+const PHASE2 = process.env.PHASE2 === '1';
+const gens = ['home', 'products', 'about', 'business', 'retail', 'sections', 'resources', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
+let total = 0; let ROUTES = []; const STUBS = new Set();
+for (const lang of Object.keys(ctx.LANGS)) {
+  ctx.lang = lang;
+  const seen = new Set();
+  for (const p of gens.flatMap((g) => g())) {
+    if (seen.has(p.path)) throw new Error(`Duplicate route ${lang}/${p.path}`);
+    seen.add(p.path);
+    if (p.stub) STUBS.add(p.path);
+    const file = path.join(OUT, ctx.LANGS[lang].path, p.path, 'index.html');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, titleCase(p.html, lang));
+    total++;
+  }
+  ROUTES = [...seen].filter((r) => !STUBS.has(r));
 }
 
-// Root: send visitors to the language home.
-fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PT Catur Putraharmonis</title><meta http-equiv="refresh" content="0; url=${ctx.base}${ctx.lang}/"><link rel="canonical" href="https://www.catur-putraharmonis.com/${ctx.lang}/"></head><body><a href="${ctx.base}${ctx.lang}/">PT Catur Putraharmonis</a></body></html>`);
+// Root: pick the visitor's language, default Bahasa Indonesia.
+fs.writeFileSync(path.join(OUT, 'index.html'), `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>PT Catur Putraharmonis</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${ctx.abs('', 'id')}">
+<script>var l=(navigator.language||'id').toLowerCase();location.replace('${ctx.base}'+(l.indexOf('zh')===0?'zh-cn':l.indexOf('en')===0?'en':'id')+'/');</script>
+<meta http-equiv="refresh" content="2; url=${ctx.base}id/"></head><body><p><a href="${ctx.base}id/">Bahasa Indonesia</a> · <a href="${ctx.base}en/">English</a> · <a href="${ctx.base}zh-cn/">简体中文</a></p></body></html>`);
 
-// 404 page (GitHub Pages and most static hosts serve /404.html)
-const { page } = require('./src/lib/layout');
-const { h } = require('./src/lib/html');
-fs.writeFileSync(path.join(OUT, '404.html'), page({
-  title: 'Page not found', description: 'The page you asked for does not exist.', path: '404', section: '',
-  close: false,
-  body: h`<section class="section"><div class="wrap"><div class="section-head"><h1>Page not found</h1><p>The address may have changed. Search the product finder or send us your requirement.</p></div><div class="btn-row"><a class="btn btn--primary" href="${ctx.url('request-a-quote/')}">Request a quote</a><a class="btn btn--secondary" href="${ctx.url('products/')}">Find a product</a></div></div></section>`,
-}));
+// Old addresses (the /v2/ and /v3/ previews, V2 "solutions" and "tools", v1 "request-a-quote")
+// are sent to their current page from 404.html. A path that maps to itself stays on the 404 page, so there is no loop.
+const redirectJs = String.raw`(function(){var b=${JSON.stringify(ctx.base)},p=location.pathname;if(p.indexOf(b)!==0)return;
+var r=p.slice(b.length),n=r.replace(/index\.html$/,'').replace(/^v[23]\//,'')
+.replace(/^(zh|cn|zh-hans)(\/|$)/,'zh-cn$2')
+.replace(/^(id|en|zh-cn)\/solutions(\/|$)/,'$1/services$2')
+.replace(/^(id|en|zh-cn)\/tools(\/.*)?$/,'$1/resources/')
+.replace(/^(id|en|zh-cn)\/request-a-quote\/?$/,'$1/contact/');
+if(n&&!/^(id|en|zh-cn)(\/|$)/.test(n))n='id/'+n;
+if(n&&!/\/$/.test(n)&&!/\.[a-z0-9]+$/i.test(n))n+='/';
+if(n!==r)location.replace(b+n+location.search+location.hash)})();`;
+// 404 in all three languages on one page, in the site's look.
+ctx.lang = 'id';
+fs.writeFileSync(path.join(OUT, '404.html'), `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | CPH</title><meta name="robots" content="noindex"><script>${redirectJs}</script><link rel="stylesheet" href="${ctx.asset('css/site.css')}"></head>
+<body><main class="ph grain" style="min-height:100vh;display:grid;align-content:center"><div class="wrap">
+<a href="${ctx.base}id/"><img src="${ctx.asset('img/cph-logo.png')}" alt="PT Catur Putraharmonis" width="160" style="filter:brightness(0) invert(1);margin-bottom:48px"></a>
+<p class="idx">Error 404</p><h1>Halaman tidak ditemukan.</h1><p class="lede">Page not found. 页面不存在。</p>
+<div class="actions"><a class="btn btn-red" href="${ctx.base}id/"><span>Beranda</span></a><a class="btn btn-line" href="${ctx.base}en/products/"><span>Products</span></a><a class="btn btn-line" href="${ctx.base}zh-cn/"><span>首页</span></a></div>
+</div></main></body></html>`);
 
-fs.cpSync(path.join(__dirname, 'src/assets'), path.join(OUT, 'assets'), { recursive: true });
-
-// Sitemap + robots
-const urls = [...paths].map((p) => `<url><loc>https://www.catur-putraharmonis.com/${ctx.lang}/${p}</loc></url>`).join('');
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), ctx.review ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\nSitemap: https://www.catur-putraharmonis.com/sitemap.xml\n');
-
-console.log(`Built ${pages.length} pages (${ctx.review ? 'review' : 'production'}) into dist/`);
+fs.cpSync(path.join(__dirname, 'src/assets'), path.join(OUT, 'assets'), { recursive: true, filter: (s) => (!s.endsWith('.jpg') || s.endsWith('share.jpg')) && (PHASE2 || !/js[\\/](advisor|compare|calc|calc-core|contact|resources)\.js$/.test(s)) });
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// Preview builds are not indexed. INDEX=1 publishes an open robots.txt with the sitemap.
+fs.writeFileSync(path.join(OUT, 'robots.txt'), process.env.INDEX === '1' ? `User-agent: *\nAllow: /\nSitemap: ${ctx.site}${ctx.base}sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${ROUTES.map((r) => Object.keys(ctx.LANGS).map((l) => `<url><loc>${ctx.abs(r, l)}</loc>${Object.keys(ctx.LANGS).map((x) => `<xhtml:link rel="alternate" hreflang="${ctx.LANGS[x].html}" href="${ctx.abs(r, x)}"/>`).join('')}</url>`).join('')).join('')}</urlset>`);
+console.log(`Built ${total} pages in ${Object.keys(ctx.LANGS).length} languages into dist/ (base ${ctx.base})`);

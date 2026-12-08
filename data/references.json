@@ -1,0 +1,161 @@
+{
+ "status": "pending",
+ "note": "Shortlist proposed in the owner decision record. Confirm each reference, the purchasing entity and permission to show the name or logo.",
+ "sectors": [
+  {
+   "key": "nickel",
+   "name": {
+    "en": "Nickel mining and processing",
+    "id": "Tambang dan pengolahan nikel",
+    "zh": "镍矿开采及加工"
+   },
+   "industry": "smelters",
+   "items": [
+    {
+     "name": "IMIP",
+     "full": "Indonesia Morowali Industrial Park",
+     "note": "Park vs tenants"
+    },
+    {
+     "name": "IWIP",
+     "full": "Indonesia Weda Bay Industrial Park",
+     "note": "Park vs tenants"
+    },
+    {
+     "name": "Tsingshan",
+     "full": "Tsingshan Holding Group",
+     "zh": "青山控股",
+     "note": "Group vs subsidiary"
+    },
+    {
+     "name": "VDNI",
+     "full": "PT Virtue Dragon Nickel Industry",
+     "note": "Confirm legal name"
+    },
+    {
+     "name": "OSS",
+     "full": "PT Obsidian Stainless Steel",
+     "note": "Confirm entity"
+    },
+    {
+     "name": "Wanxiang Nickel",
+     "full": "PT Wanxiang Nickel Indonesia",
+     "zh": "印尼万向镍业有限公司",
+     "note": "Confirm entity"
+    },
+    {
+     "name": "CNGR",
+     "full": "CNGR",
+     "zh": "中伟",
+     "note": "Confirm subsidiary"
+    },
+    {
+     "name": "Harita Group",
+     "full": "Harita Group",
+     "note": "Confirm subsidiary"
+    }
+   ]
+  },
+  {
+   "key": "mining",
+   "name": {
+    "en": "Mining",
+    "id": "Pertambangan",
+    "zh": "采矿"
+   },
+   "industry": "mining",
+   "items": [
+    {
+     "name": "Vale Indonesia",
+     "full": "PT Vale Indonesia Tbk"
+    },
+    {
+     "name": "ANTAM",
+     "full": "PT Aneka Tambang Tbk",
+     "note": "Confirm legal entity"
+    }
+   ]
+  },
+  {
+   "key": "cement",
+   "name": {
+    "en": "Cement and manufacturing",
+    "id": "Semen dan manufaktur",
+    "zh": "水泥及制造"
+   },
+   "industry": "manufacturing",
+   "items": [
+    {
+     "name": "Semen Tonasa",
+     "full": "PT Semen Tonasa"
+    }
+   ]
+  },
+  {
+   "key": "power",
+   "name": {
+    "en": "Power and utilities",
+    "id": "Pembangkit dan utilitas",
+    "zh": "电力及公用事业"
+   },
+   "industry": "power",
+   "items": [
+    {
+     "name": "PLN",
+     "full": "PT PLN (Persero)",
+     "note": "Confirm unit/entity"
+    }
+   ]
+  },
+  {
+   "key": "logistics",
+   "name": {
+    "en": "Logistics",
+    "id": "Logistik",
+    "zh": "物流"
+   },
+   "industry": "logistics",
+   "items": [
+    {
+     "name": "Kamadjaja Logistics",
+     "full": "Kamadjaja Logistics",
+     "note": "Confirm entity"
+    }
+   ]
+  },
+  {
+   "key": "rental",
+   "name": {
+    "en": "Rental and fleet",
+    "id": "Rental dan armada",
+    "zh": "租赁及车队"
+   },
+   "industry": "rental",
+   "items": [
+    {
+     "name": "TRAC",
+     "full": "TRAC (Astra)",
+     "note": "Confirm contracting entity"
+    }
+   ]
+  }
+ ],
+ "caseStudyModel": [
+  "customer_display_name",
+  "approved_logo",
+  "legal_entity_internal",
+  "site",
+  "sector",
+  "asset_type",
+  "operating_problem",
+  "baseline",
+  "supplied_products",
+  "support_scope",
+  "measured_result",
+  "measurement_period",
+  "methodology",
+  "customer_approval",
+  "publish_status"
+ ],
+ "caseStudies": []
+}

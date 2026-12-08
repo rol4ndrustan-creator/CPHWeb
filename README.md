@@ -1,27 +1,55 @@
-# PT Catur Putraharmonis (CPH) website
+# PT Catur Putraharmonis website (Phase 1 redesign)
 
-Static, data-driven corporate website. English mockup; Indonesian and Simplified Chinese follow after design approval.
+A static, data-driven website in Bahasa Indonesia (default), English and Simplified Chinese. It is built with plain Node, needs no framework and runs on GitHub Pages. Every call to action opens WhatsApp (+62 811-4150-3957) with a prepared message for the visitor to review and send.
 
+Live: https://rol4ndrustan-creator.github.io/CPHWeb/id/ (deployed from `claude/cph-v2`; see DEPLOYMENT_GUIDE.md)
+
+```bash
+npm ci                    # build, validation and test dependencies
+npm run build             # validate data, build dist/ for base "/"
+npm run build:preview     # build for GitHub Pages at /CPHWeb/v3/
+PREFIX=/CPHWeb/v3 node serve.js   # serve that build at http://localhost:4173/CPHWeb/v3/
+npm test                  # Playwright: functional, accessibility, overflow, links, screenshots
+node scripts/registers.js # regenerate PRODUCT_SOURCE_REGISTER.csv and ASSET_REGISTER.csv
 ```
-npm run dev          # build review version and serve at http://localhost:4173/en/
-npm run build        # review build: "To confirm" markers and pending items visible
-npm run build:prod   # production build: pending/proposal items and markers removed
-```
 
-No dependencies (Node 18+). Output goes to `dist/`.
+Build flags: `BASE` sets the sub-path, `INDEX=1` publishes an open robots.txt with the sitemap (production only), and `PHASE2=1` also builds the unfinished Phase 2 tools (local only; see PHASE_2_ROADMAP.md).
 
-- `docs/sitemap-and-content.md`: sitemap, templates, content model, fact register, design direction
-- `src/data/`: all content (products, categories, brands, industries, services, branches, references, awards)
-- `src/pages/`: page generators; `src/lib/`: layout, components, escaping helper
-- `src/assets/`: CSS, JS (menu, RFQ list, product finder, RFQ form, cost calculator), fonts, CPH photos
+## Pages (96 per language, 288 in total)
 
-Add a product, brand, industry, service or branch by appending a record in `src/data/`; pages, filters and links are generated from it.
+| Section | Routes |
+|---|---|
+| Home | `/` |
+| About | `about/`, `about/history/`, `about/network/`, `about/customers/` |
+| Products | `products/` (all, filterable), `products/{tires,lubricants,grease,batteries}/`, 60 product pages `products/<category>/<slug>/` |
+| Industries | `industries/` and 9 sector pages |
+| Technical services | `services/` and 9 service pages |
+| Resources | `resources/` and 4 guides |
+| Contact | `contact/` (WhatsApp message builder, addresses) |
 
-## Dunlop & Falken range (`/en/dunlop-falken/`)
+## Where things live
 
-Retail product-knowledge pages for the Dunlop and Falken tyres CPH sells to shops: an overview, one page per pattern, reading a tyre, technology, and fitment by car. Data lives in `src/data/retail/`:
+| Path | What |
+|---|---|
+| `data/*.json` | Products, brands, categories, industries, services, branches, coverage, clients, company facts, sources. See PRODUCT_DATA_SCHEMA.md |
+| `data/i18n/site.json` | Site copy for this design, three languages (`s('home.h1a')`) |
+| `data/i18n/ui.json`, `data/content/*.json` | Interface strings, page copy and guides (`t('catalog.title')`) |
+| `data/schema/*.json` | JSON schemas; `scripts/validate.js` runs before every build |
+| `src/pages/*.js` | Page generators: `home`, `products`, `about`, `sections` (industries, services, contact), `resources`; `tools` is Phase 2 |
+| `src/lib/` | Layout shell, components, WhatsApp messages, i18n, map geometry |
+| `src/assets/css/site.css` | The whole design system (DESIGN_SYSTEM.md) |
+| `src/assets/js/site.js`, `catalog.js` | Motion, navigation, network map, contact builder; catalogue filters |
+| `src/assets/vendor/` | GSAP + ScrollTrigger, Lenis |
+| `scripts/assets/extract_catalog.py` | How product cut-outs and logos were taken from the catalogue PDF |
+| `tests/` | Playwright suite |
 
-- `stock.txt`: the stock list, one item per line exactly as in the stock system. Add or remove lines here. The build fails if a line matches no pattern, so a new pattern needs an entry in `patterns.js` first.
-- `patterns.js`: per-pattern notes translated from the Dunlop and Falken catalogues (concept, tread, compound, construction, maker's test figures with their basis, catalogue page).
-- `technology.js`: the technology glossary.
-- `official.json`: sizes, load/speed ratings, inflated dimensions and the car models per size from dunlop.co.id (snapshot, December 2026).
+## Documents
+
+CPH_KNOWLEDGE_BASE.md (facts and their sources), DESIGN_SYSTEM.md, PRODUCT_DATA_SCHEMA.md, PRODUCT_SOURCE_REGISTER.csv, ASSET_REGISTER.csv, SEO_IMPLEMENTATION.md, QA_REPORT.md, DEPLOYMENT_GUIDE.md, PHASE_2_ROADMAP.md.
+
+## Rules the code enforces
+
+- No prices, carts, sign-ups or RFQ forms. Every enquiry goes to WhatsApp, and nothing is sent automatically.
+- A product is shown only with `publish: "live"`. Held brands (currently Aeolus) appear nowhere in the public site.
+- Each specification carries a source id, and `validate.js` rejects a spec without one.
+- Customer logos are shown with a note naming their source; logo permissions are still to be confirmed (see QA_REPORT.md).

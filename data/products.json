@@ -1,0 +1,8612 @@
+[
+ {
+  "id": "tires/ah51",
+  "slug": "ah51",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "hankook",
+  "model": "AH51",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Long haul, regional and urban",
+   "id": "Jarak jauh, antarkota dan dalam kota",
+   "zh": "长途、城际及城市运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Full-depth 3D sipes keep traction through the life of the tread and lock adjacent blocks together",
+    "Hidden grooves open up as the tread wears, restoring water channels for wet grip",
+    "Tread Wear Equalised Stepper (T.W.E.S.): small stepped blocks even out wear and help prevent stone trapping",
+    "Wide blocks add tread strength"
+   ],
+   "id": [
+    "Sipe 3D sedalam tapak menjaga traksi sepanjang umur ban dan mengunci antarblok",
+    "Alur tersembunyi muncul saat tapak aus, membuka saluran air untuk cengkeraman basah",
+    "T.W.E.S.: blok kecil bertingkat meratakan keausan dan mencegah batu terjebak",
+    "Blok lebar menambah kekuatan tapak"
+   ],
+   "zh": [
+    "全深度3D刀槽在整个胎面寿命内保持牵引力并锁定花纹块",
+    "隐藏沟槽随磨损显露，恢复排水以提升湿地抓地力",
+    "T.W.E.S. 阶梯式小花纹块使磨耗均匀并防止夹石",
+    "宽花纹块提升胎面强度"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ah51.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "4–5"
+  }
+ },
+ {
+  "id": "tires/ah35",
+  "slug": "ah35",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "hankook",
+  "model": "AH35",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": [
+   "7.50R16 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Long haul, regional and urban",
+   "id": "Jarak jauh, antarkota dan dalam kota",
+   "zh": "长途、城际及城市运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Wide tread footprint for mileage",
+    "Four wavy straight grooves for traction and water drainage on long-haul and regional routes",
+    "3D sipes for traction",
+    "Profile designed with Stiffness Control Contour Theory (SCCT) for handling, braking and durability"
+   ],
+   "id": [
+    "Tapak lebar untuk jarak tempuh lebih panjang",
+    "Empat alur lurus bergelombang untuk traksi dan pembuangan air",
+    "Sipe 3D untuk traksi",
+    "Profil SCCT untuk handling, pengereman dan daya tahan"
+   ],
+   "zh": [
+    "宽胎面提升行驶里程",
+    "四条波浪直沟提供牵引力和排水",
+    "3D刀槽提升牵引力",
+    "SCCT轮廓设计兼顾操控、制动与耐久"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ah35.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "4, 6"
+  }
+ },
+ {
+  "id": "tires/am09",
+  "slug": "am09",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "hankook",
+  "model": "AM09",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "mining",
+   "plantation",
+   "logistics"
+  ],
+  "sizes": [
+   "7.50R16 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service",
+   "id": "Pemakaian campuran",
+   "zh": "混合工况"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Closed shoulder blocks with shoulder lugs for driving stability and lower tread temperature",
+    "Polygonal blocks with stepped edge grooves for braking and stability",
+    "Wide tread profile for even contact and tread life",
+    "High-structure carbon black compound",
+    "Stone ejectors keep grooves clear"
+   ],
+   "id": [
+    "Blok bahu tertutup dengan lug untuk stabilitas dan suhu tapak lebih rendah",
+    "Blok poligonal dan alur tepi bertingkat untuk pengereman",
+    "Profil tapak lebar untuk kontak merata",
+    "Kompon carbon black berstruktur tinggi",
+    "Pelontar batu menjaga alur tetap bersih"
+   ],
+   "zh": [
+    "封闭式胎肩带花纹块，提升稳定性并降低胎面温度",
+    "多边形花纹块与阶梯边沟提升制动",
+    "宽胎面实现均匀接地",
+    "高结构炭黑胶料",
+    "排石器保持沟槽清洁"
+   ]
+  },
+  "image": {
+   "src": "products/tires/am09.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "4, 7"
+  }
+ },
+ {
+  "id": "tires/dm04",
+  "slug": "dm04",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "hankook",
+  "model": "DM04",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "mining",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 16PR",
+   "11.00R20 16PR",
+   "12.00R20 18PR",
+   "11R22.5 16PR",
+   "12.00R24 18PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service, drive axle",
+   "id": "Pemakaian campuran, sumbu penggerak",
+   "zh": "混合工况，驱动轴"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Aggressive lug pattern with open shoulder blocks for grip and stone ejection",
+    "Four-belt casing construction with a protective layer",
+    "Large tread blocks and compound for resistance to cuts, chipping and abrasion"
+   ],
+   "id": [
+    "Pola lug agresif dengan bahu terbuka untuk cengkeraman dan pelontaran batu",
+    "Konstruksi 4 sabuk dengan lapisan pelindung",
+    "Blok besar dan kompon tahan sayat, gompal dan abrasi"
+   ],
+   "zh": [
+    "开放式胎肩的强力块状花纹，抓地并排石",
+    "四层带束层加保护层结构",
+    "大花纹块及胶料抗割、抗崩块、耐磨"
+   ]
+  },
+  "image": {
+   "src": "products/tires/dm04.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "4, 8"
+  }
+ },
+ {
+  "id": "tires/as868",
+  "slug": "as868",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "westlake",
+  "model": "AS868",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Long haul",
+   "id": "Jarak jauh",
+   "zh": "长途运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/as868.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "9"
+  }
+ },
+ {
+  "id": "tires/as858",
+  "slug": "as858",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "westlake",
+  "model": "AS858",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5 16PR TL",
+   "295/80R22.5 18PR TL (AS858 Pro)"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Long haul",
+   "id": "Jarak jauh",
+   "zh": "长途运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Flagship long-haul tire built on ZC Rubber PSCT design theory",
+    "BTCT belt technology for a rectangular footprint and even wear",
+    "V-shaped grooves reduce groove cracking",
+    "Deep siping for stable driving through the whole tire life"
+   ],
+   "id": [
+    "Ban long haul andalan dengan teori desain PSCT ZC Rubber",
+    "Teknologi sabuk BTCT untuk jejak persegi dan keausan rata",
+    "Alur bentuk V mengurangi retak alur",
+    "Siping dalam untuk stabilitas sepanjang umur ban"
+   ],
+   "zh": [
+    "基于中策 PSCT 理论的旗舰长途轮胎",
+    "BTCT 带束技术，接地印痕方正、磨损均匀",
+    "V 形沟槽减少沟底裂纹",
+    "深刀槽，全寿命行驶稳定"
+   ]
+  },
+  "image": {
+   "src": "products/tires/as858.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "9"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "tread",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "11R22.5",
+      "H/16",
+      "148/145L",
+      "17.5",
+      "8.25",
+      "1054",
+      "279",
+      "3150"
+     ],
+     [
+      "295/80R22.5 (AS858 Pro)",
+      "J/18",
+      "152/149M",
+      "17.0",
+      "9.00",
+      "1044",
+      "298",
+      "3550"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/cm958",
+  "slug": "cm958",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "westlake",
+  "model": "CM958",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": [
+   "7.50R15 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Regional (inter-city)",
+   "id": "Antarkota",
+   "zh": "区域（城际）运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/cm958.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "9"
+  }
+ },
+ {
+  "id": "tires/cr926-plus",
+  "slug": "cr926-plus",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "westlake",
+  "model": "CR926 / CR926+",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 18PR",
+   "11.00R20 16PR",
+   "11.00R20 18PR (CR926+)"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service, highway and unpaved",
+   "id": "Campuran, jalan aspal dan non-aspal",
+   "zh": "混合工况，铺装与非铺装路面"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Three circumferential grooves for directional stability, even wear and a smooth ride",
+    "Heavy siping for braking stability and lateral grip on wet and dry roads",
+    "Sidewall ribs protect against impact and scuffing",
+    "CR926+: upgraded casing with ZC Rubber PSCT and BTCT technology"
+   ],
+   "id": [
+    "Tiga alur melingkar untuk stabilitas arah, keausan rata dan kenyamanan",
+    "Siping rapat untuk stabilitas pengereman dan cengkeraman samping di jalan basah dan kering",
+    "Rusuk dinding samping melindungi dari benturan dan gesekan",
+    "CR926+: karkas yang ditingkatkan dengan teknologi PSCT dan BTCT ZC Rubber"
+   ],
+   "zh": [
+    "三条周向沟槽，方向稳定、磨损均匀、行驶平顺",
+    "密集刀槽花纹，干湿路面制动稳定、侧向抓地好",
+    "胎侧护筋防冲击和刮擦",
+    "CR926+：采用中策 PSCT 与 BTCT 技术的升级胎体"
+   ]
+  },
+  "image": {
+   "src": "products/tires/cr926-plus.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "9"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "tread",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "7.50R16",
+      "G/14",
+      "122/118L",
+      "12.0",
+      "6.00G",
+      "805",
+      "215",
+      "1500"
+     ],
+     [
+      "10.00R20",
+      "H/16",
+      "146/143K",
+      "16.0",
+      "7.5",
+      "1054",
+      "278",
+      "3000"
+     ],
+     [
+      "10.00R20",
+      "J/18",
+      "149/146J",
+      "16.0",
+      "7.5",
+      "1054",
+      "278",
+      "3250"
+     ],
+     [
+      "11.00R20 (CR926+)",
+      "H/16",
+      "150/147K",
+      "16.0",
+      "8.0",
+      "1085",
+      "293",
+      "3350"
+     ],
+     [
+      "11.00R20 (CR926+)",
+      "J/18",
+      "152/149K",
+      "16.0",
+      "8.0",
+      "1085",
+      "293",
+      "3550"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/cb972",
+  "slug": "cb972",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "westlake",
+  "model": "CB972",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation",
+   "logistics"
+  ],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 18PR",
+   "11.00R20 16PR",
+   "11.00R20 18PR",
+   "12.00R20 20PR",
+   "12.00R20 22PR",
+   "12.00R24 20PR (CB972E)",
+   "325/95R24 22PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed mining service, on and off road",
+   "id": "Campuran tambang, jalan aspal dan off-road",
+   "zh": "矿区混合工况，铺装与非铺装路面"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/cb972.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "9"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "tread",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "7.50R16",
+      "G/14",
+      "122/118F",
+      "16.5",
+      "6.00G",
+      "815",
+      "215",
+      "1500"
+     ],
+     [
+      "10.00R20",
+      "H/16",
+      "146/143K",
+      "24.0",
+      "7.5",
+      "1065",
+      "278",
+      "3000"
+     ],
+     [
+      "10.00R20",
+      "J/18",
+      "149/146J",
+      "24.0",
+      "7.5",
+      "1065",
+      "278",
+      "3250"
+     ],
+     [
+      "11.00R20",
+      "H/16",
+      "150/147F",
+      "24.5",
+      "8.0",
+      "1096",
+      "293",
+      "3350"
+     ],
+     [
+      "11.00R20",
+      "J/18",
+      "152/149F",
+      "24.5",
+      "8.0",
+      "1096",
+      "293",
+      "3550"
+     ],
+     [
+      "12.00R20",
+      "J/18",
+      "154/151F",
+      "25.5",
+      "8.5",
+      "1136",
+      "315",
+      "3750"
+     ],
+     [
+      "12.00R20",
+      "L/20",
+      "156/153C",
+      "25.5",
+      "8.5",
+      "1136",
+      "315",
+      "4000"
+     ],
+     [
+      "12.00R24 (CB972E)",
+      "L/20",
+      "160/157F",
+      "32.0",
+      "8.5",
+      "1238",
+      "315",
+      "4500"
+     ],
+     [
+      "325/95R24 (CB972E)",
+      "M/22",
+      "162/160F",
+      "32.0",
+      "9.00",
+      "1234",
+      "325",
+      "4750"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/az601",
+  "slug": "az601",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "westlake",
+  "model": "AZ601",
+  "publish": "live",
+  "industries": [],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 18PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Regional",
+   "id": "Antarkota",
+   "zh": "城际运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Wide tread for a stable drive",
+    "Extra-deep tread for long life",
+    "Zig-zag ribs for traction on regional routes",
+    "Cross-rib sipes for control on wet roads"
+   ],
+   "id": [
+    "Tapak lebar untuk berkendara stabil",
+    "Tapak ekstra dalam untuk umur panjang",
+    "Rusuk zig-zag untuk traksi di rute regional",
+    "Sipe melintang untuk kendali di jalan basah"
+   ],
+   "zh": [
+    "宽胎面，行驶稳定",
+    "超深胎面，寿命长",
+    "之字形花纹条，适合区域线路",
+    "横向刀槽，湿路操控好"
+   ]
+  },
+  "image": {
+   "src": "products/tires/az601.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Column position on p.9 does not settle the application group. Verify against the original page. Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "9"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "tread",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "7.50R16",
+      "G/14",
+      "122/118L",
+      "12.0",
+      "6.00G",
+      "805",
+      "215",
+      "1500"
+     ],
+     [
+      "10.00R20",
+      "H/16",
+      "146/143K",
+      "15.0",
+      "7.5",
+      "1054",
+      "278",
+      "3000"
+     ],
+     [
+      "10.00R20",
+      "J/18",
+      "149/146J",
+      "15.0",
+      "7.5",
+      "1054",
+      "278",
+      "3250"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/cb332",
+  "slug": "cb332",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "westlake",
+  "model": "CB332",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "10.00R20 18PR",
+   "11.00R20 18PR (CB332A)",
+   "12.00R20 18PR",
+   "12.00R20 20PR",
+   "12.00R24 20PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed mining service",
+   "id": "Campuran tambang",
+   "zh": "矿区混合工况"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Aggressive blocks for traction on rough roads",
+    "All-position use on mud and sand, with short highway runs",
+    "Cool-running compound for a tougher casing"
+   ],
+   "id": [
+    "Blok agresif untuk traksi di jalan rusak",
+    "Untuk semua posisi di lumpur dan pasir, sesekali melintas jalan raya jarak pendek",
+    "Kompon yang tidak cepat panas untuk karkas lebih tangguh"
+   ],
+   "zh": [
+    "粗犷花纹块，在恶劣路面提供牵引力",
+    "适合泥沙路面全轮位使用，可短途上公路",
+    "低生热胶料，胎体更耐用"
+   ]
+  },
+  "image": {
+   "src": "products/tires/cb332.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "tread",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "10.00R20",
+      "H/16",
+      "146/143K",
+      "24.0",
+      "7.5",
+      "1065",
+      "278",
+      "3000"
+     ],
+     [
+      "10.00R20",
+      "J/18",
+      "149/146J",
+      "24.0",
+      "7.5",
+      "1065",
+      "278",
+      "3250"
+     ],
+     [
+      "11.00R20 (CB332A)",
+      "H/16",
+      "150/147F",
+      "21.5",
+      "8.0",
+      "1096",
+      "293",
+      "3350"
+     ],
+     [
+      "11.00R20 (CB332A)",
+      "J/18",
+      "152/149F",
+      "21.5",
+      "8.0",
+      "1096",
+      "293",
+      "3550"
+     ],
+     [
+      "12.00R24",
+      "L/20",
+      "160/157F",
+      "25.0",
+      "8.5",
+      "1238",
+      "315",
+      "4500"
+     ],
+     [
+      "325/95R24",
+      "M/22",
+      "162/160F",
+      "25.0",
+      "9.00",
+      "1234",
+      "325",
+      "4750"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/cm988",
+  "slug": "cm988",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "westlake",
+  "model": "CM988",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 18PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service",
+   "id": "Pemakaian campuran",
+   "zh": "混合工况"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Wide, deep tread for long tread life",
+    "Zig-zag ribs for even wear and grip on wet and dry roads"
+   ],
+   "id": [
+    "Tapak lebar dan dalam untuk umur pakai panjang",
+    "Rusuk zig-zag untuk keausan rata dan cengkeraman di jalan basah dan kering"
+   ],
+   "zh": [
+    "宽而深的胎面，使用寿命长",
+    "之字形花纹条，磨损均匀，干湿路面抓地好"
+   ]
+  },
+  "image": {
+   "src": "products/tires/cm988.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "tread",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "7.50R16",
+      "G/14",
+      "122/118L",
+      "15.5",
+      "6.00G",
+      "815",
+      "215",
+      "1500"
+     ],
+     [
+      "10.00R20",
+      "H/16",
+      "146/143K",
+      "15.5",
+      "7.5",
+      "1054",
+      "278",
+      "3000"
+     ],
+     [
+      "10.00R20",
+      "J/18",
+      "149/146J",
+      "15.5",
+      "7.5",
+      "1054",
+      "278",
+      "3250"
+     ],
+     [
+      "11.00R20",
+      "H/16",
+      "150/147K",
+      "16.0",
+      "8.0",
+      "1085",
+      "293",
+      "3350"
+     ],
+     [
+      "11.00R20",
+      "J/18",
+      "152/149K",
+      "16.0",
+      "8.0",
+      "1085",
+      "293",
+      "3550"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/ez377",
+  "slug": "ez377",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "westlake",
+  "model": "EZ377",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50R16 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service",
+   "id": "Pemakaian campuran",
+   "zh": "混合工况"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/ez377.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10"
+  }
+ },
+ {
+  "id": "tires/cl891",
+  "slug": "cl891",
+  "category": "tires",
+  "group": "lt",
+  "brand": "westlake",
+  "model": "CL891",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light truck",
+   "id": "Truk ringan",
+   "zh": "轻型卡车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/cl891.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lt-nylon",
+   "terrain": "highway",
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lt-nylon",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Catalog heading reads \"radial nylon truk ringan\" under a TBB section. Confirm construction. Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10, 16"
+  }
+ },
+ {
+  "id": "tires/r8037",
+  "slug": "r8037",
+  "category": "tires",
+  "group": "lt",
+  "brand": "westlake",
+  "model": "R8037",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "7.50-16 14PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light truck",
+   "id": "Truk ringan",
+   "zh": "轻型卡车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/r8037.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lt-nylon",
+   "terrain": "highway",
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lt-nylon",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Confirm construction. Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10, 16"
+  }
+ },
+ {
+  "id": "tires/m8087",
+  "slug": "m8087",
+  "category": "tires",
+  "group": "lt",
+  "brand": "westlake",
+  "model": "M8087",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light truck",
+   "id": "Truk ringan",
+   "zh": "轻型卡车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/m8087.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lt-nylon",
+   "terrain": "highway",
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lt-nylon",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Owner context lists M8087 in 7.50-16. Confirm. Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10, 16"
+  }
+ },
+ {
+  "id": "tires/m9097",
+  "slug": "m9097",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "westlake",
+  "model": "M9097",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "10.00-20 18PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Medium and heavy truck",
+   "id": "Truk menengah dan berat",
+   "zh": "中重型卡车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/m9097.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10, 17"
+  }
+ },
+ {
+  "id": "tires/r9037",
+  "slug": "r9037",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "westlake",
+  "model": "R9037",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction"
+  ],
+  "sizes": [
+   "10.00-20 18PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Medium and heavy truck",
+   "id": "Truk menengah dan berat",
+   "zh": "中重型卡车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/r9037.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10, 17"
+  }
+ },
+ {
+  "id": "tires/cr952",
+  "slug": "cr952",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "westlake",
+  "model": "CR952",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction"
+  ],
+  "sizes": [
+   "10.00-20 18PR TT",
+   "11.00-20 18PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Medium and heavy truck",
+   "id": "Truk menengah dan berat",
+   "zh": "中重型卡车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/cr952.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "10, 17"
+  }
+ },
+ {
+  "id": "tires/cl728",
+  "slug": "cl728",
+  "category": "tires",
+  "group": "otr",
+  "brand": "westlake",
+  "model": "CL728",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "ports"
+  ],
+  "sizes": [
+   "23.5-25 20PR",
+   "23.5-25 24PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Loader, earthmover and grader",
+   "id": "Loader, alat pemindah tanah dan grader",
+   "zh": "装载机、土方设备及平地机"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Classic non-directional tread with cut-resistant compound",
+    "Heavy-duty nylon carcass for cut resistance in hard working conditions"
+   ],
+   "id": [
+    "Tapak klasik non-directional dengan kompon tahan sayat",
+    "Karkas nylon heavy duty untuk kondisi kerja berat"
+   ],
+   "zh": [
+    "经典无方向花纹，抗割胶料",
+    "重载尼龙胎体，适合恶劣工况"
+   ]
+  },
+  "image": {
+   "src": "products/tires/cl728.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Features from the Westlake OTR page (p.18); confirm the page refers to CL728. Sizes: sizes CPH has quoted (src-cph-quotes)."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "9, 18"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "tra",
+     "tread",
+     "rim",
+     "od",
+     "sw",
+     "load",
+     "kpa"
+    ],
+    "rows": [
+     [
+      "23.5-25",
+      "16",
+      "E-3",
+      "33",
+      "19.50/2.5",
+      "1615",
+      "595",
+      "6150",
+      "225"
+     ],
+     [
+      "23.5-25",
+      "16",
+      "L-3",
+      "33",
+      "19.50/2.5",
+      "1615",
+      "595",
+      "9500",
+      "300"
+     ],
+     [
+      "23.5-25",
+      "20",
+      "E-3",
+      "33",
+      "19.50/2.5",
+      "1615",
+      "595",
+      "7300",
+      "300"
+     ],
+     [
+      "23.5-25",
+      "20",
+      "L-3",
+      "33",
+      "19.50/2.5",
+      "1615",
+      "595",
+      "10900",
+      "375"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/sp343",
+  "slug": "sp343",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "dunlop",
+  "model": "SP343",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Commercial radial",
+   "id": "Radial komersial",
+   "zh": "商用子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/sp343.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Application and sizes are in catalog graphics, not the text extract."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "19–20"
+  }
+ },
+ {
+  "id": "tires/sp320",
+  "slug": "sp320",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "dunlop",
+  "model": "SP320",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Commercial radial",
+   "id": "Radial komersial",
+   "zh": "商用子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/sp320.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Application and sizes are in catalog graphics."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "19–20"
+  }
+ },
+ {
+  "id": "tires/sp571",
+  "slug": "sp571",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "dunlop",
+  "model": "SP571",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "7.50R16",
+   "10.00R20"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Commercial radial",
+   "id": "Radial komersial",
+   "zh": "商用子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/sp571.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Application and sizes are in catalog graphics."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "19–20"
+  }
+ },
+ {
+  "id": "tires/asr35",
+  "slug": "asr35",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "aeolus",
+  "model": "ASR35",
+  "publish": "hold",
+  "industries": [],
+  "sizes": [
+   "7.50R15"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Steer, regional",
+   "id": "Roda depan (steer), antarkota",
+   "zh": "转向轴，城际运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/asr35.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "sizes",
+    "value": "7.50R15",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "21"
+  }
+ },
+ {
+  "id": "tires/neo-mine-g",
+  "slug": "neo-mine-g",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "aeolus",
+  "model": "NEO MINE G",
+  "publish": "hold",
+  "industries": [],
+  "sizes": [
+   "7.50R16",
+   "12.00R24",
+   "325/95R24"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Drive, on and off road",
+   "id": "Roda penggerak (drive), jalan aspal dan non-aspal",
+   "zh": "驱动轴，公路及非公路"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/neo-mine-g.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "sizes",
+    "value": "7.50R16, 12.00R24, 325/95R24",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "21"
+  }
+ },
+ {
+  "id": "tires/neo-agc23",
+  "slug": "neo-agc23",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "aeolus",
+  "model": "Neo AGC23",
+  "publish": "hold",
+  "industries": [],
+  "sizes": [
+   "7.50R16",
+   "8.25R16",
+   "10.00R20"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "All position",
+   "id": "Semua posisi",
+   "zh": "全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/neo-agc23.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "sizes",
+    "value": "7.50R16, 8.25R16, 10.00R20",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "21"
+  }
+ },
+ {
+  "id": "tires/ms405",
+  "slug": "ms405",
+  "category": "tires",
+  "group": "otr",
+  "brand": "maxam",
+  "model": "MS405",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "mining"
+  ],
+  "sizes": [
+   "29.5R25 ★★ TL"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Dump truck and loader, DumpXtra E4/L4 radial",
+   "id": "Dump truck dan loader, radial DumpXtra E4/L4",
+   "zh": "自卸车及装载机，DumpXtra E4/L4 子午胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Deep E4/L4 lug for traction and resistance to wear and cutting",
+    "Designed to limit vibration at haul speeds",
+    "Deep undertread for puncture resistance",
+    "Casing built for retreading",
+    "Wide, flat footprint for stability and even wear"
+   ],
+   "id": [
+    "Lug E4/L4 dalam untuk traksi serta tahan aus dan sayat",
+    "Dirancang mengurangi getaran pada kecepatan angkut",
+    "Undertread dalam untuk ketahanan tusukan",
+    "Casing bisa divulkanisir",
+    "Jejak lebar dan datar untuk stabilitas dan keausan merata"
+   ],
+   "zh": [
+    "深E4/L4花纹，牵引力强、耐磨抗割",
+    "设计降低运输速度下的振动",
+    "加深胎面基部提升抗刺扎",
+    "胎体可翻新",
+    "宽平接地面提升稳定性并均匀磨耗"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ms405.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "22–23"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "type",
+     "rim",
+     "od",
+     "sw"
+    ],
+    "rows": [
+     [
+      "29.5R25",
+      "★★",
+      "TL",
+      "25.00/3.5",
+      "1903",
+      "755"
+     ]
+    ],
+    "source": "src-maxam-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/ms330",
+  "slug": "ms330",
+  "category": "tires",
+  "group": "otr",
+  "brand": "maxam",
+  "model": "MS330",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "mining"
+  ],
+  "sizes": [
+   "17.5R25 ★★ TL"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Loader and grader, E3/L3 radial",
+   "id": "Loader dan grader, radial E3/L3",
+   "zh": "装载机及平地机，E3/L3 子午胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Heavy-duty E3/L3 lug pattern with extra-deep tread",
+    "2-star casing rating across the 80-series",
+    "Casing built for retreading",
+    "Heat-resistant undertread compound",
+    "Scuff bar protects the sidewall from impact"
+   ],
+   "id": [
+    "Pola lug E3/L3 heavy duty dengan tapak ekstra dalam",
+    "Rating casing 2 bintang di seluruh seri 80",
+    "Casing bisa divulkanisir",
+    "Kompon undertread tahan panas",
+    "Scuff bar melindungi dinding samping dari benturan"
+   ],
+   "zh": [
+    "重载E3/L3块状花纹，超深胎面",
+    "80系列全部为两星胎体等级",
+    "胎体可翻新",
+    "耐热胎面基部胶料",
+    "防擦筋保护胎侧免受冲击"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ms330.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "22–23"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "type",
+     "rim"
+    ],
+    "rows": [
+     [
+      "17.5R25",
+      "★★",
+      "TL",
+      "14.00/1.5"
+     ]
+    ],
+    "source": "src-maxam-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/ms301",
+  "slug": "ms301",
+  "category": "tires",
+  "group": "otr",
+  "brand": "maxam",
+  "model": "MS301",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "mining"
+  ],
+  "sizes": [
+   "29.5R25 ★★ TL"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Loader and dozer, E3/L3 radial",
+   "id": "Loader dan dozer, radial E3/L3",
+   "zh": "装载机及推土机，E3/L3 子午胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Standard E3/L3 rock lug for traction and cut resistance",
+    "Thick undertread for puncture resistance",
+    "Casing built for retreading",
+    "Wide, flat footprint for stability and even wear"
+   ],
+   "id": [
+    "Pola rock lug E3/L3 standar untuk traksi dan tahan sayat",
+    "Undertread tebal untuk ketahanan tusukan",
+    "Casing bisa divulkanisir",
+    "Jejak lebar dan datar untuk stabilitas dan keausan merata"
+   ],
+   "zh": [
+    "标准E3/L3岩石花纹，牵引力强、抗割",
+    "加厚胎面基部提升抗刺扎",
+    "胎体可翻新",
+    "宽平接地面提升稳定性并均匀磨耗"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ms301.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "22, 24"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "type",
+     "rim"
+    ],
+    "rows": [
+     [
+      "29.5R25",
+      "★★",
+      "TL",
+      "25.00/3.5"
+     ]
+    ],
+    "source": "src-maxam-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/ms401",
+  "slug": "ms401",
+  "category": "tires",
+  "group": "otr",
+  "brand": "maxam",
+  "model": "MS401",
+  "publish": "hold",
+  "industries": [
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Off-the-road, haul road",
+   "id": "Off-the-road, jalan hauling tambang",
+   "zh": "非公路，矿区运输道路"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Tread depth designed to run cooler at higher TKPH/TMPH speeds",
+    "Wide, square footprint spreads load to limit haul-road damage"
+   ],
+   "id": [
+    "Kedalaman tapak dirancang agar ban tetap lebih dingin pada TKPH/TMPH tinggi",
+    "Tapak lebar dan persegi menyebar beban, mengurangi kerusakan jalan hauling"
+   ],
+   "zh": [
+    "胎面深度设计在高TKPH/TMPH下温升更低",
+    "宽方形胎面分散载荷，减少对运输道路的破坏"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ms401.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "22, 24"
+  }
+ },
+ {
+  "id": "tires/ms905",
+  "slug": "ms905",
+  "category": "tires",
+  "group": "construction",
+  "brand": "maxam",
+  "model": "MS905",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "mining",
+   "ports"
+  ],
+  "sizes": [
+   "13.00-24 12PR TL",
+   "14.00-24 12PR TL"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Grader and telehandler, R4 bias",
+   "id": "Grader dan telehandler, bias R4",
+   "zh": "平地机及伸缩臂叉车，R4 斜交胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Tread designed to self-clean mud",
+    "Centre tie bar reduces vibration on paved roads",
+    "Deep undertread for puncture resistance",
+    "Wear- and tear-resistant compound"
+   ],
+   "id": [
+    "Pola tapak yang membuang lumpur sendiri (self-cleaning)",
+    "Tie bar di tengah mengurangi getaran di jalan aspal",
+    "Undertread dalam untuk ketahanan tusukan",
+    "Kompon tahan aus dan sobek"
+   ],
+   "zh": [
+    "自清泥花纹设计",
+    "中央连接筋减少铺装路面振动",
+    "加深胎面基部提升抗刺扎",
+    "耐磨抗撕裂材料"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ms905.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "construction",
+   "terrain": "offroad",
+   "vehicle": "construction"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "construction",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "22, 25"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "type"
+    ],
+    "rows": [
+     [
+      "13.00-24",
+      "12",
+      "TL"
+     ],
+     [
+      "14.00-24",
+      "12",
+      "TL"
+     ]
+    ],
+    "source": "src-maxam-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/ms938",
+  "slug": "ms938",
+  "category": "tires",
+  "group": "construction",
+  "brand": "maxam",
+  "model": "MS938",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "23.1-26 12PR TL"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Compactor, R3 bias",
+   "id": "Compactor, bias R3",
+   "zh": "压路机，R3 斜交胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Thick undertread for puncture resistance",
+    "Low ground pressure to limit soil disturbance",
+    "Wear- and tear-resistant compound"
+   ],
+   "id": [
+    "Lapisan bawah tapak tebal untuk ketahanan tusukan",
+    "Tekanan rendah meminimalkan gangguan tanah",
+    "Kompon tahan aus dan sobek"
+   ],
+   "zh": [
+    "加厚胎面基部提升抗刺扎",
+    "低接地压力减少地面扰动",
+    "耐磨抗撕裂胶料"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ms938.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "construction",
+   "terrain": "offroad",
+   "vehicle": "construction"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "construction",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "22, 25"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "type"
+    ],
+    "rows": [
+     [
+      "23.1-26",
+      "12",
+      "TL"
+     ]
+    ],
+    "source": "src-maxam-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/ms305",
+  "slug": "ms305",
+  "category": "tires",
+  "group": "otr",
+  "brand": "maxam",
+  "model": "MS305",
+  "publish": "live",
+  "industries": [
+   "mining"
+  ],
+  "sizes": [
+   "14.00R25"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Dump truck, E3 radial",
+   "id": "Dump truck, radial E3",
+   "zh": "自卸车，E3 子午胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "High-traction E3 pattern for dump trucks",
+    "Deep undertread for puncture resistance",
+    "Reinforced all-steel radial casing for load capacity",
+    "Wear- and cut-resistant tread compound",
+    "Wide, flat footprint for stability and even wear"
+   ],
+   "id": [
+    "Pola E3 traksi tinggi untuk dump truck",
+    "Undertread dalam untuk ketahanan tusukan",
+    "Casing radial full-steel diperkuat untuk daya angkut",
+    "Kompon tapak tahan aus dan sayat",
+    "Jejak lebar dan datar untuk stabilitas dan keausan merata"
+   ],
+   "zh": [
+    "高牵引E3花纹，适用于自卸车",
+    "加深胎面基部提升抗刺扎",
+    "加强全钢子午胎体，承载能力强",
+    "耐磨抗割胎面胶料",
+    "宽平接地面提升稳定性并均匀磨耗"
+   ]
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-maxam-2025"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-maxam-2025",
+   "page": "20"
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size"
+    ],
+    "rows": [
+     [
+      "14.00R25"
+     ]
+    ],
+    "source": "src-maxam-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/ms968a",
+  "slug": "ms968a",
+  "category": "tires",
+  "group": "otr",
+  "brand": "maxam",
+  "model": "MS968A",
+  "publish": "live",
+  "industries": [
+   "construction"
+  ],
+  "sizes": [
+   "400/60-15.5 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Off-the-road, 400/60-15.5",
+   "id": "Ban OTR, 400/60-15.5",
+   "zh": "工程胎，400/60-15.5"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/cb760",
+  "slug": "cb760",
+  "category": "tires",
+  "group": "otr",
+  "brand": "westlake",
+  "model": "CB760",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "ports"
+  ],
+  "sizes": [
+   "23.5R25 TL E3/L3"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "OTR radial for loaders and earthmovers",
+   "id": "Radial OTR untuk loader dan alat pemindah tanah",
+   "zh": "装载机及土方设备用工程子午胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/cb760.webp",
+   "source": "src-westlake-otr-2025",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-westlake-otr-2025"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Application inferred from size class; confirm with the OTR data book."
+  },
+  "source": {
+   "id": "src-westlake-otr-2025",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/cb771",
+  "slug": "cb771",
+  "category": "tires",
+  "group": "otr",
+  "brand": "westlake",
+  "model": "CB771",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "ports"
+  ],
+  "sizes": [
+   "14.00R25 16PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "OTR radial, 14.00R25",
+   "id": "Ban OTR radial, 14.00R25",
+   "zh": "工程子午胎，14.00R25"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/cb771.webp",
+   "source": "src-westlake-otr-2025",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-westlake-otr-2025"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-westlake-otr-2025",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/cl729w",
+  "slug": "cl729w",
+  "category": "tires",
+  "group": "otr",
+  "brand": "westlake",
+  "model": "CL729W",
+  "publish": "hold",
+  "industries": [
+   "mining",
+   "construction",
+   "ports"
+  ],
+  "sizes": [
+   "17.5-25 16PR E3/L3"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Loader, earthmover and grader, 17.5-25",
+   "id": "Loader, alat pemindah tanah dan grader, 17.5-25",
+   "zh": "装载机、土方设备及平地机，17.5-25"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Westlake TBR catalog 2025 lists CL729 17.5-25 (12/16 ply, E-3/L-3); confirm CL729W is the same casing before adding its table."
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/cb981",
+  "slug": "cb981",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "westlake",
+  "model": "CB981",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 18PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service, on and off road",
+   "id": "Campuran, jalan aspal dan off-road",
+   "zh": "混合工况，铺装与非铺装路面"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/cb981.webp",
+   "source": "src-westlake-tbr-2025",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-westlake-tbr-2025"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-westlake-tbr-2025",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "7.50R16",
+      "G/14",
+      "122/118L",
+      "6.00G",
+      "815",
+      "215",
+      "1500"
+     ],
+     [
+      "10.00R20",
+      "H/16",
+      "146/143K",
+      "7.5",
+      "1065",
+      "278",
+      "3000"
+     ],
+     [
+      "10.00R20",
+      "J/18",
+      "149/146J",
+      "7.5",
+      "1065",
+      "278",
+      "3250"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/md777",
+  "slug": "md777",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "westlake",
+  "model": "MD777",
+  "publish": "hold",
+  "industries": [
+   "logistics",
+   "mining"
+  ],
+  "sizes": [
+   "315/80R22.5 20PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck radial, 315/80R22.5",
+   "id": "Radial truk, 315/80R22.5",
+   "zh": "卡车子午胎，315/80R22.5"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/cr976",
+  "slug": "cr976",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "westlake",
+  "model": "CR976",
+  "publish": "hold",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5 16PR TL"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck radial, 11R22.5 tubeless",
+   "id": "Radial truk, 11R22.5 tubeless",
+   "zh": "卡车子午胎，11R22.5 无内胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/mr881",
+  "slug": "mr881",
+  "category": "tires",
+  "group": "lt",
+  "brand": "westlake",
+  "model": "MR881",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light truck, 7.50-16",
+   "id": "Truk ringan, 7.50-16",
+   "zh": "轻型卡车，7.50-16"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/mr881.webp",
+   "source": "src-cph-photo-tires",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lt-nylon",
+   "terrain": null,
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lt-nylon",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/mx882",
+  "slug": "mx882",
+  "category": "tires",
+  "group": "lt",
+  "brand": "westlake",
+  "model": "MX882",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light truck, 7.50-16",
+   "id": "Truk ringan, 7.50-16",
+   "zh": "轻型卡车，7.50-16"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/mx882.webp",
+   "source": "src-cph-photo-tires",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lt-nylon",
+   "terrain": null,
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lt-nylon",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "lubricants/mobil-dte-10-excel",
+  "slug": "mobil-dte-10-excel",
+  "category": "lubricants",
+  "group": "hydraulic",
+  "brand": "mobil",
+  "model": "Mobil DTE 10 Excel Series",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "manufacturing",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": true,
+  "label": {
+   "en": "High-pressure, high-temperature hydraulic systems",
+   "id": "Sistem hidrolik tekanan dan suhu tinggi",
+   "zh": "高压高温液压系统"
+  },
+  "applications": {
+   "en": [
+    "Hydraulic systems in industrial and mobile equipment operating at high pressure and temperature",
+    "Systems prone to deposit build-up",
+    "Systems with cold starts and high operating temperatures",
+    "Systems needing high load-carrying capacity and anti-wear protection"
+   ],
+   "id": [
+    "Sistem hidrolik industri dan alat berat bertekanan dan bersuhu tinggi",
+    "Sistem yang rawan endapan",
+    "Sistem dengan start dingin dan suhu operasi tinggi",
+    "Sistem yang membutuhkan daya dukung beban dan perlindungan anti-aus tinggi"
+   ],
+   "zh": [
+    "高压高温工况下的工业及工程机械液压系统",
+    "易产生沉积物的系统",
+    "冷启动且运行温度高的系统",
+    "需要高承载能力和抗磨保护的系统"
+   ]
+  },
+  "features": {
+   "en": [
+    "Hydraulic efficiency",
+    "Zinc-free formulation with low deposit formation"
+   ],
+   "id": [
+    "Efisiensi hidrolik",
+    "Formula bebas seng dengan pembentukan endapan rendah"
+   ],
+   "zh": [
+    "液压效率",
+    "无锌配方，沉积物少"
+   ]
+  },
+  "tds": "src-mobil-dte10excel",
+  "image": {
+   "src": "products/lubricants/mobil-dte-10-excel.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "facets": {
+   "type": "hydraulic",
+   "viscosity": "ISO VG 15-150"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "hydraulic",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "ISO VG 15, 22, 32, 46, 68, 100, 150",
+    "source": "src-mobil-dte10excel"
+   },
+   {
+    "key": "standard",
+    "value": "ISO L-HM (ISO 11158)",
+    "source": "src-mobil-dte10excel"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "26–27"
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "vi",
+     "flash",
+     "pour",
+     "fzg",
+     "foam"
+    ],
+    "rows": [
+     [
+      "32",
+      "164",
+      "225",
+      "-48",
+      "12",
+      "20/0"
+     ],
+     [
+      "46",
+      "163",
+      "230",
+      "-45",
+      "12",
+      "30/0"
+     ],
+     [
+      "68",
+      "155",
+      "260",
+      "-42",
+      "12",
+      "30/0"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-dte-20-ultra",
+  "slug": "mobil-dte-20-ultra",
+  "category": "lubricants",
+  "group": "hydraulic",
+  "brand": "mobil",
+  "model": "Mobil DTE 20 Ultra Series",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "manufacturing",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": true,
+  "label": {
+   "en": "Hydraulic systems prone to deposits",
+   "id": "Sistem hidrolik rawan endapan",
+   "zh": "易生沉积物的液压系统"
+  },
+  "applications": {
+   "en": [
+    "Hydraulic systems prone to deposits and sludge with conventional oils",
+    "Systems needing high load-carrying capacity",
+    "Systems where small amounts of water cannot be avoided"
+   ],
+   "id": [
+    "Sistem hidrolik yang rawan endapan dan lumpur dengan oli konvensional",
+    "Sistem yang membutuhkan daya dukung beban tinggi",
+    "Sistem yang tidak terhindar dari sedikit kandungan air"
+   ],
+   "zh": [
+    "使用传统油品易产生沉积和油泥的液压系统",
+    "需要高承载能力的系统",
+    "不可避免含少量水分的系统"
+   ]
+  },
+  "features": {
+   "en": [
+    "Deposit control",
+    "Wear protection",
+    "High load-carrying capacity"
+   ],
+   "id": [
+    "Kontrol endapan",
+    "Perlindungan keausan",
+    "Daya dukung beban tinggi"
+   ],
+   "zh": [
+    "沉积物控制",
+    "抗磨保护",
+    "高承载能力"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-dte-20-ultra.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "hydraulic"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "hydraulic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "26–27"
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "vi",
+     "flash",
+     "pour",
+     "fzg",
+     "foam"
+    ],
+    "rows": [
+     [
+      "DTE 24 Ultra",
+      "115",
+      "231",
+      "-36",
+      "11",
+      "10/0"
+     ],
+     [
+      "DTE 25 Ultra",
+      "110",
+      "238",
+      "-33",
+      "11",
+      "10/0"
+     ],
+     [
+      "DTE 26 Ultra",
+      "104",
+      "252",
+      "-30",
+      "11",
+      "20/0"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-nuto-h",
+  "slug": "mobil-nuto-h",
+  "category": "lubricants",
+  "group": "hydraulic",
+  "brand": "mobil",
+  "model": "Mobil Nuto H Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "construction",
+   "ports",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "General hydraulic systems",
+   "id": "Sistem hidrolik umum",
+   "zh": "通用液压系统"
+  },
+  "applications": {
+   "en": [
+    "Systems with gear, vane, radial and axial piston pumps",
+    "Systems with gears and bearings needing mild anti-wear properties",
+    "Where contamination or leakage cannot be avoided",
+    "Where small amounts of water cannot be avoided"
+   ],
+   "id": [
+    "Sistem dengan pompa roda gigi, vane, piston radial dan aksial",
+    "Sistem roda gigi dan bearing yang butuh sifat anti-aus ringan",
+    "Kondisi kontaminasi atau kebocoran yang tidak terhindarkan",
+    "Kondisi yang tidak terhindar dari sedikit kandungan air"
+   ],
+   "zh": [
+    "齿轮泵、叶片泵、径向及轴向柱塞泵系统",
+    "需要轻度抗磨性能的齿轮和轴承系统",
+    "无法避免污染或泄漏的场合",
+    "含少量水分的场合"
+   ]
+  },
+  "features": {
+   "en": [
+    "Anti-wear performance",
+    "Corrosion protection",
+    "Filterability, including with water present"
+   ],
+   "id": [
+    "Kinerja anti-aus",
+    "Perlindungan korosi",
+    "Kemampuan filtrasi, juga saat ada air"
+   ],
+   "zh": [
+    "抗磨性能",
+    "防腐蚀",
+    "过滤性好，含水时亦然"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-nuto-h.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "hydraulic"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "hydraulic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "26, 28"
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "vi",
+     "flash",
+     "pour",
+     "demul",
+     "cu"
+    ],
+    "rows": [
+     [
+      "32",
+      "98",
+      "212",
+      "-24",
+      "15",
+      "1A"
+     ],
+     [
+      "46",
+      "98",
+      "226",
+      "-24",
+      "15",
+      "1A"
+     ],
+     [
+      "68",
+      "98",
+      "234",
+      "-18",
+      "20",
+      "1A"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-shc-gear",
+  "slug": "mobil-shc-gear",
+  "category": "lubricants",
+  "group": "gear",
+  "brand": "mobil",
+  "model": "Mobil SHC Gear Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "smelters",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": true,
+  "label": {
+   "en": "Heavily loaded enclosed gearboxes",
+   "id": "Gearbox tertutup beban berat",
+   "zh": "重载闭式齿轮箱"
+  },
+  "applications": {
+   "en": [
+    "Modern, heavily loaded gearboxes in paper, steel, oil, textile, timber and cement industries",
+    "Plastic extruder gearboxes"
+   ],
+   "id": [
+    "Gearbox modern beban berat di industri kertas, baja, minyak, tekstil, kayu dan semen",
+    "Gearbox mesin ekstruder plastik"
+   ],
+   "zh": [
+    "造纸、钢铁、石油、纺织、木材和水泥行业的现代重载齿轮箱",
+    "塑料挤出机齿轮箱"
+   ]
+  },
+  "features": {
+   "en": [
+    "Micropitting protection",
+    "High viscosity index and low traction coefficient",
+    "Oxidation resistance at high temperature"
+   ],
+   "id": [
+    "Perlindungan micropitting",
+    "Indeks viskositas tinggi dan koefisien traksi rendah",
+    "Ketahanan oksidasi pada suhu tinggi"
+   ],
+   "zh": [
+    "抗微点蚀保护",
+    "高粘度指数，低牵引系数",
+    "高温抗氧化"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-shc-gear.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "gear",
+   "base": "synthetic"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gear",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [
+    {
+     "key": "approvals",
+     "value": "Catalog states ISO VG 150, 220, 320, 460 and 680 are approved under General Electric (GE) D50E35 for off-highway gear drives. Verify against current TDS.",
+     "basis": "catalog-statement",
+     "source": "src-cph-catalog"
+    }
+   ],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "29–30"
+  }
+ },
+ {
+  "id": "lubricants/mobil-shc-600",
+  "slug": "mobil-shc-600",
+  "category": "lubricants",
+  "group": "gear",
+  "brand": "mobil",
+  "model": "Mobil SHC 600 Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "power",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "High-temperature gears, bearings and compressors",
+   "id": "Roda gigi, bearing dan kompresor suhu tinggi",
+   "zh": "高温齿轮、轴承及压缩机"
+  },
+  "applications": {
+   "en": [
+    "Gearboxes that must stay filled, especially high-ratio or low-efficiency worm gears",
+    "Roll gearboxes, plastic calender roll-neck gearboxes and centrifuge applications",
+    "Oil-flooded rotary screw compressors handling natural gas, refinery gas, CO2 and other process gases"
+   ],
+   "id": [
+    "Gearbox yang harus selalu terisi, terutama worm gear rasio tinggi",
+    "Gearbox roll, roll neck calender plastik dan sentrifuga",
+    "Kompresor rotary screw oil-flooded untuk gas alam, gas kilang, CO2 dan gas proses"
+   ],
+   "zh": [
+    "需长期充满油的齿轮箱，尤其高速比蜗轮蜗杆",
+    "辊道齿轮箱、塑料压延机辊颈齿轮箱及离心机",
+    "处理天然气、炼厂气、CO2及工艺气体的喷油螺杆压缩机"
+   ]
+  },
+  "features": {
+   "en": [
+    "Thermal and oxidation resistance at high temperature",
+    "High viscosity index, wax-free",
+    "Low traction coefficient"
+   ],
+   "id": [
+    "Ketahanan termal dan oksidasi suhu tinggi",
+    "Indeks viskositas tinggi, bebas lilin",
+    "Koefisien traksi rendah"
+   ],
+   "zh": [
+    "高温热氧化稳定性",
+    "高粘度指数，无蜡",
+    "低牵引系数"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-shc-600.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "gear",
+   "base": "synthetic"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gear",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [
+    {
+     "key": "approvals",
+     "value": "Catalog states Mobil SHC 629, 630, 632, 634, 636 and 639 are approved by Siemens AG for Flender gearboxes. Verify against current TDS.",
+     "basis": "catalog-statement",
+     "source": "src-cph-catalog"
+    }
+   ],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "29–30"
+  }
+ },
+ {
+  "id": "lubricants/mobilgear-600-xp",
+  "slug": "mobilgear-600-xp",
+  "category": "lubricants",
+  "group": "gear",
+  "brand": "mobil",
+  "model": "Mobilgear 600 XP Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "mining",
+   "ports",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": true,
+  "label": {
+   "en": "Industrial and marine enclosed gears",
+   "id": "Roda gigi tertutup industri dan kelautan",
+   "zh": "工业及船舶闭式齿轮"
+  },
+  "applications": {
+   "en": [
+    "Industrial gears for conveyors, agitators, dryers, extruders, fans, mixers, presses, pulpers, pumps and screens",
+    "Marine gearing including main propulsion, centrifuges, deck machinery such as cranes, turning gears, pumps, elevators and rudder carriers",
+    "Non-gear applications including shaft couplings and slow-speed heavily loaded gearboxes"
+   ],
+   "id": [
+    "Roda gigi industri untuk konveyor, agitator, pengering, ekstruder, kipas, mixer, press, pompa dan screen",
+    "Roda gigi kapal: propulsi utama, sentrifugal, mesin dek seperti derek, turning gear, pompa, elevator dan rudder carrier",
+    "Kopling poros dan gearbox beban berat kecepatan rendah"
+   ],
+   "zh": [
+    "输送机、搅拌器、干燥机、挤出机、风机、混合机、压机、泵及筛分设备的工业齿轮",
+    "船舶推进、离心机、甲板吊机、盘车装置、泵及升降机",
+    "轴联轴器及低速重载齿轮箱"
+   ]
+  },
+  "features": {
+   "en": [
+    "Micropitting protection for gears",
+    "Bearing wear protection"
+   ],
+   "id": [
+    "Perlindungan micropitting roda gigi",
+    "Perlindungan keausan bearing"
+   ],
+   "zh": [
+    "齿轮抗微点蚀",
+    "轴承抗磨保护"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobilgear-600-xp.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "gear",
+   "base": "mineral"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gear",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "mineral",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "29, 31"
+  }
+ },
+ {
+  "id": "lubricants/mobilgear-ep",
+  "slug": "mobilgear-ep",
+  "category": "lubricants",
+  "group": "gear",
+  "brand": "mobil",
+  "model": "Mobilgear EP Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "mining",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Steel-on-steel gearing",
+   "id": "Roda gigi baja ke baja",
+   "zh": "钢对钢齿轮"
+  },
+  "applications": {
+   "en": [
+    "Worm, helical and bevel gears, steel on steel, including drives for conveyors, agitators, dryers, fans, mixers, pulpers, pumps, screens and extruders"
+   ],
+   "id": [
+    "Worm, heliks dan bevel baja ke baja untuk konveyor, agitator, pengering, kipas, mixer, pompa, screen dan ekstruder"
+   ],
+   "zh": [
+    "输送机、搅拌器、干燥机、风机、混合机、泵、筛分及挤出机的钢对钢蜗轮、斜齿及锥齿轮"
+   ]
+  },
+  "features": {
+   "en": [
+    "Extreme-pressure wear protection",
+    "Demulsibility",
+    "Oxidation resistance"
+   ],
+   "id": [
+    "Perlindungan aus tekanan ekstrem",
+    "Demulsibilitas",
+    "Ketahanan oksidasi"
+   ],
+   "zh": [
+    "极压抗磨保护",
+    "抗乳化性",
+    "抗氧化性"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobilgear-ep.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "gear",
+   "base": "mineral"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gear",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "mineral",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "29, 31"
+  }
+ },
+ {
+  "id": "lubricants/mobil-delvac-1-5w-40",
+  "slug": "mobil-delvac-1-5w-40",
+  "category": "lubricants",
+  "group": "engine",
+  "brand": "mobil",
+  "model": "Mobil Delvac 1 5W-40",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "High-performance diesel engines, including EGR",
+   "id": "Mesin diesel performa tinggi, termasuk EGR",
+   "zh": "高性能柴油发动机，含EGR"
+  },
+  "applications": {
+   "en": [
+    "High-performance diesel engines, including modern low-emission designs with exhaust gas recirculation (EGR)",
+    "On-highway vehicles in high-speed, high-load and stop-start conditions",
+    "Most European-built diesel equipment"
+   ],
+   "id": [
+    "Mesin diesel performa tinggi, termasuk mesin rendah emisi dengan EGR",
+    "Kendaraan jalan raya kecepatan tinggi, beban tinggi dan stop-start",
+    "Sebagian besar peralatan diesel buatan Eropa"
+   ],
+   "zh": [
+    "高性能柴油发动机，包括带EGR的低排放发动机",
+    "高速、高负荷及走走停停工况的公路车辆",
+    "大多数欧洲制造的柴油设备"
+   ]
+  },
+  "features": {
+   "en": [
+    "Corrosion resistance",
+    "Low-temperature pumpability",
+    "Sludge and varnish control"
+   ],
+   "id": [
+    "Ketahanan korosi",
+    "Mudah dipompa pada suhu rendah",
+    "Kontrol sludge dan varnish"
+   ],
+   "zh": [
+    "防腐蚀",
+    "低温泵送性",
+    "控制油泥和漆膜"
+   ]
+  },
+  "tds": "src-mobil-delvac1-5w40",
+  "image": {
+   "src": "products/lubricants/mobil-delvac-1-5w-40.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "facets": {
+   "type": "engine",
+   "base": "synthetic",
+   "viscosity": "5W-40"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "engine",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 5W-40",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "api",
+    "value": "API CI-4 PLUS, CI-4, CH-4",
+    "source": "src-mobil-delvac1-5w40"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "32–33"
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "flash",
+     "pour",
+     "tbn"
+    ],
+    "rows": [
+     [
+      "5W-40",
+      "92.7",
+      "15.4",
+      "174",
+      "220",
+      "-48",
+      "14.5"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+  "slug": "mobil-delvac-modern-15w-40-super-defense",
+  "category": "lubricants",
+  "group": "engine",
+  "brand": "mobil",
+  "model": "Mobil Delvac Modern 15W-40 Super Defense",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "plantation",
+   "rental"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Mixed fleets, on- and off-highway",
+   "id": "Armada campuran, jalan raya dan off-highway",
+   "zh": "混合车队，公路及非公路"
+  },
+  "applications": {
+   "en": [
+    "Naturally aspirated and turbocharged diesel equipment from Japanese, European and American manufacturers",
+    "Light- and heavy-duty on-highway trucks",
+    "Off-highway industries including construction, mining, quarrying and agriculture"
+   ],
+   "id": [
+    "Peralatan diesel naturally aspirated dan turbo dari pabrikan Jepang, Eropa dan Amerika",
+    "Truk ringan dan berat di jalan raya",
+    "Industri off-highway: konstruksi, tambang, quarry dan pertanian"
+   ],
+   "zh": [
+    "日系、欧系和美系自然吸气及涡轮增压柴油设备",
+    "公路轻型和重型卡车",
+    "建筑、采矿、采石和农业"
+   ]
+  },
+  "features": {
+   "en": [
+    "Thermal and oxidation stability",
+    "TBN reserve",
+    "Shear stability",
+    "One oil for mixed fleets"
+   ],
+   "id": [
+    "Stabilitas termal dan oksidasi",
+    "Cadangan TBN",
+    "Stabilitas geser",
+    "Satu oli untuk armada campuran"
+   ],
+   "zh": [
+    "热稳定性和氧化稳定性",
+    "TBN储备",
+    "剪切稳定性",
+    "一种油品适用混合车队"
+   ]
+  },
+  "tds": "src-mobil-delvac-modern-fp",
+  "image": {
+   "src": "products/lubricants/mobil-delvac-modern-15w-40-super-defense.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "facets": {
+   "type": "engine",
+   "viscosity": "15W-40"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "engine",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 15W-40",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [
+    {
+     "key": "api",
+     "value": "API CK-4 listed on the regional Full Protection data sheet",
+     "basis": "regional-pds-different-name",
+     "source": "src-mobil-delvac-modern-fp"
+    }
+   ],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "32–33"
+  }
+ },
+ {
+  "id": "lubricants/mobil-delvac-legend-15w-40",
+  "slug": "mobil-delvac-legend-15w-40",
+  "category": "lubricants",
+  "group": "engine",
+  "brand": "mobil",
+  "model": "Mobil Delvac Legend 15W-40 Standard Defense",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "construction",
+   "plantation",
+   "rental"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Diesel trucks and heavy equipment",
+   "id": "Truk diesel dan alat berat",
+   "zh": "柴油卡车及工程机械"
+  },
+  "applications": {
+   "en": [
+    "Diesel heavy equipment from leading engine manufacturers",
+    "Light- and heavy-duty on-highway trucks",
+    "Truck fleets, construction, quarrying and agriculture"
+   ],
+   "id": [
+    "Alat berat bermesin diesel dari pabrikan terkemuka",
+    "Truk ringan dan berat di jalan raya",
+    "Armada truk, konstruksi, quarry dan pertanian"
+   ],
+   "zh": [
+    "主流制造商的柴油工程机械",
+    "公路轻型和重型卡车",
+    "卡车车队、建筑、采石和农业"
+   ]
+  },
+  "features": {
+   "en": [
+    "Thermal and oxidation stability",
+    "Detergency and dispersancy for soot and deposit control",
+    "Shear stability"
+   ],
+   "id": [
+    "Stabilitas termal dan oksidasi",
+    "Daya deterjen dan dispersan untuk jelaga dan endapan",
+    "Stabilitas geser"
+   ],
+   "zh": [
+    "热稳定性和氧化稳定性",
+    "清净分散性控制烟炱和沉积物",
+    "剪切稳定性"
+   ]
+  },
+  "tds": "src-mobil-delvac-legend",
+  "image": {
+   "src": "products/lubricants/mobil-delvac-legend-15w-40.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "facets": {
+   "type": "engine",
+   "viscosity": "15W-40"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "engine",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 15W-40",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "32, 34"
+  }
+ },
+ {
+  "id": "lubricants/mobil-dte-700",
+  "slug": "mobil-dte-700",
+  "category": "lubricants",
+  "group": "turbine",
+  "brand": "mobil",
+  "model": "Mobil DTE 700 Series",
+  "publish": "live",
+  "industries": [
+   "power",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Power generation turbines",
+   "id": "Turbin pembangkit listrik",
+   "zh": "发电涡轮机"
+  },
+  "applications": {
+   "en": [
+    "High-output base-load utility power generation",
+    "Combined-cycle gas turbine plants in base-load or peaking mode",
+    "Gas turbines in captive power plants",
+    "Hydroelectric turbine prime movers"
+   ],
+   "id": [
+    "Pembangkit listrik beban dasar keluaran tinggi",
+    "PLTGU dalam mode beban dasar atau puncak",
+    "Turbin gas di pembangkit captive power",
+    "Turbin pembangkit listrik tenaga air"
+   ],
+   "zh": [
+    "大功率基荷发电",
+    "基荷或调峰模式的燃气联合循环电厂",
+    "自备电厂燃气轮机",
+    "水轮发电机组"
+   ]
+  },
+  "features": {
+   "en": [
+    "Oxidation, chemical and colour stability",
+    "Water separation",
+    "Rust and corrosion protection"
+   ],
+   "id": [
+    "Stabilitas oksidasi, kimia dan warna",
+    "Pemisahan air",
+    "Perlindungan karat dan korosi"
+   ],
+   "zh": [
+    "氧化、化学及颜色稳定性",
+    "分水性",
+    "防锈防腐"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-dte-700.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "turbine"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "turbine",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "35–36"
+  }
+ },
+ {
+  "id": "lubricants/mobil-dte-named",
+  "slug": "mobil-dte-named",
+  "category": "lubricants",
+  "group": "turbine",
+  "brand": "mobil",
+  "model": "Mobil DTE Named Series",
+  "publish": "live",
+  "industries": [
+   "power",
+   "manufacturing",
+   "ports"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Steam, hydro and gas turbine circulation systems",
+   "id": "Sistem sirkulasi turbin uap, air dan gas",
+   "zh": "蒸汽、水力及燃气轮机循环系统"
+  },
+  "applications": {
+   "en": [
+    "Land and marine steam turbines, hydro turbines and some gas turbine circulation systems, including pumps, valves and auxiliaries",
+    "Continuous service on plain and rolling bearings and parallel-shaft gears",
+    "Turbines lubricated by splash, bath, ring-oiling or other mechanical feed",
+    "Moderate-duty hydraulic pumps"
+   ],
+   "id": [
+    "Turbin uap darat dan laut, turbin air dan sistem sirkulasi turbin gas",
+    "Bearing luncur, bearing gelinding dan roda gigi poros paralel yang beroperasi terus-menerus",
+    "Turbin dengan pelumasan percikan, rendam atau ring oiling",
+    "Pompa hidrolik beban sedang"
+   ],
+   "zh": [
+    "陆用及船用汽轮机、水轮机及燃气轮机循环系统",
+    "滑动及滚动轴承和平行轴齿轮",
+    "飞溅、油浴或油环润滑的涡轮机",
+    "中等负荷液压泵"
+   ]
+  },
+  "features": {
+   "en": [
+    "Chemical and thermal stability",
+    "Water release",
+    "Anti-wear protection"
+   ],
+   "id": [
+    "Stabilitas kimia dan termal",
+    "Pelepasan air",
+    "Perlindungan anti-aus"
+   ],
+   "zh": [
+    "化学及热稳定性",
+    "释水性",
+    "抗磨保护"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-dte-named.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "turbine"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "turbine",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "35–36"
+  }
+ },
+ {
+  "id": "lubricants/mobil-shc-800",
+  "slug": "mobil-shc-800",
+  "category": "lubricants",
+  "group": "turbine",
+  "brand": "mobil",
+  "model": "Mobil SHC 800 Series",
+  "publish": "live",
+  "industries": [
+   "power"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Heavy-duty stationary gas turbines",
+   "id": "Turbin gas stasioner tugas berat",
+   "zh": "重型固定式燃气轮机"
+  },
+  "applications": {
+   "en": [
+    "Heavy-duty stationary gas turbines, particularly units for standby power generation",
+    "Industrial gas turbines in low-temperature or remote locations",
+    "Total energy systems"
+   ],
+   "id": [
+    "Turbin gas stasioner berat, terutama untuk pembangkit siaga",
+    "Turbin gas industri di lokasi dingin dan terpencil",
+    "Sistem energi total"
+   ],
+   "zh": [
+    "重型固定式燃气轮机，尤其备用发电机组",
+    "低温及偏远地区的工业燃气轮机",
+    "总能量系统"
+   ]
+  },
+  "features": {
+   "en": [
+    "Thermal and oxidative stability with deposit control",
+    "Low-temperature fluidity",
+    "Naturally high viscosity index"
+   ],
+   "id": [
+    "Stabilitas termal-oksidatif dan kontrol endapan",
+    "Fluiditas suhu rendah",
+    "Indeks viskositas tinggi alami"
+   ],
+   "zh": [
+    "热氧化稳定性与沉积物控制",
+    "低温流动性",
+    "天然高粘度指数"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-shc-800.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "turbine",
+   "base": "synthetic"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "turbine",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Catalog text reads \"unit di bawah 3.00hp\"; figure unclear. Verify against TDS before quoting."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "35, 37"
+  }
+ },
+ {
+  "id": "lubricants/jenbacher-n-oil-40",
+  "slug": "jenbacher-n-oil-40",
+  "category": "lubricants",
+  "group": "gas-engine",
+  "brand": "mobil",
+  "model": "Jenbacher N Oil 40",
+  "publish": "live",
+  "industries": [
+   "power",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": true,
+  "label": {
+   "en": "Jenbacher natural gas engines",
+   "id": "Mesin gas alam Jenbacher",
+   "zh": "颜巴赫天然气发动机"
+  },
+  "applications": {
+   "en": [
+    "Jenbacher natural gas engines, Types 2, 3, 4, 6 and 9"
+   ],
+   "id": [
+    "Mesin gas alam Jenbacher Tipe 2, 3, 4, 6 dan 9"
+   ],
+   "zh": [
+    "颜巴赫2、3、4、6、9型天然气发动机"
+   ]
+  },
+  "features": {
+   "en": [
+    "Valve protection",
+    "Engine cleanliness",
+    "High-temperature control"
+   ],
+   "id": [
+    "Perlindungan katup",
+    "Kebersihan mesin",
+    "Kontrol suhu tinggi"
+   ],
+   "zh": [
+    "气门保护",
+    "发动机清洁",
+    "高温控制"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/jenbacher-n-oil-40.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "gas-engine"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gas-engine",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [
+    {
+     "key": "approvals",
+     "value": "Catalog states approval for all Jenbacher natural gas engines, Types 2, 3, 4, 6 and 9. Verify current approval letter.",
+     "basis": "catalog-statement",
+     "source": "src-cph-catalog"
+    }
+   ],
+   "note": "Listed in the Mobil gas engine section. Confirm brand ownership and labelling."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "38–39"
+  }
+ },
+ {
+  "id": "lubricants/mobil-pegasus-1107",
+  "slug": "mobil-pegasus-1107",
+  "category": "lubricants",
+  "group": "gas-engine",
+  "brand": "mobil",
+  "model": "Mobil Pegasus 1107 Series",
+  "publish": "live",
+  "industries": [
+   "power",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Turbocharged four-stroke gas engines",
+   "id": "Mesin gas empat langkah turbo",
+   "zh": "涡轮增压四冲程燃气发动机"
+  },
+  "applications": {
+   "en": [
+    "GE Jenbacher, MAN, MTU and other turbocharged or naturally aspirated medium- to high-speed four-stroke gas engines",
+    "Lean-burn and stoichiometric four-stroke gas engines under high load, temperature and pressure",
+    "Pegasus 1107: steel-piston engines with high BMEP (22 bar or more)"
+   ],
+   "id": [
+    "GE Jenbacher, MAN, MTU dan mesin gas empat langkah kecepatan menengah-tinggi lainnya",
+    "Mesin gas lean-burn dan stoikiometri beban, suhu dan tekanan tinggi",
+    "Pegasus 1107: mesin piston baja BMEP tinggi (22 bar atau lebih)"
+   ],
+   "zh": [
+    "GE颜巴赫、MAN、MTU等中高速四冲程燃气发动机",
+    "高负荷、高温、高压下的稀燃及化学计量燃气发动机",
+    "Pegasus 1107：高BMEP（22 bar及以上）钢活塞发动机"
+   ]
+  },
+  "features": {
+   "en": [
+    "Detergent and dispersant system",
+    "Oxidation stability",
+    "Anti-wear properties"
+   ],
+   "id": [
+    "Sistem deterjen dispersan",
+    "Stabilitas oksidasi",
+    "Sifat anti-aus"
+   ],
+   "zh": [
+    "清净分散体系",
+    "氧化稳定性",
+    "抗磨性能"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-pegasus-1107.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "gas-engine"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gas-engine",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Page text also refers to Pegasus 1105. Confirm which grades are supplied."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "38–39"
+  }
+ },
+ {
+  "id": "lubricants/mobil-pegasus-1005",
+  "slug": "mobil-pegasus-1005",
+  "category": "lubricants",
+  "group": "gas-engine",
+  "brand": "mobil",
+  "model": "Mobil Pegasus 1005",
+  "publish": "live",
+  "industries": [
+   "power"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Cogeneration and catalyst-equipped gas engines",
+   "id": "Mesin gas kogenerasi dan berkatalis",
+   "zh": "热电联产及带催化器的燃气发动机"
+  },
+  "applications": {
+   "en": [
+    "Lean-burn and stoichiometric four-stroke engines under high load and temperature",
+    "High-speed four-stroke gas engines in cogeneration",
+    "Natural gas engines fitted with catalytic converters",
+    "Alternative fuels with low sulphur or chlorine content"
+   ],
+   "id": [
+    "Mesin empat langkah lean-burn dan stoikiometri beban dan suhu tinggi",
+    "Mesin gas kecepatan tinggi untuk kogenerasi",
+    "Mesin gas alam dengan catalytic converter",
+    "Bahan bakar alternatif rendah sulfur atau klorin"
+   ],
+   "zh": [
+    "高负荷高温稀燃及化学计量四冲程发动机",
+    "热电联产用高速燃气发动机",
+    "带催化转化器的天然气发动机",
+    "低硫低氯替代燃料"
+   ]
+  },
+  "features": {
+   "en": [
+    "Long oil life",
+    "Combustion chamber and piston deposit control",
+    "Low oil consumption"
+   ],
+   "id": [
+    "Umur oli panjang",
+    "Kontrol endapan ruang bakar dan piston",
+    "Konsumsi oli rendah"
+   ],
+   "zh": [
+    "油品寿命长",
+    "控制燃烧室和活塞沉积",
+    "机油消耗低"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-pegasus-1005.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "gas-engine"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gas-engine",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "38, 40"
+  }
+ },
+ {
+  "id": "lubricants/mobil-rarus-shc-1020",
+  "slug": "mobil-rarus-shc-1020",
+  "category": "lubricants",
+  "group": "specialty",
+  "brand": "mobil",
+  "model": "Mobil Rarus SHC 1020 Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "mining",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Rotary screw and vane air compressors",
+   "id": "Kompresor udara rotary screw dan vane",
+   "zh": "螺杆及叶片式空压机"
+  },
+  "applications": {
+   "en": [
+    "Rotary screw and vane air compressors",
+    "Oil-injected rotary screw compressors",
+    "Units in severe service",
+    "Multistage units with a history of oil degradation on mineral oils"
+   ],
+   "id": [
+    "Kompresor udara rotary screw dan vane",
+    "Kompresor screw injeksi oli",
+    "Unit dengan kondisi kerja berat",
+    "Unit bertingkat dengan riwayat degradasi oli mineral"
+   ],
+   "zh": [
+    "螺杆及叶片式空压机",
+    "喷油螺杆压缩机",
+    "苛刻工况设备",
+    "矿物油易劣化的多级压缩机"
+   ]
+  },
+  "features": {
+   "en": [
+    "Synthetic base stock",
+    "Water separation",
+    "Rust and corrosion protection"
+   ],
+   "id": [
+    "Base stock sintetis",
+    "Pemisahan air",
+    "Perlindungan karat dan korosi"
+   ],
+   "zh": [
+    "合成基础油",
+    "分水性",
+    "防锈防腐"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-rarus-shc-1020.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "compressor",
+   "base": "synthetic"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "compressor",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "41–42"
+  }
+ },
+ {
+  "id": "lubricants/mobil-vacuoline-500",
+  "slug": "mobil-vacuoline-500",
+  "category": "lubricants",
+  "group": "specialty",
+  "brand": "mobil",
+  "model": "Mobil Vacuoline 500 Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Circulating systems and rolling mills",
+   "id": "Sistem sirkulasi dan rolling mill",
+   "zh": "循环系统及轧机"
+  },
+  "applications": {
+   "en": [
+    "Non-twist rod mills",
+    "Moderate-duty spur, bevel, helical and herringbone gear units",
+    "Circulating systems",
+    "Vacuoline 525, 528 and 533 also in hydraulic systems with gear, vane, radial and axial piston pumps needing high-viscosity anti-wear fluid"
+   ],
+   "id": [
+    "Rod mill tanpa puntiran",
+    "Unit roda gigi spur, bevel, heliks dan herringbone beban sedang",
+    "Sistem sirkulasi",
+    "Vacuoline 525, 528, 533 juga untuk sistem hidrolik viskositas tinggi anti-aus"
+   ],
+   "zh": [
+    "无扭转线材轧机",
+    "中等负荷直齿、锥齿、斜齿及人字齿轮装置",
+    "循环系统",
+    "Vacuoline 525、528、533亦适用于高粘度抗磨液压系统"
+   ]
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/lubricants/mobil-vacuoline-500.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "circulating"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "circulating",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Feature lines on p.42 repeat the compressor oil text and are not used."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "41–42"
+  }
+ },
+ {
+  "id": "lubricants/mobil-vactra-no-2",
+  "slug": "mobil-vactra-no-2",
+  "category": "lubricants",
+  "group": "specialty",
+  "brand": "mobil",
+  "model": "Mobil Vactra Oil No. 2 Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Machine tool slideways",
+   "id": "Slideway mesin perkakas",
+   "zh": "机床导轨"
+  },
+  "applications": {
+   "en": [
+    "Vactra No. 1 and 2: horizontal slideways on small to medium machine tools",
+    "Vactra No. 3 and 4: large machines needing high pressure and precision"
+   ],
+   "id": [
+    "Vactra No. 1 dan 2: slideway horizontal mesin kecil sampai menengah",
+    "Vactra No. 3 dan 4: mesin besar bertekanan tinggi dan presisi"
+   ],
+   "zh": [
+    "Vactra 1号和2号：中小型机床水平导轨",
+    "Vactra 3号和4号：高压高精度大型机床"
+   ]
+  },
+  "features": {
+   "en": [
+    "Controlled friction characteristics to help prevent stick-slip",
+    "Compatible with a range of slideway materials",
+    "Separation from water and coolant"
+   ],
+   "id": [
+    "Karakteristik gesek terkendali untuk mencegah stick-slip",
+    "Cocok untuk berbagai material slideway",
+    "Pemisahan dari air dan cairan pendingin"
+   ],
+   "zh": [
+    "可控摩擦特性，防止爬行",
+    "适用多种导轨材料",
+    "与水及冷却液分离"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-vactra-no-2.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "slideway"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "slideway",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [
+    {
+     "key": "approvals",
+     "value": "Catalog states suitability where Fives Cincinnati P53, P47 and P50 are specified. Verify against current TDS.",
+     "basis": "catalog-statement",
+     "source": "src-cph-catalog"
+    }
+   ],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "41, 43"
+  }
+ },
+ {
+  "id": "lubricants/mobil-delvac-modern-15w-40-super-fleet",
+  "slug": "mobil-delvac-modern-15w-40-super-fleet",
+  "category": "lubricants",
+  "group": "engine",
+  "brand": "mobil",
+  "model": "Mobil Delvac Modern 15W-40 Super Fleet",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Diesel engines in mining and heavy equipment",
+   "id": "Mesin diesel alat tambang dan alat berat",
+   "zh": "矿山及重型设备柴油发动机"
+  },
+  "applications": {
+   "en": [
+    "Diesel engines of haul trucks, excavators and other mining equipment (lubrication point B in the Mobil mining map)",
+    "Mixed fleets of on-highway trucks and off-highway equipment"
+   ],
+   "id": [
+    "Mesin diesel dump truck, excavator dan alat tambang lain (titik pelumasan B di peta pelumasan tambang Mobil)",
+    "Armada campuran truk jalan raya dan alat off-highway"
+   ],
+   "zh": [
+    "矿用自卸车、挖掘机等矿山设备柴油发动机（美孚矿山润滑图 B 点）",
+    "公路卡车与非公路设备混合车队"
+   ]
+  },
+  "features": {
+   "en": [
+    "API CI-4",
+    "Biodiesel compatibility tested to CEC L-109-14 with palm-oil B100"
+   ],
+   "id": [
+    "API CI-4",
+    "Kompatibel dengan biodiesel, diuji sesuai CEC L-109-14 memakai B100 dari sawit"
+   ],
+   "zh": [
+    "API CI-4",
+    "按 CEC L-109-14 以棕榈 B100 测试生物柴油兼容性"
+   ]
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "type": "engine",
+   "viscosity": "15W-40"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "engine",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 15W-40",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "api",
+    "value": "API CI-4",
+    "source": "src-mobil-mining-id"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-mobil-mining-id",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "flash",
+     "pour",
+     "tbn"
+    ],
+    "rows": [
+     [
+      "15W-40",
+      "109.3",
+      "14.3",
+      "133",
+      "220",
+      "-33",
+      "11"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-delvac-modern-coolant",
+  "slug": "mobil-delvac-modern-coolant",
+  "category": "lubricants",
+  "group": "coolant",
+  "brand": "mobil",
+  "model": "Mobil Delvac Modern Coolant Ready Mixed",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation",
+   "power"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Ready-mixed coolant for diesel engines",
+   "id": "Coolant siap pakai untuk mesin diesel",
+   "zh": "柴油发动机预混冷却液"
+  },
+  "applications": {
+   "en": [
+    "Engine cooling systems of mining trucks and heavy equipment (lubrication point A in the Mobil mining map)",
+    "Two ready-mixed versions: Extreme (35/65) and Extended Life (50/50)"
+   ],
+   "id": [
+    "Sistem pendingin mesin truk tambang dan alat berat (titik A di peta pelumasan tambang Mobil)",
+    "Dua versi siap pakai: Extreme (35/65) dan Extended Life (50/50)"
+   ],
+   "zh": [
+    "矿用卡车及重型设备发动机冷却系统（美孚矿山润滑图 A 点）",
+    "两种预混型号：Extreme（35/65）与 Extended Life（50/50）"
+   ]
+  },
+  "features": {
+   "en": [
+    "Supplied ready mixed, so no on-site dilution",
+    "Manufacturer test results quoted in the catalog: 650,000 km (8,000 hours) in trucks and 32,000 hours in stationary engines"
+   ],
+   "id": [
+    "Sudah dicampur, tidak perlu diencerkan di lokasi",
+    "Hasil uji pabrikan di katalog: 650.000 km (8.000 jam) pada truk dan 32.000 jam pada mesin stasioner"
+   ],
+   "zh": [
+    "已预混，现场无需稀释",
+    "目录引用的制造商测试结果：卡车 650,000 公里（8,000 小时），固定式发动机 32,000 小时"
+   ]
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "type": "coolant"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "coolant",
+    "source": "src-mobil-mining-id"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-mobil-mining-id",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "ratio",
+     "boil",
+     "freeze",
+     "density",
+     "ph",
+     "alk"
+    ],
+    "rows": [
+     [
+      "Extreme Ready Mixed",
+      "35/65",
+      "104",
+      "-20",
+      "1.049",
+      "8.3",
+      "2.1"
+     ],
+     [
+      "Extended Life Ready Mixed",
+      "50/50",
+      "108",
+      "-40",
+      "1.068",
+      "8.6",
+      "3.0"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-delvac-1-gear-oil-75w-90",
+  "slug": "mobil-delvac-1-gear-oil-75w-90",
+  "category": "lubricants",
+  "group": "drivetrain",
+  "brand": "mobil",
+  "model": "Mobil Delvac 1 Gear Oil 75W-90",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Differentials and final drives",
+   "id": "Gardan dan final drive",
+   "zh": "差速器及终传动"
+  },
+  "applications": {
+   "en": [
+    "Differentials and final drives of mining and heavy equipment (lubrication point E in the Mobil mining map)"
+   ],
+   "id": [
+    "Gardan dan final drive alat tambang dan alat berat (titik E di peta pelumasan tambang Mobil)"
+   ],
+   "zh": [
+    "矿山及重型设备差速器与终传动（美孚矿山润滑图 E 点）"
+   ]
+  },
+  "features": {
+   "en": [
+    "Low pour point (-48 °C) with a high viscosity index (140)"
+   ],
+   "id": [
+    "Pour point rendah (-48 °C) dengan indeks viskositas tinggi (140)"
+   ],
+   "zh": [
+    "低倾点（-48 °C），高粘度指数（140）"
+   ]
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "type": "axle",
+   "viscosity": "75W-90"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "axle",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 75W-90",
+    "source": "src-mobil-mining-id"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-mobil-mining-id",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "flash",
+     "pour"
+    ],
+    "rows": [
+     [
+      "75W-90",
+      "120",
+      "15.0",
+      "140",
+      "205",
+      "-48"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobilube-hd",
+  "slug": "mobilube-hd",
+  "category": "lubricants",
+  "group": "drivetrain",
+  "brand": "mobil",
+  "model": "Mobilube HD",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Axles and final drives, API GL-5",
+   "id": "Gardan dan final drive, API GL-5",
+   "zh": "车桥及终传动，API GL-5"
+  },
+  "applications": {
+   "en": [
+    "Differentials and final drives of trucks and heavy equipment (lubrication point E in the Mobil mining map)"
+   ],
+   "id": [
+    "Gardan dan final drive truk dan alat berat (titik E di peta pelumasan tambang Mobil)"
+   ],
+   "zh": [
+    "卡车及重型设备差速器与终传动（美孚矿山润滑图 E 点）"
+   ]
+  },
+  "features": {
+   "en": [
+    "API GL-5",
+    "Two grades: SAE 80W-90 and 85W-140"
+   ],
+   "id": [
+    "API GL-5",
+    "Dua grade: SAE 80W-90 dan 85W-140"
+   ],
+   "zh": [
+    "API GL-5",
+    "两个粘度等级：SAE 80W-90 与 85W-140"
+   ]
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "type": "axle",
+   "viscosity": "80W-90, 85W-140"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "axle",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 80W-90, 85W-140",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "api",
+    "value": "API GL-5",
+    "source": "src-mobil-mining-id"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-mobil-mining-id",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "flash",
+     "pour"
+    ],
+    "rows": [
+     [
+      "80W-90",
+      "—",
+      "14.5",
+      "97",
+      "220",
+      "-30"
+     ],
+     [
+      "85W-140",
+      "—",
+      "27.5",
+      "97",
+      "236",
+      "-24"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-delvac-1-atf",
+  "slug": "mobil-delvac-1-atf",
+  "category": "lubricants",
+  "group": "drivetrain",
+  "brand": "mobil",
+  "model": "Mobil Delvac 1 ATF",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Automatic transmissions, Allison TES-295",
+   "id": "Transmisi otomatis, Allison TES-295",
+   "zh": "自动变速箱，Allison TES-295"
+  },
+  "applications": {
+   "en": [
+    "Automatic transmissions of haul trucks and heavy vehicles (lubrication point F in the Mobil mining map)"
+   ],
+   "id": [
+    "Transmisi otomatis dump truck dan kendaraan berat (titik F di peta pelumasan tambang Mobil)"
+   ],
+   "zh": [
+    "自卸车及重型车辆自动变速箱（美孚矿山润滑图 F 点）"
+   ]
+  },
+  "features": {
+   "en": [
+    "Allison TES-295",
+    "Pour point -54 °C, viscosity index 168"
+   ],
+   "id": [
+    "Allison TES-295",
+    "Pour point -54 °C, indeks viskositas 168"
+   ],
+   "zh": [
+    "Allison TES-295",
+    "倾点 -54 °C，粘度指数 168"
+   ]
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "type": "transmission"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "transmission",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 30",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "standard",
+    "value": "Allison TES-295",
+    "source": "src-mobil-mining-id"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-mobil-mining-id",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "flash",
+     "pour"
+    ],
+    "rows": [
+     [
+      "ATF",
+      "39",
+      "7.3",
+      "168",
+      "236",
+      "-54"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobiltrans-hd",
+  "slug": "mobiltrans-hd",
+  "category": "lubricants",
+  "group": "drivetrain",
+  "brand": "mobil",
+  "model": "Mobiltrans HD",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Powershift transmissions, Caterpillar TO-4",
+   "id": "Transmisi powershift, Caterpillar TO-4",
+   "zh": "动力换挡变速箱，Caterpillar TO-4"
+  },
+  "applications": {
+   "en": [
+    "Transmissions of mining and construction equipment (lubrication point F in the Mobil mining map)"
+   ],
+   "id": [
+    "Transmisi alat tambang dan konstruksi (titik F di peta pelumasan tambang Mobil)"
+   ],
+   "zh": [
+    "矿山及工程设备变速箱（美孚矿山润滑图 F 点）"
+   ]
+  },
+  "features": {
+   "en": [
+    "Caterpillar TO-4",
+    "Four grades: SAE 10W, 30, 50 and 60"
+   ],
+   "id": [
+    "Caterpillar TO-4",
+    "Empat grade: SAE 10W, 30, 50 dan 60"
+   ],
+   "zh": [
+    "Caterpillar TO-4",
+    "四个粘度等级：SAE 10W、30、50、60"
+   ]
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "type": "transmission",
+   "viscosity": "10W, 30, 50, 60"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "transmission",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 10W, 30, 50, 60",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "standard",
+    "value": "Caterpillar TO-4",
+    "source": "src-mobil-mining-id"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-mobil-mining-id",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "flash",
+     "pour"
+    ],
+    "rows": [
+     [
+      "10W",
+      "42",
+      "6.3",
+      "96",
+      "202",
+      "-33"
+     ],
+     [
+      "30",
+      "100",
+      "11.2",
+      "97",
+      "224",
+      "-18"
+     ],
+     [
+      "50",
+      "195",
+      "18.0",
+      "100",
+      "240",
+      "-15"
+     ],
+     [
+      "60",
+      "340",
+      "25.2",
+      "96",
+      "244",
+      "-12"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "grease/mobilith-shc",
+  "slug": "mobilith-shc",
+  "category": "grease",
+  "group": "synthetic",
+  "brand": "mobil",
+  "model": "Mobilith SHC Series",
+  "publish": "live",
+  "industries": [
+   "smelters",
+   "manufacturing",
+   "ports",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "High and low temperature bearings",
+   "id": "Bearing suhu tinggi dan rendah",
+   "zh": "高低温轴承"
+  },
+  "applications": {
+   "en": [
+    "Mobilith SHC 460: steel mills, paper mills and marine applications",
+    "Mobilith SHC 1500: rotary kiln roller bearings and slag transfer car bearings",
+    "Mobilith SHC 100: high-speed applications such as electric motors",
+    "Mobilith SHC 220: heavy-duty automotive and industrial applications"
+   ],
+   "id": [
+    "Mobilith SHC 460: pabrik baja, pabrik kertas dan aplikasi kelautan",
+    "Mobilith SHC 1500: bearing rol rotary kiln dan kereta transfer slag",
+    "Mobilith SHC 100: aplikasi kecepatan tinggi seperti motor listrik",
+    "Mobilith SHC 220: otomotif dan industri tugas berat"
+   ],
+   "zh": [
+    "Mobilith SHC 460：钢厂、造纸厂及船舶应用",
+    "Mobilith SHC 1500：回转窑托轮轴承及渣车轴承",
+    "Mobilith SHC 100：电机等高速应用",
+    "Mobilith SHC 220：重载汽车及工业应用"
+   ]
+  },
+  "features": {
+   "en": [
+    "High- and low-temperature performance",
+    "Wear, rust and corrosion protection",
+    "Thermal and oxidation stability"
+   ],
+   "id": [
+    "Kinerja suhu tinggi dan rendah",
+    "Perlindungan aus, karat dan korosi",
+    "Stabilitas termal dan oksidasi"
+   ],
+   "zh": [
+    "高低温性能",
+    "抗磨、防锈、防腐",
+    "热及氧化稳定性"
+   ]
+  },
+  "image": {
+   "src": "products/grease/mobilith-shc.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "synthetic"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "44–45"
+  }
+ },
+ {
+  "id": "grease/mobil-polyrex-em",
+  "slug": "mobil-polyrex-em",
+  "category": "grease",
+  "group": "synthetic",
+  "brand": "mobil",
+  "model": "Mobil Polyrex EM Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "power",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Electric motor and high-temperature bearings",
+   "id": "Bearing motor listrik dan suhu tinggi",
+   "zh": "电机及高温轴承"
+  },
+  "applications": {
+   "en": [
+    "Electric motor bearings",
+    "Fin fan bearings",
+    "High-temperature pump bearings",
+    "Factory-filled, sealed-for-life ball bearings",
+    "Ball and roller bearings at high temperature needing low oil separation",
+    "Noise-sensitive bearing applications"
+   ],
+   "id": [
+    "Bearing motor listrik",
+    "Bearing fin fan",
+    "Bearing pompa suhu tinggi",
+    "Bearing bola sealed-for-life",
+    "Bearing suhu tinggi dengan pemisahan oli rendah",
+    "Aplikasi sensitif kebisingan"
+   ],
+   "zh": [
+    "电机轴承",
+    "翅片风机轴承",
+    "高温泵轴承",
+    "终身密封球轴承",
+    "需低分油的高温轴承",
+    "对噪音敏感的场合"
+   ]
+  },
+  "features": {
+   "en": [
+    "Polyurea thickener",
+    "Water and corrosion resistance",
+    "Rust and corrosion protection"
+   ],
+   "id": [
+    "Pengental poliurea",
+    "Ketahanan air dan korosi",
+    "Perlindungan karat dan korosi"
+   ],
+   "zh": [
+    "聚脲稠化剂",
+    "抗水及防腐",
+    "防锈防腐"
+   ]
+  },
+  "image": {
+   "src": "products/grease/mobil-polyrex-em.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "synthetic",
+   "thickener": "polyurea"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "thickener",
+    "value": "polyurea",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "44–45"
+  }
+ },
+ {
+  "id": "grease/mobilgrease-xhp",
+  "slug": "mobilgrease-xhp",
+  "category": "grease",
+  "group": "mineral",
+  "brand": "mobil",
+  "model": "Mobilgrease XHP Series",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "ports",
+   "plantation",
+   "logistics"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Wet, heavy-duty equipment and pins",
+   "id": "Alat berat basah dan pin",
+   "zh": "潮湿工况重型设备及销轴"
+  },
+  "applications": {
+   "en": [
+    "Mobilgrease XHP 461: marine, chassis components and agricultural equipment",
+    "Mobilgrease XHP 462 series: felt roll, wet end and press section bearings, general mill, marine, chassis and agricultural use",
+    "Mobilgrease XHP 462 Moly: bucket pins and fifth wheels"
+   ],
+   "id": [
+    "XHP 461: kelautan, komponen sasis dan alat pertanian",
+    "XHP 462: bearing felt roll, wet end, press section, aplikasi pabrik umum, kelautan, sasis dan pertanian",
+    "XHP 462 Moly: pin bucket dan fifth wheel"
+   ],
+   "zh": [
+    "XHP 461：船舶、底盘部件及农机",
+    "XHP 462：毛毯辊、湿部、压榨部轴承，一般工厂、船舶、底盘及农机",
+    "XHP 462 Moly：铲斗销轴及牵引座（第五轮）"
+   ]
+  },
+  "features": {
+   "en": [
+    "Resistance to water washout and spray",
+    "Adhesive and cohesive structure",
+    "Rust and corrosion protection",
+    "XHP 462 Moly contains 3% molybdenum disulfide for bucket pins and fifth wheels"
+   ],
+   "id": [
+    "Tahan pencucian dan semprotan air",
+    "Struktur adhesif dan kohesif",
+    "Perlindungan karat dan korosi",
+    "XHP 462 Moly mengandung 3% molibdenum disulfida untuk pin bucket dan fifth wheel"
+   ],
+   "zh": [
+    "抗水冲刷和喷淋",
+    "粘附性与内聚性强",
+    "防锈防腐",
+    "XHP 462 Moly 含 3% 二硫化钼，适用于铲斗销轴和牵引座（第五轮）"
+   ]
+  },
+  "tds": "src-mobil-xhp220",
+  "image": {
+   "src": "products/grease/mobilgrease-xhp.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "facets": {
+   "type": "mineral",
+   "thickener": "lithium complex"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "mineral",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "thickener",
+    "value": "lithium complex",
+    "source": "src-mobil-xhp220"
+   },
+   {
+    "key": "nlgi",
+    "value": "2 (XHP 222)",
+    "source": "src-cph-photo-xhp222"
+   },
+   {
+    "key": "baseVisc",
+    "value": "ISO VG 220 (XHP 220 series)",
+    "source": "src-mobil-xhp220"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "44, 46"
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "nlgi",
+     "drop",
+     "weld",
+     "pen",
+     "timken",
+     "bvi"
+    ],
+    "rows": [
+     [
+      "XHP 222",
+      "2",
+      "290",
+      "280",
+      "280",
+      "40",
+      "94"
+     ],
+     [
+      "XHP 223",
+      "3",
+      "290",
+      "280",
+      "235",
+      "40",
+      "94"
+     ],
+     [
+      "XHP 462",
+      "2",
+      "300",
+      "315",
+      "280",
+      "50",
+      "96"
+     ],
+     [
+      "XHP 462 Moly",
+      "2",
+      "300",
+      "315",
+      "280",
+      "50",
+      "96"
+     ]
+    ],
+    "source": "src-mobil-mining-id",
+    "note": "moly"
+   }
+  ]
+ },
+ {
+  "id": "grease/mobilux-ep",
+  "slug": "mobilux-ep",
+  "category": "grease",
+  "group": "mineral",
+  "brand": "mobil",
+  "model": "Mobilux EP Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "plantation",
+   "construction",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "General-purpose bearings and central lubrication",
+   "id": "Bearing umum dan pelumasan terpusat",
+   "zh": "通用轴承及集中润滑"
+  },
+  "applications": {
+   "en": [
+    "Centralised lubrication systems and applications needing low-temperature performance",
+    "General-purpose anti-friction and plain bearings, bushings and pins in normal operation"
+   ],
+   "id": [
+    "Sistem pelumasan terpusat dan aplikasi suhu rendah",
+    "Bearing anti-gesek dan plain bearing, bushing dan pin pada kondisi normal"
+   ],
+   "zh": [
+    "集中润滑系统及低温应用",
+    "一般工况的滚动轴承、滑动轴承、衬套及销轴"
+   ]
+  },
+  "features": {
+   "en": [
+    "Rust and corrosion protection",
+    "Wear protection under shock load and vibration"
+   ],
+   "id": [
+    "Perlindungan karat dan korosi",
+    "Perlindungan aus pada beban kejut dan getaran"
+   ],
+   "zh": [
+    "防锈防腐",
+    "冲击载荷和振动下的抗磨保护"
+   ]
+  },
+  "image": {
+   "src": "products/grease/mobilux-ep.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "mineral"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "mineral",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "44, 46"
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "nlgi",
+     "drop",
+     "weld",
+     "pen",
+     "timken",
+     "bvi"
+    ],
+    "rows": [
+     [
+      "EP 0",
+      "0",
+      "190",
+      "250",
+      "370",
+      "40",
+      "91"
+     ],
+     [
+      "EP 1",
+      "1",
+      "190",
+      "250",
+      "325",
+      "40",
+      "91"
+     ],
+     [
+      "EP 2",
+      "2",
+      "190",
+      "250",
+      "280",
+      "40",
+      "91"
+     ],
+     [
+      "EP 3",
+      "3",
+      "190",
+      "250",
+      "235",
+      "40",
+      "91"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "grease/champoil-heavy-loader",
+  "slug": "champoil-heavy-loader",
+  "category": "grease",
+  "group": "heavy-duty",
+  "brand": "champoil",
+  "model": "Champoil Heavy Loader",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Calcium grease for chassis and heavy equipment, NLGI 2 and 3",
+   "id": "Gemuk kalsium untuk sasis dan alat berat, NLGI 2 dan 3",
+   "zh": "钙基润滑脂，用于底盘及重型设备，NLGI 2 和 3"
+  },
+  "applications": {
+   "en": [
+    "Chassis lubrication of vehicles, including commercial vehicles, tractors and other heavy-duty equipment",
+    "Plain bearings at low speed, medium load and moderate heat",
+    "Industrial equipment and agricultural machines",
+    "Ball and roller bearings in mild, low-temperature, low-speed, lightly loaded service"
+   ],
+   "id": [
+    "Pelumasan sasis kendaraan, termasuk kendaraan niaga, traktor dan alat berat lainnya",
+    "Plain bearing pada kecepatan rendah, beban dan panas sedang",
+    "Peralatan industri dan mesin pertanian",
+    "Ball dan roller bearing pada kondisi ringan: suhu rendah, kecepatan rendah, beban ringan"
+   ],
+   "zh": [
+    "车辆底盘润滑，包括商用车、拖拉机及其他重型设备",
+    "低速、中等载荷和温度下的滑动轴承",
+    "工业设备和农业机械",
+    "温和工况（低温、低速、轻载）下的滚珠和滚子轴承"
+   ]
+  },
+  "features": {
+   "en": [
+    "Excellent water resistance",
+    "Forms a protective layer on exposed parts",
+    "Calcium thickener, mineral base oil",
+    "Operating range −5 °C to +75 °C"
+   ],
+   "id": [
+    "Ketahanan air sangat baik",
+    "Membentuk lapisan pelindung pada bagian yang terbuka",
+    "Pengental kalsium, base oil mineral",
+    "Suhu kerja −5 °C hingga +75 °C"
+   ],
+   "zh": [
+    "优异的抗水性",
+    "在外露部件上形成保护层",
+    "钙基稠化剂，矿物基础油",
+    "工作温度 −5 °C 至 +75 °C"
+   ]
+  },
+  "image": {
+   "src": "products/grease/champoil-heavy-loader.webp",
+   "source": "src-champoil-heavy-loader",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "heavy-duty"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "heavy-duty",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-champoil-heavy-loader",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "nlgi",
+     "pen",
+     "drop",
+     "optemp",
+     "thick",
+     "base",
+     "color"
+    ],
+    "rows": [
+     [
+      "2",
+      "265–295",
+      "≥ 100",
+      {
+       "en": "−5 to +75",
+       "id": "−5 s.d. +75",
+       "zh": "−5 至 +75"
+      },
+      {
+       "en": "Calcium",
+       "id": "Kalsium",
+       "zh": "钙基"
+      },
+      {
+       "en": "Mineral",
+       "id": "Mineral",
+       "zh": "矿物油"
+      },
+      {
+       "en": "Green",
+       "id": "Hijau",
+       "zh": "绿色"
+      }
+     ],
+     [
+      "3",
+      "220–250",
+      "≥ 100",
+      {
+       "en": "−5 to +75",
+       "id": "−5 s.d. +75",
+       "zh": "−5 至 +75"
+      },
+      {
+       "en": "Calcium",
+       "id": "Kalsium",
+       "zh": "钙基"
+      },
+      {
+       "en": "Mineral",
+       "id": "Mineral",
+       "zh": "矿物油"
+      },
+      {
+       "en": "Green",
+       "id": "Hijau",
+       "zh": "绿色"
+      }
+     ]
+    ],
+    "source": "src-champoil-heavy-loader",
+    "note": "limits"
+   }
+  ]
+ },
+ {
+  "id": "grease/champoil-wheel-power-200f",
+  "slug": "champoil-wheel-power-200f",
+  "category": "grease",
+  "group": "heavy-duty",
+  "brand": "champoil",
+  "model": "Champoil Wheel Power 200F",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Calcium chassis grease",
+   "id": "Gemuk sasis kalsium",
+   "zh": "钙基底盘润滑脂"
+  },
+  "applications": {
+   "en": [
+    "Truck chassis lubrication"
+   ],
+   "id": [
+    "Pelumasan sasis truk"
+   ],
+   "zh": [
+    "卡车底盘润滑"
+   ]
+  },
+  "features": {
+   "en": [
+    "Calcium soap thickener, dropping point at least 90 °C",
+    "Tackiness additives help it stay on rough surfaces",
+    "Protects rubbing parts and prevents rust",
+    "Water resistant",
+    "Operating range −5 °C to 70 °C"
+   ],
+   "id": [
+    "Pengental sabun kalsium, titik tetes minimal 90 °C",
+    "Aditif penambah daya lekat agar gemuk tetap menempel di permukaan kasar",
+    "Melindungi bagian yang saling bergesekan dan mencegah karat",
+    "Tahan air",
+    "Suhu kerja −5 °C hingga 70 °C"
+   ],
+   "zh": [
+    "钙皂稠化剂，滴点不低于 90 °C",
+    "增粘添加剂，在粗糙表面上附着良好",
+    "保护相互摩擦的部件并防锈",
+    "抗水",
+    "工作温度 −5 °C 至 70 °C"
+   ]
+  },
+  "image": {
+   "src": "products/grease/champoil-wheel-power-200f.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "type": "heavy-duty"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "heavy-duty",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-champoil-wheel-power",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "thick",
+     "drop",
+     "optemp"
+    ],
+    "rows": [
+     [
+      {
+       "en": "Calcium",
+       "id": "Kalsium",
+       "zh": "钙基"
+      },
+      "≥ 90",
+      {
+       "en": "−5 to 70",
+       "id": "−5 s.d. 70",
+       "zh": "−5 至 70"
+      }
+     ]
+    ],
+    "source": "src-champoil-wheel-power"
+   }
+  ]
+ },
+ {
+  "id": "batteries/gs-astra-premium",
+  "slug": "gs-astra-premium",
+  "category": "batteries",
+  "group": "premium",
+  "brand": "gs-astra",
+  "model": "GS Astra Premium Series",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Wet (conventional) batteries for trucks, buses and heavy equipment",
+   "id": "Aki basah (konvensional) untuk truk, bus dan alat berat",
+   "zh": "卡车、客车及重型设备用加水式（普通）蓄电池"
+  },
+  "applications": {
+   "en": [
+    "Heavy equipment such as dozers, excavators, graders and dump trucks (N100 to N200)",
+    "Trucks and buses (N70 to N150)"
+   ],
+   "id": [
+    "Alat berat seperti dozer, excavator, grader dan dump truck (N100 sampai N200)",
+    "Truk dan bus (N70 sampai N150)"
+   ],
+   "zh": [
+    "推土机、挖掘机、平地机、自卸车等重型设备（N100 至 N200）",
+    "卡车和客车（N70 至 N150）"
+   ]
+  },
+  "features": {
+   "en": [
+    "Conventional flooded construction; electrolyte level is checked and topped up in service",
+    "Sizes up to 200 Ah (190H52 / N200)"
+   ],
+   "id": [
+    "Konstruksi basah konvensional; level air aki dicek dan ditambah saat servis",
+    "Ukuran sampai 200 Ah (190H52 / N200)"
+   ],
+   "zh": [
+    "普通加液式结构，保养时检查并补充电解液",
+    "容量最高 200 Ah（190H52 / N200）"
+   ]
+  },
+  "image": {
+   "src": "products/batteries/gs-astra-premium.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "series": "premium"
+  },
+  "specs": [
+   {
+    "key": "series",
+    "value": "premium",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-gs-astra-catalog",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "type",
+     "code",
+     "ah",
+     "dims"
+    ],
+    "rows": [
+     [
+      "65D31R",
+      "N70",
+      "70",
+      "306 × 173 × 204"
+     ],
+     [
+      "75D31R/L",
+      "N70Z",
+      "75",
+      "—"
+     ],
+     [
+      "95D31R/L",
+      "NX120-7",
+      "80",
+      "—"
+     ],
+     [
+      "95E41R",
+      "N100",
+      "100",
+      "410 × 176 × 213"
+     ],
+     [
+      "115F51",
+      "N120",
+      "120",
+      "505 × 182 × 213"
+     ],
+     [
+      "145G51",
+      "N150",
+      "150",
+      "508 × 222 × 213"
+     ],
+     [
+      "190H52",
+      "N200",
+      "200",
+      "521 × 278 × 220"
+     ]
+    ],
+    "source": "src-gs-astra-catalog"
+   },
+   {
+    "title": "fit",
+    "cols": [
+     "unit",
+     "battery"
+    ],
+    "rows": [
+     [
+      "Komatsu HD785, HD465 dump truck",
+      "N200"
+     ],
+     [
+      "Komatsu D85ESS, D68ESS dozer",
+      "N150"
+     ],
+     [
+      "Komatsu PC2300, PC400 excavator",
+      "N150"
+     ],
+     [
+      "Komatsu PC100F-6",
+      "N70"
+     ],
+     [
+      "Komatsu GD511A-1 grader",
+      "N100"
+     ],
+     [
+      "Mercedes-Benz truck",
+      "N150"
+     ],
+     [
+      "TATA LPT 913",
+      "N150"
+     ],
+     [
+      "Mitsubishi bus",
+      "N120"
+     ],
+     [
+      "Kia Big Up",
+      "N100"
+     ],
+     [
+      "Hyundai HDMT",
+      "95D31R"
+     ],
+     [
+      "Hino FG, FL, FM, SG",
+      "NS70"
+     ],
+     [
+      "Hino Dutro",
+      "N50Z / NS70"
+     ],
+     [
+      "Mitsubishi Fuso, Colt Diesel",
+      "N50Z / NS70"
+     ],
+     [
+      "Isuzu ELF",
+      "NS70 / N70Z"
+     ]
+    ],
+    "source": "src-gs-astra-catalog",
+    "note": "fit"
+   }
+  ]
+ },
+ {
+  "id": "batteries/gs-astra-maintenance-free",
+  "slug": "gs-astra-maintenance-free",
+  "category": "batteries",
+  "group": "mf",
+  "brand": "gs-astra",
+  "model": "GS Astra Maintenance Free",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental",
+   "construction",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Dry (maintenance-free) batteries for trucks and buses",
+   "id": "Aki kering (bebas perawatan) untuk truk dan bus",
+   "zh": "卡车和客车用免维护（干式）蓄电池"
+  },
+  "applications": {
+   "en": [
+    "Trucks, buses and support vehicles up to N70Z size"
+   ],
+   "id": [
+    "Truk, bus dan kendaraan pendukung sampai ukuran N70Z"
+   ],
+   "zh": [
+    "N70Z 及以下规格的卡车、客车和辅助车辆"
+   ]
+  },
+  "features": {
+   "en": [
+    "Sealed: no water top-up",
+    "Tropical design for Indonesian heat",
+    "Corrosion-free terminals area"
+   ],
+   "id": [
+    "Tertutup: tidak perlu tambah air aki",
+    "Desain tropis untuk iklim panas Indonesia",
+    "Area terminal bebas korosi"
+   ],
+   "zh": [
+    "密封设计，无需补水",
+    "适应印尼高温的热带设计",
+    "端子区域不易腐蚀"
+   ]
+  },
+  "image": {
+   "src": "products/batteries/gs-astra-maintenance-free.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "series": "mf"
+  },
+  "specs": [
+   {
+    "key": "series",
+    "value": "mf",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-gs-astra-catalog",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "code",
+     "ah",
+     "cca"
+    ],
+    "rows": [
+     [
+      "N70",
+      "—",
+      "389"
+     ],
+     [
+      "N70Z",
+      "75",
+      "447"
+     ]
+    ],
+    "source": "src-gs-astra-catalog"
+   }
+  ]
+ },
+ {
+  "id": "batteries/gs-astra-hybrid",
+  "slug": "gs-astra-hybrid",
+  "category": "batteries",
+  "group": "hybrid",
+  "brand": "gs-astra",
+  "model": "GS Astra Hybrid Series",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental",
+   "construction",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Hybrid batteries: fewer water top-ups",
+   "id": "Aki hybrid: lebih jarang tambah air",
+   "zh": "混合型蓄电池：补水间隔更长"
+  },
+  "applications": {
+   "en": [
+    "Trucks and buses up to N70Z (75 Ah)"
+   ],
+   "id": [
+    "Truk dan bus sampai N70Z (75 Ah)"
+   ],
+   "zh": [
+    "N70Z（75 Ah）及以下规格的卡车和客车"
+   ]
+  },
+  "features": {
+   "en": [
+    "Water top-up interval 4 to 5 times longer than a conventional battery",
+    "Factory filled and charged",
+    "Electrolyte level indicator"
+   ],
+   "id": [
+    "Interval tambah air 4 sampai 5 kali lebih lama dari aki konvensional",
+    "Sudah diisi dan dicas dari pabrik",
+    "Indikator level air aki"
+   ],
+   "zh": [
+    "补水间隔为普通蓄电池的 4 至 5 倍",
+    "出厂已加液并充电",
+    "电解液液位指示器"
+   ]
+  },
+  "image": {
+   "src": "products/batteries/gs-astra-hybrid.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "series": "hybrid"
+  },
+  "specs": [
+   {
+    "key": "series",
+    "value": "hybrid",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-gs-astra-catalog",
+   "page": null
+  }
+ },
+ {
+  "id": "batteries/incoe-premium",
+  "slug": "incoe-premium",
+  "category": "batteries",
+  "group": "premium",
+  "brand": "incoe",
+  "model": "Incoe Premium Series",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Premium series",
+   "id": "Seri premium",
+   "zh": "高级系列"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/batteries/incoe-premium.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "series": "premium"
+  },
+  "specs": [
+   {
+    "key": "series",
+    "value": "premium",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "50, 53"
+  }
+ },
+ {
+  "id": "batteries/incoe-maintenance-free",
+  "slug": "incoe-maintenance-free",
+  "category": "batteries",
+  "group": "mf",
+  "brand": "incoe",
+  "model": "Incoe Maintenance Free",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Maintenance-free",
+   "id": "Bebas perawatan",
+   "zh": "免维护"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/batteries/incoe-maintenance-free.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "series": "mf"
+  },
+  "specs": [
+   {
+    "key": "series",
+    "value": "mf",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "50, 54"
+  }
+ },
+ {
+  "id": "batteries/incoe-hybrid",
+  "slug": "incoe-hybrid",
+  "category": "batteries",
+  "group": "hybrid",
+  "brand": "incoe",
+  "model": "Incoe Hybrid Series",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Hybrid series",
+   "id": "Seri hybrid",
+   "zh": "混合型系列"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/batteries/incoe-hybrid.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "series": "hybrid"
+  },
+  "specs": [
+   {
+    "key": "series",
+    "value": "hybrid",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "50, 55"
+  }
+ },
+ {
+  "id": "tires/dynapro-mt2-rt05",
+  "slug": "dynapro-mt2-rt05",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Dynapro MT2 (RT05)",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "215/75R15",
+   "235/75R15",
+   "32X11.50R15",
+   "33X12.50R15",
+   "285/70R17",
+   "33X12.50R20",
+   "LT285/55R20"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and pickup, mud terrain",
+   "id": "4x4 dan pick-up, mud terrain",
+   "zh": "四驱车及皮卡，泥地胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Sidewall puncture guards protect the sidewall",
+    "Large tread blocks, designed with 3D engineering, for off-road traction with on-road comfort",
+    "Tread and shoulder lugs work together for traction on hard terrain",
+    "Ejects mud and stones and protects the grooves from stone damage",
+    "Large V-shaped shoulder lugs for extra sidewall protection and off-road traction",
+    "ProMileage technology spreads load evenly under acceleration, braking and cornering for mileage"
+   ],
+   "id": [
+    "Pelindung dinding samping dari tusukan",
+    "Blok tapak besar hasil rekayasa 3D untuk traksi off-road tanpa mengorbankan kenyamanan di jalan",
+    "Tapak dan lug bahu bersama-sama menambah traksi di medan keras",
+    "Mengeluarkan lumpur dan batu serta melindungi alur dari batu",
+    "Lug bahu besar berbentuk V untuk perlindungan dinding samping dan traksi off-road",
+    "Teknologi ProMileage membagi beban merata saat akselerasi, pengereman dan menikung untuk jarak tempuh"
+   ],
+   "zh": [
+    "胎侧防刺保护",
+    "3D工程设计的大花纹块，兼顾越野牵引力与公路舒适性",
+    "胎面与胎肩花纹配合，提升硬质地形牵引力",
+    "排出泥石，保护花纹沟免受石子损伤",
+    "大型V形胎肩花纹，加强胎侧保护与越野牵引力",
+    "ProMileage技术在加速、制动和转弯时均匀分布受力，提升里程"
+   ]
+  },
+  "image": {
+   "src": "products/tires/dynapro-mt2-rt05.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "offroad",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-fleet-list"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-fleet-list",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dynapro-mt-rt03",
+  "slug": "dynapro-mt-rt03",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Dynapro MT (RT03)",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "30X9.50R15",
+   "31X10.50R15",
+   "245/75R16",
+   "265/75R16",
+   "265/65R17",
+   "265/70R17",
+   "265/60R18"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and pickup, mud terrain",
+   "id": "4x4 dan pick-up, mud terrain",
+   "zh": "四驱车及皮卡，泥地胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/dynapro-mt-rt03.webp",
+   "source": "src-cph-fleet-list",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "offroad",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-fleet-list"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Image is a low-resolution pattern reference from the fleet list."
+  },
+  "source": {
+   "id": "src-cph-fleet-list",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dynapro-at2-xtreme-rf12",
+  "slug": "dynapro-at2-xtreme-rf12",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Dynapro AT2 Xtreme (RF12)",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "245/75R16",
+   "265/65R17",
+   "265/70R17"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and SUV, all terrain",
+   "id": "4x4 dan SUV, all terrain",
+   "zh": "四驱车及SUV，全地形胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Tread designed for traction in all directions",
+    "Cross-combination scoops on the shoulder for off-road traction",
+    "Deep sidewall blocks protect against cuts and damage off road",
+    "Noise barrier and stabilised tread blocks for a quieter, more comfortable ride on road",
+    "Durable compound and mileage technology for long tread life"
+   ],
+   "id": [
+    "Tapak dirancang untuk traksi ke segala arah",
+    "Scoop kombinasi silang di bahu untuk traksi off-road",
+    "Blok dinding samping yang dalam melindungi dari sobekan dan kerusakan di off-road",
+    "Penghalang suara dan blok tapak yang stabil untuk berkendara lebih senyap dan nyaman di jalan",
+    "Kompon tahan lama dan teknologi jarak tempuh untuk umur tapak panjang"
+   ],
+   "zh": [
+    "胎面设计在各个方向都有抓地力",
+    "胎肩交叉组合凹槽，提升越野牵引力",
+    "加深胎侧花纹块，越野时防割防损",
+    "降噪结构及稳定花纹块，公路行驶更安静舒适",
+    "耐用胶料与里程技术，延长胎面寿命"
+   ]
+  },
+  "image": {
+   "src": "products/tires/dynapro-at2-xtreme-rf12.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "mixed",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/vantra-lt-ra18",
+  "slug": "vantra-lt-ra18",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Vantra LT (RA18)",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": [
+   "195R14",
+   "185R14C"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Van and light commercial",
+   "id": "Van dan kendaraan niaga ringan",
+   "zh": "厢式车及轻型商用车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Wide tread with straight vertical and strong lateral grooves for durability, mileage and wet braking",
+    "Wide square profile and long-wearing compound for tread life",
+    "Slim bead filler reduces stress in the bead area for bead durability",
+    "Folded belt-edge tape for high-speed stability and belt durability",
+    "Groove layout shaped for cornering stability"
+   ],
+   "id": [
+    "Tapak lebar dengan alur vertikal lurus dan alur horizontal kuat untuk daya tahan, jarak tempuh dan pengereman di jalan basah",
+    "Profil persegi lebar dan kompon tahan lama untuk umur tapak",
+    "Pengisi bead ramping mengurangi tekanan di area bead",
+    "Tape ujung sabuk lipat untuk stabilitas kecepatan tinggi dan ketahanan sabuk",
+    "Tata letak alur untuk stabilitas saat menikung"
+   ],
+   "zh": [
+    "宽胎面配直纵沟和强横沟，提升耐久、里程及湿地制动",
+    "宽方形轮廓与耐磨胶料，延长胎面寿命",
+    "纤细胎圈填充胶降低胎圈应力，提高耐久",
+    "带束层端部折叠包边，提升高速稳定性与带束耐久",
+    "花纹沟布局提升过弯稳定性"
+   ]
+  },
+  "image": {
+   "src": "products/tires/vantra-lt-ra18.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "highway",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/grandtrek-mt2",
+  "slug": "grandtrek-mt2",
+  "category": "tires",
+  "group": "lv",
+  "brand": "dunlop",
+  "model": "Grandtrek MT2",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "27X8.50R14",
+   "30X9.50R15",
+   "31X10.50R15",
+   "235/75R15",
+   "265/75R16",
+   "265/65R17"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and SUV, mud terrain",
+   "id": "4x4 dan SUV, mud terrain",
+   "zh": "四驱车及SUV，泥地胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "All-terrain and off-road tire for SUVs and 4x4s",
+    "Resists cuts and splinters on rocks and mud"
+   ],
+   "id": [
+    "Ban all terrain dan off-road untuk SUV dan 4x4",
+    "Tahan sayatan dan serpihan di bebatuan dan lumpur"
+   ],
+   "zh": [
+    "适用于SUV及四驱车的全地形越野胎",
+    "在岩石和泥地中抗割抗刺"
+   ]
+  },
+  "image": {
+   "src": "products/tires/grandtrek-mt2.webp",
+   "source": "src-dunlop-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "offroad",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-fleet-list"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-fleet-list",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "sw",
+     "od",
+     "rim"
+    ],
+    "rows": [
+     [
+      "27X8.50R14LT 95Q",
+      "218",
+      "680",
+      "7 in"
+     ],
+     [
+      "30X9.50R15LT 104Q",
+      "240",
+      "756",
+      "7.5 in"
+     ],
+     [
+      "31X10.50R15LT 109Q",
+      "268",
+      "775",
+      "8.5 in"
+     ],
+     [
+      "235/75R15 105Q",
+      "240",
+      "737",
+      "6.5 in"
+     ],
+     [
+      "LT265/75R16 112/109Q",
+      "267",
+      "804",
+      "7.5 in"
+     ],
+     [
+      "265/65R17 112Q",
+      "272",
+      "776",
+      "8 in"
+     ]
+    ],
+    "source": "src-dunlop-id-web"
+   }
+  ]
+ },
+ {
+  "id": "tires/grandtrek-at5",
+  "slug": "grandtrek-at5",
+  "category": "tires",
+  "group": "lv",
+  "brand": "dunlop",
+  "model": "Grandtrek AT5",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "205/70R15",
+   "235/70R15",
+   "245/75R16",
+   "265/70R16"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "SUV and crossover, all terrain",
+   "id": "SUV dan crossover, all terrain",
+   "zh": "SUV及跨界车，全地形胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "All-terrain tire for SUVs and crossovers, from asphalt to off-road",
+    "Deep, wide tread pattern for off-road grip and traction on uneven roads"
+   ],
+   "id": [
+    "Ban all terrain untuk SUV dan crossover, dari aspal hingga off-road",
+    "Pola tapak dalam dan lebar untuk cengkeraman off-road dan traksi di jalan tidak rata"
+   ],
+   "zh": [
+    "适用于SUV及跨界车的全地形胎，铺装路面到越野均可",
+    "深而宽的花纹，越野抓地并提升不平路面牵引力"
+   ]
+  },
+  "image": {
+   "src": "products/tires/grandtrek-at5.webp",
+   "source": "src-dunlop-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "mixed",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "sw",
+     "od",
+     "rim"
+    ],
+    "rows": [
+     [
+      "205/70R15 96T",
+      "209",
+      "671",
+      "6 in"
+     ],
+     [
+      "235/70R15 107S XL",
+      "245",
+      "708",
+      "7 in"
+     ],
+     [
+      "245/75R16 111S",
+      "255",
+      "772",
+      "7 in"
+     ],
+     [
+      "265/70R16 112T",
+      "274",
+      "779",
+      "8 in"
+     ]
+    ],
+    "source": "src-dunlop-id-web"
+   }
+  ]
+ },
+ {
+  "id": "tires/sp-lt-5",
+  "slug": "sp-lt-5",
+  "category": "tires",
+  "group": "lv",
+  "brand": "dunlop",
+  "model": "SP LT 5",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": [
+   "165R13C 8PR",
+   "175R13C 8PR",
+   "185R14C 8PR",
+   "195R14C 8PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light commercial vehicle, 8PR",
+   "id": "Kendaraan niaga ringan, 8PR",
+   "zh": "轻型商用车，8层级"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Designed for light commercial vehicles",
+    "Sturdy construction for a range of road conditions",
+    "Built for a long service life"
+   ],
+   "id": [
+    "Dirancang untuk kendaraan niaga ringan",
+    "Konstruksi kokoh untuk berbagai kondisi jalan",
+    "Dibuat untuk masa pakai panjang"
+   ],
+   "zh": [
+    "专为轻型商用车设计",
+    "结构坚固，适应多种路况",
+    "使用寿命长"
+   ]
+  },
+  "image": {
+   "src": "products/tires/sp-lt-5.webp",
+   "source": "src-dunlop-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "highway",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "sw",
+     "od",
+     "rim"
+    ],
+    "rows": [
+     [
+      "165R13C 8PR",
+      "167",
+      "599",
+      "4.5 in"
+     ],
+     [
+      "175R13C 8PR",
+      "178",
+      "612",
+      "5 in"
+     ],
+     [
+      "185R14C 8PR",
+      "188",
+      "653",
+      "5.5 in"
+     ],
+     [
+      "195R14C 8PR",
+      "198",
+      "670",
+      "5.5 in"
+     ]
+    ],
+    "source": "src-dunlop-id-web"
+   }
+  ]
+ },
+ {
+  "id": "tires/mrf-m77",
+  "slug": "mrf-m77",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "mrf",
+  "model": "M77",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation",
+   "logistics"
+  ],
+  "sizes": [
+   "7.50-16 14PR (M77-R)",
+   "10.00-20 16PR",
+   "11.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck bias, lug pattern",
+   "id": "Bias truk, pola lug",
+   "zh": "卡车斜交胎，块状花纹"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/m77.webp",
+   "source": "src-mrf-tbb",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "tread",
+     "load",
+     "psi",
+     "rim"
+    ],
+    "rows": [
+     [
+      "7.50-16",
+      "14",
+      "18.0",
+      "1495",
+      "100",
+      "6.00x16"
+     ],
+     [
+      "10.00-20",
+      "16",
+      "21.6",
+      "3000",
+      "115",
+      "7.50x20"
+     ],
+     [
+      "11.00-20",
+      "16",
+      "21.6",
+      "3265",
+      "115",
+      "8.00x20"
+     ]
+    ],
+    "source": "src-mrf-tbb"
+   }
+  ]
+ },
+ {
+  "id": "tires/mrf-muscle-miler",
+  "slug": "mrf-muscle-miler",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "mrf",
+  "model": "Muscle Miler (MMR)",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "10.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck bias, rib pattern",
+   "id": "Bias truk, pola rib",
+   "zh": "卡车斜交胎，条形花纹"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/muscle-miler.webp",
+   "source": "src-mrf-tbb",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "tread",
+     "load",
+     "psi",
+     "rim"
+    ],
+    "rows": [
+     [
+      "10.00-20",
+      "16",
+      "18.0",
+      "3000",
+      "115",
+      "7.50x20"
+     ]
+    ],
+    "source": "src-mrf-tbb"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-awr-hd",
+  "slug": "apollo-awr-hd",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "apollo",
+  "model": "AWR-HD",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Bias, rib pattern, all positions",
+   "id": "Bias, pola rib, semua posisi",
+   "zh": "斜交胎，条形花纹，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "High-denier fabric for a strong casing",
+    "Resists cuts and punctures",
+    "Graded ply stiffness"
+   ],
+   "id": [
+    "Kain denier tinggi untuk casing yang kuat",
+    "Tahan sayatan dan tusukan",
+    "Kekakuan lapisan (ply) bertingkat"
+   ],
+   "zh": [
+    "高旦尼尔帘布，胎体坚固",
+    "抗割抗刺",
+    "分级帘布层刚度"
+   ]
+  },
+  "image": {
+   "src": "products/tires/awr-hd.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "highway",
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "7.50-16 14PR",
+      "6",
+      "812",
+      "214",
+      "12",
+      "122/121 K"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-xpr-hd",
+  "slug": "apollo-xpr-hd",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "apollo",
+  "model": "XPR HD",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "10.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Bias, rib pattern, heavy commercial",
+   "id": "Bias, pola rib, kendaraan komersial berat",
+   "zh": "斜交胎，条形花纹，重型商用车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Thick tread",
+    "Cut- and puncture-resistant compound",
+    "Strong casing that can be retreaded several times"
+   ],
+   "id": [
+    "Tapak tebal",
+    "Kompon tahan sayatan dan tusukan",
+    "Casing kuat, bisa divulkanisir berkali-kali"
+   ],
+   "zh": [
+    "胎面厚",
+    "抗割抗刺胶料",
+    "胎体坚固，可多次翻新"
+   ]
+  },
+  "image": {
+   "src": "products/tires/xpr-hd.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "10.00-20 16PR",
+      "7.5",
+      "1080",
+      "282",
+      "17.5",
+      "146/142 K"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-minelug",
+  "slug": "apollo-minelug",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "apollo",
+  "model": "Minelug",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction"
+  ],
+  "sizes": [
+   "12.00-24 20PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Bias, off-road mining, all positions",
+   "id": "Bias, off-road tambang, semua posisi",
+   "zh": "斜交胎，矿区越野，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "4R compound resists wear, cuts, heat and cracking",
+    "Strong casing for retreading"
+   ],
+   "id": [
+    "Kompon 4R tahan aus, sayatan, panas dan retak",
+    "Casing kuat untuk vulkanisir"
+   ],
+   "zh": [
+    "4R胶料耐磨、抗割、耐热、抗裂",
+    "胎体坚固，可翻新"
+   ]
+  },
+  "image": {
+   "src": "products/tires/minelug.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "offroad",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "12.00-24 20PR",
+      "8.5",
+      "1249",
+      "318",
+      "22.5",
+      "155 F"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-endurace-ma326",
+  "slug": "apollo-endurace-ma326",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "apollo",
+  "model": "Endurace MA326",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics"
+  ],
+  "sizes": [
+   "10.00R20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Radial, mixed service, all positions",
+   "id": "Radial, pemakaian campuran, semua posisi",
+   "zh": "子午线胎，混合工况，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Tread with multi-step grooves for mileage, traction and wet grip",
+    "Stronger shoulder to reduce slippage and uneven wear",
+    "Stress-free carcass for durability and retreadability",
+    "Tread compound with special carbon filler for fuel efficiency and mileage"
+   ],
+   "id": [
+    "Tapak dengan alur bertingkat untuk jarak tempuh, traksi dan cengkeraman basah",
+    "Bahu lebih kuat untuk mengurangi selip dan aus tidak rata",
+    "Karkas bebas tegangan untuk daya tahan dan vulkanisir",
+    "Kompon tapak dengan pengisi karbon khusus untuk efisiensi bahan bakar dan jarak tempuh"
+   ],
+   "zh": [
+    "多级花纹沟，兼顾里程、牵引力与湿地抓地",
+    "加强胎肩，减少打滑和偏磨",
+    "低应力胎体，耐用且可翻新",
+    "特殊炭黑填充胎面胶，节油耐磨"
+   ]
+  },
+  "image": {
+   "src": "products/tires/endurace-ma326.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "10.00R20 16PR",
+      "7.5x20",
+      "1082",
+      "280",
+      "18.1",
+      "148/143 K"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-endurace-ra",
+  "slug": "apollo-endurace-ra",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "apollo",
+  "model": "Endurace RA",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Radial, regional, all positions",
+   "id": "Radial, antarkota, semua posisi",
+   "zh": "子午线胎，城际运输，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Four or five ribs with a zig-zag design for cornering",
+    "Reinforced tread compound for mileage",
+    "Groove base protector against stone drilling",
+    "Belts designed to resist wear from misalignment"
+   ],
+   "id": [
+    "Empat atau lima rib dengan desain zig-zag untuk menikung",
+    "Kompon tapak diperkuat untuk jarak tempuh",
+    "Pelindung dasar alur terhadap tusukan batu",
+    "Sabuk dirancang menahan aus akibat misalignment"
+   ],
+   "zh": [
+    "四至五条锯齿形纵向花纹，利于过弯",
+    "加强胎面胶，提升里程",
+    "沟底保护，防止石子钻入",
+    "带束层设计抵抗定位不准造成的磨损"
+   ]
+  },
+  "image": {
+   "src": "products/tires/endurace-ra.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "11R22.5 16PR",
+      "8.25x22.5",
+      "1061",
+      "227",
+      "17.1",
+      "148/145 L"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/ah30",
+  "slug": "ah30",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "hankook",
+  "model": "AH30",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": [
+   "10.00R20 18PR",
+   "11.00R20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Regional, steer position",
+   "id": "Antarkota, roda depan (steer)",
+   "zh": "城际运输，转向轮"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Wide tread profile for stability, handling and tread life",
+    "Three aggressive zig-zag main grooves for traction and braking",
+    "Asymmetric groove angles help prevent stone retention",
+    "Shoulder lug design and footprint for long, even wear"
+   ],
+   "id": [
+    "Profil tapak lebar untuk stabilitas, handling dan umur tapak",
+    "Tiga alur utama zig-zag agresif untuk traksi dan pengereman",
+    "Sudut alur asimetris membantu mencegah batu tersangkut",
+    "Desain lug bahu dan jejak tapak untuk aus panjang dan merata"
+   ],
+   "zh": [
+    "宽胎面轮廓，提升稳定性、操控与胎面寿命",
+    "三条锯齿主沟，提升牵引与制动",
+    "非对称沟角，防止夹石",
+    "胎肩花纹与接地面设计，磨耗均匀持久"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ah30.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dm06",
+  "slug": "dm06",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "hankook",
+  "model": "DM06",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "7.50R16 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus radial",
+   "id": "Radial truk & bus",
+   "zh": "卡客车子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/ah31",
+  "slug": "ah31",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "hankook",
+  "model": "AH31",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus radial",
+   "id": "Radial truk & bus",
+   "zh": "卡客车子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dunlop-dr2",
+  "slug": "dunlop-dr2",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "dunlop",
+  "model": "DR2",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "7.50-16 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus bias",
+   "id": "Bias truk & bus",
+   "zh": "卡客车斜交胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dunlop-rm9",
+  "slug": "dunlop-rm9",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "dunlop",
+  "model": "RM9",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "10.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus bias",
+   "id": "Bias truk & bus",
+   "zh": "卡客车斜交胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dunlop-le",
+  "slug": "dunlop-le",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "dunlop",
+  "model": "LE",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus bias",
+   "id": "Bias truk & bus",
+   "zh": "卡客车斜交胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ }
+]

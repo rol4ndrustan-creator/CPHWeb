@@ -1,0 +1,228 @@
+// Functional browser tests for the CPH site.
+const { test, expect } = require('@playwright/test');
+const { WA, LANGS, TEMPLATES, watchErrors } = require('./helpers');
+
+test.describe('rendering', () => {
+  for (const lang of LANGS) {
+    test(`home renders in ${lang} without console errors`, async ({ page }) => {
+      const errors = watchErrors(page);
+      await page.goto(`${lang}/`);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('.hero h1')).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('lang', lang === 'zh-cn' ? 'zh-Hans' : lang);
+      await page.waitForLoadState('networkidle');
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('every template loads with one h1 and no console errors', async ({ page }) => {
+    for (const p of TEMPLATES) {
+      const errors = watchErrors(page);
+      const res = await page.goto(`en/${p}`);
+      expect(res.status(), p).toBe(200);
+      await expect(page.locator('h1'), p).toHaveCount(1);
+      await page.waitForLoadState('networkidle');
+      expect(errors, p).toEqual([]);
+    }
+  });
+
+  test('assets and links use the base path', async ({ page, baseURL }) => {
+    const base = new URL(baseURL).pathname;
+    await page.goto('en/');
+    const bad = await page.evaluate((b) => [...document.querySelectorAll('link[href], script[src], img[src], a[href]')]
+      .map((e) => e.getAttribute('href') || e.getAttribute('src'))
+      .filter((u) => u.startsWith('/') && !u.startsWith(b)), base);
+    expect(bad).toEqual([]);
+  });
+
+  test('images load on the main templates', async ({ page }) => {
+    for (const p of ['', 'about/network/', 'about/customers/', 'industries/', 'products/grease/mobilgrease-xhp/']) {
+      await page.goto(`en/${p}`);
+      await page.evaluate(() => { for (const i of document.images) i.loading = 'eager'; });
+      await page.waitForLoadState('networkidle');
+      const broken = await page.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
+      expect(broken, p).toEqual([]);
+    }
+  });
+
+  test('Phase 2 tools are not published', async ({ page }) => {
+    const res = await page.goto('en/tools/advisor/');
+    expect(res.status()).toBe(404);
+    await page.goto('en/');
+    expect(await page.locator('a[href*="/tools/"]').count()).toBe(0);
+  });
+
+  test('no Ternate branch is listed', async ({ page }) => {
+    await page.goto('en/about/network/');
+    await expect(page.locator('.fac article')).toHaveCount(5);
+    expect(await page.locator('.fac').innerText()).not.toMatch(/Ternate/);
+  });
+});
+
+test.describe('navigation', () => {
+  test('desktop mega menu opens on hover and closes with Escape', async ({ page }) => {
+    await page.goto('en/');
+    const mega = page.locator('#mega-products');
+    await expect(mega).toBeHidden();
+    await page.locator('[data-mega]').nth(1).hover();
+    await expect(mega).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(mega).toBeHidden();
+  });
+
+  test('mobile menu opens, expands a section and closes with Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('en/');
+    const sheet = page.locator('#sheet');
+    await expect(sheet).toBeHidden();
+    await page.locator('[data-burger]').click();
+    await expect(sheet).toBeVisible();
+    await sheet.locator('summary').nth(1).click();
+    await expect(sheet.getByRole('link', { name: 'Tires' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+  });
+
+  test('keyboard: skip link is the first stop and moves focus to main', async ({ page }) => {
+    await page.goto('en/');
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement.className)).toContain('skip');
+    await page.keyboard.press('Enter');
+    expect(await page.evaluate(() => document.activeElement.id)).toBe('main');
+  });
+
+  test('language switch keeps the page and its filters', async ({ page }) => {
+    await page.goto('en/products/tires/?brand=maxam');
+    await expect(page.locator('[data-cat-count]')).toHaveText(/\b7\b/);
+    await page.locator('.hdr .lang a[hreflang="id"]').click();
+    await expect(page).toHaveURL(/\/id\/products\/tires\/\?brand=maxam/);
+    await expect(page.locator('[data-cat-count]')).toHaveText(/\b7\b/);
+  });
+});
+
+test.describe('catalogue', () => {
+  test('brand filter, search, empty state and clear', async ({ page }) => {
+    await page.goto('en/products/tires/');
+    const count = page.locator('[data-cat-count]');
+    await expect(count).toHaveText('');
+    await page.locator('input[name="brand"][value="maxam"]').check();
+    await expect(count).toHaveText(/\b7\b/);
+    await expect(page).toHaveURL(/brand=maxam/);
+    await page.locator('[data-q]').fill('ms4');
+    await expect(count).toHaveText(/\b1\b/);
+    await page.locator('[data-q]').fill('zzzz-no-such-model');
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await expect(page.locator('[data-empty] a[href*="wa.me"]')).toBeVisible();
+    await page.locator('[data-empty] [data-clear]').click();
+    await expect(count).toHaveText('');
+  });
+
+  test('industry filter from the URL on the all-products page', async ({ page }) => {
+    await page.goto('en/products/?industry=mining');
+    const cards = page.locator('.pc[data-f]:visible');
+    expect(await cards.count()).toBeGreaterThan(5);
+    expect(await cards.evaluateAll((els) => els.every((e) => JSON.parse(e.dataset.f).industry.includes('mining')))).toBe(true);
+  });
+
+  test('mobile filter drawer opens and closes', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('en/products/lubricants/');
+    await page.locator('[data-filters-open]').click();
+    await expect(page.locator('[data-filters]')).toHaveClass(/open/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-filters]')).not.toHaveClass(/open/);
+  });
+
+  test('every product detail route returns 200 in all languages', async ({ request }) => {
+    const products = require('../data/products.json').filter((p) => p.publish === 'live');
+    for (const lang of LANGS) for (const p of products) {
+      const r = await request.get(`${lang}/products/${p.category}/${p.slug}/`);
+      expect(r.status(), `${lang} ${p.id}`).toBe(200);
+    }
+  });
+});
+
+test.describe('WhatsApp', () => {
+  test('every WhatsApp link uses the official number and a decodable message', async ({ page }) => {
+    for (const p of ['', 'products/tires/ms405/', 'industries/', 'services/tires/', 'about/network/']) {
+      await page.goto(`en/${p}`);
+      const hrefs = await page.locator('a[href*="wa.me"]').evaluateAll((a) => a.map((x) => x.href));
+      expect(hrefs.length, p).toBeGreaterThan(0);
+      for (const h of hrefs) {
+        const u = new URL(h);
+        expect(u.pathname).toBe(`/${WA}`);
+        expect(decodeURIComponent(u.searchParams.get('text') || '').length).toBeGreaterThan(5);
+      }
+    }
+  });
+
+  test('workshop page: each branch has its own WhatsApp and the planner opens the chosen branch', async ({ page }) => {
+    await page.goto('id/about/workshop/');
+    const nums = await page.locator('.ws-loc a[href*="wa.me"]').evaluateAll((a) => a.map((x) => new URL(x.href).pathname));
+    expect(nums.length).toBe(5);
+    expect(new Set(nums).size).toBe(5);
+    await page.evaluate(() => { window.open = (u) => { window.__u = u; }; });
+    await page.locator('[data-ws-plan] button[type=submit]').click();
+    await expect(page.locator('#ws-err')).toBeVisible();
+    await page.locator('[data-ws-plan] input[name=svc]').first().check({ force: true });
+    await page.selectOption('#ws-branch', { label: 'Mahaputra Bandara' });
+    await page.locator('[data-ws-plan] button[type=submit]').click();
+    const u = new URL(await page.evaluate(() => window.__u));
+    expect(u.pathname).toBe('/6281524422887');
+    expect(u.searchParams.get('text')).toContain('Mahaputra Bandara');
+  });
+
+  test('product message carries brand, model and page URL in the page language', async ({ page }) => {
+    await page.goto('id/products/tires/ms405/');
+    const href = await page.locator('.pd-info a[href*="wa.me"]').first().getAttribute('href');
+    const msg = new URL(href).searchParams.get('text');
+    expect(msg.toLowerCase()).toContain('maxam ms405');
+    expect(msg).toContain('/id/products/tires/ms405/');
+  });
+
+  test('contact message builder requires a need and opens WhatsApp', async ({ page }) => {
+    await page.goto('en/contact/');
+    await page.locator('[data-msg-builder] button[type=submit]').click();
+    await expect(page.locator('#m-need-e')).toBeVisible();
+    await page.locator('#m-need').fill('12 tires 11.00-20 for dump trucks');
+    await page.locator('#m-co').fill('PT Test');
+    // wa.me is not reached in tests: capture the URL the builder opens.
+    await page.evaluate(() => { window.open = (u) => { window.__opened = u; }; });
+    await page.locator('[data-msg-builder] button[type=submit]').click();
+    const u = await page.evaluate(() => window.__opened);
+    expect(u).toContain(WA);
+    expect(decodeURIComponent(u)).toContain('12 tires 11.00-20');
+  });
+});
+
+test.describe('integrity', () => {
+  test('no broken internal links (English pages)', async ({ page, request, baseURL }) => {
+    const seen = new Set();
+    for (const p of TEMPLATES) {
+      await page.goto(`en/${p}`);
+      const links = await page.locator('a[href]').evaluateAll((a) => a.map((x) => x.href));
+      for (const l of links) { const u = new URL(l); if (u.origin === new URL(baseURL).origin && !u.hash) seen.add(u.origin + u.pathname); }
+    }
+    for (const l of seen) { const r = await request.get(l); expect(r.status(), l).toBe(200); }
+  });
+
+  for (const w of [1920, 1440, 1280, 768, 390, 360]) {
+    test(`no horizontal overflow at ${w}px`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 900 });
+      for (const p of TEMPLATES) {
+        await page.goto(`en/${p}`);
+        const ow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(ow, `${p} at ${w}`).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+
+  test('reduced motion: content is visible without animation', async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', baseURL });
+    const page = await ctx.newPage();
+    await page.goto('en/about/history/');
+    const hidden = await page.locator('.rv').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
+    expect(hidden).toBe(0);
+    await ctx.close();
+  });
+});

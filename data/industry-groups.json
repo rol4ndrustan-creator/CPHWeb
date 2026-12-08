@@ -1,0 +1,107 @@
+[
+ {
+  "slug": "mining-construction",
+  "icon": "mountain",
+  "tool": "needs",
+  "industries": [
+   "mining",
+   "construction",
+   "rental"
+  ],
+  "name": {
+   "id": "Tambang, konstruksi dan alat berat",
+   "en": "Mining, construction and heavy equipment",
+   "zh": "矿山、建筑与工程机械"
+  },
+  "short": {
+   "id": "Tambang dan konstruksi",
+   "en": "Mining and construction",
+   "zh": "矿山与建筑"
+  },
+  "lead": {
+   "id": "Armada di jalan hauling, quarry dan proyek: ban tahan sobek, pelumas tahan debu dan stok yang dekat dengan site.",
+   "en": "Fleets on haul roads, quarries and projects: cut-resistant tires, dust-tolerant lubricants and stock close to site.",
+   "zh": "在运输道路、采石场和工地作业的车队：耐割轮胎、耐尘润滑油，库存靠近现场。"
+  },
+  "toolH": {
+   "id": "Susun kebutuhan armada Anda",
+   "en": "Put your fleet’s needs together",
+   "zh": "整理您的车队需求"
+  },
+  "toolLead": {
+   "id": "Pilih unit dan jumlahnya, lalu kebutuhan Anda. Pesan WhatsApp akan tersusun otomatis, tinggal Anda kirim.",
+   "en": "Choose your units and how many, then what you need. The WhatsApp message is written for you; you send it.",
+   "zh": "选择设备、数量和所需产品，系统会自动生成 WhatsApp 消息，由您确认后发送。"
+  }
+ },
+ {
+  "slug": "plants-power",
+  "icon": "factory",
+  "tool": "down",
+  "industries": [
+   "smelters",
+   "manufacturing",
+   "power"
+  ],
+  "name": {
+   "id": "Smelter, pabrik dan pembangkit",
+   "en": "Smelters, plants and power",
+   "zh": "冶炼、工厂与电力"
+  },
+  "short": {
+   "id": "Smelter dan pabrik",
+   "en": "Smelters and plants",
+   "zh": "冶炼与工厂"
+  },
+  "lead": {
+   "id": "Mesin yang beroperasi 24 jam: oli turbin, gear dan hidrolik yang tepat, dipantau lewat analisis oli.",
+   "en": "Machines that run around the clock: the right turbine, gear and hydraulic oils, monitored through oil analysis.",
+   "zh": "全天候运转的设备：选用合适的涡轮机油、齿轮油和液压油，并通过油液分析进行监测。"
+  },
+  "toolH": {
+   "id": "Berapa kerugian dari satu jam unit berhenti?",
+   "en": "What does an hour of stoppage cost?",
+   "zh": "停机一小时损失多少？"
+  },
+  "toolLead": {
+   "id": "Masukkan angka dari pabrik Anda. Lihat biaya akibat unit berhenti per tahun, dan dampaknya bila frekuensinya berkurang.",
+   "en": "Enter your plant’s figures. See what stoppages cost per year, and the effect if there are fewer of them.",
+   "zh": "输入您工厂的数据，查看每年停机成本，以及减少停机次数的效果。"
+  }
+ },
+ {
+  "slug": "transport-plantation",
+  "icon": "truck",
+  "tool": "budget",
+  "industries": [
+   "logistics",
+   "ports",
+   "plantation"
+  ],
+  "name": {
+   "id": "Transportasi, pelabuhan dan perkebunan",
+   "en": "Transport, ports and plantations",
+   "zh": "运输、港口与种植园"
+  },
+  "short": {
+   "id": "Transportasi dan perkebunan",
+   "en": "Transport and plantations",
+   "zh": "运输与种植园"
+  },
+  "lead": {
+   "id": "Armada jalan raya, terminal dan kebun: biaya ban per km yang terkendali, oli mesin yang sesuai, dan pasokan di sepanjang rute Anda.",
+   "en": "Road, terminal and estate fleets: tire cost per km under control, the right engine oils, and supply along your routes.",
+   "zh": "公路、码头和种植园车队：控制每公里轮胎成本，选对机油，并沿您的运输路线供货。"
+  },
+  "toolH": {
+   "id": "Hitung anggaran ban armada per tahun",
+   "en": "Work out your fleet’s yearly tire budget",
+   "zh": "计算车队年度轮胎预算"
+  },
+  "toolLead": {
+   "id": "Masukkan jumlah unit, jarak tempuh dan umur ban. Lihat kebutuhan ban dan biayanya per tahun, serta dampaknya bila umur ban lebih panjang.",
+   "en": "Enter units, distance and tire life. See how many tires and how much per year, and the effect of longer tire life.",
+   "zh": "输入车辆数量、里程和轮胎寿命，查看每年所需轮胎和费用，以及延长寿命的效果。"
+  }
+ }
+]

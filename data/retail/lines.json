@@ -1,0 +1,48 @@
+[
+ {
+  "slug": "dunlop-falken",
+  "kind": "tires",
+  "brands": ["dunlop", "falken"],
+  "publish": "live",
+  "photo": "makassar-tire-stacks",
+  "name": { "en": "Dunlop & Falken", "id": "Dunlop & Falken", "zh": "Dunlop 与 Falken" },
+  "category": { "en": "Car, SUV, van, truck and motorcycle tyres", "id": "Ban mobil, SUV, van, truk dan motor", "zh": "轿车、SUV、厢式车、卡车及摩托车轮胎" },
+  "summary": { "en": "Every pattern in our range explained: tread design, compound and construction, the sizes we supply and the car models that use them.", "id": "Semua pola di rangkaian kami dijelaskan: desain telapak, kompon dan konstruksi, ukuran yang kami pasok dan model mobil yang memakainya.", "zh": "逐一介绍我们供应的每款花纹：花纹设计、胶料与结构、供应规格以及适配车型。" }
+ },
+ {
+  "slug": "mobil-1",
+  "kind": "lubricants",
+  "brands": ["mobil"],
+  "publish": "planned",
+  "name": { "en": "Mobil 1 and Mobil Super", "id": "Mobil 1 dan Mobil Super", "zh": "美孚1号与美孚速霸" },
+  "category": { "en": "Passenger car engine oils", "id": "Oli mesin mobil penumpang", "zh": "乘用车机油" },
+  "summary": { "en": "Planned.", "id": "Direncanakan.", "zh": "计划中。" }
+ },
+ {
+  "slug": "batteries",
+  "kind": "batteries",
+  "brands": ["gs-astra", "incoe", "aspira"],
+  "publish": "planned",
+  "name": { "en": "GS, Incoe and Aspira batteries", "id": "Aki GS, Incoe dan Aspira", "zh": "GS、Incoe 与 Aspira 蓄电池" },
+  "category": { "en": "Car, truck and motorcycle batteries", "id": "Aki mobil, truk dan motor", "zh": "汽车、卡车及摩托车蓄电池" },
+  "summary": { "en": "Planned.", "id": "Direncanakan.", "zh": "计划中。" }
+ },
+ {
+  "slug": "hankook-laufen",
+  "kind": "tires",
+  "brands": ["hankook", "laufen"],
+  "publish": "planned",
+  "name": { "en": "Hankook & Laufen", "id": "Hankook & Laufen", "zh": "韩泰与 Laufen" },
+  "category": { "en": "Car, SUV and light truck tyres", "id": "Ban mobil, SUV dan truk ringan", "zh": "轿车、SUV 及轻卡轮胎" },
+  "summary": { "en": "Planned.", "id": "Direncanakan.", "zh": "计划中。" }
+ },
+ {
+  "slug": "aspira-parts",
+  "kind": "parts",
+  "brands": ["aspira"],
+  "publish": "planned",
+  "name": { "en": "Aspira parts", "id": "Suku cadang Aspira", "zh": "Aspira 配件" },
+  "category": { "en": "Motorcycle and car parts", "id": "Suku cadang motor dan mobil", "zh": "摩托车及汽车配件" },
+  "summary": { "en": "Planned.", "id": "Direncanakan.", "zh": "计划中。" }
+ }
+]

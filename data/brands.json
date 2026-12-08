@@ -1,0 +1,191 @@
+[
+ {
+  "slug": "mobil",
+  "name": "Mobil",
+  "maker": "ExxonMobil",
+  "categories": [
+   "lubricants",
+   "grease"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "note": "Roster lists \"Mobil 1\". The catalog lists Mobil industrial and heavy-duty families. Confirm which Mobil families and territory are covered.",
+  "logo": "brands/mobil.webp"
+ },
+ {
+  "slug": "hankook",
+  "name": "Hankook",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "logo": "brands/hankook.webp"
+ },
+ {
+  "slug": "westlake",
+  "name": "Westlake",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "logo": "brands/westlake.webp"
+ },
+ {
+  "slug": "dunlop",
+  "name": "Dunlop",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "logo": "brands/dunlop.webp"
+ },
+ {
+  "slug": "maxam",
+  "name": "Maxam",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "logo": "brands/maxam.webp"
+ },
+ {
+  "slug": "michelin",
+  "name": "Michelin",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "pending",
+  "note": "No catalog pages. Confirm product families supplied.",
+  "logo": "brands/michelin.webp"
+ },
+ {
+  "slug": "falken",
+  "name": "Falken",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "pending",
+  "note": "No catalog pages. Confirm product families supplied.",
+  "logo": null
+ },
+ {
+  "slug": "laufen",
+  "name": "Laufen",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "pending",
+  "note": "Owner roster spelling. Verify whether \"Laufenn\" is intended before publication.",
+  "logo": null
+ },
+ {
+  "slug": "maxima",
+  "name": "Maxima",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": true,
+  "status": "pending",
+  "note": "Off-the-road tyres (per brand logo). No catalog pages.",
+  "logo": "brands/maxima.webp"
+ },
+ {
+  "slug": "champoil",
+  "name": "Champoil",
+  "categories": [
+   "grease"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "logo": "brands/champoil.webp"
+ },
+ {
+  "slug": "liqui-moly",
+  "name": "Liqui Moly",
+  "categories": [
+   "lubricants"
+  ],
+  "inRoster": true,
+  "status": "pending",
+  "note": "No catalog pages. Confirm product families supplied.",
+  "logo": null
+ },
+ {
+  "slug": "gs-astra",
+  "name": "GS Astra",
+  "categories": [
+   "batteries"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "logo": "brands/gs-astra.webp"
+ },
+ {
+  "slug": "incoe",
+  "name": "Incoe",
+  "categories": [
+   "batteries"
+  ],
+  "inRoster": true,
+  "status": "confirmed",
+  "logo": "brands/incoe.webp"
+ },
+ {
+  "slug": "aspira",
+  "name": "Aspira",
+  "categories": [],
+  "inRoster": true,
+  "status": "pending",
+  "note": "Spare parts brand (Astra Otoparts). Confirm scope.",
+  "logo": null
+ },
+ {
+  "slug": "denso",
+  "name": "Denso",
+  "categories": [],
+  "inRoster": true,
+  "status": "pending",
+  "note": "Automotive parts. Confirm scope.",
+  "logo": null
+ },
+ {
+  "slug": "aeolus",
+  "name": "Aeolus",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": false,
+  "status": "hold",
+  "note": "In catalog p.21, omitted from owner roster. Held from public listing.",
+  "logo": "brands/aeolus.webp"
+ },
+ {
+  "slug": "mrf",
+  "name": "MRF",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": false,
+  "status": "confirmed",
+  "note": "Added from CPH sales records (pattern names only).",
+  "logo": "brands/mrf.webp"
+ },
+ {
+  "slug": "apollo",
+  "name": "Apollo",
+  "categories": [
+   "tires"
+  ],
+  "inRoster": false,
+  "status": "confirmed",
+  "note": "Added from CPH sales records (pattern names only). No logo file yet.",
+  "logo": null
+ }
+]
