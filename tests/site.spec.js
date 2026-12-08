@@ -83,6 +83,24 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
   });
 
+  test('mobile menu on a shop page does not open the catalogue viewer; thumbnails still do', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('id/about/retail/dunlop-falken/reading-a-tyre/');
+    const sheet = page.locator('#sheet');
+    await page.locator('[data-burger]').click();
+    await expect(sheet).toBeVisible();
+    await sheet.locator('summary').nth(1).click();
+    await expect(page.locator('dialog.sv[open]')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    // The catalogue thumbnails still open the viewer.
+    await page.goto('id/about/retail/dunlop-falken/sp-sport-lm705/');
+    const thumb = page.locator('a[data-zoom]').first();
+    await thumb.scrollIntoViewIfNeeded();
+    await thumb.click();
+    await expect(page.locator('dialog.sv[open] img')).toHaveAttribute('src', /\.webp/);
+  });
+
   test('keyboard: skip link is the first stop and moves focus to main', async ({ page }) => {
     await page.goto('en/');
     await page.keyboard.press('Tab');

@@ -437,7 +437,7 @@
   }
 
   // Catalogue page viewer: full page in a dialog; tap the picture to zoom to full size.
-  const links = [...document.querySelectorAll('[data-sheet]')];
+  const links = [...document.querySelectorAll('a[data-zoom]')];
   if (links.length && window.HTMLDialogElement) {
     const dlg = document.createElement('dialog');
     dlg.className = 'sv';

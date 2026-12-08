@@ -49,7 +49,7 @@ const sourceList = (ids, extra = []) => {
 
 // Catalogue pages as pictures: a row of thumbnails, each opens the full page in a zoomable viewer
 // (retail.js). Without script the link opens the image file itself.
-const sheets = (list, label) => (list && list.length ? h`<ul class="rt-sheets" aria-label="${L(label)}">${list.map((x, i) => h`<li><a href="${ctx.asset(`img/${x}.webp`)}" data-sheet aria-label="${L(label)} ${i + 1}/${list.length}">${C.img(x, '', { sizes: '(max-width: 760px) 100vw, 50vw' })}<span class="rt-sheet-zoom" aria-hidden="true">${C.icon('search')}</span></a></li>`)}</ul>` : '');
+const sheets = (list, label) => (list && list.length ? h`<ul class="rt-sheets" aria-label="${L(label)}">${list.map((x, i) => h`<li><a href="${ctx.asset(`img/${x}.webp`)}" data-zoom aria-label="${L(label)} ${i + 1}/${list.length}">${C.img(x, '', { sizes: '(max-width: 760px) 100vw, 50vw' })}<span class="rt-sheet-zoom" aria-hidden="true">${C.icon('search')}</span></a></li>`)}</ul>` : '');
 
 // A page in a brand line: the site layout with the line's head, tabs and closing call to action.
 const guideHead = (line, head) => h`<header class="ph dark grain cat-ph rt-ph rt-guide-ph">
