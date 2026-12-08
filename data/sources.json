@@ -527,6 +527,7 @@
  {
   "id": "src-hankook-id-web",
   "title": "Hankook Tire Indonesia product pages",
+  "titleL": {"id": "Halaman produk Hankook Tire Indonesia", "zh": "韩泰轮胎印尼官网产品页"},
   "manufacturer": "Hankook Tire & Technology",
   "url": "https://www.hankooktire.com/id/id/",
   "type": "manufacturer-web",
@@ -599,6 +600,7 @@
  {
   "id": "src-cph-retail-stock",
   "title": "CPH stock list, Dunlop and Falken lines (szName column)",
+  "titleL": {"id": "Daftar stok CPH, lini Dunlop dan Falken", "zh": "CPH 库存清单（邓禄普与飞劲）"},
   "manufacturer": "PT Catur Putraharmonis",
   "url": null,
   "type": "internal-records",
@@ -617,6 +619,7 @@
  {
   "id": "src-dunlop-catalog-2026",
   "title": "Dunlop passenger, SUV, commercial and truck catalogue (Dunlop NEW Katalog 2026, Flipsnack; same sheets on dunlop.co.id)",
+  "titleL": {"id": "Katalog Dunlop mobil penumpang, SUV, niaga dan truk (Dunlop NEW Katalog 2026, Flipsnack; lembar yang sama di dunlop.co.id)", "zh": "邓禄普乘用车、SUV、商用车与卡车目录（Dunlop NEW Katalog 2026，Flipsnack；dunlop.co.id 上有相同页面）"},
   "manufacturer": "PT Sumi Rubber Indonesia",
   "url": "https://www.flipsnack.com/6DAEF588B7A/dunlop-new-katalog-2026",
   "type": "manufacturer-catalog",
@@ -635,6 +638,7 @@
  {
   "id": "src-dunlop-moto-leaflet-2024",
   "title": "Dunlop motorcycle line-up leaflet",
+  "titleL": {"id": "Brosur lini sepeda motor Dunlop", "zh": "邓禄普摩托车产品宣传页"},
   "manufacturer": "PT Sumi Rubber Indonesia",
   "url": "https://dunlop.co.id",
   "type": "manufacturer-catalog",
@@ -653,6 +657,7 @@
  {
   "id": "src-falken-catalog-2024",
   "title": "Falken Indonesia catalogue",
+  "titleL": {"id": "Katalog Falken Indonesia", "zh": "飞劲印尼目录"},
   "manufacturer": "PT Sumi Rubber Indonesia",
   "url": "https://dunlop.co.id",
   "type": "manufacturer-catalog",
@@ -671,6 +676,7 @@
  {
   "id": "src-dunlop-leaflets",
   "title": "Dunlop single-pattern leaflets: Blue Response TG (January 2026), Geomax MX34 (January 2024), Geomax EN92 (July 2026)",
+  "titleL": {"id": "Brosur per pola Dunlop: Blue Response TG (Januari 2026), Geomax MX34 (Januari 2024), Geomax EN92 (Juli 2026)", "zh": "邓禄普单花纹宣传页：Blue Response TG（2026 年 1 月）、Geomax MX34（2024 年 1 月）、Geomax EN92（2026 年 7 月）"},
   "manufacturer": "PT Sumi Rubber Indonesia",
   "url": "https://dunlop.co.id",
   "type": "manufacturer-catalog",
@@ -689,6 +695,7 @@
  {
   "id": "src-dunlop-website",
   "title": "dunlop.co.id product pages, size tables and OEM partner page",
+  "titleL": {"id": "Halaman produk, tabel ukuran dan halaman mitra OEM di dunlop.co.id", "zh": "dunlop.co.id 产品页、规格表和原厂配套合作页"},
   "manufacturer": "PT Sumi Rubber Indonesia",
   "url": "https://dunlop.co.id",
   "type": "manufacturer-web",
@@ -707,6 +714,7 @@
  {
   "id": "src-mobil-4w-2026",
   "title": "Mobil 4W product presentation 2026 (passenger car and light diesel range, transmission fluids, FAQ, recommendation table by car model)",
+  "titleL": {"id": "Presentasi produk Mobil 4W 2026 (mobil penumpang dan diesel ringan, cairan transmisi, FAQ, tabel rekomendasi per model mobil)", "zh": "Mobil 4W 产品介绍 2026（乘用车与轻型柴油车系列、变速箱油、常见问题、按车型推荐表）"},
   "manufacturer": "ExxonMobil",
   "url": null,
   "type": "manufacturer-catalog",
@@ -725,6 +733,7 @@
  {
   "id": "src-gs-astra-2020",
   "title": "Katalog GS Astra 2020: car, truck and motorcycle batteries, specification tables, battery per vehicle lists, handling and safety guide",
+  "titleL": {"id": "Katalog GS Astra 2020: aki mobil, truk dan sepeda motor, tabel spesifikasi, daftar aki per kendaraan, panduan penanganan dan keselamatan", "zh": "GS Astra 2020 目录：汽车、卡车和摩托车蓄电池，规格表，按车型蓄电池清单，操作与安全指南"},
   "manufacturer": "PT GS Battery / PT Astra Otoparts Tbk",
   "url": "https://aki.gs-astra.com",
   "type": "manufacturer-catalog",
@@ -742,6 +751,7 @@
  {
   "id": "src-incoe-2019",
   "title": "Katalog INCOE 2019: automotive, commercial, heavy-duty and industrial batteries, specification tables, battery per vehicle list, handling and safety",
+  "titleL": {"id": "Katalog INCOE 2019: aki otomotif, niaga, heavy-duty dan industri, tabel spesifikasi, daftar aki per kendaraan, penanganan dan keselamatan", "zh": "INCOE 2019 目录：汽车、商用、重型和工业蓄电池，规格表，按车型蓄电池清单，操作与安全"},
   "manufacturer": "PT Century Batteries Indonesia",
   "url": "https://www.aki.incoe-astra.com",
   "type": "manufacturer-catalog",
@@ -759,6 +769,7 @@
  {
   "id": "src-aspira-pl-2026",
   "title": "Aspira price list AB4, AP4, TITU4 effective 1 September 2026, supplied to CPH: Aspira car batteries, car and truck parts, commercial tyres and tubes",
+  "titleL": {"id": "Daftar harga Aspira AB4, AP4, TITU4 berlaku 1 September 2026, diberikan kepada CPH: aki mobil, suku cadang mobil dan truk, ban dan ban dalam niaga Aspira", "zh": "Aspira 价目表 AB4、AP4、TITU4（2026 年 9 月 1 日起生效，供 CPH 使用）：Aspira 汽车蓄电池、汽车与卡车零件、商用轮胎和内胎"},
   "manufacturer": "PT Astra Otoparts Tbk",
   "url": null,
   "type": "distributor-pricelist",
@@ -782,6 +793,7 @@
   "note": "A listing is not a stock promise: availability is confirmed per order on WhatsApp.",
   "id": "src-cph-stock-hankook-laufenn",
   "title": "CPH stock list, Hankook and Laufenn lines (szName column)",
+  "titleL": {"id": "Daftar stok CPH, lini Hankook dan Laufenn", "zh": "CPH 库存清单（韩泰与 Laufenn）"},
   "type": "internal-records",
   "covers": "The Hankook and Laufenn sizes and patterns on the toko pages",
   "accessed": "2026-12-08",
@@ -800,6 +812,7 @@
   "note": null,
   "id": "src-hankook-us-catalog-2025",
   "title": "Hankook 2025 Passenger and Light Truck Tire Product Catalog (USA)",
+  "titleL": {"id": "Katalog produk ban penumpang dan truk ringan Hankook 2025 (AS)", "zh": "韩泰 2025 乘用车与轻卡轮胎产品目录（美国）"},
   "type": "manufacturer-catalog",
   "covers": "Product families by vehicle (car: iON, Ventus, Kinergy; SUV and 4x4: Dynapro; van: Vantra) and type labels for Ventus V2 concept2, Ventus ST, Ventus AS, iON evo AS SUV",
   "accessed": "2026-12-08",
@@ -818,6 +831,7 @@
   "note": null,
   "id": "src-laufenn-id-web",
   "title": "Laufenn Indonesia product pages",
+  "titleL": {"id": "Halaman produk Laufenn Indonesia", "zh": "Laufenn 印尼官网产品页"},
   "type": "manufacturer-web",
   "covers": "Pattern descriptions, features, performance bars, size lists and product images for the eight Laufenn patterns",
   "accessed": "2026-12-08",
@@ -836,6 +850,7 @@
   "note": null,
   "id": "src-laufenn-catalog-2024",
   "title": "Laufenn Katalog Produk 2024 (PT Hankook Tire Sales Indonesia)",
+  "titleL": {"id": "Laufenn Katalog Produk 2024 (PT Hankook Tire Sales Indonesia)", "zh": "Laufenn 产品目录 2024（PT Hankook Tire Sales Indonesia）"},
   "type": "manufacturer-catalog",
   "covers": "Pattern pages and the available size table (LH01, LH41, LK01, LK41, LA41, LD01, LC01, LV01)",
   "accessed": "2026-12-08",
@@ -854,6 +869,7 @@
   "note": null,
   "id": "src-michelin-id-web",
   "title": "Michelin Indonesia product pages (motorcycle and van tyres)",
+  "titleL": {"id": "Halaman produk Michelin Indonesia (ban sepeda motor dan van)", "zh": "米其林印尼官网产品页（摩托车和厢式车轮胎）"},
   "type": "manufacturer-web",
   "covers": "Product claims, benefits, usage group, size list with load and speed index, and product images for the Michelin patterns CPH stocks",
   "accessed": "2026-12-08",
@@ -872,6 +888,7 @@
   "note": "A listing is not a stock promise: availability is confirmed per order on WhatsApp.",
   "id": "src-cph-stock-michelin",
   "title": "CPH Michelin stock lists: 2W shop price list (June 2026) and 4W list",
+  "titleL": {"id": "Daftar stok Michelin CPH: daftar harga toko 2W (Juni 2026) dan daftar 4W", "zh": "CPH 米其林库存清单：2W 门店清单（2026 年 6 月）和 4W 清单"},
   "type": "internal-records",
   "covers": "Michelin motorcycle and van sizes and patterns CPH supplies (prices not published)",
   "accessed": "2026-12-08",

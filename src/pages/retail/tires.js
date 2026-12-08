@@ -6,7 +6,7 @@ const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L, s } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, TX, lineCatalog, extraFold, sizeKey } = require('./common');
+const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, linePage, TX, lineCatalog, extraFold, sizeKey } = require('./common');
 
 const X = {
   range: T('Range', 'Rangkaian', '产品系列'),
@@ -274,7 +274,9 @@ module.exports = function tires(line, R) {
     const prose = [['tread', X.tread, p.pattern], ['compound', X.compound, p.compound], ['construction', X.construction, p.construction], ['sidewall', X.sidewall, p.sidewall]].filter(([, , v]) => v);
     const ask = (size) => shopMsg(path, X.askPattern, [`${p.brand} ${p.name}`, `${L(X.sizeLine)}: ${size || ''}`]);
     const norm = (x) => x.toUpperCase().replace(/^(F\/R|F|R)\s+/, '').replace(/\s*M\/C|\s+MC\b/g, '').replace(/\s*-\s*/, '-').replace(/\s+(Z?R)\s*(?=\d)/, '$1').replace(/ZR(?=\d)/, 'R').trim();
-    const catFor = (size) => (p.catSizes || []).filter((c) => (`${norm(c)} `).startsWith(`${norm(size)} `)).map((c) => c.replace(/^(F\/R|F|R)\s+/, ''));
+    // Truck catalogue lines carry rim and load words: say them in the page language.
+    const catLoc = (c) => c.replace(/, rim ([\d.]+), single ([\d,]+) kg at (\d+) psi, dual ([\d,]+) kg/, (m, r, sg, ps, d) => L(T(m, `, pelek ${r}, tunggal ${sg} kg pada ${ps} psi, ganda ${d} kg`, `，轮辋 ${r}，单胎 ${sg} kg（${ps} psi），双胎 ${d} kg`)));
+    const catFor = (size) => (p.catSizes || []).filter((c) => (`${norm(c)} `).startsWith(`${norm(size)} `)).map((c) => catLoc(c.replace(/^(F\/R|F|R)\s+/, '')));
     const extraOf = (x) => [x.position && L(X[x.position]), x.variant, x.ply, x.tube && L(X[x.tube]), x.set ? L(X.set) : ''].filter(Boolean).join(' · ');
     const fullOf = (x) => (x.spec[0] ? x.spec.map((y) => y.size).join(' / ') : [...new Set(catFor(x.size))].join(' / '));
     const showCars = !moto && p.sizes.some((x) => x.vehicles.length);
@@ -320,7 +322,6 @@ module.exports = function tires(line, R) {
   ${techs.length ? h`<div><dt>${L(X.techH)}</dt><dd class="mono">${techs.length}</dd></div>` : ''}
 </dl></div></div>`;
     const body = h`
-${zhNote() ? h`<div class="wrap">${zhNote()}</div>` : ''}
 <section class="sec sec-tight rt" aria-label="${L(X.whatItIs)}"><div class="wrap rt-two">
   <div>
     ${replaced ? h`<p class="rt-replace">${L(X.replaced)}: ${plink(replaced)} <span>(${f(X.replacedSizes, { n: replaced.sizes.filter((x) => p.sizes.some((y) => y.key === x.key)).length })})</span></p>` : ''}
@@ -351,7 +352,7 @@ ${p.sheets.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-sheet
       <thead><tr><th scope="col">${L(X.ourSize)}</th><th scope="col">${L(X.fullSize)}</th>${moto ? '' : h`<th scope="col" class="num">${L(X.rimWidth)}</th><th scope="col" class="num">${L(X.dims)}</th>`}${showNotes ? h`<th scope="col">${L(X.notes)}</th>` : ''}${showCars ? h`<th scope="col" class="num">${L(X.carModels)}</th>` : ''}</tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-    ${p.catSizes ? h`<h3 class="rt-h3">${L(X.catSizesH)}</h3><ul class="mono rt-catsizes">${p.catSizes.map((c) => h`<li>${c}</li>`)}</ul><p class="rt-note">${L(p.segment === 'moto' ? X.motoKey : X.truckKey)} <a href="${url('reading-a-tyre/')}">${L(X.reading)}</a></p>` : ''}
+    ${p.catSizes ? h`<h3 class="rt-h3">${L(X.catSizesH)}</h3><ul class="mono rt-catsizes">${p.catSizes.map((c) => h`<li>${catLoc(c)}</li>`)}</ul><p class="rt-note">${L(p.segment === 'moto' ? X.motoKey : X.truckKey)} <a href="${url('reading-a-tyre/')}">${L(X.reading)}</a></p>` : ''}
   </details>
 </div></section>
 ${vehicles.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-fit"><div class="wrap">

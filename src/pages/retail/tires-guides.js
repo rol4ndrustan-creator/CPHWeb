@@ -5,7 +5,7 @@ const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, tabs, sourceList, sheets, zhNote, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, tabs, sourceList, sheets, linePage, TX } = require('./common');
 
 // Standard load index values (ETRTO/JATMA) for the range found in tyre stock lists.
 const LI = { 33: 115, 34: 118, 35: 121, 36: 125, 37: 128, 38: 132, 39: 136, 40: 140, 41: 145, 42: 150, 43: 155, 44: 160, 45: 165, 46: 170, 47: 175, 48: 180, 49: 185, 50: 190, 51: 195, 52: 200, 53: 206, 54: 212, 55: 218, 56: 224, 57: 230, 58: 236, 59: 243, 60: 250, 61: 257, 62: 265, 63: 272, 64: 280, 65: 290, 66: 300, 67: 307, 68: 315, 69: 325, 70: 335, 71: 345, 72: 355, 73: 365, 74: 375, 75: 387, 76: 400, 77: 412, 78: 425, 79: 437, 80: 450, 81: 462, 82: 475, 83: 487, 84: 500, 85: 515, 86: 530, 87: 545, 88: 560, 89: 580, 90: 600, 91: 615, 92: 630, 93: 650, 94: 670, 95: 690, 96: 710, 97: 730, 98: 750, 99: 775, 100: 800, 101: 825, 102: 850, 103: 875, 104: 900, 105: 925, 106: 950, 107: 975, 108: 1000, 109: 1030, 110: 1060, 111: 1090, 112: 1120, 113: 1150, 114: 1180, 115: 1215, 116: 1250, 117: 1285, 118: 1320, 119: 1360, 120: 1400, 121: 1450, 122: 1500, 123: 1550 };
@@ -262,7 +262,6 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
       <g class="ly ly-tread" data-ly="tread"><path d="M 66 66 L 66 46 Q 68 30 84 30 L 316 30 Q 332 30 334 46 L 334 66 Z"/><g class="gr"><rect x="118" y="30" width="10" height="20"/><rect x="168" y="30" width="10" height="20"/><rect x="222" y="30" width="10" height="20"/><rect x="272" y="30" width="10" height="20"/></g></g>
     </svg>`;
     const body = h`
-${zhNote() ? h`<div class="wrap">${zhNote()}</div>` : ''}
 <section class="sec rt an-sec" aria-labelledby="t-an"><div class="wrap">
   <div class="rt-head"><h2 id="t-an">${L(G.anH)}</h2><p>${L(G.anLead)}</p></div>
   <div class="an" data-an data-on="tread">

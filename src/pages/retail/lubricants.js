@@ -182,7 +182,7 @@ module.exports = function lubricants(line, R) {
   <div>
     ${p.api.length ? h`<h2 class="rt-h3">${L(X.stdH)}</h2><ul class="lb-std">${p.api.map((x) => h`<li class="mono">${x}</li>`)}</ul>${p.kind === 'engine' ? h`<p class="rt-note">${L(X.stdLead)} <a href="${url('know-your-oil/')}#api">${L(X.apiH)}</a></p>` : ''}` : ''}
     ${p.oem.length ? h`<h2 class="rt-h3">${L(X.oemH)}</h2><ul class="lb-std lb-std-oem">${p.oem.map((x) => h`<li class="mono">${x}</li>`)}</ul>` : ''}
-    ${p.makers ? h`<h2 class="rt-h3">${L(X.makersH)}</h2><ul class="rt-list lb-makers">${p.makers.map((x) => { const [a, b] = x.split(/:\s(.+)/); return h`<li><strong>${a}</strong> ${b}</li>`; })}</ul>` : ''}
+    ${p.makers ? h`<h2 class="rt-h3">${L(X.makersH)}</h2><ul class="rt-list lb-makers">${p.makers.map((x) => { const [a, b] = String(L(x)).split(/:\s(.+)/); return h`<li><strong>${a}</strong> ${b}</li>`; })}</ul>` : ''}
     ${p.hybrids ? h`<h2 class="rt-h3">${L(X.hybridsH)}</h2><ul class="lb-std">${p.hybrids.map((x) => h`<li>${x}</li>`)}</ul>` : ''}
   </div>
 </div></section>

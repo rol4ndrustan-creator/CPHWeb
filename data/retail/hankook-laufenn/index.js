@@ -23,10 +23,10 @@ fs.readFileSync(path.join(__dirname, 'laufenn-sizes-site.txt'), 'utf8').split('\
 });
 
 const USE = {
-  car: { en: 'Car', id: 'Mobil' },
-  suv: { en: 'SUV', id: 'SUV' },
-  '4x4': { en: '4x4 and off-road', id: '4x4 & off-road' },
-  van: { en: 'Van and light truck', id: 'Van & niaga' },
+  car: { en: 'Car', id: 'Mobil', zh: '轿车' },
+  suv: { en: 'SUV', id: 'SUV', zh: 'SUV' },
+  '4x4': { en: '4x4 and off-road', id: '4x4 & off-road', zh: '四驱与越野' },
+  van: { en: 'Van and light truck', id: 'Van & niaga', zh: '厢式车与轻卡' },
 };
 
 function build(brand, list, file) {

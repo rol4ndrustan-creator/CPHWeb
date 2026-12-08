@@ -7,6 +7,7 @@ const patterns = require('./patterns');
 const technology = require('./technology');
 const official = require('./official.json');
 const ID = require('./i18n.id');
+const ZH = require('./i18n.zh');
 const IMAGES = require('./images.json');
 const LEAF = require('./leaflet');
 Object.keys(LEAF.patterns).forEach((k) => { if (!patterns.find((p) => p.slug === k)) throw new Error(`leaflet.js: unknown pattern ${k}`); });
@@ -27,26 +28,32 @@ const SEGMENTS = [
 // Where each pattern note comes from: the `source.doc` codes in patterns.js, mapped to data/sources.json.
 const SOURCE_IDS = { cat: 'src-dunlop-catalog-2026', moto: 'src-dunlop-moto-leaflet-2024', falken: 'src-falken-catalog-2024', leaflet: 'src-dunlop-leaflets', site: 'src-dunlop-website' };
 
-// Language overlay: turn each English text field into {en, id} (zh falls back to en).
-// Throws when the overlay names an unknown pattern or a list is out of step with the English.
-const merge = (en, tr, where) => {
-  if (tr === undefined) return Array.isArray(en) ? en.map((x) => ({ en: x })) : { en };
+// Language overlays: turn each English text field into {en, id, zh}. A field an overlay leaves out
+// falls back to English. Throws when an overlay names an unknown pattern or a list is out of step.
+const merge = (en, tr, zh, where) => {
   if (Array.isArray(en)) {
-    if (!Array.isArray(tr) || tr.length !== en.length) throw new Error(`${where}: Indonesian list has ${tr && tr.length} items, English ${en.length}`);
-    return en.map((x, i) => ({ en: x, id: tr[i] }));
+    [[tr, 'Indonesian'], [zh, 'Chinese']].forEach(([x, n]) => { if (x !== undefined && (!Array.isArray(x) || x.length !== en.length)) throw new Error(`${where}: ${n} list has ${x && x.length} items, English ${en.length}`); });
+    return en.map((x, i) => ({ en: x, id: tr && tr[i], zh: zh && zh[i] }));
   }
-  return { en, id: tr };
+  return { en, id: tr, zh };
 };
-Object.keys(ID.patterns).forEach((k) => { if (!patterns.find((p) => p.slug === k)) throw new Error(`i18n.id.js: unknown pattern ${k}`); });
-Object.keys(ID.technology).forEach((k) => { if (!technology.find((t) => t.id === k)) throw new Error(`i18n.id.js: unknown technology ${k}`); });
+[[ID, 'i18n.id.js'], [ZH, 'i18n.zh.js']].forEach(([O, f]) => {
+  Object.keys(O.patterns).forEach((k) => { if (!patterns.find((p) => p.slug === k)) throw new Error(`${f}: unknown pattern ${k}`); });
+  Object.keys(O.technology).forEach((k) => { if (!technology.find((t) => t.id === k)) throw new Error(`${f}: unknown technology ${k}`); });
+});
 const TEXT = ['group', 'pattern', 'compound', 'construction', 'sidewall', 'concept', 'sellingPoints'];
 const localise = (p) => {
   const tr = ID.patterns[p.slug] || {};
+  const zh = ZH.patterns[p.slug] || {};
   const out = { ...p };
-  TEXT.forEach((f) => { if (p[f] !== undefined) out[f] = merge(p[f], tr[f], `${p.slug}.${f}`); else if (tr[f] !== undefined) throw new Error(`i18n.id.js ${p.slug}.${f}: no English text`); });
+  TEXT.forEach((f) => {
+    if (p[f] !== undefined) out[f] = merge(p[f], tr[f], zh[f], `${p.slug}.${f}`);
+    else if (tr[f] !== undefined || zh[f] !== undefined) throw new Error(`i18n overlay ${p.slug}.${f}: no English text`);
+  });
   if (p.claims) {
     if (tr.claims && tr.claims.length !== p.claims.length) throw new Error(`i18n.id.js ${p.slug}.claims: out of step`);
-    out.claims = p.claims.map((c, i) => ({ value: c.value, label: { en: c.label, id: tr.claims && tr.claims[i][0] }, basis: { en: c.basis, id: tr.claims && tr.claims[i][1] } }));
+    if (zh.claims && zh.claims.length !== p.claims.length) throw new Error(`i18n.zh.js ${p.slug}.claims: out of step`);
+    out.claims = p.claims.map((c, i) => ({ value: c.value, label: { en: c.label, id: tr.claims && tr.claims[i][0], zh: zh.claims && zh.claims[i][0] }, basis: { en: c.basis, id: tr.claims && tr.claims[i][1], zh: zh.claims && zh.claims[i][1] } }));
   }
   if (p.source && !SOURCE_IDS[p.source.doc]) throw new Error(`${p.slug}: unknown source doc ${p.source.doc}`);
   if (p.source) out.source = { ...p.source, id: SOURCE_IDS[p.source.doc] };
@@ -54,7 +61,9 @@ const localise = (p) => {
 };
 const techL = technology.map((t) => {
   const tr = ID.technology[t.id] || {};
-  return { ...t, name: { en: t.name, id: tr.name }, what: { en: t.what, id: tr.what }, does: { en: t.does, id: tr.does }, notice: { en: t.notice, id: tr.notice } };
+  const zh = ZH.technology[t.id] || {};
+  const f = (k) => ({ en: t[k], id: tr[k], zh: zh[k] });
+  return { ...t, name: f('name'), what: f('what'), does: f('does'), notice: f('notice') };
 });
 
 // Size key used to match a stock size to a size in the official table: "215/45ZR17 91Y XL" -> "215/45R17".

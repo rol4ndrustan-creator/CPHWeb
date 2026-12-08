@@ -28,7 +28,6 @@ const shopMsg = (path, ask, items = []) => wa.link([
 const TX = {
   qty: T('Quantity', 'Jumlah', '数量'),
   sources: T('Sources', 'Sumber', '资料来源'),
-  zhNote: T('', '', '本页产品说明暂以英文提供。规格、尺寸和适配车型与原始资料一致。'),
   notPromise: T('A size listed here is a size we supply, not a stock promise. Stock and prices are confirmed per order on WhatsApp.',
     'Ukuran yang tercantum di sini adalah ukuran yang kami pasok, bukan jaminan stok. Stok dan harga dikonfirmasi per pesanan lewat WhatsApp.',
     '此处列出的是我们供应的规格，不代表现货承诺。库存与价格按单通过 WhatsApp 确认。'),
@@ -44,15 +43,13 @@ const sourceList = (ids, extra = []) => {
   const list = ids.map((id) => sources.find((x) => x.id === id)).filter(Boolean);
   return h`<section class="sec-tight rt-sources" aria-label="${L(TX.sources)}"><div class="wrap"><details>
   <summary>${L(TX.sources)}</summary>
-  <ul>${list.map((x) => h`<li><strong>${x.label ? L(x.label) : x.title}</strong>${x.version ? h` · ${x.version}` : ''}. <span>${x.title}.</span></li>`)}${extra.map((e) => h`<li>${L(e)}</li>`)}</ul>
+  <ul>${list.map((x) => h`<li><strong>${x.label ? L(x.label) : x.title}</strong>${x.version ? h` · ${x.version}` : ''}. <span>${x.titleL ? L({ en: x.title, ...x.titleL }) : x.title}.</span></li>`)}${extra.map((e) => h`<li>${L(e)}</li>`)}</ul>
 </details></div></section>`;
 };
 
 // Catalogue pages as pictures: a row of thumbnails, each opens the full page in a zoomable viewer
 // (retail.js). Without script the link opens the image file itself.
 const sheets = (list, label) => (list && list.length ? h`<ul class="rt-sheets" aria-label="${L(label)}">${list.map((x, i) => h`<li><a href="${ctx.asset(`img/${x}.webp`)}" data-sheet aria-label="${L(label)} ${i + 1}/${list.length}">${C.img(x, '', { sizes: '(max-width: 760px) 100vw, 50vw' })}<span class="rt-sheet-zoom" aria-hidden="true">${C.icon('search')}</span></a></li>`)}</ul>` : '');
-
-const zhNote = () => (ctx.lang === 'zh' ? h`<p class="rt-langnote">${TX.zhNote.zh}</p>` : '');
 
 // A page in a brand line: the site layout with the line's head, tabs and closing call to action.
 const guideHead = (line, head) => h`<header class="ph dark grain cat-ph rt-ph rt-guide-ph">
@@ -155,4 +152,4 @@ const extraFold = (title, lead, content) => h`<section class="sec-tight"><div cl
 // Size key without punctuation, so 185/65R15, 185 65 15 and 1856515 all match.
 const sizeKey = (z) => String(z).replace(/[^0-9]/g, '');
 
-module.exports = { lineCatalog, detailHead, catCard, extraFold, sizeKey, T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, pageLine, TX };
+module.exports = { lineCatalog, detailHead, catCard, extraFold, sizeKey, T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, linePage, pageLine, TX };

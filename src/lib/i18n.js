@@ -5,12 +5,14 @@ const UI = require('../../data/i18n/ui.json');
 const L = (o, lang = ctx.lang) => {
   if (o === null || o === undefined) return '';
   if (typeof o !== 'object' || Array.isArray(o)) return o;
+  if (process.env.I18N_AUDIT && lang !== 'en' && (o[lang] === undefined || o[lang] === '') && o.en) require('fs').appendFileSync(process.env.I18N_AUDIT, `L\t${lang}\t${String(o.en).slice(0, 140).replace(/\s+/g, ' ')}\n`);
   return o[lang] !== undefined && o[lang] !== '' ? o[lang] : o.en;
 };
 // t(key, vars): UI string with {placeholders}.
 const t = (key, vars = {}, lang = ctx.lang) => {
   const e = UI[key];
   if (!e) throw new Error(`Missing UI string ${key}`);
+  if (process.env.I18N_AUDIT && lang !== 'en' && !e[lang]) require('fs').appendFileSync(process.env.I18N_AUDIT, `t\t${lang}\t${key}\n`);
   return String(e[lang] || e.en).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
 };
 const has = (key) => !!UI[key];
