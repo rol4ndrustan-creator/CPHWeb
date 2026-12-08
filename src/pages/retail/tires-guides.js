@@ -102,6 +102,22 @@ const G = {
     ['moto', T('Motorcycle off-road', 'Off-road motor', '摩托车越野')],
     ['buying', T('Buying', 'Pembelian', '采购')],
   ],
+  anH: T('Inside a tyre', 'Isi sebuah ban', '轮胎内部'),
+  anLead: T('Tap a layer to lift it out and see the technology Dunlop and Falken build into it.', 'Ketuk satu lapisan untuk mengangkatnya dan melihat teknologi Dunlop dan Falken di dalamnya.', '点击某一层，将其抽出，查看 Dunlop 与 Falken 在其中采用的技术。'),
+  explode: T('Take it apart', 'Bongkar lapisan', '拆开各层'),
+  join: T('Put it back', 'Satukan lagi', '合上'),
+  compoundSub: T('The rubber', 'Karetnya', '胶料'), treadSub: T('The pattern', 'Polanya', '花纹'),
+  noTech: T('No named technology in our range for this layer.', 'Belum ada teknologi khusus di rangkaian kami untuk lapisan ini.', '我们的产品中此层没有特别命名的技术。'),
+  otherH: T('Motorcycle off-road and buying', 'Off-road motor dan pembelian', '摩托车越野与采购'),
+  layers: [
+    ['tread', T('Tread', 'Telapak', '胎面'), T('The rubber that touches the road. Its compound decides grip, wear and fuel use; its pattern decides water clearing, noise and handling.', 'Karet yang menyentuh jalan. Komponnya menentukan cengkeraman, keausan dan konsumsi BBM; polanya menentukan pembuangan air, suara dan handling.', '与路面接触的橡胶。胶料决定抓地、磨耗和油耗；花纹决定排水、噪音和操控。')],
+    ['band', T('Nylon band', 'Nylon band', '尼龙冠带'), T('Nylon cord wound over the steel belts. It holds them in place at speed and under load.', 'Benang nilon yang dililitkan di atas sabuk baja. Menahan sabuk tetap di tempatnya saat melaju kencang dan berbeban.', '缠绕在钢丝带束上的尼龙帘线，在高速和负载下固定带束层。')],
+    ['belt', T('Steel belts', 'Sabuk baja', '钢丝带束'), T('Layers of steel cord under the tread. They keep the tread flat and stiff on the road.', 'Lapisan benang baja di bawah telapak. Menjaga telapak tetap rata dan kaku di jalan.', '胎面下的钢丝帘线层，使胎面平整、刚性好。')],
+    ['ply', T('Casing ply', 'Casing ply', '胎体帘布'), T('The body cords from bead to bead. They carry the load and the air pressure. Radial or bias describes how they run.', 'Benang badan ban dari bead ke bead. Menahan beban dan tekanan angin. Radial atau bias menunjukkan arah benang ini.', '从胎圈到胎圈的胎体帘线，承受载荷和气压。子午线或斜交指的就是它的排列方式。')],
+    ['sidewall', T('Sidewall', 'Dinding samping', '胎侧'), T('The rubber side of the tyre. It flexes for comfort, carries the size markings and takes kerb scuffs.', 'Sisi karet ban. Melentur untuk kenyamanan, memuat tulisan ukuran dan menahan gesekan trotoar.', '轮胎侧面的橡胶，弯曲以提供舒适性，印有规格标记，并承受路沿刮擦。')],
+    ['liner', T('Inner liner', 'Inner liner', '气密层'), T('Airtight rubber on the inside. It keeps air in and moisture out of the casing; SP320 uses a new inner liner formula for this.', 'Karet kedap udara di bagian dalam. Menjaga udara tetap di dalam dan kelembaban tidak masuk ke casing; SP320 memakai formula inner liner baru untuk ini.', '内侧的气密橡胶，保持气压并防止水汽进入胎体；SP320 为此采用了新的气密层配方。')],
+    ['bead', T('Bead', 'Bead', '胎圈'), T('A bundle of steel wire that locks the tyre onto the rim. SP571 has a reinforced bead structure for durability.', 'Gulungan kawat baja yang mengunci ban di pelek. SP571 memakai struktur bead yang diperkuat untuk daya tahan.', '把轮胎锁在轮辋上的钢丝束。SP571 采用加强胎圈结构以提高耐久性。')],
+  ],
   what: T('What it is', 'Apa itu', '是什么'),
   does: T('What it does', 'Fungsinya', '作用'),
   notice: T('What the driver notices', 'Yang dirasakan pengemudi', '驾驶者的感受'),
@@ -147,7 +163,7 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
   <div class="dec" data-dec="${dec}">
     <div class="dec-vis">
       <svg class="dec-wall" viewBox="0 0 600 300" aria-hidden="true">
-        <defs><path id="dec-arc" d="M 60 290 A 250 250 0 0 1 540 290"/><radialGradient id="dec-g" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#2a2c30"/><stop offset="1" stop-color="#0c0d0f"/></radialGradient></defs>
+        <defs><path id="dec-arc" d="M 48 300 A 252 252 0 0 1 552 300"/><radialGradient id="dec-g" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#2a2c30"/><stop offset="1" stop-color="#0c0d0f"/></radialGradient></defs>
         <path d="M 0 300 A 300 300 0 0 1 600 300 L 520 300 A 220 220 0 0 0 80 300 Z" fill="url(#dec-g)"/>
         <path d="M 80 300 A 220 220 0 0 1 520 300" fill="none" stroke="#3a3d42" stroke-width="2"/>
         <text class="dec-txt"><textPath href="#dec-arc" startOffset="50%" text-anchor="middle" data-dec-arc>${EX[0]}</textPath></text>
@@ -219,27 +235,60 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
   function technology() {
     const path = lineUrl(line, 'technology/');
     const usedBy = (id) => R.patterns.filter((p) => (p.tech || []).includes(id));
-    const groups = G.groups.filter(([g]) => R.technology.some((x) => x.group === g));
+    const byGroup = (g) => R.technology.filter((x) => x.group === g);
+    const ids = (list) => list.map(R.techById).filter(Boolean);
+    const LAYER_TECH = {
+      tread: [[G.compoundSub, byGroup('compound')], [G.treadSub, byGroup('tread')]],
+      band: [[null, ids(['jointless-band', 'full-edge-band', 'high-stability-band'])]],
+      belt: [[null, ids(['wide-steel-belt'])]],
+      ply: [[null, ids(['high-tension-ply', 'radial-vs-bias', 'c-tyre', 'carcass-mx'])]],
+      sidewall: [[null, [...ids(['shinobi', 'flexible-sidewall']), ...byGroup('sidewall')]]],
+      liner: [], bead: [],
+    };
+    const item = (x) => {
+      const ps = usedBy(x.id);
+      return h`<details class="an-t" id="${x.id}"><summary><strong>${L(x.name)}</strong><span>${L(x.notice)}</span></summary>
+        <dl class="rt-defs"><div><dt>${L(G.what)}</dt><dd>${L(x.what)}</dd></div><div><dt>${L(G.does)}</dt><dd>${L(x.does)}</dd></div></dl>
+        ${ps.length ? h`<p class="rt-used"><span>${L(G.inRange)}:</span> ${ps.map((p, i) => h`${i ? ', ' : ''}${plink(p)}`)}</p>` : ''}
+      </details>`;
+    };
+    const svg = h`<svg class="an-svg" viewBox="0 -90 400 440" aria-hidden="true">
+      <g class="ly ly-sidewall" data-ly="sidewall"><path d="M 66 74 C 44 120 44 236 104 304" /><path d="M 334 74 C 356 120 356 236 296 304" /></g>
+      <g class="ly ly-ply" data-ly="ply"><path d="M 118 300 C 98 278 70 236 70 170 C 70 122 76 102 86 100 L 314 100 C 324 102 330 122 330 170 C 330 236 302 278 282 300 C 276 312 262 312 262 300 M 118 300 C 124 312 138 312 138 300" /></g>
+      <g class="ly ly-liner" data-ly="liner"><path d="M 128 292 C 112 272 86 234 86 170 C 86 132 90 116 98 114 L 302 114 C 310 116 314 132 314 170 C 314 234 288 272 272 292" /></g>
+      <g class="ly ly-bead" data-ly="bead"><circle cx="128" cy="304" r="10"/><circle cx="272" cy="304" r="10"/></g>
+      <g class="ly ly-belt" data-ly="belt"><rect x="90" y="86" width="220" height="6" rx="2"/><rect x="96" y="77" width="208" height="6" rx="2"/></g>
+      <g class="ly ly-band" data-ly="band"><rect x="80" y="67" width="240" height="7" rx="3"/></g>
+      <g class="ly ly-tread" data-ly="tread"><path d="M 66 66 L 66 46 Q 68 30 84 30 L 316 30 Q 332 30 334 46 L 334 66 Z"/><g class="gr"><rect x="118" y="30" width="10" height="20"/><rect x="168" y="30" width="10" height="20"/><rect x="222" y="30" width="10" height="20"/><rect x="272" y="30" width="10" height="20"/></g></g>
+    </svg>`;
     const body = h`
 ${zhNote() ? h`<div class="wrap">${zhNote()}</div>` : ''}
-<section class="sec sec-tight rt"><div class="wrap"><ul class="rt-jump">${groups.map(([g, n]) => h`<li><a href="#g-${g}">${L(n)}</a></li>`)}</ul></div></section>
+<section class="sec rt an-sec" aria-labelledby="t-an"><div class="wrap">
+  <div class="rt-head"><h2 id="t-an">${L(G.anH)}</h2><p>${L(G.anLead)}</p></div>
+  <div class="an" data-an data-on="tread">
+    <div class="an-vis">
+      ${svg}
+      <button type="button" class="btn btn-line an-x" data-an-x aria-pressed="false" data-a="${L(G.explode)}" data-b="${L(G.join)}"><span>${L(G.explode)}</span></button>
+    </div>
+    <div class="an-side">
+      <div class="an-keys" role="tablist" aria-label="${L(G.anH)}">${G.layers.map(([k, n], i) => h`<button type="button" role="tab" id="an-t-${k}" aria-controls="an-p-${k}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-an-k="${k}"><i class="sw sw-${k}" aria-hidden="true"></i>${L(n)}</button>`)}</div>
+      ${G.layers.map(([k, n, d]) => h`<div class="an-p" role="tabpanel" id="an-p-${k}" aria-labelledby="an-t-${k}" data-an-p="${k}">
+        <h3>${L(n)}</h3><p class="an-d">${L(d)}</p>
+        ${LAYER_TECH[k].length ? LAYER_TECH[k].map(([sub, list]) => h`${sub ? h`<h4 class="an-sub">${L(sub)}</h4>` : ''}<div class="an-list">${list.map(item)}</div>`) : h`<p class="rt-note">${L(G.noTech)}</p>`}
+      </div>`)}
+    </div>
+  </div>
+</div></section>
+<section class="sec sec-tight rt" aria-labelledby="t-other"><div class="wrap">
+  <div class="rt-head"><h2 id="t-other">${L(G.otherH)}</h2></div>
+  <div class="an-list an-list-2">${[...byGroup('moto'), ...byGroup('buying')].map(item)}</div>
+</div></section>
 <section class="sec sec-tight rt rt-band" aria-labelledby="h-sheets"><div class="wrap">
   <div class="rt-head"><h2 id="h-sheets">${L(G.sheetsH)}</h2><p>${L(G.sheetsLead)}</p></div>
   ${sheets([...R.TECH_SHEETS, ...['maxx050-1', 'blue-2', 'enasave-1', 'at5-1', 'direzza-1', 'mx34-2'].map((x) => `retail/dunlop-falken/sheet/${x}`)], G.sheetsH)}
 </div></section>
-${groups.map(([g, n]) => h`<section class="sec sec-tight rt" id="g-${g}" aria-labelledby="h-g-${g}"><div class="wrap">
-  <div class="rt-head"><h2 id="h-g-${g}">${L(n)}</h2></div>
-  <div class="rt-tech">${R.technology.filter((x) => x.group === g).map((x) => {
-    const ps = usedBy(x.id);
-    return h`<article class="rt-tech-item" id="${x.id}">
-      <h3>${L(x.name)}</h3>
-      <dl class="rt-defs"><div><dt>${L(G.what)}</dt><dd>${L(x.what)}</dd></div><div><dt>${L(G.does)}</dt><dd>${L(x.does)}</dd></div><div><dt>${L(G.notice)}</dt><dd>${L(x.notice)}</dd></div></dl>
-      ${ps.length ? h`<p class="rt-used"><span>${L(G.inRange)}:</span> ${ps.map((p, i) => h`${i ? ', ' : ''}${plink(p)}`)}</p>` : ''}
-    </article>`;
-  })}</div>
-</div></section>`)}
 ${sourceList(allSources.filter((x) => x !== 'src-cph-retail-stock' && x !== 'src-dunlop-website'))}`;
-    return linePage({ line, path, title: `${L(G.tH1)} · ${L(line.name)}`, description: L(G.tLead), head: head(G.tH1, G.tLead), tabsHtml: tabs(line, TABS, 'technology/'), body, ctaMsg: lineAsk(path) });
+    return linePage({ line, path, title: `${L(G.tH1)} · ${L(line.name)}`, description: L(G.tLead), head: head(G.tH1, G.tLead), tabsHtml: tabs(line, TABS, 'technology/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
   }
 
   function fitment() {

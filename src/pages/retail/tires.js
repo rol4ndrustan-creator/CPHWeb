@@ -239,11 +239,11 @@ ${sourceList(allSources, [TX.notPromise, X.photo])}`;
     </div>`)}</div>`;
   const ffb = (lf) => h`<div class="ffb" data-ffb>
     <div class="ffb-tabs" role="tablist" aria-label="${L(X.ffbH)}">${lf.ffb.map((x, i) => h`<button type="button" role="tab" id="ffb-t${i}" aria-controls="ffb-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-ffb-t="${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${L(x.feature)}</button>`)}</div>
-    <div class="ffb-stage">${lf.ffb.map((x, i) => h`<ol class="ffb-flow" role="tabpanel" id="ffb-p${i}" aria-labelledby="ffb-t${i}" data-ffb-p="${i}">
+    <div class="ffb-stage">${lf.ffb.map((x, i) => h`<div class="ffb-flow" role="tabpanel" id="ffb-p${i}" aria-labelledby="ffb-t${i}" data-ffb-p="${i}"><ol>
       <li><small>${L(X.ffbF)}</small><strong>${L(x.feature)}</strong></li>
       <li><small>${L(X.ffbD)}</small><strong>${L(x.does)}</strong></li>
       <li class="ffb-gain"><small>${L(X.ffbG)}</small><strong>${L(x.gives)}</strong></li>
-    </ol>`)}</div>
+    </ol></div>`)}</div>
   </div>`;
   const scaleBar = (k) => h`<div class="gsc" data-scale="${k}" style="--at:${{ st: 0, at: 1, mt: 2 }[k]}">
     <p class="gsc-h">${L(X.scaleH)}</p>

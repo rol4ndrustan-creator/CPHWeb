@@ -167,6 +167,32 @@
     show(0);
   });
 
+  // Tyre anatomy: pick a layer, or take the tyre apart.
+  const an = document.querySelector('[data-an]');
+  if (an) {
+    const ks = [...an.querySelectorAll('[data-an-k]')]; const ps = [...an.querySelectorAll('[data-an-p]')];
+    const x = an.querySelector('[data-an-x]');
+    an.classList.add('an-on');
+    const show = (k, focus) => {
+      an.dataset.on = k;
+      ks.forEach((b) => { const on = b.dataset.anK === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+      ps.forEach((p) => { p.hidden = p.dataset.anP !== k; p.classList.remove('an-in'); });
+      const p = ps.find((y) => y.dataset.anP === k); void p.offsetWidth; p.classList.add('an-in');
+    };
+    ks.forEach((b, i) => {
+      b.addEventListener('click', () => show(b.dataset.anK));
+      b.addEventListener('keydown', (e) => { const d = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 0; if (d) { e.preventDefault(); show(ks[(i + d + ks.length) % ks.length].dataset.anK, true); } });
+    });
+    an.querySelectorAll('[data-ly]').forEach((g) => g.addEventListener('click', () => show(g.dataset.ly)));
+    x.addEventListener('click', () => { const on = !an.classList.contains('an-apart'); an.classList.toggle('an-apart', on); x.setAttribute('aria-pressed', String(on)); x.querySelector('span').textContent = on ? x.dataset.b : x.dataset.a; });
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    const host = target && target.closest('[data-an-p]');
+    show(host ? host.dataset.anP : 'tread');
+    if (target && target.tagName === 'DETAILS') { target.open = true; setTimeout(() => target.scrollIntoView({ block: 'center' }), 50); }
+    // Play the take-apart once when the drawing is first seen.
+    onView(an, () => { an.classList.add('an-apart'); setTimeout(() => { if (x.getAttribute('aria-pressed') !== 'true') an.classList.remove('an-apart'); }, 1600); }, 0.5);
+  }
+
   // Fitment table filter
   const ctl = document.querySelector('[data-fit-controls]');
   if (ctl) {
