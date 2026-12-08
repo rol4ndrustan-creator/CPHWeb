@@ -14,8 +14,7 @@ const pageLine = (path) => `${t('msg.page')}: ${ctx.pub(path)}`;
 
 // Breadcrumb: Home / About / Toko / <line> / ...extra. The last item is the current page.
 const crumbsFor = (line, extra = []) => [
-  { label: s('nav.about'), href: 'about/' },
-  { label: s('nav.retail'), href: 'about/retail/' },
+  { label: s('nav.partners'), href: 'about/retail/' },
   { label: L(line.name), href: lineUrl(line) },
   ...extra,
 ];
@@ -43,18 +42,18 @@ const tabs = (line, items, cur) => h`<nav class="rt-tabs" aria-label="${L(line.n
 // Source list from data/sources.json ids, with an optional extra line.
 const sourceList = (ids, extra = []) => {
   const list = ids.map((id) => sources.find((x) => x.id === id)).filter(Boolean);
-  return h`<section class="sec sec-tight rt-sources" aria-labelledby="rt-src"><div class="wrap">
-  <h2 id="rt-src" class="rt-h">${L(TX.sources)}</h2>
+  return h`<section class="sec-tight rt-sources" aria-label="${L(TX.sources)}"><div class="wrap"><details>
+  <summary>${L(TX.sources)}</summary>
   <ul>${list.map((x) => h`<li><strong>${x.label ? L(x.label) : x.title}</strong>${x.version ? h` · ${x.version}` : ''}. <span>${x.title}.</span></li>`)}${extra.map((e) => h`<li>${L(e)}</li>`)}</ul>
-</div></section>`;
+</details></div></section>`;
 };
 
 const zhNote = () => (ctx.lang === 'zh' ? h`<p class="rt-langnote">${TX.zhNote.zh}</p>` : '');
 
 // A page in a brand line: the site layout with the line's head, tabs and closing call to action.
-const linePage = ({ line, path, title, description, head, tabsHtml, body, ctaMsg, scripts = [] }) => ({
+const linePage = ({ line, path, title, description, head, headHtml, tabsHtml, body, ctaMsg, scripts = [] }) => ({
   path,
-  html: page({ title, description, path, section: 'about', body: h`${C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
+  html: page({ title, description, path, section: 'partners', body: h`${headHtml || C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
 });
 
 module.exports = { T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, zhNote, linePage, pageLine, TX };

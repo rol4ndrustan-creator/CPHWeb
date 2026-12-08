@@ -52,7 +52,12 @@ function networkMap(branches, { id = 'map' } = {}) {
 
 // Sub-navigation for the About section. Links to sibling pages jump to the bar, so switching feels like tabs.
 const subnav = (cur) => h`<nav class="subnav" id="sub" aria-label="${s('nav.about')}"><div class="wrap"><ul>
-  ${[['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/workshop/', s('nav.workshop')], ['about/retail/', s('nav.retail')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
+  ${[['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
 </ul></div></nav>`;
 
-module.exports = { networkMap, EQ_CATS, SERVED, subnav };
+// Sub-navigation for the Partnership section (shops, workshops, brand guides).
+const partnersSubnav = (cur) => h`<nav class="subnav" id="sub" aria-label="${s('nav.partners')}"><div class="wrap"><ul>
+  ${[['about/retail/', s('nav.retail')], ['about/workshop/', s('nav.workshop')], ...require('../../data/retail/lines.json').filter((l) => l.publish === 'live').map((l) => [`about/retail/${l.slug}/`, L(l.name)])].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : href.split('/').length > 3 ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
+</ul></div></nav>`;
+
+module.exports = { networkMap, EQ_CATS, SERVED, subnav, partnersSubnav };

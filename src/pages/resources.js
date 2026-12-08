@@ -44,12 +44,19 @@ ${docs.length ? h`<section class="sec"><div class="wrap">
   ${C.sectionHead(L(T.docsH), L(T.docsNote), null, '02')}
   <ul class="addr doc-list">${docs.map((d) => h`<li class="rv"><a class="doc-row" href="${d.url}" target="_blank" rel="noopener">${C.icon('doc')}<span><strong>${d.title}</strong><span class="muted small">${d.manufacturer}</span></span>${C.icon('ext')}</a></li>`)}</ul>
 </div></section>` : ''}
-${Object.keys(PHOTOS).length ? h`<section class="sec-tight" id="photo-credits"><div class="wrap">
-  <h2 class="h-s" style="margin-bottom:12px">${s('common.photoCredits')}</h2>
+`;
+  return { path, html: page({ title: s('res.h1'), description: s('res.lead'), path, section: 'resources', body }) };
+}
+
+// Photo credits for the freely licensed photos (data/photos.json), linked from the footer of every page.
+function credits() {
+  const path = 'resources/photo-credits/';
+  const body = h`<section class="sec" style="padding-top:calc(var(--hdr) + 64px)"><div class="wrap">
+  <h1 class="h-l" style="margin-bottom:16px">${s('common.photoCredits')}</h1>
   <p class="small muted" style="max-width:70ch">${s('res.creditsNote')}</p>
   <ul class="credits-list">${Object.values(PHOTOS).map((p) => h`<li><a href="${p.page}" target="_blank" rel="noopener">${p.title}</a> · ${p.author} · ${p.licenseUrl ? h`<a href="${p.licenseUrl}" target="_blank" rel="noopener license">${p.license}</a>` : p.license}</li>`)}</ul>
-</div></section>` : ''}`;
-  return { path, html: page({ title: s('res.h1'), description: s('res.lead'), path, section: 'resources', body }) };
+</div></section>`;
+  return { path, html: page({ title: s('common.photoCredits'), description: s('res.creditsNote'), path, section: 'resources', body, noCta: true }) };
 }
 
 function article(a) {
@@ -71,4 +78,4 @@ function article(a) {
   return { path, html: page({ title: L(a.title), description: L(a.summary), path, section: 'resources', body, jsonld: [ld], ctaMsg: msg }) };
 }
 
-module.exports = () => [resources(), ...articles.map(article)];
+module.exports = () => [resources(), credits(), ...articles.map(article)];

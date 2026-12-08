@@ -4,11 +4,11 @@ const ctx = require('../lib/ctx');
 const { L, t, s, SITE } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
-const { subnav } = require('./shared');
+const { partnersSubnav: subnav } = require('./shared');
 const { page } = require('../lib/layout');
 
 const u = (p) => ctx.url(p);
-const crumb = (label, href) => [{ label: s('nav.about'), href: 'about/' }, { label, href }];
+const crumb = (label, href) => [{ label: s('nav.partners'), href: 'about/retail/' }, { label, href }];
 const pageLine = (path) => `${t('msg.page')}: ${ctx.pub(path)}`;
 
 const T = (en, id, zh) => ({ en, id, zh });
@@ -194,7 +194,7 @@ ${subnav(path)}
     <p class="actions" style="margin-top:24px">${C.waBtn(L(WS.book), waMain, 'wa')}<a class="btn btn-line ws-line" href="#booking"><span>${L(WS.planIdx)}</span></a></p></div>
   <p class="small" style="opacity:.7;align-self:end">${L(WS.note)}</p>
 </div></div></section>`;
-  return { path, html: page({ title: s('biz.wsTitle'), description: L(WS.lead), path, section: 'about', body, noCta: true, waFab: waMain, scripts: ['workshop.js'] }) };
+  return { path, html: page({ title: s('biz.wsTitle'), description: L(WS.lead), path, section: 'partners', body, noCta: true, waFab: waMain, scripts: ['workshop.js'] }) };
 }
 
 // Brand guides for shops: one card per live line in data/retail/lines.json (about/retail/<line>/).
@@ -212,7 +212,7 @@ function guides() {
   <div class="sh sh-split"><div><p class="idx rv">01</p><h2 class="rv" id="rt-guides">${L(GUIDE.h)}</h2></div><div><p class="lede rv rv-d1">${L(GUIDE.lead)}</p></div></div>
   <ul class="rt-lines">${list.map((l) => h`<li class="rt-line rv">
     <a class="rt-line-main" href="${u(`about/retail/${l.slug}/`)}">
-      ${l.photo ? h`<span class="rt-line-img">${C.img(l.photo, '')}</span>` : ''}
+      ${l.photo ? h`<span class="rt-line-img">${C.img(l.photo, '')}${l.showcase ? h`<span class="rt-line-show">${l.showcase.map((x) => C.img(x, ''))}</span>` : ''}</span>` : ''}
       <span class="rt-line-txt"><small>${L(l.category)}</small><strong class="tc">${L(l.name)}</strong><span>${L(l.summary)}</span><span class="link">${L(GUIDE.open)}${C.icon('arrow')}</span></span>
     </a>
     ${GUIDE_LINKS[l.kind] ? h`<ul class="chips">${GUIDE_LINKS[l.kind].slice(1).map((p, i) => h`<li><a href="${u(`about/retail/${l.slug}/${p}`)}">${L(GUIDE[l.kind][i + 1])}</a></li>`)}</ul>` : ''}
@@ -240,7 +240,7 @@ ${guides()}
     <figure class="rv-img rv-d2">${C.img('kendari-drum-stock', L({ en: 'Lubricant drums in the CPH Kendari warehouse', id: 'Drum pelumas di gudang CPH Kendari', zh: 'CPH 肯达里仓库的润滑油桶' }))}</figure>
   </div>
 </div></section>
-<section class="sec dark grain"><div class="wrap two">
+<section class="sec dark grain" id="join"><div class="wrap two">
   <div><p class="idx rv">03</p><h2 class="h-l rv" style="margin-top:20px">${s('biz.howH')}</h2></div>
   <div>
     <ol class="steps">${s('biz.how').map((x) => h`<li class="rv">${L(x)}</li>`)}</ol>
@@ -248,7 +248,7 @@ ${guides()}
     <p class="small muted rv" style="margin-top:16px">${s('biz.rtCtaLead')}</p>
   </div>
 </div></section>`;
-  return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'about', body, ctaMsg: waLink }) };
+  return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink }) };
 }
 
 module.exports = () => [workshop(), retail()];

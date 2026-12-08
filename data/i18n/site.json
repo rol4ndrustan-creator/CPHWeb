@@ -99,6 +99,31 @@
    "en": "Supply for shops",
    "id": "Pasokan untuk toko",
    "zh": "门店供货"
+  },
+  "partners": {
+   "en": "Partnership",
+   "id": "Kemitraan",
+   "zh": "合作伙伴"
+  },
+  "partnersShops": {
+   "en": "Shops & workshops",
+   "id": "Toko & Bengkel",
+   "zh": "门店与修理厂"
+  },
+  "join": {
+   "en": "Become a CPH partner",
+   "id": "Menjadi Mitra CPH",
+   "zh": "成为 CPH 合作伙伴"
+  },
+  "grow": {
+   "en": "Grow with CPH",
+   "id": "Tumbuh Bersama CPH",
+   "zh": "与 CPH 共同成长"
+  },
+  "guides": {
+   "en": "Brand guides",
+   "id": "Panduan merek",
+   "zh": "品牌指南"
   }
  },
  "home": {

@@ -44,7 +44,8 @@ A local preview without the right `BASE`/`PREFIX` pair loads without CSS. Always
 - `data/i18n/site.json`, `data/i18n/ui.json`, `data/content/*.json`: all copy, three languages.
 - `src/pages/*.js`: page generators (`home`, `products`, `about`, `business`, `sections`, `resources`).
 - `src/lib/layout.js`: header, mega menus, footer. `src/lib/titlecase.js`: build-time Title Case for h1–h4 and `class="tc"` elements (EN/ID minor-word lists; Chinese untouched). Fix heading case there, not by editing every string.
-- `data/retail/` + `src/pages/retail/`: toko brand guides under `about/retail/<line>/`. `data/retail/lines.json` is the registry (only `publish: "live"` lines build; Mobil 1, batteries, Hankook & Laufen, Aspira parts are `planned`). `kind` picks the generator (`tires.js` exists). Steps in `data/retail/README.md`.
+- Top menu has "Kemitraan" (Partnership): Pasokan untuk toko (`about/retail/`), Bengkel Mahaputra (`about/workshop/`), and the brand guides. Photo credits for Wikimedia photos are at `resources/photo-credits/`, linked in the footer (CC licences need the credit; do not remove it).
+- `data/retail/` + `src/pages/retail/`: toko brand guides under `about/retail/<line>/`. Photos from dunlop.co.id in `src/assets/img/retail/` (map in `data/retail/dunlop-falken/images.json`). `data/retail/lines.json` is the registry (only `publish: "live"` lines build; Mobil 1, batteries, Hankook & Laufen, Aspira parts are `planned`). `kind` picks the generator (`tires.js` exists). Steps in `data/retail/README.md`.
 - `src/lib/indgroups.js` / `svcgroups.js`: groups plus the shared icon map per industry and service.
 - `src/assets/css/site.css`: the whole design system. `src/assets/js/site.js`: menus, motion, map.
 - Docs: `PRODUCT.md`, `DESIGN_SYSTEM.md`, `CPH_KNOWLEDGE_BASE.md`, `PRODUCT_DATA_SCHEMA.md`, `DEPLOYMENT_GUIDE.md`, `QA_REPORT.md`, `SEO_IMPLEMENTATION.md`, `PHASE_2_ROADMAP.md`.

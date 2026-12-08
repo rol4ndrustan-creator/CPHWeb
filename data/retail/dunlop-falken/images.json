@@ -1,0 +1,253 @@
+{
+ "_note": "Photos from dunlop.co.id product pages (tyre cut-outs and the vehicle banner each pattern page uses). Files in src/assets/img/retail/dunlop-falken/. Patterns without a Dunlop page use their segment's scene and no cut-out.",
+ "segments": {
+  "car": "sp-sport-lm705",
+  "suv": "falken-wildpeak-at3wa",
+  "commercial": "sp-lt5",
+  "truck": "le",
+  "moto": "d404"
+ },
+ "hero": "sp-sport-maxx-050-plus",
+ "patterns": {
+  "blue-response-tg": {
+   "tire": true,
+   "scene": "blue-response-tg"
+  },
+  "d102": {
+   "tire": true,
+   "scene": "d102"
+  },
+  "d104": {
+   "tire": true,
+   "scene": "d102"
+  },
+  "d107": {
+   "tire": true,
+   "scene": "d107"
+  },
+  "d108": {
+   "tire": true,
+   "scene": "d102"
+  },
+  "d115": {
+   "tire": true,
+   "scene": "d102"
+  },
+  "d404": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "d604": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "d605": {
+   "tire": true,
+   "scene": "d605"
+  },
+  "d952": {
+   "tire": true,
+   "scene": "d605"
+  },
+  "dgx-01": {
+   "tire": true,
+   "scene": "d605"
+  },
+  "direzza-dz102": {
+   "tire": true,
+   "scene": "direzza-dz102"
+  },
+  "dr2": {
+   "tire": true,
+   "scene": "dr2"
+  },
+  "enasave-ec300": {
+   "tire": true,
+   "scene": "enasave-ec300"
+  },
+  "enasave-ec300-plus": {
+   "tire": true,
+   "scene": "enasave-ec300-plus"
+  },
+  "enasave-ec330": {
+   "tire": true,
+   "scene": "enasave-ec300"
+  },
+  "enasave-ec350-plus": {
+   "tire": true,
+   "scene": "enasave-ec300-plus"
+  },
+  "falken-sincera-sn832i": {
+   "tire": true,
+   "scene": "falken-sincera-sn832i"
+  },
+  "falken-wildpeak-at3wa": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "falken-ziex-ze310r": {
+   "tire": true,
+   "scene": "falken-ziex-ze310r"
+  },
+  "geomax-en92": {
+   "tire": true,
+   "scene": "geomax-en92"
+  },
+  "geomax-mx12": {
+   "tire": true,
+   "scene": "d605"
+  },
+  "geomax-mx34": {
+   "tire": true,
+   "scene": "d605"
+  },
+  "geomax-mx53": {
+   "tire": true,
+   "scene": "d605"
+  },
+  "gpr-300": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "grandtrek-at20": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "grandtrek-at22": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "grandtrek-at25": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "grandtrek-at5": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "grandtrek-mt2": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "grandtrek-st20": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "grandtrek-st30": {
+   "tire": true,
+   "scene": "falken-wildpeak-at3wa"
+  },
+  "gt601": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "k950": {
+   "tire": true,
+   "scene": "d605"
+  },
+  "le": {
+   "tire": true,
+   "scene": "le"
+  },
+  "plm": {
+   "tire": true,
+   "scene": "le"
+  },
+  "rm9": {
+   "tire": true,
+   "scene": "le"
+  },
+  "scootsmart": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "scootsmart-2": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "sp-31": {
+   "tire": true,
+   "scene": "falken-sincera-sn832i"
+  },
+  "sp-lt5": {
+   "tire": true,
+   "scene": "sp-lt5"
+  },
+  "sp-sport-300": {
+   "tire": true,
+   "scene": "falken-sincera-sn832i"
+  },
+  "sp-sport-d80v4": {
+   "tire": true,
+   "scene": "falken-sincera-sn832i"
+  },
+  "sp-sport-lm705": {
+   "tire": true,
+   "scene": "sp-sport-lm705"
+  },
+  "sp-sport-maxx-050": {
+   "tire": true,
+   "scene": "sp-sport-maxx-050"
+  },
+  "sp-sport-maxx-050-plus": {
+   "tire": true,
+   "scene": "sp-sport-maxx-050-plus"
+  },
+  "sp-sport-maxx-060": {
+   "tire": true,
+   "scene": "sp-sport-maxx-050"
+  },
+  "sp-touring-r1": {
+   "tire": true,
+   "scene": "sp-touring-r1"
+  },
+  "sp-van-01": {
+   "tire": true,
+   "scene": "sp-lt5"
+  },
+  "sp10": {
+   "tire": true,
+   "scene": "sp-lt5"
+  },
+  "sp320": {
+   "tire": true,
+   "scene": "le"
+  },
+  "sp343": {
+   "tire": true,
+   "scene": "le"
+  },
+  "sp571": {
+   "tire": true,
+   "scene": "dr2"
+  },
+  "sportmax-alpha-13": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "sportmax-q-lite": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "sportmax-q5a": {
+   "tire": true,
+   "scene": "d404"
+  },
+  "tt900": {
+   "tire": true,
+   "scene": "d107"
+  },
+  "tt901": {
+   "tire": true,
+   "scene": "d102"
+  },
+  "tt902": {
+   "tire": true,
+   "scene": "d102"
+  },
+  "tt93gp": {
+   "tire": true,
+   "scene": "d404"
+  }
+ }
+}

@@ -7,6 +7,7 @@ const patterns = require('./patterns');
 const technology = require('./technology');
 const official = require('./official.json');
 const ID = require('./i18n.id');
+const IMAGES = require('./images.json');
 
 // Patterns Dunlop lists on its OEM partner page (dunlop.co.id/en/oem-partner, December 2026):
 // supplied as original equipment to vehicle makers in Indonesia.
@@ -140,7 +141,8 @@ const enriched = patterns.map((p) => {
     if (v.year) e.years.add(v.year);
     if (!e.fits.find((f) => f.size === s.key && f.slug === p.slug)) e.fits.push({ size: s.key, sizeLabel: (s.spec[0] && s.spec[0].size) || s.size, slug: p.slug, name: p.name, brand: p.brand });
   }));
-  return { ...localise(p), off, sizes, oem: OEM.includes(p.official), segmentInfo: SEGMENTS.find((x) => x.key === p.segment) };
+  const im = IMAGES.patterns[p.slug] || {};
+  return { ...localise(p), tire: im.tire ? `retail/dunlop-falken/tire/${p.slug}` : null, scene: `retail/dunlop-falken/scene/${im.scene || IMAGES.segments[p.segment]}`, off, sizes, oem: OEM.includes(p.official), segmentInfo: SEGMENTS.find((x) => x.key === p.segment) };
 }).filter((p) => p.sizes.length);
 
 const vehicles = [...vehicleIndex.values()]
@@ -156,7 +158,7 @@ enriched.filter((p) => p.segment !== 'moto').forEach((p) => p.sizes.forEach((s) 
 }));
 
 module.exports = {
-  SEGMENTS, SOURCE_IDS, patterns: enriched, technology: techL, vehicles, stock, bySize, sizeKey,
+  SEGMENTS: SEGMENTS.map((x) => ({ ...x, scene: `retail/dunlop-falken/scene/${IMAGES.segments[x.key]}` })), HERO: `retail/dunlop-falken/scene/${IMAGES.hero}`, SOURCE_IDS, patterns: enriched, technology: techL, vehicles, stock, bySize, sizeKey,
   techById: (id) => techL.find((t) => t.id === id),
   patternBySlug: (slug) => enriched.find((p) => p.slug === slug),
 };

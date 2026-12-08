@@ -20,4 +20,5 @@ Product-knowledge pages for shop customers, under `about/retail/<line>/`. One fo
 - `patterns.js`: one entry per pattern (English), with the catalogue it comes from (`source.doc`, mapped to a source id in `index.js`).
 - `i18n.id.js`: Bahasa Indonesia for the same fields. Chinese pages fall back to English for pattern notes and say so.
 - `technology.js`: compound, construction and tread terms.
+- `images.json`: tyre cut-out and vehicle scene per pattern, from dunlop.co.id (shared banners stored once). `lines.json` `photo` and `showcase` feed the card on the toko page.
 - `official.json`: dunlop.co.id size tables (load index, speed symbol, rim width, inflated dimensions) and vehicle models per size.

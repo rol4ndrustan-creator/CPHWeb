@@ -33,11 +33,13 @@ const NAV = [
   { key: 'products', href: 'products/', mega: 'products' },
   { key: 'industries', href: 'industries/', mega: 'industries' },
   { key: 'services', href: 'services/', mega: 'services' },
+  { key: 'partners', href: 'about/retail/', mega: 'partners' },
   { key: 'resources', href: 'resources/' },
   { key: 'contact', href: 'contact/' },
 ];
 const SUB = {
-  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/workshop/', s('nav.workshop')], ['about/retail/', s('nav.retail')]],
+  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')]],
+  partners: () => [['about/retail/', s('nav.retail')], ['about/workshop/', s('nav.workshop')], ...RETAIL().map((l) => [`about/retail/${l.slug}/`, L(l.name)]), ['about/retail/#join', s('nav.join')]],
   products: () => [['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)])],
   industries: () => [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]), ['industries/', s('nav.allIndustries')]],
   services: () => [...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]), ['services/', s('nav.allServices')]],
@@ -45,7 +47,13 @@ const SUB = {
 
 const list = (items) => h`<ul>${items.map(([href, label, n]) => h`<li><a href="${u(href)}"><span>${label}</span>${n !== undefined ? h`<small>${n}</small>` : ''}</a></li>`)}</ul>`;
 
+// Toko brand guides that are live (data/retail/lines.json), for the Partnership menu.
+const RETAIL = () => require('../../data/retail/lines.json').filter((l) => l.publish === 'live');
+
 const MEGA = {
+  partners: () => h`<div><h3>${s('nav.partners')}</h3><p class="mega-big"><a href="${u('about/retail/')}">${s('nav.partnersShops')}</a></p>${list([['about/retail/', s('nav.retail')], ['about/workshop/', s('nav.workshop')], ['about/retail/#join', s('nav.join')]])}</div>
+    <div><h3>${s('nav.guides')}</h3><ul>${RETAIL().map((l) => h`<li><a href="${u(`about/retail/${l.slug}/`)}"><span>${L(l.name)}<small class="mega-sub">${L(l.category)}</small></span></a></li>`)}</ul></div>
+    <a class="mega-feat" href="${u('about/retail/')}">${C.img('workshop/pitgo-frontage', '')}<span class="tc">${s('nav.grow')}</span></a>`,
   about: () => h`<div><h3>${s('nav.about')}</h3>${list(SUB.about())}</div>
     <a class="mega-feat" href="${u('about/network/')}">${C.img('kendari-drum-hall', '')}<span class="tc">${s('nav.network')}</span></a>
     <a class="mega-feat" href="${u('about/history/')}">${C.img('makassar-branch-frontage', '')}<span class="tc">${s('nav.history')} · 1972</span></a>`,
@@ -129,7 +137,7 @@ const footer = (path, fab) => h`<footer class="ftr">
     </div>
     <div class="ftr-big" aria-hidden="true"></div>
     <div class="ftr-legal">
-      <p style="margin:0">&copy; ${new Date().getFullYear()} PT Catur Putraharmonis. ${t('foot.rights')} ${t('foot.brands')}</p>
+      <p style="margin:0">&copy; ${new Date().getFullYear()} PT Catur Putraharmonis. ${t('foot.rights')} ${t('foot.brands')} <a href="${u('resources/photo-credits/')}" style="color:inherit">${s('common.photoCredits')}</a></p>
       ${langSwitch(path)}
     </div>
   </div>

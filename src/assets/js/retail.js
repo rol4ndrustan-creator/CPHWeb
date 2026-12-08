@@ -3,6 +3,22 @@
 (function () {
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
 
+  // Segment switcher on the range page: one segment's patterns at a time. Without JS all show.
+  const segs = document.querySelector('[data-segs]');
+  if (segs) {
+    const tabs = [...segs.querySelectorAll('[data-seg]')];
+    const panels = [...document.querySelectorAll('[data-seg-panel]')];
+    const show = (key, scroll) => {
+      if (!panels.some((p) => p.dataset.segPanel === key)) return;
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.seg === key)));
+      panels.forEach((p) => { p.hidden = p.dataset.segPanel !== key; });
+      if (scroll) segs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); show(t.dataset.seg); history.replaceState(null, '', `#${t.dataset.seg}`); }));
+    panels.forEach((p) => p.removeAttribute('data-off'));
+    show(location.hash.slice(1) || tabs[0].dataset.seg, !!location.hash);
+  }
+
   // Fitment table filter
   const ctl = document.querySelector('[data-fit-controls]');
   if (ctl) {
