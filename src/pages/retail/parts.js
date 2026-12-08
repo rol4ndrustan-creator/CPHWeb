@@ -88,7 +88,7 @@ module.exports = function parts(line, R) {
       const rows = R.parts.filter((p) => g.cats.includes(p.c));
       const mk = [...new Set(rows.flatMap((p) => makesOf(p.k)))];
       return {
-        href: url(`${g.slug}/`), vis: C.img(g.img, '', { sizes: '240px' }), cover: true,
+        href: url(`${g.slug}/`), vis: C.img(g.img, '', { sizes: '240px' }),
         kicker: `Aspira · ${L(T('Spare parts', 'Suku cadang', '配件'))}`, title: L(g.name),
         sub: g.cats.map((c) => L(R.CATS[c].name)).join(' · '),
         specs: [[L(T('Part numbers', 'Nomor part', '零件号')), String(catCount(g))], [L(X.make), mk.filter((m) => MAKES.includes(m)).slice(0, 3).join(', ')]],
@@ -98,7 +98,7 @@ module.exports = function parts(line, R) {
       };
     });
     items.push({
-      href: url('battery/'), vis: C.img(`${R.IMG}/battery`, 'Aspira', { sizes: '240px' }), cover: true,
+      href: url('battery/'), vis: C.img(`${R.IMG}/battery`, 'Aspira', { sizes: '240px' }),
       kicker: `Aspira · ${L(X.battery)}`, title: L(X.batH), sub: Object.values(R.BAT_RANGES).map((r) => r.name).join(' · '),
       specs: [[L(X.type), f(X.typesN, { n: R.BAT.length })]],
       wa: shopMsg(path, X.askBat, [`${L(X.type)}: `]),
@@ -110,7 +110,7 @@ module.exports = function parts(line, R) {
       { key: 'make', label: X.make, values: MAKES.map((m) => [m, m]) },
     ];
     return lineCatalog({
-      line, path, h1: L(line.name), lead: L(X.groupsLead), heroImg: `${R.IMG}/cover`, heroPhoto: true, tabsList: TABS, facets, items, ask: ask(path),
+      line, path, h1: L(line.name), lead: L(X.groupsLead), heroImg: `${R.IMG}/oil-filter`, tabsList: TABS, facets, items, ask: ask(path),
       searchPh: X.qPh,
       sourcesHtml: sourceList([R.SOURCE]),
     });
@@ -156,7 +156,7 @@ ${sourceList([R.SOURCE])}`;
       headHtml: detailHead({
         line, crumbs: [{ label: L(g.name) }], kicker: 'Aspira', h1: L(g.name), lede: cats.map((c) => L(R.CATS[c].name)).join(' · '),
         actions: C.waBtn(L(X.ask), shopMsg(path, X.askPart, [`${L(X.part)}: `]), 'wa'),
-        img: C.img(g.img, L(g.name), { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }), photo: true,
+        img: C.img(g.img, L(g.name), { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }),
         facts: [[L(T('Part numbers', 'Nomor part', '零件号')), String(rows.length)], [L(X.make), String(makes.length)]],
       }),
       tabsHtml: tabs(line, TABS, ''), body, ctaMsg: shopMsg(path, X.askPart, [`${L(X.part)}: `]), scripts: ['retail.js'],

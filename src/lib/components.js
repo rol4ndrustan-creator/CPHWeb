@@ -72,7 +72,10 @@ const waBtn = (label, href, kind = 'wa', extra = '') => h`<a class="btn btn-${ki
 const fs = require('fs');
 const path = require('path');
 const IMG_DIR = path.join(__dirname, '../assets/img/');
+// Shop product photos: a clean single-product cut-out in img/retail/cards/ replaces the original where one exists.
+const cutout = (name) => (name.startsWith('retail/') && !name.startsWith('retail/cards/') && fs.existsSync(`${IMG_DIR}retail/cards/${name.slice(7)}.webp`) ? `retail/cards/${name.slice(7)}` : name);
 const img = (name, alt, opts = {}) => {
+  name = cutout(name);
   const file = name + (name.includes('.') ? '' : '.webp');
   const small = file.replace(/\.webp$/, '-800.webp');
   const set = file !== small && fs.existsSync(IMG_DIR + small) ? raw(` srcset="${ctx.asset('img/' + small)} 800w, ${ctx.asset('img/' + file)} 1600w" sizes="${opts.sizes || '(max-width: 960px) 100vw, 50vw'}"`) : '';

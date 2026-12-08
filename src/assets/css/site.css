@@ -3391,3 +3391,4 @@ html { font-size: 93.75%; } /* 15px base */
 .lb-phead-img img { max-height: 240px; }
 .bt-h, .rt-head h2, .rt-h2, .rt .sh h2, .bt-why h2, .ap-batfeat h2, .rt > .wrap > h2 { font-size: var(--t-xl); }
 .rt-h3 { font-size: var(--t-xl); }
+.cat-hero-img img { max-width: min(100%, 320px); max-height: 220px; }

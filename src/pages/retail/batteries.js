@@ -176,7 +176,7 @@ module.exports = function batteries(line, R) {
     const items = R.FAMILIES.map((fam) => {
       const rows = allRows(fam);
       return {
-        href: url(`${fam.slug}/`), vis: C.img(fam.img, fam.name, { sizes: '240px' }), cover: true,
+        href: url(`${fam.slug}/`), vis: C.img(fam.img, fam.name, { sizes: '240px' }),
         kicker: `${B} · ${L(X.use[fam.use])}`, title: fam.name.replace(/^(GS Astra|INCOE) /, ''), name: fam.name, sub: L(fam.tag),
         specs: [[L(X.type), f(X.types, { n: rows.length })], [L(X.capacity), ahSpan(rows)]],
         wa: shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]),
@@ -186,7 +186,7 @@ module.exports = function batteries(line, R) {
     });
     const facets = [{ key: 'use', label: T('Vehicle', 'Kendaraan', '车辆'), values: Object.keys(X.use).map((k) => [k, L(X.use[k])]) }];
     return lineCatalog({
-      line, path, h1: L(line.name), lead: L(line.summary), heroImg: R.HERO, heroPhoto: true, tabsList: TABS, facets, items, ask: ask(path),
+      line, path, h1: L(line.name), lead: L(line.summary), heroImg: R.FAMILIES[0].img, tabsList: TABS, facets, items, ask: ask(path),
       searchPh: T('Family or type code, e.g. 46B24L', 'Keluarga atau kode tipe, mis. 46B24L', '系列或型号，例如 46B24L'),
       extra: h`${cmp ? extraFold(cmpT, cmpL, cmp) : ''}${extraFold(X.factsH, null, facts)}`,
       sourcesHtml: sourceList([R.SOURCE]),
@@ -250,7 +250,7 @@ ${sourceList([R.SOURCE])}`;
     const headHtml = detailHead({
       line, crumbs: [{ label: fam.name }], kicker: `${B} · ${L(X.use[fam.use])}`, h1: fam.name, lede: L(fam.tag),
       actions: C.waBtn(L(X.ask), shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]), 'wa'),
-      img: C.img(fam.img, fam.name, { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }), photo: true,
+      img: C.img(fam.img, fam.name, { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }),
       facts: [[L(T('Vehicle', 'Kendaraan', '车辆')), L(X.use[fam.use])], [L(X.type), f(X.types, { n: allRows(fam).length })], [L(X.capacity), ahSpan(allRows(fam))]],
     });
     return linePage({ line, path, title: fam.name, description: `${L(fam.tag)}. ${fam.features.map((x) => L(x)).join(' ')}`.slice(0, 300), headHtml, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]), scripts: ['retail.js'] });
