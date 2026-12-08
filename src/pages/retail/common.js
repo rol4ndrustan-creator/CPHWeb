@@ -55,9 +55,22 @@ const sheets = (list, label) => (list && list.length ? h`<ul class="rt-sheets" a
 const zhNote = () => (ctx.lang === 'zh' ? h`<p class="rt-langnote">${TX.zhNote.zh}</p>` : '');
 
 // A page in a brand line: the site layout with the line's head, tabs and closing call to action.
+const guideHead = (line, head) => h`<header class="ph dark grain cat-ph rt-ph rt-guide-ph">
+  <div class="ph-bg" data-parallax>${C.img(BG[line.kind] || 'kendari-tire-racks', '', { eager: true, sizes: '100vw' })}</div>
+  <div class="wrap cat-hero">
+    <div>
+      ${C.crumbs(head.crumbs)}
+      <h1 class="rise">${head.h1}</h1>
+      ${head.lead ? h`<p class="lede rise rise-d1">${head.lead}</p>` : ''}
+    </div>
+    ${head.img ? h`<div class="cat-hero-img rise rise-d2">${C.img(head.img, '', { eager: true, sizes: '320px' })}</div>` : ''}
+  </div>
+</header>`;
 const linePage = ({ line, path, title, description, head, headHtml, tabsHtml, body, ctaMsg, scripts = [] }) => ({
   path,
-  html: page({ title, description, path, section: 'partners', body: h`${require('../knowledge').DEEP[path] && path !== lineUrl(line) ? require('../knowledge').knNav(require('../knowledge').DEEP[path]) : ''}${headHtml || C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
+  // Guide pages under a line's tabs (reading a tyre, technology, know your oil) get the same dark head as
+  // the line's catalogue, so moving between tabs keeps one layout.
+  html: page({ title, description, path, section: 'partners', body: h`${headHtml || guideHead(line, head)}${tabsHtml}${body}`, ctaMsg, scripts }),
 });
 
 // ---- One catalogue layout for every brand line (same as products/: head with cut-out, line tabs,

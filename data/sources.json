@@ -845,5 +845,41 @@
    "id": "Katalog Laufenn 2024",
    "zh": "Laufenn 2024 目录"
   }
+ },
+ {
+  "manufacturer": "Michelin Indonesia",
+  "url": "https://www.michelin.co.id/motorbike",
+  "version": null,
+  "public": true,
+  "note": null,
+  "id": "src-michelin-id-web",
+  "title": "Michelin Indonesia product pages (motorcycle and van tyres)",
+  "type": "manufacturer-web",
+  "covers": "Product claims, benefits, usage group, size list with load and speed index, and product images for the Michelin patterns CPH stocks",
+  "accessed": "2026-12-08",
+  "status": "primary-manufacturer",
+  "label": {
+   "en": "Michelin Indonesia website",
+   "id": "Situs Michelin Indonesia",
+   "zh": "米其林印尼官网"
+  }
+ },
+ {
+  "manufacturer": "PT Catur Putraharmonis",
+  "url": null,
+  "version": "December 2026",
+  "public": false,
+  "note": "A listing is not a stock promise: availability is confirmed per order on WhatsApp.",
+  "id": "src-cph-stock-michelin",
+  "title": "CPH Michelin stock lists: 2W shop price list (June 2026) and 4W list",
+  "type": "internal-records",
+  "covers": "Michelin motorcycle and van sizes and patterns CPH supplies (prices not published)",
+  "accessed": "2026-12-08",
+  "status": "primary-internal",
+  "label": {
+   "en": "CPH Michelin stock list",
+   "id": "Daftar stok Michelin CPH",
+   "zh": "CPH 米其林库存清单"
+  }
  }
 ]

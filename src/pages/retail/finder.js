@@ -16,7 +16,7 @@ const { T, sourceList, pageLine } = require('./common');
 
 const F = {
   h1: T('Find by car', 'Cari per mobil', '按车型查找'),
-  lead: T('Type the car or pick the make. You get the oil Mobil recommends, every tyre we stock in its factory size (Dunlop, Falken, Hankook, Laufenn), the battery it takes and the Aspira parts listed for it.', 'Ketik nama mobil atau pilih mereknya. Anda langsung melihat oli rekomendasi Mobil, semua ban yang kami pasok di ukuran bawaannya (Dunlop, Falken, Hankook, Laufenn), aki yang cocok dan suku cadang Aspira untuk mobil itu.', '输入车型或选择品牌，即可查看美孚推荐的机油、符合原厂规格的 Dunlop 或 Falken 轮胎、适配的蓄电池以及该车的 Aspira 配件。'),
+  lead: T('Type the car or pick the make. You get the oil Mobil recommends, every tyre we stock in its factory size (Dunlop, Falken, Hankook, Laufenn, Michelin), the battery it takes and the Aspira parts listed for it.', 'Ketik nama mobil atau pilih mereknya. Anda langsung melihat oli rekomendasi Mobil, semua ban yang kami pasok di ukuran bawaannya (Dunlop, Falken, Hankook, Laufenn, Michelin), aki yang cocok dan suku cadang Aspira untuk mobil itu.', '输入车型或选择品牌，即可查看美孚推荐的机油、符合原厂规格的 Dunlop 或 Falken 轮胎、适配的蓄电池以及该车的 Aspira 配件。'),
   search: T('Car model', 'Model mobil', '车型'),
   ph: T('For example Avanza, Xpander, CR-V', 'Misalnya Avanza, Xpander, CR-V', '例如 Avanza、Xpander、CR-V'),
   or: T('or', 'atau', '或'),
@@ -113,6 +113,13 @@ function data() {
     const HL = require('../../../data/retail/hankook-laufenn');
     HL.patterns.forEach((p) => {
       tyres[p.slug] = { n: `${p.brand} ${p.name}`, b: p.brand, i: p.img ? ctx.asset(`img/${p.img}.webp`) : '', h: ctx.url(`about/retail/hankook-laufenn/${p.slug}/`) };
+      p.sizes.forEach((z) => addTs(z.key, p.slug));
+    });
+  }
+  if (live.includes('michelin')) {
+    // Michelin: van tyres only (Agilis 3, XCD2); its motorcycle tyres do not belong in a car finder.
+    require('../../../data/retail/michelin').patterns.filter((p) => !p.moto).forEach((p) => {
+      tyres[p.slug] = { n: `${p.brand} ${p.name}`, b: p.brand, i: p.img ? ctx.asset(`img/${p.img}.webp`) : '', h: ctx.url(`about/retail/michelin/${p.slug}/`) };
       p.sizes.forEach((z) => addTs(z.key, p.slug));
     });
   }

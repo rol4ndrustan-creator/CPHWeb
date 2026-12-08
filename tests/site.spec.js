@@ -295,6 +295,26 @@ test.describe('tyres: Hankook & Laufenn', () => {
   });
 });
 
+test.describe('tyres: Michelin', () => {
+  test('motorcycle and van patterns, size search, no prices', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('id/about/retail/michelin/');
+    const cards = page.locator('[data-catalog] .pc');
+    expect(await cards.count()).toBe(27);
+    await page.fill('#cq', '90/90-14');
+    const hits = page.locator('[data-catalog] .pc:not([hidden])');
+    await expect.poll(() => hits.count()).toBeLessThan(27);
+    await expect(hits.filter({ hasText: 'City Extra' })).toHaveCount(1);
+    for (const p of ['', 'michelin-city-extra/', 'michelin-power-6/', 'michelin-agilis-3/']) {
+      await page.goto(`id/about/retail/michelin/${p}`);
+      const text = await page.locator('main').innerText();
+      expect(text, p).not.toMatch(/Rp\s?\d|\b\d{1,3}(\.\d{3})+\b|HET|H\.NETT|MSA|PPD|EUS/);
+    }
+    await expect(page.locator('.pf-sizes')).toContainText('195/80R14');
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('knowledge and search tabs', () => {
   test('a chapter decodes its code and links the next chapter', async ({ page }) => {
     const errors = watchErrors(page);

@@ -3392,3 +3392,21 @@ html { font-size: 93.75%; } /* 15px base */
 .bt-h, .rt-head h2, .rt-h2, .rt .sh h2, .bt-why h2, .ap-batfeat h2, .rt > .wrap > h2 { font-size: var(--t-xl); }
 .rt-h3 { font-size: var(--t-xl); }
 .cat-hero-img img { max-width: min(100%, 320px); max-height: 220px; }
+
+/* Shop mega menu: slim product-knowledge column on the right */
+.mega-in.mega-shop { grid-template-columns: repeat(4, minmax(0, 1fr)) 170px; }
+.mega-kn { border-left: 1px solid var(--line-d); padding-left: 22px; }
+.mega-kn h3 a { color: inherit; text-decoration: none; }
+.mega-kn h3 a:hover { color: var(--red); }
+.mega-kn ul a { font-size: var(--t-sm, 14px); padding: 6px 0; }
+
+/* Guide tabs (reading a tyre, technology, know your oil): compact, same rhythm as the line catalogue */
+.rt-guide-ph .cat-hero { min-height: 0; }
+.rt-guide-ph .lede { max-width: 58ch; }
+.dec-sec { padding-block: 40px 24px; }
+.rt.sec-tight { padding-block: 28px; }
+@media (min-width: 960px) { .dec { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; } }
+.dec-wall { max-width: 460px; margin-inline: auto; }
+.dec-code { font-size: clamp(24px, 3.4vw, 36px); margin: 10px 0; }
+.dec-card { min-height: 0; padding: 20px 24px; }
+.dec-diag { max-width: 200px; }

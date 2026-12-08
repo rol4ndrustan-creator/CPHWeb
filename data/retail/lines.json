@@ -156,5 +156,29 @@
    "zh": "韩泰与 Laufenn 轿车、SUV、四驱及厢式车轮胎：按规格或用途查找花纹，附我们供应的规格及适配车型。"
   },
   "photo": "retail/hankook-laufenn/lh41"
+ },
+ {
+  "slug": "michelin",
+  "kind": "tyrecat",
+  "brands": [
+   "michelin"
+  ],
+  "publish": "live",
+  "name": {
+   "en": "Michelin",
+   "id": "Michelin",
+   "zh": "米其林"
+  },
+  "category": {
+   "en": "Motorcycle and van tyres",
+   "id": "Ban motor dan van",
+   "zh": "摩托车与厢式车轮胎"
+  },
+  "summary": {
+   "en": "Michelin motorcycle tyres for scooters, sport, touring, adventure and cruiser bikes, plus Agilis 3 and XCD2 van tyres: find a pattern by size or use.",
+   "id": "Ban motor Michelin untuk skuter, sport, touring, petualangan dan cruiser, ditambah ban van Agilis 3 dan XCD2: cari pola per ukuran atau kegunaan.",
+   "zh": "米其林摩托车轮胎，适用踏板车、运动、旅行、探险与巡航车型，另有 Agilis 3 和 XCD2 厢式车轮胎：按规格或用途查找花纹。"
+  },
+  "photo": "retail/michelin/pilot-street-2"
  }
 ]

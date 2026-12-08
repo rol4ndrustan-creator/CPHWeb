@@ -19,7 +19,7 @@ const G = {
   sizeH: T('The size: 215/55 R17 94V', 'Ukuran: 215/55 R17 94V', '规格：215/55 R17 94V'),
   size: [
     ['215', T('Section width in millimetres, sidewall to sidewall, inflated.', 'Lebar penampang dalam milimeter, dari dinding ke dinding, saat dipompa.', '充气后两侧胎侧之间的断面宽度（毫米）。')],
-    ['55', T('Aspect ratio: sidewall height as a percentage of width. 55% of 215 mm is 118 mm. Lower number, shorter sidewall: sharper steering, firmer ride.', 'Rasio aspek: tinggi dinding samping sebagai persentase lebar. 55% dari 215 mm adalah 118 mm. Angka lebih kecil, dinding lebih pendek: kemudi lebih tajam, lebih keras.', '扁平比：胎侧高度占宽度的百分比。215 毫米的 55% 为 118 毫米。数字越小胎侧越矮：转向更灵敏，乘坐更硬。')],
+    ['55', T('Aspect ratio: sidewall height as a percentage of width. 55% of 215 mm is 118 mm. A lower number means a shorter sidewall.', 'Rasio aspek: tinggi dinding samping sebagai persentase lebar. 55% dari 215 mm adalah 118 mm. Angka lebih kecil berarti dinding lebih pendek.', '扁平比：胎侧高度占宽度的百分比。215 毫米的 55% 为 118 毫米。数字越小，胎侧越矮。')],
     ['R', T('Radial construction. ZR on sport tyres marks a rating above 240 km/h. A dash (−) instead of R means bias construction, common on motorcycle and truck tyres.', 'Konstruksi radial. ZR pada ban sport menandai peringkat di atas 240 km/jam. Tanda strip (−) sebagai pengganti R berarti konstruksi bias, umum di ban motor dan truk.', '子午线结构。运动胎上的 ZR 表示速度等级高于 240 公里/小时。用短横线（−）代替 R 表示斜交结构，常见于摩托车胎和卡车胎。')],
     ['17', T('Rim diameter in inches.', 'Diameter pelek dalam inci.', '轮辋直径（英寸）。')],
     ['94', T('Load index: the most weight one tyre carries at full pressure. 94 = 670 kg. See the table below.', 'Indeks beban: berat maksimum yang dibawa satu ban pada tekanan penuh. 94 = 670 kg. Lihat tabel di bawah.', '载重指数：单条轮胎在满气压下的最大承载。94 = 670 公斤，见下表。')],
@@ -31,7 +31,7 @@ const G = {
   examples: T('Examples', 'Contoh', '示例'),
   part: {
     w: [T('Width', 'Lebar', '宽度'), T('{w} mm from sidewall to sidewall, inflated.', '{w} mm dari dinding ke dinding, saat dipompa.', '充气后两侧胎侧之间宽 {w} 毫米。')],
-    a: [T('Aspect ratio', 'Rasio aspek', '扁平比'), T('The sidewall is {a}% of the width: {h} mm tall. A lower number means a shorter sidewall, sharper steering and a firmer ride.', 'Tinggi dinding samping {a}% dari lebar: {h} mm. Angka lebih kecil berarti dinding lebih pendek, kemudi lebih tajam dan lebih keras.', '胎侧高度为宽度的 {a}%，即 {h} 毫米。数字越小，胎侧越矮，转向越灵敏，乘坐越硬。')],
+    a: [T('Aspect ratio', 'Rasio aspek', '扁平比'), T('The sidewall is {a}% of the width: {h} mm tall. A lower number means a shorter sidewall.', 'Tinggi dinding samping {a}% dari lebar: {h} mm. Angka lebih kecil berarti dinding lebih pendek.', '胎侧高度为宽度的 {a}%，即 {h} 毫米。数字越小，胎侧越矮。')],
     c: [T('Construction', 'Konstruksi', '结构'), T('R is radial: cords run straight across the tyre under steel belts. ZR marks a rating above 240 km/h; a dash (−) means bias, common on motorcycle and truck tyres.', 'R berarti radial: benang ban melintang lurus di bawah sabuk baja. ZR menandai peringkat di atas 240 km/jam; tanda strip (−) berarti bias, umum di ban motor dan truk.', 'R 表示子午线结构：帘线横向排列，上覆钢丝带束。ZR 表示速度等级高于 240 公里/小时；短横线（−）表示斜交，常见于摩托车胎和卡车胎。')],
     r: [T('Rim', 'Pelek', '轮辋'), T('Fits a {r}-inch rim. Rim size never changes between old and new tyre unless the wheel changes.', 'Untuk pelek {r} inci. Ukuran pelek tidak berubah antara ban lama dan baru kecuali peleknya diganti.', '适配 {r} 英寸轮辋。除非换轮毂，新旧胎的轮辋尺寸不变。')],
     l: [T('Load index', 'Indeks beban', '载重指数'), T('Up to {kg} kg per tyre at full pressure, {kg4} kg for four. The new tyre needs the same or a higher number.', 'Maksimal {kg} kg per ban pada tekanan penuh, {kg4} kg untuk empat ban. Ban pengganti harus sama atau lebih tinggi.', '满气压下每条胎最多承载 {kg} 公斤，四条共 {kg4} 公斤。新胎指数须相同或更高。')],
@@ -73,7 +73,7 @@ const G = {
   spLead: T('The highest sustained speed the tyre is built for. The replacement must have the same or a higher symbol.', 'Kecepatan tertinggi yang dapat dipertahankan ban. Ban pengganti harus bersimbol sama atau lebih tinggi.', '轮胎可持续的最高速度。替换胎符号须相同或更高。'),
   spNote: T('Several sizes come in two ratings, for example Enasave EC300+ 185/65R15 in S and H, Grandtrek ST20 215/65R16 in H and S. Match what the car came with.', 'Beberapa ukuran tersedia dalam dua peringkat, misalnya Enasave EC300+ 185/65R15 dalam S dan H, Grandtrek ST20 215/65R16 dalam H dan S. Samakan dengan bawaan mobil.', '部分规格有两种等级，例如 Enasave EC300+ 185/65R15 有 S 和 H，Grandtrek ST20 215/65R16 有 H 和 S。按原车配置选择。'),
   calcH: T('Changing size', 'Mengganti ukuran', '更换规格'),
-  calc1: T('Overall diameter = rim × 25.4 + 2 × (width × aspect ÷ 100). If a customer wants a different size (wider, or a bigger rim), keep the new overall diameter close to the original so the speedometer, ABS and clearance stay correct. Most fitment guides allow about ±3%.', 'Diameter luar = pelek × 25,4 + 2 × (lebar × rasio ÷ 100). Bila pelanggan ingin ukuran lain (lebih lebar, atau pelek lebih besar), jaga diameter luar baru tetap dekat dengan aslinya agar speedometer, ABS dan jarak ruang roda tetap benar. Umumnya panduan mengizinkan sekitar ±3%.', '外径 = 轮辋 × 25.4 + 2 ×（宽度 × 扁平比 ÷ 100）。顾客想换规格（更宽或更大轮辋）时，新外径应接近原规格，以免影响车速表、ABS 和间隙。多数指南允许约 ±3%。'),
+  calc1: T('Overall diameter = rim × 25.4 + 2 × (width × aspect ÷ 100). If a customer wants a different size (wider, or a bigger rim), the new overall diameter changes what the speedometer shows and the clearance in the wheel arch. Keep it as close to the original as possible, and check the car maker’s approved sizes before changing.', 'Diameter luar = pelek × 25,4 + 2 × (lebar × rasio ÷ 100). Bila pelanggan ingin ukuran lain (lebih lebar, atau pelek lebih besar), diameter luar yang baru mengubah angka di speedometer dan jarak di ruang roda. Jaga sedekat mungkin dengan aslinya, dan cek ukuran yang disetujui pabrikan mobil sebelum mengganti.', '外径 = 轮辋 × 25.4 + 2 ×（宽度 × 扁平比 ÷ 100）。顾客想换规格（更宽或更大轮辋）时，新外径会改变车速表读数和轮拱间隙。应尽量接近原规格，更换前请核对车厂认可的规格。'),
   calc2: T('The size tables on each pattern page give Dunlop’s measured inflated width and diameter, which is the number to compare.', 'Tabel ukuran di setiap halaman pola mencantumkan lebar dan diameter terukur Dunlop saat dipompa, angka itulah yang dibandingkan.', '各花纹页的规格表列有 Dunlop 实测的充气宽度和外径，可直接比较。'),
   calcLabel: T('Size comparison calculator', 'Kalkulator perbandingan ukuran', '规格对比计算器'),
   orig: T('Original size', 'Ukuran asli', '原规格'),
@@ -85,15 +85,15 @@ const G = {
     side: T('Sidewall height', 'Tinggi dinding samping', '胎侧高度'),
     width: T('Section width', 'Lebar penampang', '断面宽度'),
     diff: T('Difference {d}%.', 'Selisih {d}%.', '相差 {d}%。'),
-    ok: T('Within about 3%.', 'Masih dalam sekitar 3%.', '在约 3% 以内。'),
-    warn: T('More than 3%: speedometer and clearance change noticeably.', 'Lebih dari 3%: speedometer dan jarak ruang roda berubah cukup jauh.', '超过 3%：车速表和间隙会明显变化。'),
+    ok: T('', '', ''),
+    warn: T('', '', ''),
     speed: T('At an indicated 100 km/h the car would travel {v} km/h.', 'Saat speedometer menunjukkan 100 km/jam, mobil sebenarnya melaju {v} km/jam.', '车速表显示 100 公里/小时时，实际车速约 {v} 公里/小时。'),
     count: T('{n} models', '{n} model', '{n} 款车型'),
   },
   truckLink: T('Truck and OTR sizes are explained in', 'Ukuran truk dan OTR dijelaskan di', '卡车和工程胎规格详见'),
   // technology
   tH1: T('Compounds, construction and tread design', 'Kompon, konstruksi dan desain telapak', '胶料、结构与花纹设计'),
-  tLead: T('The terms used in the Dunlop and Falken catalogues, explained by what they do and what the driver notices. A tyre is a compromise between grip, wear, rolling resistance, comfort and noise: each technology moves one of these without giving up another.', 'Istilah yang dipakai di katalog Dunlop dan Falken, dijelaskan dari fungsinya dan apa yang dirasakan pengemudi. Ban adalah kompromi antara cengkeraman, keausan, hambatan gulir, kenyamanan dan suara: setiap teknologi memperbaiki salah satunya tanpa mengorbankan yang lain.', 'Dunlop 与 Falken 目录中的术语，按其作用和驾驶者的感受来解释。轮胎是抓地力、耐磨、滚动阻力、舒适和噪音之间的平衡：每项技术在不牺牲其他性能的前提下改善其中一项。'),
+  tLead: T('The terms used in the Dunlop and Falken catalogues, explained by what they do. A tyre is a balance of grip, wear, rolling resistance, comfort and noise; these are the technologies Dunlop and Falken name for it.', 'Istilah yang dipakai di katalog Dunlop dan Falken, dijelaskan dari fungsinya. Ban adalah keseimbangan antara cengkeraman, keausan, hambatan gulir, kenyamanan dan suara; inilah teknologi yang disebut Dunlop dan Falken untuk itu.', 'Dunlop 与 Falken 目录中的术语，按其作用解释。轮胎是抓地、耐磨、滚动阻力、舒适与噪音之间的平衡；以下是 Dunlop 与 Falken 为此列出的技术。'),
   groups: [
     ['compound', T('Compound: the rubber', 'Kompon: karetnya', '胶料')],
     ['construction', T('Construction: inside the tyre', 'Konstruksi: bagian dalam ban', '结构：轮胎内部')],
@@ -143,7 +143,7 @@ const G = {
 
 module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSources }) {
   const f = (o, vars = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
-  const head = (title, lead, extra = {}) => ({ crumbs: crumbsFor(line, [{ label: L(title) }]), h1: L(title), lead: L(lead), cls: 'ph-lite', ...extra });
+  const head = (title, lead, extra = {}) => ({ crumbs: crumbsFor(line, [{ label: L(title) }]), h1: L(title), lead: L(lead), img: 'retail/dunlop-falken/tire/sp-sport-maxx-050-plus', ...extra });
 
   function reading() {
     const path = lineUrl(line, 'reading-a-tyre/');

@@ -53,7 +53,8 @@ const FINDER = () => require('../pages/retail').hasFinder();
 const SHOP = () => require('../pages/retail/catalog').byCategory();
 
 const MEGA = {
-  partners: () => h`${SHOP().map((c) => h`<div><h3>${C.icon(c.icon)}${c.name}</h3><ul>${c.lines.map((x) => h`<li><a href="${u(x.href)}"><span>${x.line ? L(x.line.name) : L(x.label)}${x.line ? h`<small class="mega-sub">${L(x.line.category)}</small>` : ''}</span></a></li>`)}</ul></div>`)}`,
+  // Shop categories, then one slim column linking the four product-knowledge chapters.
+  partners: () => h`${SHOP().map((c) => h`<div><h3>${C.icon(c.icon)}${c.name}</h3><ul>${c.lines.map((x) => h`<li><a href="${u(x.href)}"><span>${x.line ? L(x.line.name) : L(x.label)}${x.line ? h`<small class="mega-sub">${L(x.line.category)}</small>` : ''}</span></a></li>`)}</ul></div>`)}<div class="mega-kn"><h3>${C.icon('book')}<a href="${u('resources/')}">${s('nav.productGuides')}</a></h3><ul>${require('../pages/knowledge').CH.map((c) => h`<li><a href="${u(`resources/${c.slug}/`)}">${L(c.name)}</a></li>`)}</ul></div>`,
   indsvc: () => h`<div data-mfeat="0"><h3>${s('nav.industries')}</h3><ul>${IG.GROUPS.map((g) => h`<li><a href="${u(`industries/${g.slug}/`)}"><span class="mi">${C.icon(g.icon)}${L(g.name)}</span></a></li>`)}<li><a href="${u('industries/')}"><span>${s('nav.allIndustries')}</span></a></li></ul></div>
     <div data-mfeat="1"><h3>${s('nav.services')}</h3><ul>${SG.GROUPS.map((g) => h`<li><a href="${u(`services/${g.slug}/`)}"><span class="mi">${C.icon(g.icon)}${L(g.name)}</span></a></li>`)}<li><a href="${u('services/')}"><span>${s('nav.allServices')}</span></a></li></ul></div>
     <a class="mega-feat mega-swap" href="${u('industries/')}">${['stock/ind-construction', 'field/dual-pressure', 'stock/ind-ports'].map((src, n) => C.img(src, '', { cls: n ? '' : 'on' }))}<span class="tc">${s('nav.indsvc')}</span></a>`,

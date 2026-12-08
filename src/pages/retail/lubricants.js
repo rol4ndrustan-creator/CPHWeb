@@ -226,7 +226,7 @@ ${block('viscosity', X.viscH, X.viscText, [32], h`<div class="lb-dec" data-lb-de
 ${block('api', X.apiH, X.apiText, [29, 30], h`<h3 class="rt-h3">${L(X.apiOurs)}</h3><p>${plinks(engine.filter((p) => p.api.includes('API SQ')))}</p>`)}
 ${block('gearbox', X.gearH, X.gearText, [27, 20], h`<dl class="rt-defs">${R.TRANSMISSIONS.map((x) => h`<div><dt>${L(x.name)} · ${x.fluid}</dt><dd>${L(x.visc)}. ${L(X.txInt)} <span class="mono">${km(x.interval[0])} – ${km(x.interval[1])} km</span>. <a href="${url(x.product + '/')}">${R.bySlug(x.product).name}</a></dd></div>`)}</dl>`)}
 ${sourceList(sources)}`;
-    return linePage({ line, path, title: `${L(X.kH1)} · ${L(line.name)}`, description: L(X.kLead), head: { crumbs: crumbsFor(line, [{ label: L(X.kH1) }]), h1: L(X.kH1), lead: L(X.kLead), photo: 'retail/dunlop-falken/scene/sp-touring-r1' }, tabsHtml: tabs(line, TABS, 'know-your-oil/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
+    return linePage({ line, path, title: `${L(X.kH1)} · ${L(line.name)}`, description: L(X.kLead), head: { crumbs: crumbsFor(line, [{ label: L(X.kH1) }]), h1: L(X.kH1), lead: L(X.kLead), img: R.HERO }, tabsHtml: tabs(line, TABS, 'know-your-oil/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
   }
 
   return [overview(), know(), ...R.products.map(productPage)];

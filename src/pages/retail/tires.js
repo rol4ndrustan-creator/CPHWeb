@@ -35,7 +35,7 @@ const X = {
     '{n} ukuran dalam {p} pola untuk mobil, SUV, van, truk dan motor. Setiap halaman pola menjelaskan kegunaan ban, desain telapak, kompon dan konstruksinya, ukuran yang kami pasok dan model mobil yang memakainya.',
     '{p} 款花纹共 {n} 个规格，覆盖轿车、SUV、厢式车、卡车和摩托车。每款花纹页面介绍轮胎用途、花纹、胶料与结构、我们供应的规格以及适配车型。'),
   ladderH: T('How the passenger range is laid out', 'Susunan rangkaian ban mobil penumpang', '乘用车胎的产品层级'),
-  ladderLead: T('Start from what the customer wants, then find the size. Most popular sizes come in several of these patterns.', 'Mulai dari kebutuhan pelanggan, lalu cari ukurannya. Ukuran yang laris umumnya tersedia di beberapa pola ini.', '先了解顾客需求，再找规格。热门规格通常有多款花纹可选。'),
+  ladderLead: T('Start from what the customer wants, then find the size. CPH’s selling guide, built on the vehicle types and claims in each Dunlop and Falken leaflet.', 'Mulai dari kebutuhan pelanggan, lalu cari ukurannya. Panduan jual dari CPH, disusun dari jenis kendaraan dan klaim di brosur tiap pola Dunlop dan Falken.', '先了解顾客需求，再找规格。这是 CPH 的销售参考，依据各款 Dunlop 与 Falken 宣传单中的适用车型与说明整理。'),
   tier: T('Tier', 'Kelas', '档次'),
   patterns: T('Patterns', 'Pola', '花纹'),
   customer: T('The customer who', 'Pelanggan yang', '适合的顾客'),

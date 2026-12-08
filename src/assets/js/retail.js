@@ -236,7 +236,7 @@
       out.innerHTML = '';
       if (!x || !y) { out.textContent = T.bad; return; }
       const d = ((y.dia - x.dia) / x.dia) * 100;
-      const ok = Math.abs(d) <= 3;
+      const ok = true; // no pass/fail verdict: the limit depends on the car maker
       const t = document.createElement('table');
       t.className = 'rt-table';
       const hr = document.createElement('tr');
@@ -251,7 +251,7 @@
       t.appendChild(tb);
       const p = document.createElement('p');
       p.className = ok ? 'rt-ok' : 'rt-warn';
-      p.textContent = `${fill(T.diff, { d: (d > 0 ? '+' : '') + d.toFixed(1) })} ${ok ? T.ok : T.warn} ${fill(T.speed, { v: (100 * (1 + d / 100)).toFixed(0) })}`;
+      p.textContent = `${fill(T.diff, { d: (d > 0 ? '+' : '') + d.toFixed(1) })} ${fill(T.speed, { v: (100 * (1 + d / 100)).toFixed(0) })}`;
       const R = 64; const k = R / Math.max(x.dia, y.dia);
       const vis = document.createElement('div'); vis.className = 'rt-calc-vis';
       vis.innerHTML = `<svg viewBox="0 0 160 160" aria-hidden="true"><circle class="c-a" cx="80" cy="80" r="${(x.dia * k).toFixed(1)}"/><circle class="c-a-rim" cx="80" cy="80" r="${(x.dia * k - x.side * k * 2).toFixed(1)}"/><circle class="c-b" cx="80" cy="80" r="${(y.dia * k).toFixed(1)}"/><circle class="c-b-rim" cx="80" cy="80" r="${(y.dia * k - y.side * k * 2).toFixed(1)}"/></svg><p><i class="c-a"></i>${calc.dataset.orig}<i class="c-b"></i>${calc.dataset.next}</p>`;

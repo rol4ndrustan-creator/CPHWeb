@@ -34,7 +34,7 @@ const X = {
   ask: T('Still unsure? Send us the code from the old part on WhatsApp and we check it for you.', 'Masih ragu? Kirim kode dari part lama lewat WhatsApp, kami cek untuk Anda.', '仍不确定？通过 WhatsApp 发送旧件上的代码，我们帮您核对。'),
   askBtn: T('Ask on WhatsApp', 'Tanya lewat WhatsApp', '通过 WhatsApp 咨询'),
   askMsg: T('Hello CPH, I have a question about this code:', 'Halo CPH, saya mau tanya tentang kode ini:', '您好 CPH，我想咨询这个代码：'),
-  src: T('Sources: Dunlop and Falken catalogues, Mobil 4W presentation 2026, GS Astra catalogue 2020, INCOE catalogue 2019, Aspira price list. General points apply to most cars; the owner’s manual always comes first.', 'Sumber: katalog Dunlop dan Falken, presentasi Mobil 4W 2026, katalog GS Astra 2020, katalog INCOE 2019, daftar harga Aspira. Poin umum berlaku untuk kebanyakan mobil; buku manual pemilik selalu jadi acuan utama.', '来源：Dunlop 与 Falken 目录、Mobil 4W 2026 演示、GS Astra 2020 目录、INCOE 2019 目录、Aspira 价目表。一般要点适用于大多数车辆；以车主手册为准。'),
+  src: T('Sources: Dunlop and Falken catalogues, Mobil 4W presentation 2026, GS Astra catalogue 2020, INCOE catalogue 2019, Aspira price list, and the published standards for tyre markings (ETRTO/JATMA), engine oil (SAE, API) and battery codes (JIS). General points apply to most cars; the owner’s manual always comes first.', 'Sumber: katalog Dunlop dan Falken, presentasi Mobil 4W 2026, katalog GS Astra 2020, katalog INCOE 2019, daftar harga Aspira, serta standar resmi untuk tanda ban (ETRTO/JATMA), oli mesin (SAE, API) dan kode aki (JIS). Poin umum berlaku untuk kebanyakan mobil; buku manual pemilik selalu jadi acuan utama.', '来源：Dunlop 与 Falken 目录、Mobil 4W 2026 演示、GS Astra 2020 目录、INCOE 2019 目录、Aspira 价目表，以及轮胎标识（ETRTO/JATMA）、机油（SAE、API）和蓄电池代码（JIS）的公开标准。一般要点适用于大多数车辆；以车主手册为准。'),
 };
 
 // ---- The four chapters ----
@@ -58,7 +58,7 @@ const CH = [
     choose: [
       T('Read the old tyre first and match the size exactly.', 'Baca ban lama dulu dan samakan ukurannya persis.', '先读旧胎，规格完全一致。'),
       T('Load index and speed symbol: the same or higher. Replace XL with XL.', 'Indeks beban dan simbol kecepatan: sama atau lebih tinggi. Ganti XL dengan XL.', '载重指数与速度级别：相同或更高。XL 换 XL。'),
-      T('A different size? Keep the outer diameter within about 3% so the speedometer and ABS stay right.', 'Mau ukuran lain? Jaga diameter luar dalam sekitar 3% agar speedometer dan ABS tetap benar.', '换其他规格？外径差保持在约 3% 以内，车速表和 ABS 才准确。'),
+      T('A different size changes the outer diameter, and with it the speedometer reading: check the sizes the car maker approves.', 'Ukuran lain mengubah diameter luar, dan ikut mengubah angka speedometer: cek ukuran yang disetujui pabrikan mobil.', '换规格会改变外径，车速表读数也随之改变：请核对车厂认可的规格。'),
     ],
     care: [
       T('Wear indicator: small bars inside the grooves. When the tread is level with them, replace the tyre.', 'Indikator keausan: tonjolan kecil di dalam alur. Bila telapak sudah rata dengannya, ban wajib diganti.', '磨耗标记：花纹沟内的小凸块。胎面与之齐平时必须更换。'),
@@ -78,19 +78,19 @@ const CH = [
     ],
     code: { sample: '5W-30 API SP', parts: [
       ['5W', T('Cold start', 'Start dingin', '冷启动'), T('The number before W: lower starts the engine more easily when cold.', 'Angka sebelum W: makin rendah, mesin makin mudah dihidupkan saat dingin.', 'W 前的数字：越低，冷启动越容易。')],
-      ['-30', T('Hot thickness', 'Kekentalan panas', '高温粘度'), T('The number after W: higher suits high speed or heavy load.', 'Angka sesudah W: makin tinggi, makin cocok untuk kecepatan tinggi atau beban berat.', 'W 后的数字：越高越适合高速或重载。')],
-      ['API', T('Standard', 'Standar', '标准'), T('American Petroleum Institute: the grade most car makers ask for.', 'American Petroleum Institute: standar yang umumnya diminta pabrikan mobil.', '美国石油学会：多数车厂要求的标准。')],
+      ['-30', T('Hot thickness', 'Kekentalan panas', '高温粘度'), T('The number after W: thickness at engine running temperature (100 °C). A higher number is thicker.', 'Angka sesudah W: kekentalan pada suhu kerja mesin (100 °C). Makin tinggi, makin kental.', 'W 后的数字：发动机工作温度（100 °C）下的粘度。数字越高越稠。')],
+      ['API', T('Standard', 'Standar', '标准'), T('American Petroleum Institute: one of the standards car makers name in the owner’s manual.', 'American Petroleum Institute: salah satu standar yang disebut pabrikan di buku manual.', '美国石油学会：车厂在车主手册中列明的标准之一。')],
       ['SP', T('Grade', 'Grade', '等级'), T('SP and SQ are the latest petrol grades: protection against LSPI, timing-chain wear and deposits in turbo engines.', 'SP dan SQ adalah grade terbaru untuk mesin bensin: melindungi dari LSPI, keausan rantai waktu dan endapan di mesin turbo.', 'SP 与 SQ 是最新的汽油机等级：防 LSPI、正时链磨损和涡轮发动机积碳。')],
     ] },
     choose: [
       T('Follow the owner’s manual: the viscosity and the standard it names.', 'Ikuti buku manual pemilik: viskositas dan standar yang disebut di sana.', '遵循车主手册：其中列明的粘度和标准。'),
-      T('Petrol and diesel engines use different oils (Mobil Delvac is for diesel).', 'Mesin bensin dan diesel memakai oli berbeda (Mobil Delvac untuk diesel).', '汽油机和柴油机用油不同（Mobil Delvac 用于柴油机）。'),
+      T('Check the oil is rated for the fuel: API petrol grades start with S (SP), diesel grades with C (CK-4). Some oils carry both; Mobil Delvac is made for diesel.', 'Pastikan oli sesuai bahan bakarnya: grade API bensin diawali S (SP), diesel diawali C (CK-4). Ada oli yang punya keduanya; Mobil Delvac dibuat untuk diesel.', '确认机油适用于燃料：API 汽油等级以 S 开头（SP），柴油以 C 开头（CK-4）。有的机油两者兼具；Mobil Delvac 专为柴油机设计。'),
       T('Gearbox oil is not engine oil: manual uses MTF, automatic ATF, CVT the thinnest, CVTF.', 'Oli girboks bukan oli mesin: manual memakai MTF, otomatis ATF, CVT yang paling encer, CVTF.', '变速箱油不是机油：手动用 MTF，自动用 ATF，CVT 用最稀的 CVTF。'),
     ],
     care: [
-      T('Change engine oil at the interval in the owner’s manual; short trips and heavy loads shorten it.', 'Ganti oli mesin sesuai interval di buku manual; perjalanan pendek dan beban berat memperpendeknya.', '按车主手册的间隔更换机油；短途和重载会缩短间隔。'),
+      T('Change engine oil at the interval in the owner’s manual. Manuals usually give a shorter interval for severe use, such as short trips or heavy loads.', 'Ganti oli mesin sesuai interval di buku manual. Buku manual biasanya memberi interval lebih pendek untuk pemakaian berat, seperti perjalanan pendek atau beban berat.', '按车主手册的间隔更换机油。手册通常为严苛使用（如短途或重载）规定更短的间隔。'),
       T('Gearbox oil has its own interval. Mobil gives: manual 24,000–48,000 km, automatic 20,000–50,000 km, CVT 40,000–100,000 km.', 'Oli girboks punya interval sendiri. Menurut Mobil: manual 24.000–48.000 km, otomatis 20.000–50.000 km, CVT 40.000–100.000 km.', '变速箱油有自己的间隔。Mobil 建议：手动 24,000–48,000 公里，自动 20,000–50,000 公里，CVT 40,000–100,000 公里。'),
-      T('Synthetic base oils have uniform molecules, so they protect more evenly than mineral oil.', 'Base oil sintetis punya molekul seragam, jadi perlindungannya lebih merata daripada oli mineral.', '合成基础油分子均匀，保护比矿物油更均匀。'),
+      T('Mobil explains that synthetic base oil has molecules of one size, so it lubricates more evenly than mineral oil.', 'Menurut Mobil, base oil sintetis punya molekul berukuran sama, sehingga melumasi lebih merata daripada oli mineral.', '据 Mobil 介绍，合成基础油分子大小一致，润滑比矿物油更均匀。'),
     ],
     deep: () => [live('mobil-1') && ['about/retail/mobil-1/know-your-oil/', T('Know your oil', 'Kenali oli', '认识机油')]],
     cat: 'oil', tab: 'oil',
@@ -104,15 +104,15 @@ const CH = [
       ['battery', T('Feeds the electrics', 'Memberi daya kelistrikan', '为电器供电'), T('Lights, horn, audio and the rest of the electrics.', 'Lampu, klakson, audio dan kelistrikan lainnya.', '车灯、喇叭、音响等电器。')],
     ],
     code: { sample: '46B24L', parts: [
-      ['46', T('Performance rank', 'Ranking performa', '性能等级'), T('A higher number is a stronger battery in the same box.', 'Angka lebih tinggi berarti aki lebih kuat di kotak yang sama.', '数字越大，同尺寸蓄电池越强。')],
+      ['46', T('Performance rank', 'Ranking performa', '性能等级'), T('The performance ranking: a higher number is a higher-performing battery.', 'Ranking performa: angka lebih tinggi berarti performa aki lebih tinggi.', '性能等级：数字越大，性能越高。')],
       ['B', T('Case size', 'Dimensi', '外壳尺寸'), T('Width × height group of the case.', 'Grup lebar × tinggi kotak aki.', '外壳的宽 × 高分组。')],
       ['24', T('Length', 'Panjang', '长度'), T('About 24 cm long.', 'Panjang sekitar 24 cm.', '长约 24 厘米。')],
-      ['L', T('Terminal side', 'Posisi terminal', '端子位置'), T('L: posts on the left-hand layout; R: right-hand.', 'L: terminal di layout kiri; R: kanan.', 'L：左置端子；R：右置。')],
+      ['L', T('Terminal side', 'Posisi terminal', '端子位置'), T('Terminal position: L (left) or R (right). The old battery’s letter must match.', 'Posisi terminal: L (kiri) atau R (kanan). Hurufnya harus sama dengan aki lama.', '端子位置：L（左）或 R（右），须与旧电池一致。')],
     ] },
     choose: [
       T('Same code, or the same size and terminal side with an equal or higher rank.', 'Kode yang sama, atau ukuran dan sisi terminal sama dengan ranking sama atau lebih tinggi.', '相同代码，或相同尺寸与端子位置、等级相同或更高。'),
       T('No readable code? Measure length, width, height and the terminals of the old battery.', 'Kode tidak terbaca? Ukur panjang, lebar, tinggi dan terminal aki lama.', '代码看不清？测量旧电池的长宽高和端子。'),
-      T('Pick the type by use: wet (needs water checks), hybrid, maintenance free, ISS for start-stop cars, DIN for European cars.', 'Pilih jenis sesuai pemakaian: basah (cek air), hybrid, maintenance free, ISS untuk mobil start-stop, DIN untuk mobil Eropa.', '按用途选择类型：加水式、混合型、免维护、启停车用 ISS、欧系车用 DIN。'),
+      T('Pick the type by use: wet (needs water checks), hybrid, maintenance free, ISS for start-stop cars, DIN for the European size standard.', 'Pilih jenis sesuai pemakaian: basah (cek air), hybrid, maintenance free, ISS untuk mobil start-stop, DIN untuk standar ukuran Eropa.', '按用途选择类型：加水式、混合型、免维护、启停车用 ISS、欧洲尺寸标准用 DIN。'),
     ],
     care: [
       T('Signs of a weak battery: hard starting, it goes flat soon after charging, dim lights and a weak horn.', 'Tanda aki lemah: mesin sulit di-start, cepat soak setelah disetrum, lampu redup dan klakson lemah.', '蓄电池衰弱的迹象：难以启动、充电后很快亏电、车灯昏暗、喇叭无力。'),
@@ -142,7 +142,7 @@ const CH = [
     ],
     care: [
       T('Follow the service schedule in the owner’s manual for each part.', 'Ikuti jadwal servis di buku manual untuk setiap part.', '每个零件都按车主手册的保养计划进行。'),
-      T('Change the oil filter together with the engine oil.', 'Ganti filter oli bersamaan dengan oli mesin.', '更换机油时一并更换机油滤清器。'),
+      T('The owner’s manual also gives the oil filter change interval.', 'Buku manual juga mencantumkan interval ganti filter oli.', '车主手册也列明机油滤清器的更换周期。'),
       T('Noise, vibration or pulling to one side are signs to check brakes, steering and suspension.', 'Bunyi, getaran atau mobil menarik ke satu sisi adalah tanda untuk cek rem, kemudi dan suspensi.', '异响、抖动或跑偏是检查刹车、转向和悬挂的信号。'),
     ],
     deep: () => [live('aspira') && ['about/retail/aspira/', T('Aspira parts by group', 'Suku cadang Aspira per grup', '按组浏览 Aspira 配件')]],
