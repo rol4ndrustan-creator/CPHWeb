@@ -84,7 +84,6 @@ const X = {
   statSegs: T('vehicle segments', 'segmen kendaraan', '个车辆类别'),
   segsH: T('Choose the vehicle', 'Pilih jenis kendaraan', '选择车辆类型'),
   segsLead: T('Pick a segment to see its patterns. Each card opens the pattern page with sizes and the cars that use them.', 'Pilih segmen untuk melihat polanya. Setiap kartu membuka halaman pola dengan ukuran dan mobil yang memakainya.', '选择类别查看对应花纹。每张卡片可打开花纹页面，查看规格及适配车型。'),
-  older: T('Older patterns still in our list', 'Pola lama yang masih ada di daftar kami', '清单中仍有的旧款花纹'),
   sizesN: T('{n} sizes', '{n} ukuran', '{n} 个规格'),
   ladderShort: T('Choose by what the customer wants', 'Pilih sesuai kebutuhan pelanggan', '按顾客需求选择'),
   segment: T('Segment', 'Segmen', '类别'),
@@ -96,6 +95,19 @@ const X = {
   sheetH: T('Catalogue page', 'Halaman katalog', '目录页'),
   sheetLead: T('The maker’s own page for this tyre, with the tread, compound and construction pictures. Tap to enlarge.', 'Halaman resmi pabrikan untuk ban ini, dengan gambar telapak, kompon dan konstruksi. Ketuk untuk memperbesar.', '厂商对此轮胎的官方介绍页，含花纹、胶料和结构图。点击放大。'),
   sheetLeadShared: T('The maker’s catalogue pages that cover this tyre. Tap to enlarge.', 'Halaman katalog pabrikan yang memuat ban ini. Ketuk untuk memperbesar.', '厂商目录中包含此轮胎的页面。点击放大。'),
+  leafH: T('From the leaflet', 'Dari brosur', '宣传页要点'),
+  leafLead: T('What Dunlop’s own leaflet shows for this tyre, in plain words.', 'Isi brosur resmi untuk ban ini, dengan bahasa sederhana.', '用通俗的话说明官方宣传页对这款轮胎的介绍。'),
+  radarH: T('Performance against {x}', 'Performa dibanding {x}', '与 {x} 的性能对比'),
+  radarLead: T('{x} = 100. Further out is better.', '{x} = 100. Makin ke luar makin baik.', '{x} = 100，越靠外越好。'),
+  radarTest: T('Test:', 'Kondisi uji:', '测试条件：'),
+  barsH: T('Against the {x}', 'Dibanding {x}', '与{x}对比'),
+  up: T('higher is better', 'makin tinggi makin baik', '越高越好'), down: T('lower is better', 'makin rendah makin baik', '越低越好'),
+  ffbH: T('Feature, what it does, what the customer gets', 'Fitur, fungsi, manfaat', '特点、作用、好处'),
+  ffbF: T('Feature', 'Fitur', '特点'), ffbD: T('What it does', 'Fungsi', '作用'), ffbG: T('Customer gets', 'Manfaat', '好处'),
+  usesH: T('Made for', 'Untuk', '适用'),
+  scaleH: T('Where it sits: street to mud', 'Posisinya: jalan raya sampai lumpur', '定位：从公路到泥地'),
+  scale: { st: T('Street terrain', 'Street terrain', '公路型'), at: T('All terrain', 'All terrain', '全地形'), mt: T('Mud terrain', 'Mud terrain', '泥地型') },
+  scaleLead: T('Toward MT: bigger blocks, more grip off road, more noise and faster wear on asphalt.', 'Makin ke MT: blok lebih besar, cengkeraman off-road lebih kuat, lebih berisik dan lebih cepat aus di aspal.', '越接近 MT：花纹块越大，越野抓地越强，在沥青路上噪音越大、磨损越快。'),
   noOff: T('No current Dunlop or Falken product page.', 'Tidak ada halaman produk Dunlop atau Falken saat ini.', '目前没有 Dunlop 或 Falken 产品页面。'),
 };
 const f = (o, vars = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
@@ -134,6 +146,11 @@ module.exports = function tires(line, R) {
     <span class="rt-card-body"><small>${L(p.group)}</small><strong>${pn(p)}</strong><span class="rt-card-meta mono">${rims(p)} · ${f(X.sizesN, { n: p.sizes.length })}</span>${p.oem ? oemTag(p) : ''}</span>
   </a></li>`;
 
+  const finderLaunch = () => {
+    const R2 = require('./index');
+    return R2.hasFinder() ? h`<section class="sec sec-tight rt" aria-label="${L(X.byCar)}"><div class="wrap">${require('./finder').launcher()}</div></section>` : '';
+  };
+
   // ------------------------------------------------------------ overview
   function overview() {
     const path = lineUrl(line);
@@ -141,11 +158,9 @@ module.exports = function tires(line, R) {
     const segs = R.SEGMENTS.map((sg) => ({ ...sg, list: P.filter((p) => p.segment === sg.key) })).filter((sg) => sg.list.length);
     const panel = (sg, i) => {
       const cur = sg.list.filter((p) => p.status !== 'legacy').sort((a, b) => (b.oem - a.oem) || b.sizes.length - a.sizes.length);
-      const old = sg.list.filter((p) => p.status === 'legacy');
       return h`<div class="rt-panel" id="${sg.key}" data-seg-panel="${sg.key}"${i ? raw(' data-off') : ''}>
   <div class="rt-head rt-head-row"><h3>${L(sg.name)}</h3><p>${f(X.patternsSizes, { p: sg.list.length, n: sg.list.reduce((n, p) => n + p.sizes.length, 0) })}</p></div>
   <ul class="rt-cards">${cur.map(card)}</ul>
-  ${old.length ? h`<div class="rt-old"><h4>${L(X.older)}</h4><ul>${old.map((p) => h`<li>${plink(p)} <span class="mono">${rims(p)} · ${p.sizes.length}</span></li>`)}</ul></div>` : ''}
 </div>`;
     };
     const head = h`<header class="ph rt-ph rt-hero">
@@ -154,7 +169,7 @@ module.exports = function tires(line, R) {
     ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name) }]))}
     <h1 class="rise">${L(X.ovH1)}</h1>
     <p class="lede rise rise-d1">${f(X.ovLead, { n: total, p: P.length })}</p>
-    <div class="actions rise rise-d2">${C.waBtn(L(X.ask), lineAsk(path), 'red')}<a class="btn btn-line" href="${url('fitment/')}"><span>${L(X.byCar)}</span></a></div>
+    <div class="actions rise rise-d2">${C.waBtn(L(X.ask), lineAsk(path), 'red')}<a class="btn btn-line" href="${require('./index').hasFinder() ? ctx.url(require('./finder').FIND_PATH) : url('fitment/')}"><span>${L(X.byCar)}</span></a></div>
     <dl class="rt-stats rise rise-d2">
       <div><dt>${L(X.statSizes)}</dt><dd>${total}</dd></div><div><dt>${L(X.statPatterns)}</dt><dd>${P.length}</dd></div>
       <div><dt>${L(X.statModels)}</dt><dd>${R.vehicles.length}</dd></div><div><dt>${L(X.statSegs)}</dt><dd>${segs.length}</dd></div>
@@ -168,21 +183,87 @@ module.exports = function tires(line, R) {
     ${C.img(sg.scene, '', { sizes: '(max-width: 760px) 50vw, 20vw' })}<span><strong>${L(sg.name)}</strong><small>${f(X.patternsSizes, { p: sg.list.length, n: sg.list.reduce((n, p) => n + p.sizes.length, 0) })}</small></span></a></li>`)}</ul>
   ${segs.map(panel)}
 </div></section>
-<section class="sec sec-tight rt rt-band" aria-labelledby="h-ladder"><div class="wrap">
+<section class="sec rt nd-sec" aria-labelledby="h-ladder"><div class="wrap">
   <div class="rt-head"><h2 id="h-ladder">${L(X.ladderShort)}</h2><p>${L(X.ladderLead)}</p></div>
-  <ol class="rt-ladder">${LADDER.map((l, i) => {
-    const ps = l.patterns.map(bySlug).filter(Boolean);
-    return h`<li><span class="rt-step mono">${String(i + 1).padStart(2, '0')}</span><span class="rt-ladder-img">${ps[0] ? tireVis(ps[0]) : ''}</span>
-      <strong>${L(l.tier)}</strong><p>${L(l.customer)}</p><p class="rt-ladder-links">${ps.map((p, j) => h`${j ? ', ' : ''}${plink(p)}`)}</p></li>`;
-  })}</ol>
+  <div class="nd" data-needs>
+    <div class="nd-tabs" role="tablist" aria-label="${L(X.ladderShort)}">${LADDER.map((l, i) => h`<button type="button" role="tab" id="nd-t${i}" aria-controls="nd-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-nd="${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${L(l.tier)}</button>`)}<span class="nd-bar" aria-hidden="true"></span></div>
+    <div class="nd-stage">${LADDER.map((l, i) => {
+      const ps = l.patterns.map(bySlug).filter(Boolean);
+      return h`<div class="nd-panel" role="tabpanel" id="nd-p${i}" aria-labelledby="nd-t${i}" data-nd-panel="${i}">
+        <div class="nd-hero"><span class="nd-tire">${ps[0] ? tireVis(ps[0]) : ''}</span></div>
+        <div class="nd-copy">
+          <p class="nd-k mono">${String(i + 1).padStart(2, '0')} / ${String(LADDER.length).padStart(2, '0')}</p>
+          <h3>${L(l.tier)}</h3>
+          <p class="nd-who">${L(l.customer)}</p>
+          <ul class="nd-pats">${ps.map((p, j) => h`<li style="--j:${j}"><a href="${url(p.slug + '/')}"><span class="nd-pat-img">${tireVis(p)}</span><span><strong>${pn(p)}</strong><small class="mono">${rims(p)} · ${f(X.sizesN, { n: p.sizes.length })}</small></span>${C.icon('arrow')}</a></li>`)}</ul>
+        </div>
+      </div>`;
+    })}</div>
+  </div>
   <p class="rt-note">${L(X.ladderNote)}</p>
 </div></section>
+${finderLaunch()}
 ${sourceList(allSources, [TX.notPromise, X.photo])}`;
     return linePage({
       line, path, title: L(X.ovH1), description: f(X.ovLead, { n: total, p: P.length }),
       headHtml: head, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: lineAsk(path), scripts: ['retail.js'],
     });
   }
+
+  // ------------------------------------------------------------ leaflet visuals
+  // Radar of the leaflet's performance chart. Server draws the final shape; retail.js grows it from 100.
+  const radar = (lf) => {
+    const keys = Object.keys(lf.radar.axes); const n = keys.length;
+    const vals = keys.map((k) => lf.radar.axes[k]);
+    const top = Math.max(130, ...vals); const lo = 70; const RAD = 120; const cx = 170; const cy = 160;
+    const pt = (i, v) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n; const r = (RAD * (v - lo)) / (top - lo); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    const poly = (vs) => vs.map((v, i) => pt(i, v).map((x) => x.toFixed(1)).join(',')).join(' ');
+    const label = (i) => { const [x, y] = pt(i, top + 14); const anchor = Math.abs(x - cx) < 8 ? 'middle' : x > cx ? 'start' : 'end'; return { x, y, anchor }; };
+    const vs = lf.radar.vs;
+    return h`<figure class="rd" data-radar data-base="${poly(vals.map(() => 100))}" data-to="${poly(vals)}">
+      <svg viewBox="-40 -10 420 340" role="img" aria-label="${f(X.radarH, { x: vs })}">
+        ${[100, top].map((g) => h`<polygon class="rd-grid${g === 100 ? ' rd-100' : ''}" points="${poly(vals.map(() => g))}"/>`)}
+        ${keys.map((k, i) => { const [x, y] = pt(i, top); return h`<line class="rd-ax" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; })}
+        <polygon class="rd-base" points="${poly(vals.map(() => 100))}"/>
+        <polygon class="rd-shape" points="${poly(vals)}" data-rd-shape/>
+        ${keys.map((k, i) => { const [x, y] = pt(i, vals[i]); return h`<circle class="rd-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" data-rd-dot="${i}"/>`; })}
+        ${keys.map((k, i) => { const l = label(i); return h`<text class="rd-lb" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" text-anchor="${l.anchor}"><tspan class="rd-v" x="${l.x.toFixed(1)}" dy="-2">${vals[i]}</tspan><tspan x="${l.x.toFixed(1)}" dy="14">${L(R.AXES[k])}</tspan></text>`; })}
+      </svg>
+      <table class="sr-only"><caption>${f(X.radarH, { x: vs })}</caption><tbody>${keys.map((k) => h`<tr><th scope="row">${L(R.AXES[k])}</th><td>${lf.radar.axes[k]}</td></tr>`)}</tbody></table>
+    </figure>`;
+  };
+  const bars = (lf, name) => h`<div class="lbar" data-bars>${lf.bars.items.map(([k, v, dir]) => h`<div class="lbar-row">
+      <p><strong>${L(R.AXES[k])}</strong> <small>${L(X[dir])}</small></p>
+      <div class="lbar-track"><span class="lbar-fill" style="--v:${v / 120}"><b class="mono">${v}</b><em>${name}</em></span></div>
+      <div class="lbar-track lbar-old"><span class="lbar-fill" style="--v:${100 / 120}"><b class="mono">100</b><em>${L(lf.bars.vs)}</em></span></div>
+    </div>`)}</div>`;
+  const ffb = (lf) => h`<div class="ffb" data-ffb>
+    <div class="ffb-tabs" role="tablist" aria-label="${L(X.ffbH)}">${lf.ffb.map((x, i) => h`<button type="button" role="tab" id="ffb-t${i}" aria-controls="ffb-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-ffb-t="${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${L(x.feature)}</button>`)}</div>
+    <div class="ffb-stage">${lf.ffb.map((x, i) => h`<ol class="ffb-flow" role="tabpanel" id="ffb-p${i}" aria-labelledby="ffb-t${i}" data-ffb-p="${i}">
+      <li><small>${L(X.ffbF)}</small><strong>${L(x.feature)}</strong></li>
+      <li><small>${L(X.ffbD)}</small><strong>${L(x.does)}</strong></li>
+      <li class="ffb-gain"><small>${L(X.ffbG)}</small><strong>${L(x.gives)}</strong></li>
+    </ol>`)}</div>
+  </div>`;
+  const scaleBar = (k) => h`<div class="gsc" data-scale="${k}" style="--at:${{ st: 0, at: 1, mt: 2 }[k]}">
+    <p class="gsc-h">${L(X.scaleH)}</p>
+    <div class="gsc-track"><span class="gsc-mark" aria-hidden="true"></span>${['st', 'at', 'mt'].map((x) => h`<span class="gsc-stop${x === k ? ' on' : ''}"><b class="mono">${x.toUpperCase()}</b><small>${L(X.scale[x])}</small></span>`)}</div>
+    <p class="rt-note">${L(X.scaleLead)}</p>
+  </div>`;
+  const leafSection = (p) => {
+    const lf = p.leaflet;
+    if (!lf || !(lf.radar || lf.bars || lf.ffb || lf.scale)) return '';
+    const chart = lf.radar ? h`<div class="leaf-chart"><h3 class="rt-h3">${f(X.radarH, { x: lf.radar.vs })}</h3><p class="rt-note">${f(X.radarLead, { x: lf.radar.vs })}</p>${radar(lf)}<p class="rd-legend"><span><i class="rd-k1"></i>${pn(p)}</span><span><i class="rd-k2"></i>${lf.radar.vs} = 100</span></p>${lf.radar.test ? h`<p class="rt-note">${L(X.radarTest)} ${L(lf.radar.test)}</p>` : ''}<p class="rt-note">${L(X.claimsNote)}</p></div>`
+      : lf.bars ? h`<div class="leaf-chart"><h3 class="rt-h3">${f(X.barsH, { x: L(lf.bars.vs) })}</h3>${bars(lf, pn(p))}<p class="rt-note">${L(X.claimsNote)}</p></div>` : '';
+    return h`<section class="sec sec-tight rt leaf" aria-labelledby="p-leaf"><div class="wrap">
+  <div class="rt-head"><h2 id="p-leaf">${L(X.leafH)}</h2><p>${L(X.leafLead)}</p></div>
+  <div class="leaf-grid${chart ? '' : ' leaf-one'}">
+    ${lf.ffb ? h`<div><h3 class="rt-h3">${L(X.ffbH)}</h3>${ffb(lf)}</div>` : ''}
+    ${chart}
+  </div>
+  ${lf.scale ? scaleBar(lf.scale) : ''}
+</div></section>`;
+  };
 
   // ------------------------------------------------------------ pattern page
   function patternPage(p) {
@@ -199,6 +280,8 @@ ${sourceList(allSources, [TX.notPromise, X.photo])}`;
     }));
     vehicles.sort((a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));
     const makes = [...new Set(vehicles.map((v) => v.brand))];
+    const lfc = p.leaflet && (p.leaflet.radar || p.leaflet.bars);
+    const claims = (p.claims || []).filter((c, i) => !lfc || (p.leaflet.keepClaims || []).includes(i));
     const prose = [['tread', X.tread, p.pattern], ['compound', X.compound, p.compound], ['construction', X.construction, p.construction], ['sidewall', X.sidewall, p.sidewall]].filter(([, , v]) => v);
     const ask = (size) => shopMsg(path, X.askPattern, [`${p.brand} ${p.name}`, `${L(X.sizeLine)}: ${size || ''}`]);
     const norm = (x) => x.toUpperCase().replace(/^(F\/R|F|R)\s+/, '').replace(/\s*M\/C|\s+MC\b/g, '').replace(/\s*-\s*/, '-').replace(/\s+(Z?R)\s*(?=\d)/, '$1').replace(/ZR(?=\d)/, 'R').trim();
@@ -234,7 +317,7 @@ ${sourceList(allSources, [TX.notPromise, X.photo])}`;
       ${C.crumbs(crumbsFor(line, [{ label: L(p.segmentInfo.name), href: `${lineUrl(line)}#${p.segment}` }, { label: p.name }]))}
       <h1 class="rise"><small class="rt-brand">${p.brand} · ${L(p.group)}</small> ${p.name}</h1>
       <p class="lede rise rise-d1">${lead}</p>
-      <p class="rt-tags rise rise-d1">${statusTag(p)}${oemTag(p)}</p>
+      <p class="rt-tags rise rise-d1">${statusTag(p)}${oemTag(p)}${p.leaflet && p.leaflet.uses ? p.leaflet.uses.map((u) => h`<span class="rt-tag rt-tag-use">${L(R.USES[u])}</span>`) : ''}</p>
       <div class="actions rise rise-d2">${C.waBtn(L(X.ask), ask(''), 'wa')}<a class="btn btn-line" href="#p-sizes"><span>${L(X.sizesH)}</span></a></div>
     </div>
     <div class="rt-phead-tire rise rise-d1">${tireVis(p, true)}</div>
@@ -260,11 +343,12 @@ ${zhNote() ? h`<div class="wrap">${zhNote()}</div>` : ''}
     ${p.status === 'legacy' && !p.concept ? h`<p>${L(X.sellBySize)}</p>` : ''}
   </div>
   <div>
-    ${p.claims && p.claims.length ? h`<h2 class="rt-h3">${L(X.claimsH)}</h2><ul class="rt-claims">${p.claims.map((c) => h`<li><b class="mono">${c.value}</b><span><strong>${L(c.label)}</strong><small>${L(c.basis)}</small></span></li>`)}</ul><p class="rt-note">${L(X.claimsNote)}</p>` : ''}
+    ${claims.length ? h`<h2 class="rt-h3">${L(X.claimsH)}</h2><ul class="rt-claims">${claims.map((c) => h`<li><b class="mono">${c.value}</b><span><strong>${L(c.label)}</strong><small>${L(c.basis)}</small></span></li>`)}</ul><p class="rt-note">${L(X.claimsNote)}</p>` : ''}
     ${techs.length ? h`<h2 class="rt-h3">${L(X.techH)}</h2><ul class="rt-techchips">${techs.map((x) => h`<li><a href="${url('technology/')}#${x.id}"><strong>${L(x.name)}</strong><span>${L(x.notice)}</span></a></li>`)}</ul>` : ''}
     ${p.sellingPoints && p.sellingPoints.length ? h`<h2 class="rt-h3">${L(X.whoH)}</h2><ul class="rt-list">${p.sellingPoints.map((c) => h`<li>${L(c)}</li>`)}</ul>` : ''}
   </div>
 </div></section>
+${leafSection(p)}
 ${p.sheets.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-sheet"><div class="wrap">
   <div class="rt-head"><h2 id="p-sheet">${L(X.sheetH)}</h2><p>${L(p.sheets.length > 1 || p.segment === 'moto' ? X.sheetLeadShared : X.sheetLead)}</p></div>
   ${sheets(p.sheets, X.sheetH)}
@@ -292,7 +376,7 @@ ${vehicles.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-fit">
     return linePage({
       line, path, title: `${p.brand} ${p.name}`,
       description: `${p.brand} ${p.name} (${L(p.group)}): ${lead}`,
-      headHtml: head, tabsHtml: tabs(line, TABS, null), body, ctaMsg: ask(''),
+      headHtml: head, tabsHtml: tabs(line, TABS, null), body, ctaMsg: ask(''), scripts: ['retail.js'],
     });
   }
 

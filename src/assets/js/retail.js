@@ -1,6 +1,9 @@
 // Toko brand guides: fitment search and size comparison. Strings come from data attributes
 // written by the page in its own language. No dependencies.
 (function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const swap = (fn) => (!reduce && document.startViewTransition ? document.startViewTransition(fn) : fn());
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
 
   // Segment switcher on the range page: one segment's patterns at a time. Without JS all show.
@@ -18,6 +21,151 @@
     panels.forEach((p) => p.removeAttribute('data-off'));
     show(location.hash.slice(1) || tabs[0].dataset.seg, !!location.hash);
   }
+
+  // "Choose by what the customer wants": tabs with a sliding marker; the tyre rolls in on change.
+  document.querySelectorAll('[data-needs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[data-nd]')];
+    const panels = [...root.querySelectorAll('[data-nd-panel]')];
+    const bar = root.querySelector('.nd-bar');
+    root.classList.add('nd-on');
+    let cur = -1;
+    const place = (b) => { bar.style.setProperty('--x', `${b.offsetLeft}px`); bar.style.setProperty('--w', `${b.offsetWidth}px`); };
+    const show = (i, focus) => {
+      if (i === cur) return;
+      const dir = i > cur ? 1 : -1; cur = i;
+      tabs.forEach((b, k) => { const on = k === i; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; p.classList.remove('nd-in'); });
+      const p = panels[i]; p.style.setProperty('--dir', dir); void p.offsetWidth; p.classList.add('nd-in');
+      place(tabs[i]);
+      if (focus) tabs[i].focus();
+      const sc = tabs[i].parentNode; if (sc.scrollWidth > sc.clientWidth) sc.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: 'smooth' });
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); } });
+    });
+    show(0);
+    window.addEventListener('resize', () => place(tabs[cur]));
+  });
+
+  // Play an animation once when the element scrolls into view.
+  const onView = (el, fn, th = 0.35) => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: th });
+    io.observe(el);
+  };
+  const ease = (k) => 1 - Math.pow(1 - k, 3);
+
+  // Leaflet radar: grows from the 100 line to the pattern's values.
+  document.querySelectorAll('[data-radar]').forEach((fig) => {
+    const shape = fig.querySelector('[data-rd-shape]');
+    const dots = [...fig.querySelectorAll('[data-rd-dot]')];
+    const parse = (x) => x.split(' ').map((p) => p.split(',').map(Number));
+    const A = parse(fig.dataset.base); const B = parse(fig.dataset.to);
+    const at = (k) => A.map(([x, y], i) => [x + (B[i][0] - x) * k, y + (B[i][1] - y) * k]);
+    const draw = (k) => { const P = at(k); shape.setAttribute('points', P.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')); dots.forEach((d, i) => { d.setAttribute('cx', P[i][0]); d.setAttribute('cy', P[i][1]); }); };
+    if (reduce || !('IntersectionObserver' in window)) return;
+    draw(0); fig.classList.add('rd-wait');
+    onView(fig, () => {
+      fig.classList.remove('rd-wait'); fig.classList.add('rd-go');
+      const t0 = performance.now();
+      const step = (now) => { const k = Math.min(1, (now - t0) / 1300); draw(ease(k)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  });
+
+  // Bars and the ST–AT–MT scale animate in when seen.
+  document.querySelectorAll('[data-bars], [data-scale]').forEach((el) => { if (reduce || !('IntersectionObserver' in window)) return; el.classList.add('anim-wait'); onView(el, () => el.classList.replace('anim-wait', 'anim-go')); });
+
+  // Feature → function → benefit stepper.
+  document.querySelectorAll('[data-ffb]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[data-ffb-t]')];
+    const panels = [...root.querySelectorAll('[data-ffb-p]')];
+    root.classList.add('ffb-on');
+    const show = (i, focus) => {
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; p.classList.remove('ffb-in'); });
+      void panels[i].offsetWidth; panels[i].classList.add('ffb-in');
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('keydown', (e) => { const d = ['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 0; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); } });
+    });
+    show(0);
+  });
+
+  // Sidewall decoder: tap a part of the size; it plays through the parts once when first seen.
+  const decEl = document.querySelector('[data-dec]');
+  if (decEl) {
+    const C = JSON.parse(decEl.dataset.dec);
+    const code = decEl.querySelector('[data-dec-code]');
+    const arc = decEl.querySelector('[data-dec-arc]');
+    const diag = decEl.querySelector('[data-dec-diag]');
+    const kEl = decEl.querySelector('[data-dec-k]'); const big = decEl.querySelector('[data-dec-big]'); const tEl = decEl.querySelector('[data-dec-t]');
+    const card = decEl.querySelector('.dec-card');
+    const exs = [...decEl.querySelectorAll('[data-dec-ex]')];
+    let size = null; let cur = 'w'; let timer = null;
+    const ORDER = ['w', 'a', 'c', 'r', 'l', 's'];
+    const parse = (x) => { const m = x.match(/^(\d{3})\/(\d{2})\s*(Z?R)(\d{2})\s*(\d{2,3})([A-Z])$/); return m && { w: m[1], a: m[2], c: m[3], r: m[4], l: m[5], s: m[6] }; };
+    const segs = (z) => [['w', z.w], ['', '/'], ['a', z.a], ['', ' '], ['c', z.c], ['r', z.r], ['', ' '], ['l', z.l], ['s', z.s]];
+    const vars = (z) => { const kg = C.li[z.l] || '?'; return { w: z.w, a: z.a, h: Math.round((z.w * z.a) / 100), r: z.r, kg, kg4: typeof kg === 'number' ? (kg * 4).toLocaleString() : '?', kmh: C.sp[z.s] || '?' }; };
+    const select = (part, user) => {
+      if (user && timer) { clearInterval(timer); timer = null; }
+      cur = part;
+      code.querySelectorAll('[data-part]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === part)));
+      arc.querySelectorAll('tspan').forEach((t) => t.classList.toggle('on', t.dataset.p === part));
+      diag.setAttribute('class', `dec-diag on-${part}`);
+      const v = vars(size);
+      kEl.textContent = C.parts[part][0]; big.textContent = size[part];
+      tEl.textContent = fill(C.parts[part][1], v);
+      card.classList.remove('dec-in'); void card.offsetWidth; card.classList.add('dec-in');
+    };
+    const load = (x) => {
+      size = parse(x);
+      exs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.decEx === x)));
+      const ss = segs(size);
+      code.innerHTML = ss.map(([p, v]) => (p ? `<button type="button" class="mono" data-part="${p}" aria-pressed="false" aria-label="${esc(C.parts[p][0])} ${esc(v)}">${esc(v)}</button>` : `<span aria-hidden="true">${v === ' ' ? '&nbsp;' : esc(v)}</span>`)).join('');
+      arc.innerHTML = ss.map(([p, v]) => `<tspan${p ? ` data-p="${p}"` : ''}>${v === ' ' ? '&#160;' : esc(v)}</tspan>`).join('');
+      select(cur);
+    };
+    code.addEventListener('click', (e) => { const b = e.target.closest('[data-part]'); if (b) select(b.dataset.part, true); });
+    exs.forEach((b) => b.addEventListener('click', () => { if (timer) { clearInterval(timer); timer = null; } load(b.dataset.decEx); }));
+    load(exs[0].dataset.decEx);
+    onView(decEl, () => { let i = 0; timer = setInterval(() => { i += 1; if (i >= ORDER.length) { clearInterval(timer); timer = null; select('w'); return; } select(ORDER[i]); }, 1700); }, 0.5);
+  }
+
+  // Load index and speed symbol lookups.
+  const liL = document.querySelector('[data-li-look]');
+  if (liL) {
+    const C = JSON.parse(decEl ? decEl.dataset.dec : '{"li":{}}');
+    const r = liL.querySelector('[data-li-in]');
+    const run = () => { const kg = C.li[r.value]; liL.querySelector('[data-li-n]').textContent = r.value; liL.querySelector('[data-li-kg]').textContent = `${kg} kg`; liL.querySelector('[data-li-bar]').style.setProperty('--v', (kg / 1550).toFixed(3)); };
+    r.addEventListener('input', run); run();
+  }
+  const spL = document.querySelector('[data-sp-look]');
+  if (spL) {
+    const C = JSON.parse(decEl ? decEl.dataset.dec : '{"sp":{}}');
+    const bs = [...spL.querySelectorAll('[data-sp]')];
+    const set = (k) => {
+      const v = C.sp[k]; const f = Math.min(1, v / 300);
+      bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sp === k)));
+      spL.querySelector('[data-sp-kmh]').textContent = v;
+      spL.querySelector('[data-sp-arc]').style.setProperty('--v', (f * 100).toFixed(1));
+      spL.querySelector('[data-sp-needle]').style.setProperty('--deg', `${(-90 + f * 180).toFixed(1)}deg`);
+    };
+    bs.forEach((b) => b.addEventListener('click', () => set(b.dataset.sp)));
+    set('V');
+  }
+
+  // Code explainers: a row of codes, one explanation at a time.
+  document.querySelectorAll('[data-xp]').forEach((root) => {
+    const ks = [...root.querySelectorAll('[data-xp-k]')]; const ps = [...root.querySelectorAll('[data-xp-p]')];
+    root.classList.add('xp-on');
+    const show = (i, focus) => { ks.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; }); ps.forEach((p, k) => { p.hidden = k !== i; p.classList.remove('xp-in'); }); void ps[i].offsetWidth; ps[i].classList.add('xp-in'); if (focus) ks[i].focus(); };
+    ks.forEach((b, i) => { b.addEventListener('click', () => show(i)); b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); show((i + d + ks.length) % ks.length, true); } }); });
+    show(0);
+  });
 
   // Fitment table filter
   const ctl = document.querySelector('[data-fit-controls]');
@@ -78,15 +226,15 @@
       const p = document.createElement('p');
       p.className = ok ? 'rt-ok' : 'rt-warn';
       p.textContent = `${fill(T.diff, { d: (d > 0 ? '+' : '') + d.toFixed(1) })} ${ok ? T.ok : T.warn} ${fill(T.speed, { v: (100 * (1 + d / 100)).toFixed(0) })}`;
-      out.append(t, p);
+      const R = 64; const k = R / Math.max(x.dia, y.dia);
+      const vis = document.createElement('div'); vis.className = 'rt-calc-vis';
+      vis.innerHTML = `<svg viewBox="0 0 160 160" aria-hidden="true"><circle class="c-a" cx="80" cy="80" r="${(x.dia * k).toFixed(1)}"/><circle class="c-a-rim" cx="80" cy="80" r="${(x.dia * k - x.side * k * 2).toFixed(1)}"/><circle class="c-b" cx="80" cy="80" r="${(y.dia * k).toFixed(1)}"/><circle class="c-b-rim" cx="80" cy="80" r="${(y.dia * k - y.side * k * 2).toFixed(1)}"/></svg><p><i class="c-a"></i>${calc.dataset.orig}<i class="c-b"></i>${calc.dataset.next}</p>`;
+      out.append(vis, t, p);
     };
     a.addEventListener('input', run);
     b.addEventListener('input', run);
     run();
   }
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const swap = (fn) => (!reduce && document.startViewTransition ? document.startViewTransition(fn) : fn());
 
   // Car finder: Mobil's oil and the Dunlop/Falken tyres for one car. Data from the page's JSON block.
   document.querySelectorAll('[data-finder]').forEach((root) => {
@@ -96,18 +244,26 @@
     const clear = root.querySelector('[data-fd-clear]');
     const list = root.querySelector('[data-fd-list]');
     const out = root.querySelector('[data-fd-result]');
-    const makes = [...root.querySelectorAll('[data-fd-make]')];
-    const more = root.querySelector('[data-fd-more]');
-    if (more) more.addEventListener('click', () => { const ul = root.querySelector('[data-fd-makes]'); ul.classList.add('open'); more.parentNode.remove(); });
+    const mk = root.querySelector('[data-fd-make]');
+    const md = root.querySelector('[data-fd-model]');
     const key = (c) => `${c.k}|${c.m}`;
     const norm = (x) => x.toLowerCase().replace(/[-()]/g, '').replace(/\s+/g, ' ').trim();
     D.cars.forEach((c) => { c.s = norm(`${c.k} ${c.m}`); });
-    const carBtn = (c) => `<li><button type="button" data-car="${esc(key(c))}"><span>${esc(c.m)}</span><small>${esc(c.y || (c.a ? `${t.cls[c.c]} · ${t.fuel[c.u]}` : ''))}</small>${c.a ? '<i class="fd-has-oil" aria-hidden="true"></i>' : ''}</button></li>`;
-    const showList = (cars, head) => {
+    // Suggestions under the search box: at most 8, arrow keys to move, Enter to open.
+    let hits = []; let at = -1;
+    const mark = () => list.querySelectorAll('[data-car]').forEach((b, i) => b.classList.toggle('on', i === at));
+    const showList = (cars) => {
+      hits = cars.slice(0, 8); at = hits.length ? 0 : -1;
       list.hidden = false;
-      list.innerHTML = cars.length ? `${head ? `<p class="fd-label">${esc(head)} · ${esc(t.count.replace('{n}', cars.length))}</p>` : ''}<ul class="fd-cars">${cars.slice(0, 60).map(carBtn).join('')}</ul>` : `<p class="fd-none">${esc(t.none.replace('{q}', q.value))}</p>`;
+      list.innerHTML = hits.length ? `<ul class="fd-sug">${hits.map((c, i) => `<li><button type="button" tabindex="-1" data-car="${esc(key(c))}" style="--i:${i}"><span><small>${esc(c.k)}</small>${esc(c.m)}</span>${c.a ? '<i class="fd-has-oil" aria-hidden="true"></i>' : ''}</button></li>`).join('')}</ul>` : `<p class="fd-none">${esc(t.none.replace('{q}', q.value))}</p>`;
+      mark();
     };
-    const pressMake = (m) => makes.forEach((b) => { const on = b.dataset.fdMake === m; b.setAttribute('aria-pressed', String(on)); if (on) b.closest('ul').classList.add('open'); });
+    const fillModels = (m, sel) => {
+      md.innerHTML = md.options[0].outerHTML;
+      md.disabled = !m;
+      if (m) D.cars.filter((c) => c.k === m).sort((x, y) => x.m.localeCompare(y.m)).forEach((c) => { const o = new Option(c.m, key(c)); md.add(o); });
+      md.value = sel || '';
+    };
     const oilCard = (slug, label, i) => { const o = D.oils[slug]; return `<a class="fd-pick lb-${o.tone}" href="${o.h}" style="--i:${i}"><span class="fd-pick-img"><img src="${o.i}" alt=""></span><span><small>${esc(label)}</small><strong>${esc(o.n.replace(` ${o.v}`, ''))}</strong><b class="mono">${esc(o.v)}</b></span></a>`; };
     const waLink = (c) => {
       const oil = c.a ? c.a.map((s) => D.oils[s].n).join(' / ') : '';
@@ -130,28 +286,32 @@
       const u = new URL(location.href); u.searchParams.set('car', key(c)); history.replaceState(null, '', u);
       if (scroll) out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
     };
-    const pick = (k, scroll) => { const c = D.cars.find((x) => key(x) === k); if (!c) return; pressMake(c.k); list.hidden = true; q.value = `${c.k} ${c.m}`; clear.hidden = false; render(c, scroll); };
+    const pick = (k, scroll) => { const c = D.cars.find((x) => key(x) === k); if (!c) return; list.hidden = true; q.value = `${c.k} ${c.m}`; clear.hidden = false; mk.value = c.k; fillModels(c.k, k); render(c, scroll); };
     q.addEventListener('input', () => {
       const terms = norm(q.value).split(' ').filter(Boolean);
       clear.hidden = !q.value;
       if (!terms.length) { list.hidden = true; return; }
-      pressMake(null);
-      const hits = D.cars.filter((c) => terms.every((x) => c.s.includes(x)));
-      hits.sort((a, b) => (!!b.a - !!a.a));
-      showList(hits);
+      const found = D.cars.filter((c) => terms.every((x) => c.s.includes(x)));
+      found.sort((a, b) => (!!b.a - !!a.a) || a.s.indexOf(terms[0]) - b.s.indexOf(terms[0]));
+      showList(found);
     });
-    q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = list.querySelector('[data-car]'); if (b) pick(b.dataset.car, true); } });
-    clear.addEventListener('click', () => { q.value = ''; clear.hidden = true; list.hidden = true; out.innerHTML = ''; pressMake(null); q.focus(); });
-    makes.forEach((b) => b.addEventListener('click', () => {
-      const m = b.dataset.fdMake; const on = b.getAttribute('aria-pressed') === 'true';
-      pressMake(on ? null : m);
-      if (on) { list.hidden = true; return; }
-      showList(D.cars.filter((c) => c.k === m).sort((x, y) => (!!y.a - !!x.a) || x.m.localeCompare(y.m)), m);
-    }));
+    q.addEventListener('keydown', (e) => {
+      if (list.hidden || !hits.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; mark(); }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(key(hits[Math.max(0, at)]), true); }
+      else if (e.key === 'Escape') list.hidden = true;
+    });
+    document.addEventListener('click', (e) => { if (!root.querySelector('.fd-search').contains(e.target) && !list.contains(e.target)) list.hidden = true; });
+    clear.addEventListener('click', () => { q.value = ''; clear.hidden = true; list.hidden = true; out.innerHTML = ''; mk.value = ''; fillModels(''); q.focus(); const u = new URL(location.href); u.searchParams.delete('car'); u.searchParams.delete('q'); history.replaceState(null, '', u); });
+    mk.addEventListener('change', () => { fillModels(mk.value); if (mk.value) md.focus(); });
+    md.addEventListener('change', () => { if (md.value) pick(md.value, true); });
     list.addEventListener('click', (e) => { const b = e.target.closest('[data-car]'); if (b) pick(b.dataset.car, true); });
     const p = new URLSearchParams(location.search);
     if (p.get('car')) pick(p.get('car'), false);
-    else if (p.get('q')) { q.value = p.get('q'); q.dispatchEvent(new Event('input')); }
+    else if (p.get('q')) {
+      q.value = p.get('q'); q.dispatchEvent(new Event('input'));
+      if (hits.length === 1) pick(key(hits[0]), false); else q.focus();
+    }
   });
 
   // Range filter: fuel and type chips.

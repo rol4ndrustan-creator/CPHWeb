@@ -213,10 +213,7 @@ const FIND = {
 function findBlock() {
   const R = require('./retail');
   if (!R.hasFinder()) return '';
-  return h`<section class="sec fd-sec" aria-labelledby="rt-find"><div class="wrap">
-  <div class="sh sh-split"><div><h2 class="rv" id="rt-find">${L(FIND.h)}</h2></div><div><p class="lede rv rv-d1">${L(FIND.lead)}</p></div></div>
-  ${require('./retail/finder').block('about/retail/', { id: 'cari' })}
-</div></section>`;
+  return h`<section class="sec sec-tight" aria-label="${L(FIND.h)}"><div class="wrap">${require('./retail/finder').launcher()}</div></section>`;
 }
 function guides() {
   const list = retailLines();

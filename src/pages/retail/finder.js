@@ -11,12 +11,20 @@ const { page } = require('../../lib/layout');
 const { T, sourceList, pageLine } = require('./common');
 
 const F = {
-  h1: T('Find oil and tyres by car', 'Cari oli dan ban per mobil', '按车型查找机油和轮胎'),
+  h1: T('Find by car', 'Cari per mobil', '按车型查找'),
   lead: T('Type the car or pick the make. You get the oil Mobil recommends for it and the Dunlop or Falken tyres in its factory size.', 'Ketik nama mobil atau pilih mereknya. Anda langsung melihat oli yang direkomendasikan Mobil dan ban Dunlop atau Falken untuk ukuran bawaannya.', '输入车型或选择品牌，即可查看美孚推荐的机油，以及符合原厂规格的 Dunlop 或 Falken 轮胎。'),
   search: T('Car model', 'Model mobil', '车型'),
   ph: T('For example Avanza, Xpander, CR-V', 'Misalnya Avanza, Xpander, CR-V', '例如 Avanza、Xpander、CR-V'),
-  makes: T('Or pick the make', 'Atau pilih merek', '或选择品牌'),
-  more: T('{n} more makes', '{n} merek lain', '其他 {n} 个品牌'),
+  or: T('or', 'atau', '或'),
+  go: T('Search', 'Cari', '搜索'),
+  launchH: T('What fits this car?', 'Apa yang cocok untuk mobil ini?', '这款车配什么？'),
+  launchLead: T('Type the customer’s car: you get Mobil’s oil and the Dunlop or Falken tyres in its factory size.', 'Ketik mobil pelanggan: muncul oli rekomendasi Mobil dan ban Dunlop atau Falken untuk ukuran bawaannya.', '输入顾客的车型：即可看到美孚推荐机油和原厂规格的 Dunlop 或 Falken 轮胎。'),
+  launchN: T('{n} car models from {m} makes', '{n} model mobil dari {m} merek', '{m} 个品牌共 {n} 款车型'),
+  model: T('Model', 'Model', '车型'),
+  pickMake: T('Choose make', 'Pilih merek', '选择品牌'),
+  pickModel: T('Choose model', 'Pilih model', '选择车型'),
+  popular: T('Most common', 'Paling umum', '常见品牌'),
+  otherMakes: T('Other makes', 'Merek lain', '其他品牌'),
   models: T('Models', 'Model', '车型'),
   none: T('No car matches “{q}”. Try a shorter name, or ask us on WhatsApp.', 'Tidak ada mobil yang cocok dengan “{q}”. Coba nama yang lebih pendek, atau tanya kami lewat WhatsApp.', '没有与“{q}”匹配的车型。请尝试更短的名称，或通过 WhatsApp 询问。'),
   oil: T('Engine oil', 'Oli mesin', '机油'),
@@ -86,8 +94,7 @@ function block(path, { id = 'cari', dark = false } = {}) {
   const d = data();
   const makes = [...new Set(d.cars.map((c) => c.k))];
   const top = ['Toyota', 'Daihatsu', 'Honda', 'Suzuki', 'Mitsubishi', 'Nissan', 'Hyundai', 'Wuling', 'Mazda', 'Kia'];
-  const SHOW = top.length;
-  const order = [...top.filter((m) => makes.includes(m)), ...makes.filter((m) => !top.includes(m))];
+  const order = [...top.filter((m) => makes.includes(m)), ...makes.filter((m) => !top.includes(m)).sort()];
   const strings = {
     none: L(F.none), oil: L(F.oil), first: L(F.first), second: L(F.second), either: L(F.either), noOil: L(F.noOil), tyres: L(F.tyres), noTyre: L(F.noTyre),
     gear: L(F.gear), manual: L(F.manual), ask: L(F.ask), count: L(F.count), open: L(F.open),
@@ -96,16 +103,35 @@ function block(path, { id = 'cari', dark = false } = {}) {
   };
   const json = JSON.stringify({ cars: d.cars, oils: d.oils, tyres: d.tyres, gear: d.gear, t: strings }).replace(/</g, '\\u003c');
   return h`<div class="fd${dark ? ' fd-dark' : ''}" id="${id}" data-finder>
+  <div class="fd-top">
   <div class="fd-search">
     <label for="${id}-q">${L(F.search)}</label>
     <div class="fd-field">${C.icon('search')}<input id="${id}-q" type="search" autocomplete="off" placeholder="${L(F.ph)}" data-fd-q aria-controls="${id}-list"><button type="button" class="fd-clear" data-fd-clear hidden>${L(F.clear)}</button></div>
+    <div class="fd-list" id="${id}-list" data-fd-list hidden></div>
   </div>
-  <p class="fd-label" id="${id}-mk">${L(F.makes)}</p>
-  <ul class="fd-makes" aria-labelledby="${id}-mk" data-fd-makes>${order.map((m, i) => h`<li${i >= SHOW ? raw(' class="fd-x"') : ''}><button type="button" data-fd-make="${m}" aria-pressed="false">${m}<small>${d.cars.filter((c) => c.k === m).length}</small></button></li>`)}${order.length > SHOW ? h`<li class="fd-morel"><button type="button" class="fd-morebtn" data-fd-more aria-expanded="false">${f(F.more, { n: order.length - SHOW })}</button></li>` : ''}</ul>
-  <div class="fd-list" id="${id}-list" data-fd-list hidden></div>
+  <div class="fd-pickers">
+    <span class="fd-or">${L(F.or)}</span>
+    <div class="fd-sel"><label for="${id}-mk">${L(F.make)}</label><select id="${id}-mk" data-fd-make><option value="">${L(F.pickMake)}</option><optgroup label="${L(F.popular)}">${order.slice(0, top.length).map((m) => h`<option value="${m}">${m}</option>`)}</optgroup><optgroup label="${L(F.otherMakes)}">${order.slice(top.length).map((m) => h`<option value="${m}">${m}</option>`)}</optgroup></select></div>
+    <div class="fd-sel"><label for="${id}-md">${L(F.model)}</label><select id="${id}-md" data-fd-model disabled><option value="">${L(F.pickModel)}</option></select></div>
+  </div>
+  </div>
   <div class="fd-result" data-fd-result aria-live="polite"></div>
   <script type="application/json" data-fd-data>${raw(json)}</script>
 </div>`;
+}
+
+// A small search bar that opens the finder page. A plain GET form: it works without script.
+const FIND_PATH = 'about/retail/find-by-car/';
+function launcher({ title, lead, dark = false } = {}) {
+  const d = data();
+  return h`<form class="fd-launch${dark ? ' fd-launch-dark' : ''}" action="${ctx.url(FIND_PATH)}" method="get" role="search">
+  <div class="fd-launch-text"><p class="fd-launch-k">${C.icon('search')}<span>${L(F.h1)}</span></p><h2>${L(title || F.launchH)}</h2><p>${L(lead || F.launchLead)}</p></div>
+  <div class="fd-launch-go">
+    <label class="sr-only" for="fl-q">${L(F.search)}</label>
+    <div class="fd-field">${C.icon('search')}<input id="fl-q" name="q" type="search" autocomplete="off" placeholder="${L(F.ph)}"><button type="submit" class="btn btn-red"><span>${L(F.go)}</span></button></div>
+    <p class="fd-launch-n">${f(F.launchN, { n: d.cars.length, m: new Set(d.cars.map((c) => c.k)).size })}</p>
+  </div>
+</form>`;
 }
 
 // Static table of Mobil's recommendations, for readers without script and for search engines.
@@ -121,7 +147,7 @@ function table() {
 }
 
 function findPage() {
-  const path = 'about/retail/find-by-car/';
+  const path = FIND_PATH;
   const d = data();
   const hero = h`<header class="ph rt-ph fd-hero">
   <div class="ph-bg" data-parallax>${C.img('retail/dunlop-falken/scene/sp-sport-lm705', '', { eager: true, sizes: '100vw' })}</div>
@@ -138,4 +164,4 @@ ${sourceList(['src-mobil-4w-2026', 'src-dunlop-website'])}`;
   return { path, html: page({ title: L(F.h1), description: L(F.lead), path, section: 'partners', body, ctaMsg: wa.link([t('msg.hello'), L(F.askLine), '', pageLine(path)]), scripts: ['retail.js'] }) };
 }
 
-module.exports = { block, table, findPage, data, F };
+module.exports = { block, table, findPage, launcher, data, F, FIND_PATH };

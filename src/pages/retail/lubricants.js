@@ -19,8 +19,6 @@ const X = {
   statOils: T('engine oils', 'oli mesin', '款机油'),
   statGear: T('transmission fluids', 'oli transmisi', '款变速箱油'),
   statCars: T('car models in Mobil’s table', 'model mobil di tabel Mobil', '款车型在美孚推荐表中'),
-  finderH: T('The right oil for each car', 'Oli yang tepat untuk tiap mobil', '按车型选对机油'),
-  finderLead: T('Mobil’s own recommendation per model, with the tyres that fit the same car.', 'Rekomendasi Mobil per model, lengkap dengan ban yang cocok untuk mobil yang sama.', '美孚按车型给出的推荐，并附上同一车型适用的轮胎。'),
   rangeH: T('The range', 'Rangkaian produk', '产品系列'),
   rangeLead: T('Filter by fuel and oil type. Each card opens the product with its standards and the cars that use it.', 'Saring berdasarkan bahan bakar dan jenis oli. Setiap kartu membuka produk dengan standar dan mobil yang memakainya.', '按燃油和机油类型筛选。点击卡片可查看产品标准及适用车型。'),
   fuelF: T('Fuel', 'Bahan bakar', '燃油'),
@@ -113,7 +111,7 @@ module.exports = function lubricants(line, R) {
       ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name) }]))}
       <h1 class="rise">${L(X.h1)}</h1>
       <p class="lede rise rise-d1">${f(X.lead, { p: engine.length, g: gear.length })}</p>
-      <div class="actions rise rise-d2"><a class="btn btn-red" href="#cari">${C.icon('search')}<span>${L(X.byCar)}</span></a>${C.waBtn(L(X.ask), lineAsk(path), 'line')}</div>
+      <div class="actions rise rise-d2"><a class="btn btn-red" href="${ctx.url(finder.FIND_PATH)}">${C.icon('search')}<span>${L(X.byCar)}</span></a>${C.waBtn(L(X.ask), lineAsk(path), 'line')}</div>
     </div>
     <div class="lb-hero-bottles">${C.img(R.HERO, 'Mobil 1', { eager: true, sizes: '(max-width: 960px) 100vw, 55vw' })}</div>
   </div>
@@ -121,11 +119,7 @@ module.exports = function lubricants(line, R) {
 </header>`;
     const chip = (group, key, label, on) => h`<li><button type="button" data-lb-${group}="${key}" aria-pressed="${on ? 'true' : 'false'}">${L(label)}</button></li>`;
     const body = h`
-<section class="sec rt fd-sec" aria-labelledby="h-cari"><div class="wrap">
-  <div class="rt-head"><h2 id="h-cari">${L(X.finderH)}</h2><p>${L(X.finderLead)}</p></div>
-  ${finder.block(path, { id: 'cari' })}
-  ${finder.table()}
-</div></section>
+<section class="sec sec-tight rt" aria-label="${L(finder.F.h1)}"><div class="wrap">${finder.launcher()}</div></section>
 <section class="sec sec-tight rt rt-band" aria-labelledby="h-range"><div class="wrap" data-lb-filter data-count-t="${L(X.shown)}">
   <div class="rt-head rt-head-row"><h2 id="h-range">${L(X.rangeH)}</h2><p>${L(X.rangeLead)}</p></div>
   <div class="lb-filters">
@@ -205,7 +199,7 @@ ${sourceList(sources, [TX.notPromise])}`;
 </div></section>
 ${cars.length ? h`<section class="sec sec-tight rt" id="p-cars" aria-labelledby="p-cars-h"><div class="wrap">
   <div class="rt-head"><h2 id="p-cars-h">${L(X.carsH)}</h2><p>${f(X.carsLead, { n: cars.length })}</p></div>
-  <div class="rt-fitgrid lb-cars">${makes.map((m) => h`<div><h3>${m}</h3><ul>${cars.filter((c) => c.make === m).map((c) => h`<li><a href="${url()}?car=${encodeURIComponent(`${c.make}|${c.model}`)}#cari"><i class="lb-dot${c.rank === 1 ? ' on' : ''}" aria-label="${c.rank === 1 ? L(finder.F.first) : L(finder.F.second)}"></i>${c.model}</a></li>`)}</ul></div>`)}</div>
+  <div class="rt-fitgrid lb-cars">${makes.map((m) => h`<div><h3>${m}</h3><ul>${cars.filter((c) => c.make === m).map((c) => h`<li><a href="${ctx.url(finder.FIND_PATH)}?car=${encodeURIComponent(`${c.make}|${c.model}`)}"><i class="lb-dot${c.rank === 1 ? ' on' : ''}" aria-label="${c.rank === 1 ? L(finder.F.first) : L(finder.F.second)}"></i>${c.model}</a></li>`)}</ul></div>`)}</div>
 </div></section>` : ''}
 ${sibs.length ? h`<section class="sec sec-tight rt rt-band" aria-labelledby="p-fam"><div class="wrap">
   <div class="rt-head"><h2 id="p-fam">${L(X.family)}</h2></div>

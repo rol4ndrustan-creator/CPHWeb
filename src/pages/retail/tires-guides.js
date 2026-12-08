@@ -26,6 +26,22 @@ const G = {
     ['V', T('Speed symbol: the highest sustained speed at that load. V = 240 km/h.', 'Simbol kecepatan: kecepatan tertinggi yang dapat dipertahankan pada beban itu. V = 240 km/jam.', '速度符号：该载重下可持续的最高速度。V = 240 公里/小时。')],
   ],
   sizeSrc: T('Example from the “Fakta Ban” page of the Falken catalogue.', 'Contoh dari halaman “Fakta Ban” di katalog Falken.', '示例取自 Falken 目录的“轮胎知识”页。'),
+  decH: T('Tap a part of the size', 'Ketuk bagian ukuran', '点击规格的各部分'),
+  decLead: T('Every replacement starts here. Pick an example, then tap each part to see what it means.', 'Semua penggantian ban dimulai dari sini. Pilih contoh, lalu ketuk tiap bagian untuk melihat artinya.', '每次换胎都从这里开始。选一个示例，再点击各部分查看含义。'),
+  examples: T('Examples', 'Contoh', '示例'),
+  part: {
+    w: [T('Width', 'Lebar', '宽度'), T('{w} mm from sidewall to sidewall, inflated.', '{w} mm dari dinding ke dinding, saat dipompa.', '充气后两侧胎侧之间宽 {w} 毫米。')],
+    a: [T('Aspect ratio', 'Rasio aspek', '扁平比'), T('The sidewall is {a}% of the width: {h} mm tall. A lower number means a shorter sidewall, sharper steering and a firmer ride.', 'Tinggi dinding samping {a}% dari lebar: {h} mm. Angka lebih kecil berarti dinding lebih pendek, kemudi lebih tajam dan lebih keras.', '胎侧高度为宽度的 {a}%，即 {h} 毫米。数字越小，胎侧越矮，转向越灵敏，乘坐越硬。')],
+    c: [T('Construction', 'Konstruksi', '结构'), T('R is radial: cords run straight across the tyre under steel belts. ZR marks a rating above 240 km/h; a dash (−) means bias, common on motorcycle and truck tyres.', 'R berarti radial: benang ban melintang lurus di bawah sabuk baja. ZR menandai peringkat di atas 240 km/jam; tanda strip (−) berarti bias, umum di ban motor dan truk.', 'R 表示子午线结构：帘线横向排列，上覆钢丝带束。ZR 表示速度等级高于 240 公里/小时；短横线（−）表示斜交，常见于摩托车胎和卡车胎。')],
+    r: [T('Rim', 'Pelek', '轮辋'), T('Fits a {r}-inch rim. Rim size never changes between old and new tyre unless the wheel changes.', 'Untuk pelek {r} inci. Ukuran pelek tidak berubah antara ban lama dan baru kecuali peleknya diganti.', '适配 {r} 英寸轮辋。除非换轮毂，新旧胎的轮辋尺寸不变。')],
+    l: [T('Load index', 'Indeks beban', '载重指数'), T('Up to {kg} kg per tyre at full pressure, {kg4} kg for four. The new tyre needs the same or a higher number.', 'Maksimal {kg} kg per ban pada tekanan penuh, {kg4} kg untuk empat ban. Ban pengganti harus sama atau lebih tinggi.', '满气压下每条胎最多承载 {kg} 公斤，四条共 {kg4} 公斤。新胎指数须相同或更高。')],
+    s: [T('Speed symbol', 'Simbol kecepatan', '速度符号'), T('Up to {kmh} km/h at that load. The new tyre needs the same or a higher symbol.', 'Maksimal {kmh} km/jam pada beban itu. Ban pengganti harus sama atau lebih tinggi.', '该载重下最高 {kmh} 公里/小时。新胎符号须相同或更高。')],
+  },
+  liTry: T('Load index lookup', 'Cek indeks beban', '载重指数速查'),
+  liTryLead: T('Slide to any load index.', 'Geser ke indeks beban mana pun.', '拖动到任一载重指数。'),
+  perTyre: T('per tyre', 'per ban', '每条'),
+  spTry: T('Speed symbol lookup', 'Cek simbol kecepatan', '速度符号速查'),
+  tables: T('Full tables', 'Tabel lengkap', '完整表格'),
   fmtH: T('Other size formats in the list', 'Format ukuran lain di daftar', '清单中的其他规格写法'),
   fmt: [
     ['31X10.50R15', T('Flotation (off-road) size in inches: 31″ overall diameter, 10.50″ section width, 15″ rim. Grandtrek AT5, MT2.', 'Ukuran flotation (off-road) dalam inci: diameter luar 31″, lebar 10.50″, pelek 15″. Grandtrek AT5, MT2.', '越野英制规格：外径 31″，断面宽 10.50″，轮辋 15″。Grandtrek AT5、MT2。')],
@@ -117,36 +133,73 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
     const path = lineUrl(line, 'reading-a-tyre/');
     const cols = [[33, 59], [60, 86], [87, 113], [114, 123]];
     const js = Object.fromEntries(Object.entries(G.js).map(([k, v]) => [k, L(v)]));
+    const EX = ['215/55 R17 94V', '185/65 R15 88H', '265/65 R17 112S'];
+    const parts = Object.fromEntries(Object.entries(G.part).map(([k, [n, d]]) => [k, [L(n), L(d)]]));
+    const dec = JSON.stringify({ parts, li: LI, sp: Object.fromEntries(SPEED) });
+    const xp = (id, title, lead, list) => h`<div class="xp" data-xp>
+      <h2 id="${id}" class="rt-h2">${L(title)}</h2>${lead ? h`<p>${L(lead)}</p>` : ''}
+      <div class="xp-keys" role="tablist" aria-labelledby="${id}">${list.map(([k], i) => h`<button type="button" role="tab" class="mono" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-xp-k="${i}">${k}</button>`)}</div>
+      <div class="xp-panels">${list.map(([k, v], i) => h`<div class="xp-p" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" data-xp-p="${i}"><b class="mono">${k}</b><p>${L(v)}</p></div>`)}</div>
+    </div>`;
     const body = h`
-<section class="sec sec-tight rt" aria-labelledby="r-size"><div class="wrap rt-two">
-  <div>
-    <h2 id="r-size" class="rt-h2">${L(G.sizeH)}</h2>
-    <dl class="rt-defs rt-defs-code">${G.size.map(([k, v]) => h`<div><dt class="mono">${k}</dt><dd>${L(v)}</dd></div>`)}</dl>
-    <p class="rt-note">${L(G.sizeSrc)}</p>
+<section class="sec rt dec-sec" aria-labelledby="r-dec"><div class="wrap">
+  <div class="rt-head"><h2 id="r-dec">${L(G.decH)}</h2><p>${L(G.decLead)}</p></div>
+  <div class="dec" data-dec="${dec}">
+    <div class="dec-vis">
+      <svg class="dec-wall" viewBox="0 0 600 300" aria-hidden="true">
+        <defs><path id="dec-arc" d="M 60 290 A 250 250 0 0 1 540 290"/><radialGradient id="dec-g" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#2a2c30"/><stop offset="1" stop-color="#0c0d0f"/></radialGradient></defs>
+        <path d="M 0 300 A 300 300 0 0 1 600 300 L 520 300 A 220 220 0 0 0 80 300 Z" fill="url(#dec-g)"/>
+        <path d="M 80 300 A 220 220 0 0 1 520 300" fill="none" stroke="#3a3d42" stroke-width="2"/>
+        <text class="dec-txt"><textPath href="#dec-arc" startOffset="50%" text-anchor="middle" data-dec-arc>${EX[0]}</textPath></text>
+      </svg>
+      <div class="dec-code" role="group" aria-label="${L(G.decH)}" data-dec-code></div>
+      <div class="dec-ex"><span>${L(G.examples)}</span>${EX.map((x, i) => h`<button type="button" class="mono" data-dec-ex="${x}" aria-pressed="${i ? 'false' : 'true'}">${x}</button>`)}</div>
+    </div>
+    <div class="dec-card" aria-live="polite">
+      <svg class="dec-diag" viewBox="0 0 320 220" aria-hidden="true" data-dec-diag>
+        <rect class="dd-rim" x="110" y="150" width="100" height="70"/>
+        <path class="dd-tyre" d="M 70 150 C 66 80 80 40 100 34 L 220 34 C 240 40 254 80 250 150 L 210 150 L 210 160 L 110 160 L 110 150 Z"/>
+        <g class="dd-cords"><path d="M 90 50 L 90 145 M 120 36 L 120 150 M 160 34 L 160 150 M 200 36 L 200 150 M 230 50 L 230 145"/></g>
+        <g class="dd-w"><path d="M 72 18 L 248 18 M 72 12 L 72 24 M 248 12 L 248 24"/></g>
+        <g class="dd-a"><path d="M 272 34 L 272 150 M 266 34 L 278 34 M 266 150 L 278 150"/></g>
+        <g class="dd-r"><path d="M 160 160 L 160 216 M 112 188 L 208 188"/></g>
+        <g class="dd-l"><path d="M 160 -6 L 160 26 M 150 16 L 160 28 L 170 16"/></g>
+        <g class="dd-s"><path d="M 20 120 A 34 34 0 0 1 60 88"/><path class="dd-needle" d="M 40 120 L 40 92"/></g>
+      </svg>
+      <p class="dec-k mono" data-dec-k></p>
+      <p class="dec-big" data-dec-big></p>
+      <p class="dec-t" data-dec-t></p>
+    </div>
   </div>
-  <div>
-    <h2 class="rt-h2">${L(G.fmtH)}</h2>
-    <table class="rt-table rt-codes"><tbody>${G.fmt.map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td>${L(v)}</td></tr>`)}</tbody></table>
-    <p class="rt-note">${L(G.truckLink)} <a href="${ctx.url('resources/reading-tire-sizes/')}">${ctx.lang === 'zh' ? '如何读懂卡车和工程胎尺寸' : ctx.lang === 'id' ? 'Cara membaca ukuran ban truk dan OTR' : 'How to read truck and OTR tire sizes'}</a>.</p>
-  </div>
+  <noscript><dl class="rt-defs rt-defs-code">${G.size.map(([k, v]) => h`<div><dt class="mono">${k}</dt><dd>${L(v)}</dd></div>`)}</dl></noscript>
+  <p class="rt-note">${L(G.sizeSrc)}</p>
 </div></section>
-<section class="sec sec-tight rt" aria-labelledby="r-marks"><div class="wrap">
-  <div class="rt-head"><h2 id="r-marks">${L(G.marksH)}</h2><p>${L(G.marksLead)}</p></div>
-  <table class="rt-table rt-codes"><tbody>${G.marks.map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td>${L(v)}</td></tr>`)}</tbody></table>
-</div></section>
-<section class="sec sec-tight rt" aria-labelledby="r-li"><div class="wrap rt-two rt-two-wide">
-  <div>
-    <h2 id="r-li" class="rt-h2">${L(G.liH)}</h2>
+<section class="sec sec-tight rt" aria-labelledby="r-li"><div class="wrap rt-two">
+  <div class="look" data-li-look>
+    <h2 id="r-li" class="rt-h2">${L(G.liTry)}</h2>
     <p>${L(G.liLead)}</p>
-    <div class="rt-li">${cols.map(([a, b]) => h`<table class="rt-table"><thead><tr><th scope="col">LI</th><th scope="col" class="num">kg</th></tr></thead><tbody>${Object.entries(LI).filter(([k]) => +k >= a && +k <= b).map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td class="num mono">${v}</td></tr>`)}</tbody></table>`)}</div>
-    <p class="rt-note">${L(G.liNote)}</p>
+    <label class="look-row"><span class="sr-only">${L(G.liH)}</span><input type="range" min="60" max="123" value="94" data-li-in></label>
+    <p class="look-out"><b class="mono" data-li-n>94</b><span><strong class="mono" data-li-kg>670 kg</strong> ${L(G.perTyre)}</span></p>
+    <div class="look-bar"><span data-li-bar style="--v:.43"></span></div>
   </div>
-  <div>
-    <h2 class="rt-h2">${L(G.spH)}</h2>
+  <div class="look" data-sp-look>
+    <h2 class="rt-h2">${L(G.spTry)}</h2>
     <p>${L(G.spLead)}</p>
-    <table class="rt-table rt-speed"><thead><tr><th scope="col">${L(G.spH)}</th><th scope="col" class="num">km/h</th></tr></thead><tbody>${SPEED.map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td class="num mono">${v}</td></tr>`)}</tbody></table>
+    <div class="look-sp" role="group" aria-label="${L(G.spH)}">${SPEED.map(([k], i) => h`<button type="button" class="mono" data-sp="${k}" aria-pressed="${k === 'V' ? 'true' : 'false'}">${k}</button>`)}</div>
+    <div class="gauge"><svg viewBox="0 0 200 116" aria-hidden="true"><path class="g-bg" d="M 16 106 A 84 84 0 0 1 184 106"/><path class="g-fg" d="M 16 106 A 84 84 0 0 1 184 106" pathLength="100" data-sp-arc style="--v:80"/><line class="g-needle" x1="100" y1="106" x2="100" y2="34" data-sp-needle style="--deg:54deg"/><circle cx="100" cy="106" r="6"/></svg><p><b class="mono" data-sp-kmh>240</b> km/h</p></div>
     <p class="rt-note">${L(G.spNote)}</p>
   </div>
+</div>
+<div class="wrap"><details class="rt-more"><summary>${L(G.tables)}</summary>
+  <div class="rt-two rt-two-wide">
+    <div><h3 class="rt-h3">${L(G.liH)}</h3><div class="rt-li">${cols.map(([a, b]) => h`<table class="rt-table"><thead><tr><th scope="col">LI</th><th scope="col" class="num">kg</th></tr></thead><tbody>${Object.entries(LI).filter(([k]) => +k >= a && +k <= b).map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td class="num mono">${v}</td></tr>`)}</tbody></table>`)}</div><p class="rt-note">${L(G.liNote)}</p></div>
+    <div><h3 class="rt-h3">${L(G.spH)}</h3><table class="rt-table rt-speed"><thead><tr><th scope="col">${L(G.spH)}</th><th scope="col" class="num">km/h</th></tr></thead><tbody>${SPEED.map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td class="num mono">${v}</td></tr>`)}</tbody></table></div>
+  </div>
+</details></div></section>
+<section class="sec sec-tight rt" aria-label="${L(G.marksH)}"><div class="wrap rt-two">
+  ${xp('r-marks', G.marksH, G.marksLead, G.marks)}
+  <div>${xp('r-fmt', G.fmtH, null, G.fmt)}
+    <p class="rt-note">${L(G.truckLink)} <a href="${ctx.url('resources/reading-tire-sizes/')}">${ctx.lang === 'zh' ? '如何读懂卡车和工程胎尺寸' : ctx.lang === 'id' ? 'Cara membaca ukuran ban truk dan OTR' : 'How to read truck and OTR tire sizes'}</a>.</p></div>
 </div></section>
 <section class="sec sec-tight rt" aria-labelledby="r-calc"><div class="wrap rt-two">
   <div>
