@@ -9,6 +9,8 @@ test.describe('accessibility', () => {
     test(`axe: no serious or critical violations on /en/${p}`, async ({ page }) => {
       await page.goto(`en/${p}`);
       await page.waitForLoadState('networkidle');
+      // Pages are short now, so reveal animations run in the first screen: check the settled state.
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity), null, { timeout: 10000 }).catch(() => {});
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       const bad = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
       fs.mkdirSync('test-results/axe', { recursive: true });

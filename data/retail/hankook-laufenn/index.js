@@ -52,8 +52,11 @@ const patterns = [...build('Hankook', hankook, 'hankook-stock.txt'), ...build('L
 const SRC = { 'hk-id': 'src-hankook-id-web', 'hk-us': 'src-hankook-us-catalog-2025', 'lf-id': 'src-laufenn-id-web' };
 patterns.forEach((p) => {
   p.sourceId = p.src ? SRC[p.src] : null;
+  // Hankook photos: hk-<first code>.webp from hankooktire.com (manufacturer pages only; see README).
+  const IMG = path.join(__dirname, '../../../src/assets/img/retail/hankook-laufenn/');
+  if (!p.img && p.brand === 'Hankook' && fs.existsSync(`${IMG}hk-${p.codes[0].toLowerCase()}.webp`)) p.img = `hk-${p.codes[0].toLowerCase()}`;
+  p.cut = p.img && fs.existsSync(`${IMG}${p.img}-cut.webp`) ? `retail/hankook-laufenn/${p.img}-cut` : null;
   p.img = p.img ? `retail/hankook-laufenn/${p.img}` : null;
-  p.cut = p.img ? `${p.img}-cut` : null;
   p.rims = [...new Set(p.sizes.map((z) => z.rim))].sort((a, b) => a - b);
 });
 

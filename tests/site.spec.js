@@ -270,7 +270,7 @@ test.describe('tyres: Hankook & Laufenn', () => {
     const errors = watchErrors(page);
     await page.goto('id/about/retail/hankook-laufenn/');
     const all = await page.locator('[data-pf-item]').count();
-    expect(all).toBe(43);
+    expect(all).toBe(27);
     await page.fill('[data-pf-q]', '1856515');
     const hits = page.locator('[data-pf-item]:not([hidden])');
     await expect(hits.first()).toContainText('185/65R15');

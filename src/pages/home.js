@@ -123,27 +123,15 @@ function brandWall() {
 </div></section>`;
 }
 
-function awardsBlock() {
-  const rec = company.recognition;
-  const all = rec.items.flatMap((r) => r.awards);
-  const ys = all.map((a) => a.y);
-  const pick = [['Hankook', 'Best of the Best'], ['Dunlop (PT Sumi Rubber Indonesia)', '1st Best Performance Distributor'], ['ExxonMobil', 'Best IL Distributor, Mining Sector'], ['ExxonMobil', 'Circle of Excellence'], ['Michelin', '1st Team Challenge'], ['Astra Otoparts', 'Best Performance Product GS AMB (Kendari)']];
-  const hi = pick.map(([by, tt]) => { const g = rec.items.find((r) => r.by === by); return { by: by.replace(/ \(.*\)$/, ''), logo: g.logo, color: g.color,  ink: g.ink, a: g.awards.find((x) => x.t === tt) }; });
-  return h`<section class="sec" aria-labelledby="aw-h"><div class="wrap">
-  ${C.sectionHead(s('home.awH'), s('home.awLead'), { href: u('about/') + '#awards', label: s('home.awLink') }, '06 · ' + s('home.awIdx'), 'aw-h')}
-  <div class="award-stats rv">
-    <div class="aw-key">${C.icon('trophy')}<b>${all.length}</b><span>${s('about.awStat1')}</span></div>
-    <div><b>${rec.items.length}</b><span>${s('about.awStat2')}</span></div>
-    <div><b>${Math.min(...ys)}–${Math.max(...ys)}</b><span>${s('about.awStat3')}</span></div>
-    <div><b>MURI</b><span>${L(rec.muri)}</span></div>
-  </div>
-  <ul class="aw-hi">${hi.map((x, i) => h`<li class="rv rv-d${i % 3}" style="--aw:${x.color};--aw-ink:${x.ink}"><span class="aw-hi-top">${x.logo ? C.img(x.logo, '', { sizes: '120px' }) : ''}<span class="aw-yr">${C.icon('trophy')}${x.a.y}</span></span><strong>${x.a.t}</strong><small>${x.by}</small></li>`)}</ul>
-</div></section>`;
+// Shops: find by car and the shop categories, straight from the shop hub.
+function shop() {
+  const B = require('./business');
+  return h`<div class="home-shop">${B.findBlock()}${B.catsBlock()}</div>`;
 }
 
 function network() {
   return h`<section class="sec dark" aria-labelledby="net-h"><div class="wrap">
-  ${C.sectionHead(s('home.networkH'), s('home.networkLead'), { href: u('about/network/'), label: s('nav.network') }, '07 · ' + s('nav.network'), 'net-h')}
+  ${C.sectionHead(s('home.networkH'), s('home.networkLead'), { href: u('about/network/'), label: s('nav.network') }, '06 · ' + s('nav.network'), 'net-h')}
   <div class="net" data-net>
     ${networkMap(branches, { id: 'home-map' })}
     <ul class="branch-list">${branches.map((b) => h`<li><button type="button" data-branch="${b.slug}">${C.img(b.photos[0].src.replace('.webp', ''), '', { sizes: '80px' })}<span><strong>${b.city}</strong><span>${L(b.role)}</span></span><b>${b.area.value ? `${fmt(b.area.value)} m²` : ''}</b></button></li>`)}</ul>
@@ -156,7 +144,7 @@ function clientWall() {
   const half = Math.ceil(all.length / 2);
   const row = (items, rev) => h`<div class="marquee"><div class="marquee-row${rev ? ' rev' : ''}">${[...items, ...items].map((c, i) => h`<span${i >= items.length ? raw(' aria-hidden="true"') : ''}>${C.img(c.logo, i >= items.length ? '' : c.name)}</span>`)}</div></div>`;
   return h`<section class="sec light2" aria-labelledby="cl-h">
-  <div class="wrap">${C.sectionHead(s('home.clientsH'), s('home.clientsLead'), { href: u('about/customers/'), label: s('home.clientsLink') }, '08 · ' + s('nav.customers'), 'cl-h')}</div>
+  <div class="wrap">${C.sectionHead(s('home.clientsH'), s('home.clientsLead'), { href: u('about/customers/'), label: s('home.clientsLink') }, '07 · ' + s('nav.customers'), 'cl-h')}</div>
   ${row(all.slice(0, half), false)}${row(all.slice(half), true)}
   <div class="wrap"><p class="small muted" style="margin-top:20px">${s('common.logoNote')}</p></div>
 </section>`;
@@ -166,7 +154,7 @@ module.exports = () => [{
   path: '',
   html: page({
     title: s('home.title'), description: s('home.desc'), path: '', section: 'home', hero: true,
-    body: h`${hero()}${story()}${chapters()}${industriesSwitch()}${support()}${brandWall()}${awardsBlock()}${network()}${clientWall()}`,
+    body: h`${hero()}${story()}${chapters()}${shop()}${industriesSwitch()}${support()}${brandWall()}${network()}${clientWall()}`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

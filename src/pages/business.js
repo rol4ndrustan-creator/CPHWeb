@@ -247,4 +247,4 @@ ${guides()}
   return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink, scripts: ['retail.js'] }) };
 }
 
-module.exports = Object.assign(() => [workshop(), retail()], { guidesBlock: guides });
+module.exports = Object.assign(() => [workshop(), retail()], { guidesBlock: guides, catsBlock: categories, findBlock });

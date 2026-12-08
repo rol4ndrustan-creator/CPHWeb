@@ -135,7 +135,13 @@ const sectionHead = (title, lead, link, idx, hid) => h`<div class="sh sh-split">
   ${link ? h`<p style="margin:20px 0 0"><a class="link" href="${link.href}">${link.label}${icon('arrow')}</a></p>` : ''}</div>
 </div>`;
 
-module.exports = { stock, credit, brandName, fullName, groupName, icon, btn, waBtn, img, productVisual, productAlt, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
+// Folded block for secondary content: a heading row that opens the rest. Keeps pages to one screen per idea.
+const fold = (title, lead, content, { open = false, id = '' } = {}) => h`<details class="fold"${id ? raw(` id="${id}"`) : ''}${open ? raw(' open') : ''}>
+  <summary><span class="fold-t"><h2>${title}</h2>${lead ? h`<small>${lead}</small>` : ''}</span><span class="fold-ic" aria-hidden="true">${icon('plus')}</span></summary>
+  <div class="fold-in">${content}</div>
+</details>`;
+
+module.exports = { fold, stock, credit, brandName, fullName, groupName, icon, btn, waBtn, img, productVisual, productAlt, productUrl, productCard, crumbs, pageHead, sectionHead, specValue };
 
 // Intrinsic size of a WebP (VP8, VP8L or VP8X), so width/height attributes match the file.
 function webpSize(rel) {

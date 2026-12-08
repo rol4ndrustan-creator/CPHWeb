@@ -46,3 +46,6 @@ Product-knowledge pages for shop customers, under `about/retail/<line>/`. One fo
 - `patterns.js`: name, `use` (car, suv, 4x4, van), and `tag`/`pts`/`bars` only when a source has them (Hankook Indonesia site, Hankook US catalogue for type labels, Laufenn Indonesia site). Leave them out rather than write them.
 - Cars per pattern come from the Dunlop fitment list by size (`carsFor`), so the pages and the finder use one car database.
 - Photos: Laufenn side view `lXXX.webp` and cut-away `lXXX-cut.webp`. Hankook photos still to be added (set `img` in patterns.js when they are).
+
+### Hankook photos (2026-12-08)
+`src/assets/img/retail/hankook-laufenn/hk-<code>.webp`, from hankooktire.com product pages (URLs in Roland's image manifest), trimmed and saved at 640 px. `index.js` picks the file by the pattern's first code. Only manufacturer photos are used. H724, IK41A, RH06, RT03 and RT01 had only retailer photos in the manifest, so they keep the brand plate until Hankook or the principal supplies an image.

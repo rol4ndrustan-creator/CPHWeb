@@ -69,7 +69,7 @@ function indPanel(i, n) {
     </div>
   </div>
   ${offer(i, items)}
-  ${i.slug === 'mining' ? h`${require('../lib/lubemap').lubeMap('lm-' + i.slug)}${require('../lib/cases').caseStudies()}` : ''}
+  ${i.slug === 'mining' ? C.fold(s('lm.h'), s('svc.pubH'), h`${require('../lib/lubemap').lubeMap('lm-' + i.slug)}${require('../lib/cases').caseStudies()}`) : ''}
 </div>`;
 }
 
@@ -234,12 +234,11 @@ function servicesHub() {
     <span class="link">${s('common.learnMore')}${C.icon('arrow')}</span>
   </a>`)}</div>
 </div></section>
-<section class="sec" aria-labelledby="fr-h" id="field"><div class="wrap">
-  ${C.sectionHead(s('fr.h'), s('fr.lead'), null, '02 · ' + s('fr.idx'), 'fr-h')}
-  ${require('../lib/field').fieldReports()}
+<section class="sec sec-tight" id="field"><div class="wrap">
+  ${C.fold(s('fr.h'), s('fr.lead'), require('../lib/field').fieldReports())}
 </div></section>
 <section class="sec light2" aria-labelledby="act-h"><div class="wrap">
-  ${C.sectionHead(s('svc.actH'), s('svc.actLead'), null, '03 · ' + s('svc.actIdx'), 'act-h')}
+  ${C.sectionHead(s('svc.actH'), s('svc.actLead'), null, '02 · ' + s('svc.actIdx'), 'act-h')}
   <ul class="svc-act">${services.map((x, n) => { const g = GROUPS.find((gg) => gg.services.includes(x.slug)); return h`<li class="rv rv-d${(n % 3) + 1}">
     <a href="${u(`services/${g.slug}/`)}#${x.slug}">
       <span class="ch-ic">${C.icon(svcIcon[x.slug] || 'wrench')}</span>
@@ -247,16 +246,15 @@ function servicesHub() {
       <dl><div><dt>${s('svc.weDo')}</dt><dd>${first(x.expect)}</dd></div><div><dt>${s('svc.youGet')}</dt><dd>${first(x.outputs)}</dd></div></dl>
     </a></li>`; })}</ul>
 </div></section>
-<section class="sec graphite grain" aria-labelledby="deliv-h"><div class="wrap">
-  ${C.sectionHead(s('svc.delivH'), s('svc.delivLead'), null, '04 · ' + s('svc.delivIdx'), 'deliv-h')}
-  <div class="svc-deliv">${['tire-management', 'lubricant-analysis', 'cost-analysis', 'training'].map((slug) => { const x = services.find((y) => y.slug === slug); const g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="svc-deliv-i rv" href="${u(`services/${g.slug}/`)}#${slug}">
+<section class="sec sec-tight"><div class="wrap">
+  ${C.fold(s('svc.delivH'), s('svc.delivLead'), h`<div class="svc-deliv">${['tire-management', 'lubricant-analysis', 'cost-analysis', 'training'].map((slug) => { const x = services.find((y) => y.slug === slug); const g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="svc-deliv-i rv" href="${u(`services/${g.slug}/`)}#${slug}">
     <figure class="mock-stage" data-show role="img" aria-label="${s('svc.sample')}: ${L(SHOW[slug].h)}"><div aria-hidden="true">${raw(mocks(slug))}</div></figure>
     <span class="svc-deliv-t"><b>${L(x.name)}</b><span>${all(x.outputs).join(' · ')}</span></span>
   </a>`; })}</div>
-  <p class="small" style="margin-top:20px;opacity:.7">${s('svc.sampleNote')}</p>
+  <p class="small muted" style="margin-top:16px">${s('svc.sampleNote')}</p>`)}
 </div></section>
 <section class="sec" aria-labelledby="save-h"><div class="wrap">
-  ${C.sectionHead(s('svc.saveH'), s('svc.proofNote'), null, '05 · ' + s('svc.proofIdx'), 'save-h')}
+  ${C.sectionHead(s('svc.saveH'), s('svc.proofNote'), null, '03 · ' + s('svc.proofIdx'), 'save-h')}
   <div class="est-block">
     <h3 class="est-h rv">${s('svc.estH')}</h3>
     <p class="est-lead rv">${s('svc.estLead')}</p>
@@ -267,16 +265,15 @@ function servicesHub() {
       <span class="est-go">${L(services.find((y) => y.slug === slug).name)}${C.icon('arrow')}</span>
     </a>`; })}</div>
   </div>
-  <h3 class="est-h rv" style="margin-top:56px">${s('svc.pubH')}</h3>
-  <ul class="svc-proof">${CASES.map((c, n) => h`<li class="rv rv-d${n + 1}"><b>${c.stats[0].v}</b><span>${L(c.stats[0].l)}</span><small>${L(c.headline)} · ${c.product}</small></li>`)}</ul>
-  ${require('../lib/cases').caseStudies({ head: false })}
+  <div style="margin-top:24px">${C.fold(s('svc.pubH'), null, h`<ul class="svc-proof">${CASES.map((c) => h`<li><b>${c.stats[0].v}</b><span>${L(c.stats[0].l)}</span><small>${L(c.headline)} · ${c.product}</small></li>`)}</ul>
+  ${require('../lib/cases').caseStudies({ head: false })}`)}</div>
   <div class="svc-calc rv">
     <div><h3>${s('svc.calcH')}</h3><p>${s('svc.calcLead')}</p></div>
     <p class="actions">${C.btn(s('svc.calcTire'), u('services/tires/') + '#tool', 'red', 'gauge')}${C.btn(s('svc.calcLube'), u('services/lubrication/') + '#tool', 'line', 'drop')}</p>
   </div>
 </div></section>
 <section class="sec graphite grain"><div class="wrap two">
-  <div><p class="idx rv">06 · ${s('svc.howH')}</p><h2 class="h-l rv" style="margin:20px 0 24px">${L(S.workflowH)}</h2><p class="lede rv">${L(S.scope)}</p></div>
+  <div><p class="idx rv">04 · ${s('svc.howH')}</p><h2 class="h-l rv" style="margin:20px 0 24px">${L(S.workflowH)}</h2><p class="lede rv">${L(S.scope)}</p></div>
   <ol class="steps">${L(S.workflow).map((w) => h`<li class="rv">${w}</li>`)}</ol>
 </div></section>`;
   return { path, html: page({ title: s('nav.services'), description: s('svc.lead'), path, section: 'services', body }) };
