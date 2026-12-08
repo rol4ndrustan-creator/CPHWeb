@@ -233,26 +233,12 @@ function guides() {
 function retail() {
   const path = 'about/retail/';
   const waLink = wa.link([t('msg.hello'), s('biz.waRt'), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${s('biz.items')}: `, '', pageLine(path)]);
-  const catHref = ['products/tires/', 'products/tires/', 'products/lubricants/', 'products/batteries/'];
   const body = h`${C.pageHead({ crumbs: crumb(s('nav.retail'), path), h1: s('biz.rtH1'), lead: s('biz.rtLead'), photo: 'makassar-tire-stacks', actions: C.waBtn(s('biz.rtBtn'), waLink, 'red') })}
 ${subnav(path)}
 ${findBlock()}
 ${guides()}
-<section class="sec"><div class="wrap two">
-  <div>
-    <p class="idx rv">02</p>
-    <h2 class="h-l rv" style="margin:20px 0 32px;max-width:14ch">${s('biz.whatH')}</h2>
-    <ol class="ch-list">${s('biz.what').map((x, i) => h`<li class="rv"><a href="${u(catHref[i])}">${L(x)}</a></li>`)}</ol>
-    <p class="rv" style="margin-top:24px"><a class="link" href="${u('products/')}">${s('biz.seeCat')}${C.icon('arrow')}</a></p>
-  </div>
-  <div class="story-media" style="grid-template-columns:1fr 1fr">
-    <figure class="rv-img" style="grid-column:span 2">${C.img('makassar-tire-aisle', L({ en: 'Tire stock in the CPH Makassar warehouse', id: 'Stok ban di gudang CPH Makassar', zh: 'CPH 望加锡仓库的轮胎库存' }))}</figure>
-    <figure class="rv-img rv-d1">${C.img('palu-carton-stock', L({ en: 'Lubricant cartons in the CPH Palu warehouse', id: 'Karton pelumas di gudang CPH Palu', zh: 'CPH 帕卢仓库的润滑油纸箱' }))}</figure>
-    <figure class="rv-img rv-d2">${C.img('kendari-drum-stock', L({ en: 'Lubricant drums in the CPH Kendari warehouse', id: 'Drum pelumas di gudang CPH Kendari', zh: 'CPH 肯达里仓库的润滑油桶' }))}</figure>
-  </div>
-</div></section>
 <section class="sec dark grain" id="join"><div class="wrap two">
-  <div><p class="idx rv">03</p><h2 class="h-l rv" style="margin-top:20px">${s('biz.howH')}</h2></div>
+  <div><p class="idx rv">02</p><h2 class="h-l rv" style="margin-top:20px">${s('biz.howH')}</h2></div>
   <div>
     <ol class="steps">${s('biz.how').map((x) => h`<li class="rv">${L(x)}</li>`)}</ol>
     <p class="actions rv" style="margin-top:32px">${C.waBtn(s('biz.rtBtn'), waLink, 'red')}<a class="btn btn-line" href="${u('about/network/')}"><span>${s('nav.network')}</span></a></p>
