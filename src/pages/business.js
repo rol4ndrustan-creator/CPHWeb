@@ -205,10 +205,13 @@ const GUIDE = {
   tires: [T('Range', 'Rangkaian', '产品系列'), T('Reading a tyre', 'Cara membaca ban', '读懂轮胎'), T('Technology', 'Teknologi', '技术'), T('Fitment by car', 'Ukuran ban per mobil', '按车型查规格')],
 };
 GUIDE.lubricants = [T('Range', 'Rangkaian', '产品系列'), T('Know your oil', 'Kenali oli', '认识机油')];
-const GUIDE_LINKS = { tires: ['', 'reading-a-tyre/', 'technology/', 'fitment/'], lubricants: ['', 'know-your-oil/'] };
+GUIDE.batteries = [T('Range', 'Rangkaian', '产品系列'), T('By vehicle', 'Per kendaraan', '按车型'), T('Know your battery', 'Kenali aki', '认识蓄电池')];
+GUIDE.parts = [T('Range', 'Rangkaian', '产品系列'), T('Filters', 'Filter', '滤清器'), T('Batteries', 'Aki', '蓄电池')];
+// Sub-pages shown as chips under each guide; a path starting with about/ is used as it is.
+const GUIDE_LINKS = { tires: ['', 'reading-a-tyre/', 'technology/', 'fitment/'], lubricants: ['', 'know-your-oil/'], batteries: ['', 'by-vehicle/', 'about/retail/battery-guide/'], parts: ['', 'filters/', 'battery/'] };
 const FIND = {
-  h: T('Find oil and tyres by car', 'Cari oli dan ban per mobil', '按车型查找机油和轮胎'),
-  lead: T('Type your customer’s car. You see Mobil’s recommended oil and the Dunlop or Falken tyres in its factory size, then send the order on WhatsApp.', 'Ketik mobil pelanggan Anda. Anda langsung melihat oli rekomendasi Mobil dan ban Dunlop atau Falken untuk ukuran bawaannya, lalu kirim pesanan lewat WhatsApp.', '输入顾客的车型，即可看到美孚推荐的机油和符合原厂规格的 Dunlop 或 Falken 轮胎，然后通过 WhatsApp 下单。'),
+  h: T('Find by car', 'Cari per mobil', '按车型查找'),
+  lead: T('Type your customer’s car. You see the oil, tyres, battery and parts that fit it, then send the order on WhatsApp.', 'Ketik mobil pelanggan Anda. Anda langsung melihat oli, ban, aki dan suku cadang yang cocok, lalu kirim pesanan lewat WhatsApp.', '输入顾客的车型，即可看到适配的机油、轮胎、蓄电池和配件，然后通过 WhatsApp 下单。'),
 };
 function findBlock() {
   const R = require('./retail');
@@ -225,7 +228,7 @@ function guides() {
       ${l.photo ? h`<span class="rt-line-img">${C.img(l.photo, '')}${l.showcase ? h`<span class="rt-line-show">${l.showcase.map((x) => C.img(x, ''))}</span>` : ''}</span>` : ''}
       <span class="rt-line-txt"><small>${L(l.category)}</small><strong class="tc">${L(l.name)}</strong><span>${L(l.summary)}</span><span class="link">${L(GUIDE.open)}${C.icon('arrow')}</span></span>
     </a>
-    ${GUIDE_LINKS[l.kind] ? h`<ul class="chips">${GUIDE_LINKS[l.kind].slice(1).map((p, i) => h`<li><a href="${u(`about/retail/${l.slug}/${p}`)}">${L(GUIDE[l.kind][i + 1])}</a></li>`)}</ul>` : ''}
+    ${GUIDE_LINKS[l.kind] ? h`<ul class="chips">${GUIDE_LINKS[l.kind].slice(1).map((p, i) => h`<li><a href="${u(p.startsWith('about/') ? p : `about/retail/${l.slug}/${p}`)}">${L(GUIDE[l.kind][i + 1])}</a></li>`)}</ul>` : ''}
   </li>`)}</ul>
 </div></section>`;
 }

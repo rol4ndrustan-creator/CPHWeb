@@ -226,3 +226,41 @@ test.describe('integrity', () => {
     await ctx.close();
   });
 });
+
+test.describe('shop guides: batteries and parts', () => {
+  test('finder shows battery and Aspira parts for a car', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('en/about/retail/find-by-car/?car=Toyota%7CNew%20Avanza');
+    await expect(page.locator('.fd-bats li').first()).toBeVisible();
+    await expect(page.locator('.fd-bats').first()).toContainText('NS40');
+    await expect(page.locator('.fd-parts summary')).toContainText('Aspira');
+    const wa = await page.locator('.fd-res-foot a[data-wa]').getAttribute('href');
+    expect(decodeURIComponent(wa)).toContain('Battery:');
+    expect(errors).toEqual([]);
+  });
+
+  test('battery explorer, code decoder and vehicle filter work', async ({ page }) => {
+    await page.goto('en/about/retail/gs-astra/premium/');
+    await page.locator('[data-bx-k]', { hasText: /^95E41R$/ }).click();
+    await expect(page.locator('.bx-p:not([hidden]) .bx-name')).toContainText('95E41R');
+    await expect(page.locator('.bx-box')).toHaveAttribute('data-side', 'R');
+    await page.goto('en/about/retail/battery-guide/');
+    await page.fill('[data-jis-q]', 'NS60L');
+    await expect(page.locator('.jis-old')).toContainText('46B24L');
+    await expect(page.locator('.jis-where a').first()).toBeVisible();
+    await page.goto('en/about/retail/gs-astra/by-vehicle/');
+    await page.fill('[data-tf-q]', 'avanza');
+    const n = await page.locator('[data-tf-list] tbody tr:not([hidden])').count();
+    expect(n).toBeGreaterThan(2);
+    await page.fill('[data-tf-q]', 'zzzz');
+    await expect(page.locator('[data-tf-empty]')).toBeVisible();
+  });
+
+  test('the Aspira pages show no prices', async ({ page }) => {
+    for (const p of ['', 'filters/', 'brakes/', 'engine/', 'drivetrain/', 'steering/', 'suspension/', 'body-electrical/', 'tyres/', 'battery/']) {
+      await page.goto(`id/about/retail/aspira/${p}`);
+      const text = await page.locator('main').innerText();
+      expect(text, p).not.toMatch(/Rp\s?\d|\b\d{1,3}(\.\d{3})+\b(?!\s*(&\s*\d\.\d{3}\s*)?cc)|ISI\/DUS/i);
+    }
+  });
+});

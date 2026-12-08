@@ -721,5 +721,57 @@
    "zh": "美孚 4W 产品资料 2026"
   },
   "note": "Supplied to CPH by ExxonMobil. Slide 3 (star ratings) is not used."
+ },
+ {
+  "id": "src-gs-astra-2020",
+  "title": "Katalog GS Astra 2020: car, truck and motorcycle batteries, specification tables, battery per vehicle lists, handling and safety guide",
+  "manufacturer": "PT GS Battery / PT Astra Otoparts Tbk",
+  "url": "https://aki.gs-astra.com",
+  "type": "manufacturer-catalog",
+  "covers": "GS Premium, Hybrid, Maintenance Free, OEM, Calcium, ISS and motorcycle ranges with specifications and features; battery per car, commercial vehicle and motorcycle lists; terminal layouts, handling, charging and safety guidance; product pictures cut from the catalogue",
+  "accessed": "2026-12-08",
+  "version": "2020",
+  "status": "primary-manufacturer",
+  "public": true,
+  "label": {
+   "en": "GS Astra catalogue 2020",
+   "id": "Katalog GS Astra 2020",
+   "zh": "GS Astra 产品目录 2020"
+  }
+ },
+ {
+  "id": "src-incoe-2019",
+  "title": "Katalog INCOE 2019: automotive, commercial, heavy-duty and industrial batteries, specification tables, battery per vehicle list, handling and safety",
+  "manufacturer": "PT Century Batteries Indonesia",
+  "url": "https://www.aki.incoe-astra.com",
+  "type": "manufacturer-catalog",
+  "covers": "INCOE Premium, Gold, Maintenance Free (JIS and DIN), commercial, HD, deep cycle, traction and telecom batteries with specifications and features; JIS code guide; battery per vehicle list; certifications; handling, charging and safety guidance; catalogue pictures",
+  "accessed": "2026-12-08",
+  "version": "2019",
+  "status": "primary-manufacturer",
+  "public": true,
+  "label": {
+   "en": "INCOE catalogue 2019",
+   "id": "Katalog INCOE 2019",
+   "zh": "INCOE 产品目录 2019"
+  }
+ },
+ {
+  "id": "src-aspira-pl-2026",
+  "title": "Aspira price list AB4, AP4, TITU4 effective 1 September 2026, supplied to CPH: Aspira car batteries, car and truck parts, commercial tyres and tubes",
+  "manufacturer": "PT Astra Otoparts Tbk",
+  "url": null,
+  "type": "distributor-pricelist",
+  "covers": "Product range only: battery types with capacity and vehicle applications; parts by category with vehicle model, OE number and Aspira SKU; category posters with product features and pictures. Prices and box quantities are not used on the site.",
+  "accessed": "2026-12-08",
+  "version": "2026-09-01",
+  "status": "primary-distributor",
+  "public": false,
+  "label": {
+   "en": "Aspira price list, Sept 2026 (range only)",
+   "id": "Daftar harga Aspira, Sep 2026 (hanya rangkaian produk)",
+   "zh": "Aspira 价目表 2026 年 9 月（仅产品范围）"
+  },
+  "note": "Supplied to CPH by Astra Otoparts. Prices are deliberately not published."
  }
 ]

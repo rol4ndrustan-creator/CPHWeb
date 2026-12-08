@@ -1,7 +1,11 @@
 // "Find by car": one search for a shop's customer's car that returns Mobil's recommended oil
-// (data/retail/mobil-1/cars.js) and the Dunlop and Falken tyres listed for that car
-// (dunlop.co.id fitment in data/retail/dunlop-falken). The browser does the search (retail.js)
-// from a JSON block on the page; without script the page shows the full tables instead.
+// (data/retail/mobil-1/cars.js), the Dunlop and Falken tyres listed for that car (dunlop.co.id
+// fitment in data/retail/dunlop-falken), the battery from the GS Astra and INCOE catalogue lists,
+// and the Aspira parts and battery types whose price-list line names the car (data/retail/aspira).
+// Cars are matched by make and model name (toks); battery and parts lists are matched on the
+// car's model word (modelWord), so a result can show several rows: each keeps its own model text.
+// The browser does the search (retail.js) from a JSON block on the page; without script the page
+// shows the full Mobil table instead.
 const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L, t, s } = require('../../lib/i18n');
@@ -12,13 +16,13 @@ const { T, sourceList, pageLine } = require('./common');
 
 const F = {
   h1: T('Find by car', 'Cari per mobil', '按车型查找'),
-  lead: T('Type the car or pick the make. You get the oil Mobil recommends for it and the Dunlop or Falken tyres in its factory size.', 'Ketik nama mobil atau pilih mereknya. Anda langsung melihat oli yang direkomendasikan Mobil dan ban Dunlop atau Falken untuk ukuran bawaannya.', '输入车型或选择品牌，即可查看美孚推荐的机油，以及符合原厂规格的 Dunlop 或 Falken 轮胎。'),
+  lead: T('Type the car or pick the make. You get the oil Mobil recommends, the Dunlop or Falken tyres in its factory size, the battery it takes and the Aspira parts listed for it.', 'Ketik nama mobil atau pilih mereknya. Anda langsung melihat oli rekomendasi Mobil, ban Dunlop atau Falken untuk ukuran bawaannya, aki yang cocok dan suku cadang Aspira untuk mobil itu.', '输入车型或选择品牌，即可查看美孚推荐的机油、符合原厂规格的 Dunlop 或 Falken 轮胎、适配的蓄电池以及该车的 Aspira 配件。'),
   search: T('Car model', 'Model mobil', '车型'),
   ph: T('For example Avanza, Xpander, CR-V', 'Misalnya Avanza, Xpander, CR-V', '例如 Avanza、Xpander、CR-V'),
   or: T('or', 'atau', '或'),
   go: T('Search', 'Cari', '搜索'),
   launchH: T('What fits this car?', 'Apa yang cocok untuk mobil ini?', '这款车配什么？'),
-  launchLead: T('Type the customer’s car: you get Mobil’s oil and the Dunlop or Falken tyres in its factory size.', 'Ketik mobil pelanggan: muncul oli rekomendasi Mobil dan ban Dunlop atau Falken untuk ukuran bawaannya.', '输入顾客的车型：即可看到美孚推荐机油和原厂规格的 Dunlop 或 Falken 轮胎。'),
+  launchLead: T('Type the customer’s car: oil, tyres, battery and parts that fit it, in one search.', 'Ketik mobil pelanggan: oli, ban, aki dan suku cadang yang cocok, dalam satu pencarian.', '输入顾客的车型：一次搜索即可看到适配的机油、轮胎、蓄电池和配件。'),
   launchN: T('{n} car models from {m} makes', '{n} model mobil dari {m} merek', '{m} 个品牌共 {n} 款车型'),
   model: T('Model', 'Model', '车型'),
   pickMake: T('Choose make', 'Pilih merek', '选择品牌'),
@@ -47,6 +51,18 @@ const F = {
   clear: T('Clear', 'Hapus', '清除'),
   tx: { mt: T('Manual', 'Manual', '手动'), at: T('Automatic', 'Otomatis', '自动'), cvt: 'CVT' },
   tableH: T('Mobil’s table by car', 'Tabel rekomendasi Mobil per mobil', '美孚按车型推荐表'),
+  battery: T('Battery', 'Aki', '蓄电池'),
+  noBat: T('The GS Astra and INCOE lists do not name this car. Send us the code printed on the old battery.', 'Daftar GS Astra dan INCOE tidak mencantumkan mobil ini. Kirimkan kode yang tertulis di aki lama.', 'GS Astra 和 INCOE 清单未列出此车型。请把旧蓄电池上的代码发给我们。'),
+  batCol: { std: T('Standard', 'Standar', '标准'), up: T('Upgrade', 'Upgrade', '升级'), cal: T('Calcium', 'Calcium', 'Calcium') },
+  batAspira: T('Aspira battery for this model', 'Aki Aspira untuk model ini', '适用此车型的 Aspira 蓄电池'),
+  batCheck: T('Lists from the battery catalogues. Check the battery in the car: rows are by model and year.', 'Dari daftar katalog aki. Cek aki di mobil: baris disusun per model dan tahun.', '数据来自蓄电池目录。请核对车上的蓄电池：各行按车型和年份列出。'),
+  parts: T('Aspira parts', 'Suku cadang Aspira', 'Aspira 配件'),
+  partsN: T('{n} Aspira part numbers name this model', '{n} nomor part Aspira menyebut model ini', '{n} 个 Aspira 零件号适用此车型'),
+  partsNote: T('As printed in the Aspira price list: check the model text and the OE number on the old part.', 'Sesuai daftar harga Aspira: cek keterangan model dan nomor OE di part lama.', '按 Aspira 价目表：请核对车型说明及旧件 OE 编号。'),
+  oe: T('OE', 'OE', 'OE'),
+  moreBat: T('{n} more rows for other years and versions', '{n} baris lagi untuk tahun dan versi lain', '另有 {n} 行（其他年份和版本）'),
+  battery1: T('Battery', 'Aki', '蓄电池'),
+  part1: T('Parts', 'Suku cadang', '配件'),
   make: T('Make', 'Merek', '品牌'),
   statCars: T('car models', 'model mobil', '款车型'),
   statMakes: T('makes', 'merek', '个品牌'),
@@ -80,13 +96,67 @@ function data() {
   });
   // Cars Dunlop lists that Mobil's table does not: tyres only.
   D.vehicles.filter((v) => !used.has(v)).forEach((v) => cars.push({ k: v.brand, m: v.model, y: v.years.join(', '), t: pack(v.fits) }));
+  addBatteriesAndParts(cars);
   cars.sort((x, y) => x.k.localeCompare(y.k) || x.m.localeCompare(y.m));
   const oils = {};
   M.products.forEach((p) => { oils[p.slug] = { n: p.name, v: p.visc, i: ctx.asset(`img/${p.img}.webp`), h: ctx.url(`about/retail/mobil-1/${p.slug}/`), tone: p.fam.tone }; });
   const tyres = {};
   D.patterns.forEach((p) => { tyres[p.slug] = { n: `${p.brand === 'Falken' ? 'Falken ' : 'Dunlop '}${p.name}`, i: p.tire ? ctx.asset(`img/${p.tire}.webp`) : '', h: ctx.url(`about/retail/dunlop-falken/${p.slug}/`) }; });
   const gear = Object.fromEntries(M.TRANSMISSIONS.map((x) => [x.key, x.product]));
-  return { cars, oils, tyres, gear, M, D };
+  return { cars, oils, tyres, gear, M, D, extra: EXTRA };
+}
+
+// Batteries (GS Astra, INCOE) and Aspira parts per car. Rows are stored once (EXTRA) and cars point
+// to them by index: c.bt battery rows, c.ab Aspira battery types, c.p Aspira part rows.
+const SKIP = new Set(['all', 'new', 'grand', 'the', 'great', 'next', 'bensin', 'solar', 'hybrid', 'diesel', 'ev', 'phev', 'gr', 'sport']);
+const modelWord = (make, model) => toks(model).filter((w) => w !== make.toLowerCase()).find((w) => !SKIP.has(w) && /[a-z]/.test(w) && w.length > 1) || '';
+const plain = (x) => x.replace(/\([^)]*\)/g, ' ').replace(/\b(19|20)\d\d\s*-?\s*((19|20)\d\d)?/g, ' ').replace(/\s+/g, ' ').trim();
+let EXTRA = null;
+function addBatteriesAndParts(cars) {
+  const live = require('./index').live().map((l) => l.slug);
+  const lc = (x) => x.toLowerCase();
+  const bats = []; const urls = []; const brands = [];
+  const { key } = require('../../../data/retail/batteries/types');
+  ['gs-astra', 'incoe'].filter((x) => live.includes(x)).forEach((slug) => {
+    const R = require(`../../../data/retail/${slug}`);
+    const bi = brands.push({ n: R.brand, h: ctx.url(`about/retail/${slug}/by-vehicle/`) }) - 1;
+    const fam = new Map();
+    R.FAMILIES.forEach((f) => [f.rows, f.mf, f.premium].filter(Boolean).flat().forEach((r) => { if (!fam.has(key(r.n))) fam.set(key(r.n), ctx.url(`about/retail/${slug}/${f.slug}/`)); }));
+    const ui = (t) => { const u = fam.get(key(t)); if (!u) return -1; let i = urls.indexOf(u); if (i < 0) i = urls.push(u) - 1; return i; };
+    require('./batteries').vehicles(R).filter((v) => v.g !== 'moto').forEach((v) => bats.push({ b: bi, k: v.k, m: v.m, y: v.y, o: v.o.map((o) => [o.c, o.t, o.ah || 0, ui(o.t)]), w: modelWord(v.k, v.m) }));
+  });
+  const A = live.includes('aspira') ? require('../../../data/retail/aspira') : null;
+  const readable = A ? require('./parts').readable : null;
+  const partRows = A ? A.parts.filter((p) => p.k && p.m) : [];
+  const pTok = partRows.map((p) => new Set(toks(p.m.replace(/[,/&]/g, ' '))));
+  const used = new Set();
+  const attach = (c) => {
+    const w = modelWord(c.k, c.m); if (!w) return;
+    const bt = bats.map((b, i) => (lc(b.k) === lc(c.k) && toks(b.m).includes(w) ? i : -1)).filter((i) => i >= 0);
+    bt.forEach((i) => used.add(i));
+    if (bt.length) c.bt = bt;
+    if (A) {
+      const ab = A.BAT.map((b, i) => (toks(b.apps.replace(/,/g, ' ')).includes(w) ? i : -1)).filter((i) => i >= 0);
+      if (ab.length) c.ab = ab;
+      const p = partRows.map((r, i) => (pTok[i].has(w) && (w.length >= 4 || r.k.split(/\s*&\s*/).some((k) => lc(k) === lc(c.k))) ? i : -1)).filter((i) => i >= 0);
+      if (p.length) c.p = p;
+    }
+  };
+  cars.forEach(attach);
+  // Battery-list cars that no oil or tyre list names: one entry per make and model word.
+  const extra = new Map();
+  bats.forEach((b, i) => { if (used.has(i) || !b.w) return; const k = `${b.k}|${b.w}`; if (!extra.has(k)) extra.set(k, { k: b.k, m: (plain(b.m) || b.m).replace(new RegExp(`^${b.k}\\s+`, 'i'), '') }); else if (plain(b.m).length < extra.get(k).m.length) extra.get(k).m = plain(b.m); });
+  extra.forEach((c) => { if (!cars.some((x) => x.k === c.k && x.m === c.m)) { attach(c); cars.push(c); } });
+  const cats = A ? Object.keys(A.CATS) : [];
+  EXTRA = {
+    brands, urls,
+    bats: bats.map((b) => [b.b, b.m, b.y, b.o]),
+    ab: A ? A.BAT.map((b) => [b.type, b.ah, b.ranges.map((r) => A.BAT_RANGES[r].name.replace('Aspira ', ''))]) : [],
+    abUrl: A ? ctx.url('about/retail/aspira/battery/') : '',
+    cats: cats.map((c) => L(A.CATS[c].name)),
+    pUrl: A ? Object.fromEntries(A.GROUPS.flatMap((g) => g.cats.map((c) => [cats.indexOf(c), ctx.url(`about/retail/aspira/${g.slug}/`)]))) : {},
+    parts: partRows.map((p) => [cats.indexOf(p.c), p.s, p.o, readable(p.m)]),
+  };
 }
 
 // The finder block. `id` keeps two on one site distinct; `path` is the page it sits on.
@@ -99,9 +169,11 @@ function block(path, { id = 'cari', dark = false } = {}) {
     none: L(F.none), oil: L(F.oil), first: L(F.first), second: L(F.second), either: L(F.either), noOil: L(F.noOil), tyres: L(F.tyres), noTyre: L(F.noTyre),
     gear: L(F.gear), manual: L(F.manual), ask: L(F.ask), count: L(F.count), open: L(F.open),
     cls: { std: L(F.cls.std), prem: L(F.cls.prem) }, fuel: { petrol: L(F.fuel.petrol), diesel: L(F.fuel.diesel), hybrid: L(F.fuel.hybrid) }, tx: { mt: L(F.tx.mt), at: L(F.tx.at), cvt: F.tx.cvt },
-    wa: { base: `https://wa.me/${wa.NUMBER}?text=`, lines: [t('msg.hello'), L(F.askLine)], car: L(F.car), oil: L(F.oil), tyre: L(F.tyre), tail: ['', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${L({ en: 'Quantity', id: 'Jumlah', zh: '数量' })}: `, '', pageLine(path)] },
+    battery: L(F.battery), noBat: L(F.noBat), batCol: { std: L(F.batCol.std), up: L(F.batCol.up), cal: L(F.batCol.cal) }, batAspira: L(F.batAspira), batCheck: L(F.batCheck),
+    parts: L(F.parts), partsN: L(F.partsN), partsNote: L(F.partsNote), oe: L(F.oe), moreBat: L(F.moreBat),
+    wa: { base: `https://wa.me/${wa.NUMBER}?text=`, lines: [t('msg.hello'), L(F.askLine)], car: L(F.car), oil: L(F.oil), tyre: L(F.tyre), battery: L(F.battery1), parts: L(F.part1), tail: ['', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${L({ en: 'Quantity', id: 'Jumlah', zh: '数量' })}: `, '', pageLine(path)] },
   };
-  const json = JSON.stringify({ cars: d.cars, oils: d.oils, tyres: d.tyres, gear: d.gear, t: strings }).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ cars: d.cars, oils: d.oils, tyres: d.tyres, gear: d.gear, x: d.extra, t: strings }).replace(/</g, '\\u003c');
   return h`<div class="fd${dark ? ' fd-dark' : ''}" id="${id}" data-finder>
   <div class="fd-top">
   <div class="fd-search">

@@ -126,9 +126,9 @@
    "zh": "品牌指南"
   },
   "findCar": {
-   "en": "Find oil and tyres by car",
-   "id": "Cari oli dan ban per mobil",
-   "zh": "按车型查找机油和轮胎"
+   "en": "Find by car: oil, tyres, battery, parts",
+   "id": "Cari per mobil: oli, ban, aki, suku cadang",
+   "zh": "按车型查找：机油、轮胎、蓄电池、配件"
   }
  },
  "home": {

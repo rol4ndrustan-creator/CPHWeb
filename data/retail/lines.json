@@ -56,18 +56,17 @@
   "photo": "retail/mobil-1/bottle/lineup-mobil-1"
  },
  {
-  "slug": "batteries",
+  "slug": "gs-astra",
   "kind": "batteries",
   "brands": [
-   "gs-astra",
-   "incoe",
-   "aspira"
+   "gs-astra"
   ],
-  "publish": "planned",
+  "publish": "live",
+  "photo": "retail/gs-astra/cover",
   "name": {
-   "en": "GS, Incoe and Aspira batteries",
-   "id": "Aki GS, Incoe dan Aspira",
-   "zh": "GS、Incoe 与 Aspira 蓄电池"
+   "en": "GS Astra batteries",
+   "id": "Aki GS Astra",
+   "zh": "GS Astra 蓄电池"
   },
   "category": {
    "en": "Car, truck and motorcycle batteries",
@@ -75,9 +74,62 @@
    "zh": "汽车、卡车及摩托车蓄电池"
   },
   "summary": {
-   "en": "Planned.",
-   "id": "Direncanakan.",
-   "zh": "计划中。"
+   "en": "Premium, Hybrid, Maintenance Free, Calcium, ISS and motorcycle batteries: what each type is for, the full size tables and the battery each car takes.",
+   "id": "Aki Premium, Hybrid, Maintenance Free, Calcium, ISS dan aki motor: kegunaan tiap tipe, tabel ukuran lengkap dan aki untuk tiap mobil.",
+   "zh": "Premium、Hybrid、免维护、Calcium、ISS 及摩托车蓄电池：各类型用途、完整规格表及各车型适配蓄电池。"
+  }
+ },
+ {
+  "slug": "incoe",
+  "kind": "batteries",
+  "brands": [
+   "incoe"
+  ],
+  "publish": "live",
+  "photo": "retail/incoe/cover",
+  "name": {
+   "en": "INCOE batteries",
+   "id": "Aki INCOE",
+   "zh": "INCOE 蓄电池"
+  },
+  "category": {
+   "en": "Car, truck, heavy equipment and industrial batteries",
+   "id": "Aki mobil, truk, alat berat dan industri",
+   "zh": "汽车、卡车、重型设备及工业蓄电池"
+  },
+  "summary": {
+   "en": "Premium, Gold and Maintenance Free in JIS and DIN sizes, commercial and HD batteries for heavy equipment, and deep cycle batteries for solar and UPS.",
+   "id": "Premium, Gold dan Maintenance Free ukuran JIS dan DIN, aki komersial dan HD untuk alat berat, serta aki deep cycle untuk solar panel dan UPS.",
+   "zh": "JIS 与 DIN 尺寸的 Premium、Gold 和免维护蓄电池，商用车与重型设备 HD 蓄电池，以及太阳能和 UPS 深循环蓄电池。"
+  }
+ },
+ {
+  "slug": "aspira",
+  "kind": "parts",
+  "brands": [
+   "aspira"
+  ],
+  "publish": "live",
+  "photo": "retail/aspira/battery",
+  "showcase": [
+   "retail/aspira/oil-filter",
+   "retail/aspira/brake",
+   "retail/aspira/shock"
+  ],
+  "name": {
+   "en": "Aspira parts and batteries",
+   "id": "Suku cadang dan aki Aspira",
+   "zh": "Aspira 配件与蓄电池"
+  },
+  "category": {
+   "en": "Car and truck parts, batteries, truck tyres",
+   "id": "Suku cadang mobil dan truk, aki, ban truk",
+   "zh": "汽车与卡车配件、蓄电池、卡车轮胎"
+  },
+  "summary": {
+   "en": "Filters, brakes, engine, steering and suspension parts by car model with the OE number, plus Aspira batteries and truck tyres.",
+   "id": "Filter, rem, komponen mesin, kemudi dan suspensi per model mobil lengkap dengan nomor OE, ditambah aki Aspira dan ban truk.",
+   "zh": "按车型列出滤清器、制动、发动机、转向和悬架配件及 OE 号，另有 Aspira 蓄电池和卡车轮胎。"
   }
  },
  {
@@ -97,29 +149,6 @@
    "en": "Car, SUV and light truck tyres",
    "id": "Ban mobil, SUV dan truk ringan",
    "zh": "轿车、SUV 及轻卡轮胎"
-  },
-  "summary": {
-   "en": "Planned.",
-   "id": "Direncanakan.",
-   "zh": "计划中。"
-  }
- },
- {
-  "slug": "aspira-parts",
-  "kind": "parts",
-  "brands": [
-   "aspira"
-  ],
-  "publish": "planned",
-  "name": {
-   "en": "Aspira parts",
-   "id": "Suku cadang Aspira",
-   "zh": "Aspira 配件"
-  },
-  "category": {
-   "en": "Motorcycle and car parts",
-   "id": "Suku cadang motor dan mobil",
-   "zh": "摩托车及汽车配件"
   },
   "summary": {
    "en": "Planned.",

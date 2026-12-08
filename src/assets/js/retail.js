@@ -262,7 +262,8 @@
     run();
   }
 
-  // Car finder: Mobil's oil and the Dunlop/Falken tyres for one car. Data from the page's JSON block.
+  // Car finder: Mobil's oil, the Dunlop/Falken tyres, the battery and Aspira parts for one car.
+  // Data from the page's JSON block (finder.js).
   document.querySelectorAll('[data-finder]').forEach((root) => {
     const D = JSON.parse(root.querySelector('[data-fd-data]').textContent);
     const t = D.t;
@@ -293,18 +294,39 @@
     const oilCard = (slug, label, i) => { const o = D.oils[slug]; return `<a class="fd-pick lb-${o.tone}" href="${o.h}" style="--i:${i}"><span class="fd-pick-img"><img src="${o.i}" alt=""></span><span><small>${esc(label)}</small><strong>${esc(o.n.replace(` ${o.v}`, ''))}</strong><b class="mono">${esc(o.v)}</b></span></a>`; };
     const waLink = (c) => {
       const oil = c.a ? c.a.map((s) => D.oils[s].n).join(' / ') : '';
-      const ty = c.t.slice(0, 1).map((x) => `${D.tyres[x.s].n} ${x.z.join(', ')}`).join('');
-      const lines = [...t.wa.lines, `- ${t.wa.car}: ${c.k} ${c.m}${c.y ? ` (${c.y})` : ''}`, oil ? `- ${t.wa.oil}: ${oil}` : null, ty ? `- ${t.wa.tyre}: ${ty}` : null, ...t.wa.tail].filter((x) => x !== null);
+      const ty = (c.t || []).slice(0, 1).map((x) => `${D.tyres[x.s].n} ${x.z.join(', ')}`).join('');
+      const bt = (c.bt || []).slice(0, 1).map((i) => { const b = (D.x.bats[i] || []); return b[3] && b[3][0] ? `${D.x.brands[b[0]].n} ${b[3][0][1]}` : ''; }).join('');
+      const lines = [...t.wa.lines, `- ${t.wa.car}: ${c.k} ${c.m}${c.y ? ` (${c.y})` : ''}`, oil ? `- ${t.wa.oil}: ${oil}` : null, ty ? `- ${t.wa.tyre}: ${ty}` : null, bt ? `- ${t.wa.battery}: ${bt}` : null, (c.p || []).length ? `- ${t.wa.parts}: ` : null, ...t.wa.tail].filter((x) => x !== null);
       return t.wa.base + encodeURIComponent(lines.join('\n'));
     };
+    const X = D.x || { bats: [], ab: [], parts: [], cats: [], urls: [], brands: [], pUrl: {} };
+    const batHtml = (c) => {
+      const rows = (c.bt || []).map((i) => X.bats[i]);
+      const ab = (c.ab || []).map((i) => X.ab[i]);
+      if (!rows.length && !ab.length) return `<p class="fd-none">${esc(t.noBat)}</p>`;
+      const opt = ([col, type, ah, u]) => `<span class="fd-bt-o"><small>${esc(t.batCol[col] || col)}</small>${u >= 0 ? `<a class="mono" href="${X.urls[u]}">${esc(type)}</a>` : `<b class="mono">${esc(type)}</b>`}${ah ? ` <small>${ah} Ah</small>` : ''}</span>`;
+      const li = ([b, m, y, o], i) => `<li style="--i:${i}"><p><a href="${X.brands[b].h}?q=${encodeURIComponent(m)}">${esc(X.brands[b].n)}</a> · ${esc(m)}${y ? ` <span class="mono">${esc(y)}</span>` : ''}</p><div>${o.map(opt).join('')}</div></li>`;
+      return `${rows.length ? `<ul class="fd-bats">${rows.slice(0, 3).map(li).join('')}</ul>${rows.length > 3 ? `<details class="fd-more"><summary>${esc(t.moreBat.replace('{n}', rows.length - 3))}</summary><ul class="fd-bats">${rows.slice(3).map(li).join('')}</ul></details>` : ''}` : ''}
+        ${ab.length ? `<p class="fd-alt"><span>${esc(t.batAspira)}</span>${ab.map(([ty, ah, r]) => `<a href="${X.abUrl}">${esc(ty)} · ${ah} Ah <small>${esc(r.join(' / '))}</small></a>`).join('')}</p>` : ''}
+        <p class="fd-note">${esc(t.batCheck)}</p>`;
+    };
+    const partsHtml = (c) => {
+      const rows = (c.p || []).map((i) => X.parts[i]);
+      if (!rows.length) return '';
+      const byCat = new Map(); rows.forEach((r) => { if (!byCat.has(r[0])) byCat.set(r[0], []); byCat.get(r[0]).push(r); });
+      return `<details class="fd-parts"><summary><span class="fd-parts-n mono">${rows.length}</span>${esc(t.partsN.replace('{n}', rows.length))}<span class="fd-parts-cats">${[...byCat.keys()].map((k) => esc(X.cats[k])).join(' · ')}</span></summary>
+        <div class="fd-parts-in">${[...byCat].map(([k, list]) => `<section><h5><a href="${X.pUrl[k] || '#'}">${esc(X.cats[k])}</a></h5><ul>${list.map(([, sku, oe, m]) => `<li><b class="mono">${esc(sku)}</b>${oe ? `<small class="mono">${esc(t.oe)} ${esc(oe)}</small>` : ''}<span>${esc(m)}</span></li>`).join('')}</ul></section>`).join('')}</div>
+        <p class="fd-note">${esc(t.partsNote)}</p></details>`;
+    };
     const render = (c, scroll) => {
-      const tyres = c.t.slice(0, 4);
+      const tyres = c.t ? c.t.slice(0, 4) : [];
       const oil = c.a ? `${c.a.map((s, i) => oilCard(s, c.a.length > 1 ? `${t.first} · ${t.either}` : t.first, i)).join('')}${c.b && c.b.length ? `<p class="fd-alt"><span>${esc(t.second)}</span>${c.b.map((s) => `<a href="${D.oils[s].h}">${esc(D.oils[s].n)}</a>`).join('')}</p>` : ''}` : `<p class="fd-none">${esc(t.noOil)}</p>`;
       const ty = tyres.length ? `<ul class="fd-tyres">${tyres.map((x, i) => { const p = D.tyres[x.s]; return `<li style="--i:${i}"><a href="${p.h}">${p.i ? `<img src="${p.i}" alt="">` : ''}<span><strong>${esc(p.n)}</strong><span class="fd-sizes">${x.z.map((z) => `<b class="mono">${esc(z)}</b>`).join('')}</span></span></a></li>`; }).join('')}</ul>` : `<p class="fd-none">${esc(t.noTyre)}</p>`;
       const gear = ['mt', 'at', 'cvt'].map((k) => { const o = D.oils[D.gear[k]]; return `<a href="${o.h}"><small>${esc(t.tx[k])}</small>${esc(o.n)}</a>`; }).join('');
       out.innerHTML = `<article class="fd-res">
         <header class="fd-res-head"><p>${esc(c.k)}</p><h3>${esc(c.m)}</h3><p class="fd-tags">${c.a ? `<span>${esc(t.cls[c.c])}</span><span>${esc(t.fuel[c.u])}</span>` : ''}${c.y ? `<span>${esc(c.y)}</span>` : ''}</p></header>
         <div class="fd-res-grid"><section><h4>${esc(t.oil)}</h4>${oil}</section><section><h4>${esc(t.tyres)}</h4>${ty}</section></div>
+        <div class="fd-res-grid fd-res-grid2"><section><h4>${esc(t.battery)}</h4>${batHtml(c)}</section><section>${(c.p || []).length ? `<h4>${esc(t.parts)}</h4>${partsHtml(c)}` : ''}</section></div>
         <div class="fd-gear"><h4>${esc(t.gear)}</h4><div>${gear}</div></div>
         <footer class="fd-res-foot"><p>${esc(t.manual)}</p><a class="btn btn-wa" href="${waLink(c)}" target="_blank" rel="noopener" data-wa><span>${esc(t.ask)}</span></a></footer>
       </article>`;
@@ -318,7 +340,7 @@
       clear.hidden = !q.value;
       if (!terms.length) { list.hidden = true; return; }
       const found = D.cars.filter((c) => terms.every((x) => c.s.includes(x)));
-      found.sort((a, b) => (!!b.a - !!a.a) || a.s.indexOf(terms[0]) - b.s.indexOf(terms[0]));
+      found.sort((a, b) => (!!b.a - !!a.a) || (!!b.t - !!a.t) || a.s.indexOf(terms[0]) - b.s.indexOf(terms[0]));
       showList(found);
     });
     q.addEventListener('keydown', (e) => {
@@ -425,4 +447,83 @@
       dlg.showModal();
     }));
   }
+  // Table filter: a search box (and a make list) over one or more tables on the page. Rows carry
+  // data-text and data-make ("Isuzu|Nissan"); a group with no visible row hides itself.
+  document.querySelectorAll('[data-tf]').forEach((ctl) => {
+    const scope = ctl.closest('.wrap') || document;
+    const q = ctl.querySelector('[data-tf-q]'); const mk = ctl.querySelector('[data-tf-make]');
+    const rows = [...scope.querySelectorAll('[data-tf-list] tbody tr')];
+    const groups = [...scope.querySelectorAll('[data-tf-group]')];
+    const count = ctl.querySelector('[data-tf-count]'); const empty = scope.querySelector('[data-tf-empty]');
+    const norm = (x) => x.toLowerCase().replace(/\s+/g, ' ').trim();
+    const run = () => {
+      const terms = norm(q.value).split(' ').filter(Boolean); const m = mk ? mk.value : '';
+      let n = 0;
+      rows.forEach((r) => { const ok = (!m || r.dataset.make.split('|').includes(m)) && terms.every((x) => r.dataset.text.includes(x)); r.hidden = !ok; n += ok; });
+      groups.forEach((g) => { g.hidden = !g.querySelector('tbody tr:not([hidden])'); });
+      count.textContent = fill(ctl.dataset.countT, { n });
+      if (empty) empty.hidden = n > 0;
+    };
+    q.addEventListener('input', run); if (mk) mk.addEventListener('change', run);
+    const p = new URLSearchParams(location.search).get('q');
+    if (p) { q.value = p; run(); }
+  });
+
+  // Battery type explorer: the drawing takes the type's proportions and post side; one panel shows.
+  document.querySelectorAll('[data-bx]').forEach((root) => {
+    const ks = [...root.querySelectorAll('[data-bx-k]')]; const ps = [...root.querySelectorAll('[data-bx-p]')];
+    const box = root.querySelector('.bx-box');
+    root.classList.add('bx-on');
+    const show = (i, focus, user) => {
+      const b = ks[i];
+      ks.forEach((x, k) => { x.setAttribute('aria-selected', String(k === i)); x.tabIndex = k === i ? 0 : -1; });
+      ps.forEach((p, k) => { p.hidden = k !== i; p.classList.remove('xp-in'); }); void ps[i].offsetWidth; ps[i].classList.add('xp-in');
+      box.style.setProperty('--l', b.dataset.l); box.style.setProperty('--h', b.dataset.h);
+      box.dataset.side = b.dataset.side; box.dataset.big = b.dataset.big;
+      if (focus) b.focus();
+      if (user) history.replaceState(null, '', `#${b.id}`);
+    };
+    ks.forEach((b, i) => {
+      b.addEventListener('click', () => show(i, false, true));
+      b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (d) { e.preventDefault(); show((i + d + ks.length) % ks.length, true, true); } });
+    });
+    const h0 = location.hash && ks.findIndex((b) => `#${b.id}` === location.hash);
+    show(h0 > 0 ? h0 : 0);
+    if (h0 > 0) root.scrollIntoView({ block: 'start' });
+  });
+
+  // JIS code decoder (battery guide): 46B24L(S) = rank, case group, length, side, large terminal.
+  document.querySelectorAll('[data-jis]').forEach((root) => {
+    const D = JSON.parse(root.parentNode.querySelector('[data-jis-data]').textContent); const t = D.t;
+    const q = root.querySelector('[data-jis-q]'); const out = root.querySelector('[data-jis-out]');
+    const clean = (x) => x.toUpperCase().replace(/\s+/g, '').replace(/^MFOEM|^ISS|^MF(?=[A-Z0-9])/, '').replace(/MF$/, '').replace(/^(.*[LR])S$/, '$1(S)');
+    const run = () => {
+      const raw = clean(q.value); if (!raw) { out.innerHTML = ''; return; }
+      const code = D.O[raw] || raw;
+      const m = /^(\d{2,3})([A-H])(\d{2})([LR])?(\(S\))?$/.exec(code);
+      root.querySelectorAll('[data-jis-s]').forEach((b) => b.setAttribute('aria-pressed', String(clean(b.dataset.jisS) === raw)));
+      if (!m) { out.innerHTML = `<p class="jis-not">${esc(t.notJis)}</p>`; return; }
+      const g = D.G[m[2]]; const side = m[4] || 'R';
+      const seg = [[m[1], t.rank, t.rankT], [m[2], t.group, g ? fill(t.groupT, { g: m[2], w: g.W, h: g.H }) : ''], [m[3], t.len, fill(t.lenT, { n: +m[3] })], [side, t.side, t[side]], [m[5] || '', t.big, m[5] ? t.bigT : t.noBig]];
+      const key = `${m[1]}${m[2]}${m[3]}${side}${m[5] || ''}`;
+      const where = D.W[key] || [];
+      out.innerHTML = `${code !== raw ? `<p class="jis-old">${esc(fill(t.oldNew, { o: q.value.toUpperCase().trim(), n: code }))}</p>` : ''}
+        <p class="jis-code mono">${seg.map((s, i) => `<span class="jis-s${i + 1}${s[0] ? '' : ' jis-off'}" style="--i:${i}">${esc(s[0] || '(S)')}</span>`).join('')}</p>
+        <dl class="rt-defs jis-defs">${seg.map((s, i) => `<div style="--i:${i}"><dt>${s[0] ? `${esc(s[0])} · ` : ''}${esc(s[1])}</dt><dd>${esc(s[2])}</dd></div>`).join('')}</dl>
+        ${where.length ? `<p class="jis-where"><span>${esc(t.where)}</span>${where.map(([n, u]) => `<a href="${u}#t-${key.replace(/[()]/g, '')}">${esc(n)}</a>`).join('')}</p>` : ''}`;
+    };
+    q.addEventListener('input', run);
+    root.querySelectorAll('[data-jis-s]').forEach((b) => b.addEventListener('click', () => { q.value = b.dataset.jisS; run(); }));
+    run();
+  });
+
+  // Fitting steps (battery guide): the matching clamp lifts off or goes on, step by step, once seen.
+  document.querySelectorAll('[data-fit]').forEach((root) => {
+    const items = [...root.querySelectorAll('[data-steps] li')];
+    const set = (li) => { items.forEach((x) => x.classList.toggle('on', x === li)); root.dataset.post = li ? li.dataset.post : ''; root.dataset.mode = li ? li.parentNode.dataset.steps : ''; };
+    items.forEach((li) => { li.tabIndex = 0; li.addEventListener('mouseenter', () => set(li)); li.addEventListener('focus', () => set(li)); li.addEventListener('click', () => set(li)); });
+    if (reduce) return;
+    onView(root, () => { let i = 0; const tick = () => { if (root.dataset.touched) return; set(items[i]); i += 1; if (i < items.length) setTimeout(tick, 1400); else setTimeout(() => { if (!root.dataset.touched) set(null); }, 1600); }; tick(); }, 0.4);
+    root.addEventListener('pointerdown', () => { root.dataset.touched = '1'; });
+  });
 })();

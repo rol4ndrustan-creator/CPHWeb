@@ -140,10 +140,12 @@
  {
   "slug": "aspira",
   "name": "Aspira",
-  "categories": [],
+  "categories": [
+   "batteries"
+  ],
   "inRoster": true,
-  "status": "pending",
-  "note": "Spare parts brand (Astra Otoparts). Confirm scope.",
+  "status": "confirmed",
+  "note": "Astra Otoparts brand: car batteries, car and truck parts, truck tyres.",
   "logo": null
  },
  {

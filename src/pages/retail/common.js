@@ -36,7 +36,7 @@ const TX = {
 
 // Tabs between the pages of one brand line. `cur` is the sub-path ('' for the line's first page).
 const tabs = (line, items, cur) => h`<nav class="rt-tabs" aria-label="${L(line.name)}"><div class="wrap"><ul>
-  ${items.map(([p, label]) => h`<li><a href="${ctx.url(lineUrl(line, p))}"${p === cur ? raw(' aria-current="page"') : ''}>${L(label)}</a></li>`)}
+  ${items.map(([p, label]) => h`<li><a href="${ctx.url(p.startsWith('about/') ? p : lineUrl(line, p))}"${p === cur ? raw(' aria-current="page"') : ''}>${L(label)}</a></li>`)}
 </ul></div></nav>`;
 
 // Source list from data/sources.json ids, with an optional extra line.
