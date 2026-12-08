@@ -62,7 +62,7 @@ module.exports = function productsPage() {
   <div class="wrap">
     <div class="section-head section-head--row">
       <h1 id="pf-h">Product finder</h1>
-      <p>${items.length} models from the CPH catalog. Open a row for its uses and specification, then add it to your RFQ list. A listing is not a stock promise: availability comes with the quotation.</p>
+      <p>${items.length} models from the CPH catalog. Open a row for its uses and specification, then add it to your RFQ list. A listing is not a stock promise: availability comes with the quotation. Car, motorcycle and light-truck tyres for shops are in the <a href="${ctx.url('dunlop-falken/')}">Dunlop &amp; Falken range</a>.</p>
     </div>
     <div class="pf-filters" data-finder-controls>
       <div class="pf-cats" role="group" aria-label="Category">

@@ -27,7 +27,7 @@ const header = (section) => {
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="${ctx.url('')}" aria-label="PT Catur Putraharmonis, home"><img class="cph-logo" src="${ctx.asset('img/cph-logo.png')}" alt="" width="380" height="223"></a>
     <nav class="nav__links" aria-label="Main">
-      ${NAV.map((n) => h`<div class="nav__item"><a class="nav__link" href="${navHref(n, isHome)}"${raw(n.key === section ? ' aria-current="page"' : '')}>${n.label}</a></div>`)}
+      ${NAV.map((n) => h`<div class="nav__item"><a class="nav__link" href="${navHref(n, isHome)}"${raw(n.key === section || (n.key === 'products' && section === 'retail') ? ' aria-current="page"' : '')}>${n.label}</a></div>`)}
     </nav>
     <div class="nav__actions">
       <a class="nav__link rfq-tray" href="${ctx.url('request-a-quote/')}" data-rfq-tray>RFQ list <span class="rfq-count" data-rfq-count>0</span></a>
@@ -57,6 +57,7 @@ const footer = (section, close) => {
         </div>
         <div class="span-2 footer__col"><h3>Products</h3><ul>
           ${categories.map((c) => h`<li><a href="${ctx.url(`products/?category=${c.slug}`)}">${c.name}</a></li>`)}
+          <li><a href="${ctx.url('dunlop-falken/')}">Dunlop &amp; Falken range</a></li>
         </ul></div>
         <div class="span-2 footer__col"><h3>Warehouses</h3><ul>
           ${branches.map((b) => h`<li><a href="${homeLink('#distribution', isHome)}">${b.city}</a></li>`)}

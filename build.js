@@ -13,7 +13,7 @@ ctx.lang = 'en'; // 'id' and 'zh-cn' after design approval
 const OUT = path.join(__dirname, 'dist');
 fs.rmSync(OUT, { recursive: true, force: true });
 
-const generators = ['home', 'products', 'rfq'].map((n) => require(`./src/pages/${n}`));
+const generators = ['home', 'products', 'rfq', 'retail'].map((n) => require(`./src/pages/${n}`));
 const pages = generators.flatMap((g) => g());
 
 const paths = new Set();
