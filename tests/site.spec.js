@@ -269,23 +269,24 @@ test.describe('tyres: Hankook & Laufenn', () => {
   test('size search and filters narrow the pattern list', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('id/about/retail/hankook-laufenn/');
-    const all = await page.locator('[data-pf-item]').count();
+    const cards = page.locator('[data-catalog] .pc');
+    const all = await cards.count();
     expect(all).toBe(27);
-    await page.fill('[data-pf-q]', '1856515');
-    const hits = page.locator('[data-pf-item]:not([hidden])');
-    await expect(hits.first()).toContainText('185/65R15');
-    expect(await hits.count()).toBeLessThan(all);
-    await page.locator('[data-pf-brand="Laufenn"]').click();
+    await page.fill('#cq', '1856515');
+    const hits = page.locator('[data-catalog] .pc:not([hidden])');
+    await expect.poll(() => hits.count()).toBeLessThan(all);
+    expect(await hits.count()).toBeGreaterThan(1);
+    await page.evaluate(() => { const i = document.querySelector('[data-filters] input[name="brand"][value="Laufenn"]'); i.checked = true; i.dispatchEvent(new Event('change')); });
     await expect(hits).toHaveCount(1);
     await expect(hits.first()).toContainText('G FIT AS');
-    await page.fill('[data-pf-q]', '999999');
-    await expect(page.locator('[data-pf-none]')).toBeVisible();
+    await page.fill('#cq', '999999');
+    await expect(page.locator('[data-empty]')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
   test('pattern page lists sizes and the finder lists every brand in a size', async ({ page }) => {
     await page.goto('id/about/retail/hankook-laufenn/laufenn-g-fit-as/');
-    await expect(page.locator('h1')).toHaveText('G FIT AS');
+    await expect(page.locator('h1')).toContainText('G FIT AS');
     await expect(page.locator('.pf-sizes')).toContainText('185/65R15');
     await page.goto('id/about/retail/find-by-car/?car=Toyota%7CNew%20Avanza');
     const row = page.locator('.fd-bysize > li').filter({ hasText: '185/65R15' });

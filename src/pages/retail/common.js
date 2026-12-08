@@ -57,7 +57,89 @@ const zhNote = () => (ctx.lang === 'zh' ? h`<p class="rt-langnote">${TX.zhNote.z
 // A page in a brand line: the site layout with the line's head, tabs and closing call to action.
 const linePage = ({ line, path, title, description, head, headHtml, tabsHtml, body, ctaMsg, scripts = [] }) => ({
   path,
-  html: page({ title, description, path, section: 'partners', body: h`${require('../knowledge').DEEP[path] ? require('../knowledge').knNav(require('../knowledge').DEEP[path]) : ''}${headHtml || C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
+  html: page({ title, description, path, section: 'partners', body: h`${require('../knowledge').DEEP[path] && path !== lineUrl(line) ? require('../knowledge').knNav(require('../knowledge').DEEP[path]) : ''}${headHtml || C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
 });
 
-module.exports = { T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, pageLine, TX };
+// ---- One catalogue layout for every brand line (same as products/: head with cut-out, line tabs,
+// filters on the left, search, count, card grid). Content differs per line, layout does not.
+// facets: [{ key, label, values: [[value, label]] }]; a facet shows only with 2+ values in use.
+// items:  [{ href, vis, kicker, title, sub, specs: [[label, value]], wa, f: { key: [values] }, text }]
+const BG = { tires: 'makassar-tire-stacks', tyrecat: 'makassar-tire-stacks', lubricants: 'kendari-drum-stock', batteries: 'jakarta-racking-pallets', parts: 'kendari-pail-stock' };
+const catCard = (x) => h`<article class="pc" data-f='${raw(JSON.stringify(x.f || {}).replace(/'/g, '&#39;').replace(/</g, '\\u003c'))}' data-text="${String(x.text || '').toLowerCase()}">
+  <div class="pc-media${x.cover ? ' pc-cover' : ''}">${x.vis}</div>
+  <div class="pc-body">
+    <p class="pc-brand">${x.kicker}</p>
+    <h3 class="pc-title"><a href="${x.href}">${x.title}</a></h3>
+    ${x.sub ? h`<p class="pc-app">${x.sub}</p>` : ''}
+    ${x.specs && x.specs.length ? h`<dl class="pc-specs">${x.specs.map(([k, v]) => h`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
+  </div>
+  <div class="pc-act">
+    <a class="btn btn-line btn-sm" href="${x.href}"><span>${t('btn.details')}</span></a>
+    ${x.wa ? h`<a class="btn btn-wa btn-sm btn-icon" href="${x.wa}" target="_blank" rel="noopener" data-wa aria-label="WhatsApp: ${x.name || x.title}">${C.icon('chat')}</a>` : ''}
+  </div>
+</article>`;
+const catFacets = (facets, items) => facets.map((fc) => {
+  const n = {};
+  items.forEach((x) => ((x.f || {})[fc.key] || []).forEach((v) => { n[v] = (n[v] || 0) + 1; }));
+  const vals = fc.values.filter(([v]) => n[v]);
+  if (vals.length < 2) return '';
+  return h`<fieldset class="facet" data-facet="${fc.key}"><legend>${L(fc.label)}</legend>
+    ${vals.map(([v, label]) => h`<label class="chk"><input type="checkbox" name="${fc.key}" value="${v}"><span>${label}</span><small>${n[v]}</small></label>`)}
+  </fieldset>`;
+});
+const lineCatalog = ({ line, path, h1, lead, heroImg, heroPhoto = false, tabsList, facets, items, ask, extra = '', sourcesHtml = '', searchPh }) => {
+  const head = h`<header class="ph dark grain cat-ph rt-ph">
+  <div class="ph-bg" data-parallax>${C.img(BG[line.kind] || 'kendari-tire-racks', '', { eager: true, sizes: '100vw' })}</div>
+  <div class="wrap cat-hero">
+    <div>
+      ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name), href: lineUrl(line) }]))}
+      <h1 class="rise">${h1}</h1>
+      <p class="lede rise rise-d1">${lead}</p>
+      <div class="actions rise rise-d2">${C.waBtn(s('common.waStock'), ask, 'red')}</div>
+    </div>
+    <div class="cat-hero-img rise rise-d2${heroPhoto ? ' is-photo' : ''}">${C.img(heroImg, '', { eager: true, sizes: '(max-width: 960px) 62vw, 420px' })}</div>
+  </div>
+</header>`;
+  const body = h`<section class="sec sec-tight" data-catalog><div class="wrap">
+  <div class="cat-layout">
+    <aside class="cat-filters" id="filters" aria-label="${t('btn.filters')}" data-filters>
+      <div class="cf-head"><h2>${t('btn.filters')}</h2><button type="button" class="link" data-clear>${t('btn.clear')}</button><button type="button" class="cf-close" data-filters-close aria-label="${s('nav.close')}">${C.icon('close')}</button></div>
+      ${catFacets(facets, items)}
+      <button type="button" class="btn btn-red cf-apply" data-filters-close><span>${t('btn.applyFilters')}</span></button>
+    </aside>
+    <div>
+      <div class="cat-bar">
+        <div class="search"><label class="sr-only" for="cq">${t('catalog.search')}</label>${C.icon('search')}<input id="cq" type="search" placeholder="${searchPh ? L(searchPh) : t('catalog.search')}" autocomplete="off" data-q></div>
+        <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
+        <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
+      </div>
+      <div class="pgrid" data-grid>${items.map(catCard)}</div>
+      <div class="empty" data-empty hidden>
+        <h2 class="h-m">${t('catalog.empty')}</h2>
+        <p class="muted">${t('catalog.emptyHelp')}</p>
+        <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), ask, 'wa')}</p>
+      </div>
+      <p class="small muted" style="margin-top:16px">${L(TX.notPromise)}</p>
+    </div>
+  </div>
+</div></section>
+${extra}
+${sourcesHtml}`;
+  return linePage({ line, path, title: typeof h1 === 'string' ? h1 : L(line.name), description: String(lead).replace(/<[^>]+>/g, ''), headHtml: head, tabsHtml: tabs(line, tabsList, ''), body, ctaMsg: ask, scripts: ['catalog.js', 'retail.js'] });
+};
+// One head for every detail page of a brand line (pattern, oil, battery family, part group):
+// kicker and name, one line, WhatsApp, the product picture on the right, then a strip of key facts.
+const detailHead = ({ line, crumbs, kicker, h1, lede, actions, img, photo = false, facts = [], tone = 'lb-ink' }) => h`<header class="ph rt-ph lb-phead ${tone}">
+  <div class="wrap lb-phead-in"><div>
+    ${C.crumbs(crumbsFor(line, crumbs))}
+    <h1 class="rise">${kicker ? h`<small class="rt-brand">${kicker}</small> ` : ''}${h1}</h1>
+    ${lede ? h`<p class="lede rise rise-d1">${lede}</p>` : ''}
+    <div class="actions rise rise-d2">${actions}</div>
+  </div><div class="lb-phead-img${photo ? ' is-photo' : ''}">${img}</div></div>
+</header>${facts.length ? h`<div class="rt-facts"><div class="wrap"><dl>${facts.map(([k, v]) => h`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></div></div>` : ''}`;
+// Folded extra section below a line catalogue (comparisons, selectors): same look on every line.
+const extraFold = (title, lead, content) => h`<section class="sec-tight"><div class="wrap">${C.fold(L(title), lead ? L(lead) : null, content)}</div></section>`;
+// Size key without punctuation, so 185/65R15, 185 65 15 and 1856515 all match.
+const sizeKey = (z) => String(z).replace(/[^0-9]/g, '');
+
+module.exports = { lineCatalog, detailHead, catCard, extraFold, sizeKey, T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, pageLine, TX };

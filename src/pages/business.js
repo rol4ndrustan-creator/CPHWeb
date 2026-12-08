@@ -4,7 +4,6 @@ const ctx = require('../lib/ctx');
 const { L, t, s, SITE } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
-const { partnersSubnav: subnav } = require('./shared');
 const { page } = require('../lib/layout');
 
 const u = (p) => ctx.url(p);
@@ -118,15 +117,13 @@ function workshop() {
   const body = h`<header class="ph ws-hero grain">
   <div class="ph-bg" data-parallax>${C.img('workshop/pitgo-frontage', '', { eager: true, sizes: '100vw' })}</div>
   <div class="wrap">
-    ${C.crumbs(crumb(s('nav.workshop'), path))}
+    ${C.crumbs([{ label: s('nav.workshop'), href: path }])}
     <div class="ws-brand rv"><img src="${ctx.asset('img/workshop/mahaputra-logo.webp')}" alt="" width="72" height="60"><span><strong>Bengkel Mahaputra</strong><small>${L(WS.eyebrow)}</small></span></div>
     <h1>${L(WS.h1a)} <em>${L(WS.h1b)}</em></h1>
     <p class="lede">${L(WS.lead)}</p>
-    <ul class="ws-chips" aria-label="${s('biz.svcH')}">${WS.chips.map((c, i) => h`<li style="--i:${i}">${L(c)}</li>`)}</ul>
     <p class="actions">${C.waBtn(L(WS.book), waMain, 'red')}<a class="btn btn-line ws-line" href="#lokasi">${C.icon('pin')}<span>${L(WS.find)}</span></a></p>
   </div>
 </header>
-${subnav(path)}
 <section class="sec-tight ws-quick" aria-labelledby="ws-q-h"><div class="wrap">
   <div class="pf-hrow"><h2 class="pf-h" id="ws-q-h">${L(WS.qH)}</h2><p class="muted small">${L(WS.qLead)}</p></div>
   <ul class="ws-tiles">${WS.svcOpt.map((v, i) => h`<li><a href="#booking" data-ws-pick="${i}"><span class="ws-tile-ic">${C.icon(WS_SVC_IC[i] || 'wrench')}</span><span>${L(v)}</span></a></li>`)}</ul>
@@ -187,7 +184,7 @@ ${subnav(path)}
     <p class="actions" style="margin-top:24px">${C.waBtn(L(WS.book), waMain, 'wa')}<a class="btn btn-line ws-line" href="#booking"><span>${L(WS.planIdx)}</span></a></p></div>
   <p class="small" style="opacity:.7;align-self:end">${L(WS.note)}</p>
 </div></div></section>`;
-  return { path, html: page({ title: s('biz.wsTitle'), description: L(WS.lead), path, section: 'partners', body, noCta: true, waFab: waMain, scripts: ['workshop.js'] }) };
+  return { path, html: page({ title: s('biz.wsTitle'), description: L(WS.lead), path, section: 'workshop', body, noCta: true, waFab: waMain, scripts: ['workshop.js'] }) };
 }
 
 const FIND = {
@@ -204,6 +201,7 @@ const HUB = {
   catH: T('What we supply to shops', 'Yang kami pasok untuk toko', '我们为门店供应的产品'),
   guidesH: T('Full guides', 'Panduan lengkap', '完整指南'),
   guidesLead: T('General know-how, one page each.', 'Pengetahuan umum, satu halaman per topik.', '通用知识，每个主题一页。'),
+  knLead: T('A short course for you and your customers: what each product does, how to read its code, how to choose it.', 'Kursus singkat untuk Anda dan pelanggan: fungsi produk, cara membaca kodenya, cara memilihnya.', '为您和顾客准备的简短课程：产品作用、代码读法和选择方法。'),
 };
 function categories() {
   const K = require('./retail/catalog');
@@ -222,14 +220,20 @@ function guides() {
   <ul class="hub-guides">${G.map(([href, title, sub, icon]) => h`<li><a href="${u(href)}">${C.icon(icon)}<span><strong>${L(title)}</strong><small>${L(sub)}</small></span></a></li>`)}</ul>
 </div></section>`;
 }
+// One row to the product knowledge course (resources/): the four chapters, nothing else.
+function knowledgeRow() {
+  const K = require('./knowledge');
+  return h`<section class="sec sec-tight pf-alt" aria-labelledby="hub-kn"><div class="wrap">
+  <div class="pf-hrow"><h2 class="pf-h" id="hub-kn"><a href="${u('resources/')}">${s('nav.productGuides')}</a></h2><p class="muted small">${L(HUB.knLead)}</p></div>
+  <ul class="hub-guides">${K.CH.map((c) => h`<li><a href="${u(`resources/${c.slug}/`)}">${C.icon(c.icon)}<span><strong>${L(c.name)}</strong><small>${L(c.lead)}</small></span></a></li>`)}</ul>
+</div></section>`;
+}
 function retail() {
   const path = 'about/retail/';
   const waLink = wa.link([t('msg.hello'), s('biz.waRt'), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${s('biz.items')}: `, '', pageLine(path)]);
   const body = h`${C.pageHead({ crumbs: crumb(s('nav.retail'), path), h1: s('biz.rtH1'), lead: s('biz.rtLead'), photo: 'makassar-tire-stacks', actions: C.waBtn(s('biz.rtBtn'), waLink, 'red') })}
-${subnav(path)}
-${findBlock()}
 ${categories()}
-${guides()}
+${knowledgeRow()}
 <section class="sec dark grain" id="join"><div class="wrap two">
   <div><p class="idx rv">02</p><h2 class="h-l rv" style="margin-top:20px">${s('biz.howH')}</h2></div>
   <div>
@@ -241,4 +245,4 @@ ${guides()}
   return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink, scripts: ['retail.js'] }) };
 }
 
-module.exports = Object.assign(() => [workshop(), retail()], { guidesBlock: guides, catsBlock: categories, findBlock });
+module.exports = Object.assign(() => [workshop(), retail()], { guidesBlock: guides, catsBlock: categories, findBlock, knowledgeRow });

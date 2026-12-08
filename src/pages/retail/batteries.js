@@ -6,7 +6,7 @@ const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, linePage, TX, lineCatalog, detailHead, extraFold } = require('./common');
 const { key, decode } = require('../../../data/retail/batteries/types');
 const finder = require('./finder');
 const guide = require('./battery-guide');
@@ -131,37 +131,6 @@ module.exports = function batteries(line, R) {
   // ------------------------------------------------------------ overview
   function overview() {
     const path = lineUrl(line);
-    const head = h`<header class="ph rt-ph lb-hero bt-hero">
-  <div class="wrap lb-hero-in">
-    <div>
-      ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name) }]))}
-      <h1 class="rise">${f(X.h1, { b: B })}</h1>
-      <p class="lede rise rise-d1">${L(line.summary)}</p>
-      <div class="actions rise rise-d2"><a class="btn btn-red" href="${ctx.url(finder.FIND_PATH)}">${C.icon('search')}<span>${L(X.byCar)}</span></a>${C.waBtn(L(X.ask), ask(path), 'line')}</div>
-    </div>
-    <div class="bt-hero-img">${C.img(R.HERO, B, { eager: true, sizes: '(max-width: 960px) 100vw, 50vw' })}</div>
-  </div>
-  <div class="wrap"><dl class="rt-stats rise rise-d2"><div><dt>${L(X.statFam)}</dt><dd>${R.FAMILIES.length}</dd></div><div><dt>${L(X.statTypes)}</dt><dd>${typeCount}</dd></div><div><dt>${L(X.statVeh)}</dt><dd>${V.length}</dd></div></dl></div>
-</header>`;
-
-    const fams = h`<section class="sec rt nd-sec" aria-labelledby="h-fam"><div class="wrap">
-  <div class="sh sh-split"><div><h2 id="h-fam">${L(X.famH)}</h2></div><div><p class="lede">${L(X.famLead)}</p></div></div>
-  <div class="nd" data-needs>
-    <div class="nd-tabs" role="tablist" aria-label="${L(X.famH)}">${R.FAMILIES.map((fam, i) => h`<button type="button" role="tab" id="nd-t${i}" aria-controls="nd-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-nd="${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${fam.name.replace(`${B} `, '').replace('GS ', '')}</button>`)}<span class="nd-bar" aria-hidden="true"></span></div>
-    <div class="nd-stage">${R.FAMILIES.map((fam, i) => h`<div class="nd-panel" role="tabpanel" id="nd-p${i}" aria-labelledby="nd-t${i}" data-nd-panel="${i}">
-      <div class="nd-hero bt-nd-hero"><span class="nd-tire">${C.img(fam.img, fam.name, { sizes: '(max-width: 900px) 90vw, 40vw' })}</span></div>
-      <div class="nd-copy">
-        <p class="nd-k mono">${String(i + 1).padStart(2, '0')} / ${String(R.FAMILIES.length).padStart(2, '0')} · ${L(X.use[fam.use])}</p>
-        <h3>${fam.name}</h3>
-        <p class="nd-who">${L(fam.tag)}</p>
-        <ul class="rt-list bt-feat">${fam.features.slice(0, 3).map((x) => h`<li>${L(x)}</li>`)}</ul>
-        <p class="bt-nd-meta mono">${f(X.types, { n: allRows(fam).length })} · ${ahSpan(allRows(fam))}</p>
-        <p><a class="btn btn-primary" href="${url(`${fam.slug}/`)}"><span>${L(X.see)}</span>${C.icon('arrow')}</a></p>
-      </div>
-    </div>`)}</div>
-  </div>
-</div></section>`;
-
     // Same size, more power: CCA of each car family for one size (only where the catalogue gives CCA for 2+ families).
     const carFams = R.FAMILIES.filter((fam) => fam.use === 'car' && fam.rows.some((r) => r.cca) && fam.kind !== 'din');
     const sizes = [...new Set(carFams.flatMap((fam) => fam.rows.map((r) => key(r.n))))]
@@ -169,25 +138,24 @@ module.exports = function batteries(line, R) {
       .filter((x) => x.at.length >= 3);
     const gainFam = R.FAMILIES.find((fam) => fam.gain);
     let cmp = '';
+    let cmpT = X.cmpH; let cmpL = X.cmpLead;
     if (sizes.length >= 3) {
       const max = Math.max(...sizes.flatMap((s) => s.at.map((x) => x.r.cca)));
       const pick = sizes.filter((s) => /^(36B20L|46B24L|55D23L|65D26R|75D31R|80D26L|95D31R)$/.test(s.k));
       const list = pick.length >= 3 ? pick : sizes.slice(0, 6);
-      cmp = h`<section class="sec rt bt-cmp-sec" aria-labelledby="h-cmp"><div class="wrap">
-  <div class="sh sh-split"><div><h2 class="bt-h" id="h-cmp">${L(X.cmpH)}</h2></div><div><p class="lede">${L(X.cmpLead)}</p></div></div>
+      cmp = h`<div class="bt-cmp-sec">
   <div class="xp bt-cmp" data-xp>
     <div class="xp-keys" role="tablist" aria-label="${L(X.cmpH)}">${list.map((s, i) => h`<button type="button" role="tab" class="mono" id="cmp-t${i}" aria-controls="cmp-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-xp-k="${i}">${s.k}</button>`)}</div>
     <div class="xp-panels">${list.map((s, i) => h`<div class="xp-p" role="tabpanel" id="cmp-p${i}" aria-labelledby="cmp-t${i}" data-xp-p="${i}">
       <ul class="bt-bars" data-bars>${s.at.map((x, j) => h`<li style="--v:${(x.r.cca / max).toFixed(3)};--j:${j}"><span class="bt-bar-l"><a href="${url(`${x.fam.slug}/`)}">${x.fam.name}</a><small>${num(x.r.ah)} Ah</small></span><span class="bt-bar"><i></i></span><b class="mono">${x.r.cca} A</b></li>`)}</ul>
     </div>`)}</div>
   </div>
-</div></section>`;
+</div>`;
     } else if (gainFam) {
       const g = gainFam.gain;
-      cmp = h`<section class="sec rt bt-cmp-sec" aria-labelledby="h-cmp"><div class="wrap rt-two">
+      cmpT = X.gainH; cmpL = X.gainLead;
+      cmp = h`<div class="bt-cmp-sec rt-two">
   <div>
-    <h2 class="bt-h" id="h-cmp">${L(X.gainH)}</h2>
-    <p class="lede">${L(X.gainLead)}</p>
     <ul class="bt-bars bt-gain" data-bars>
       <li style="--v:${(g.ah[0] / g.ah[1]).toFixed(3)};--j:0"><span class="bt-bar-l">${L(X.ordinary)}<small>${L(X.capacity)}</small></span><span class="bt-bar bt-bar-mute"><i></i></span><b class="mono">${g.ah[0]} Ah</b></li>
       <li style="--v:1;--j:1"><span class="bt-bar-l"><a href="${url(`${gainFam.slug}/`)}">${gainFam.name}</a><small>${L(X.capacity)}</small></span><span class="bt-bar"><i></i></span><b class="mono">${g.ah[1]} Ah</b></li>
@@ -196,24 +164,33 @@ module.exports = function batteries(line, R) {
     </ul>
   </div>
   <figure class="bt-chart">${C.img(gainFam.extra, `${gainFam.name}: ${L(X.gainH)}`)}</figure>
-</div></section>`;
+</div>`;
     }
 
     const F = R.FACTS;
-    const facts = h`<section class="sec rt-facts bt-facts" aria-labelledby="h-facts"><div class="wrap rt-two">
-  <div><h2 class="bt-h" id="h-facts">${L(X.factsH)}</h2><p class="lede">${L(F.maker)}</p>${F.oem ? h`<p class="bt-oem">${L(F.oem)}</p>` : ''}${F.certs ? h`<dl><div><dt>${L(X.certs)}</dt><dd>${F.certs.join(' · ')}</dd></div></dl>` : ''}${F.genuine ? h`<p class="bt-oem">${L(F.genuine)}</p>` : ''}</div>
+    const facts = h`<div class="bt-facts rt-two">
+  <div><p class="lede">${L(F.maker)}</p>${F.oem ? h`<p class="bt-oem">${L(F.oem)}</p>` : ''}${F.certs ? h`<dl><div><dt>${L(X.certs)}</dt><dd>${F.certs.join(' · ')}</dd></div></dl>` : ''}${F.genuine ? h`<p class="bt-oem">${L(F.genuine)}</p>` : ''}</div>
   ${F.milestones ? h`<ol class="bt-time">${F.milestones.map(([y, x], i) => h`<li style="--j:${i}"><b class="mono">${y}</b><span>${L(x)}</span></li>`)}</ol>` : ''}
-</div></section>`;
+</div>`;
 
-    const know = h`<section class="sec rt" aria-labelledby="h-know"><div class="wrap"><a class="bt-guide" href="${ctx.url(guide.PATH)}">
-  <span class="bt-guide-pics">${['starter', 'ignition', 'electric'].map((x) => C.img(`retail/battery-guide/${x}`, ''))}</span>
-  <span class="bt-guide-txt"><strong id="h-know">${L(X.guideH)}</strong><span>${L(X.guideLead)}</span><span class="link">${L(X.guideGo)}${C.icon('arrow')}</span></span>
-</a></div></section>`;
-
-    const body = h`<section class="sec sec-tight rt"><div class="wrap">${finder.launcher({ title: X.byCar })}</div></section>
-${fams}${cmp}${know}${facts}
-${sourceList([R.SOURCE])}`;
-    return linePage({ line, path, title: f(X.h1, { b: B }), description: L(line.summary), headHtml: head, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: ask(path), scripts: ['retail.js'] });
+    const items = R.FAMILIES.map((fam) => {
+      const rows = allRows(fam);
+      return {
+        href: url(`${fam.slug}/`), vis: C.img(fam.img, fam.name, { sizes: '240px' }), cover: true,
+        kicker: `${B} · ${L(X.use[fam.use])}`, title: fam.name.replace(/^(GS Astra|INCOE) /, ''), name: fam.name, sub: L(fam.tag),
+        specs: [[L(X.type), f(X.types, { n: rows.length })], [L(X.capacity), ahSpan(rows)]],
+        wa: shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]),
+        f: { use: [fam.use] },
+        text: [fam.name, L(fam.tag), ...rows.map((r) => `${r.n} ${r.o || ''}`)].join(' '),
+      };
+    });
+    const facets = [{ key: 'use', label: T('Vehicle', 'Kendaraan', '车辆'), values: Object.keys(X.use).map((k) => [k, L(X.use[k])]) }];
+    return lineCatalog({
+      line, path, h1: L(line.name), lead: L(line.summary), heroImg: R.HERO, heroPhoto: true, tabsList: TABS, facets, items, ask: ask(path),
+      searchPh: T('Family or type code, e.g. 46B24L', 'Keluarga atau kode tipe, mis. 46B24L', '系列或型号，例如 46B24L'),
+      extra: h`${cmp ? extraFold(cmpT, cmpL, cmp) : ''}${extraFold(X.factsH, null, facts)}`,
+      sourcesHtml: sourceList([R.SOURCE]),
+    });
   }
 
   // ------------------------------------------------------------ family page
@@ -270,15 +247,12 @@ ${fam.extra ? h`<section class="sec sec-tight rt"><div class="wrap"><figure clas
 </div></section>
 <section class="sec sec-tight rt"><div class="wrap"><h2 class="bt-others-h">${f(X.others, { b: B })}</h2><ul class="bt-others">${others.map((x) => h`<li><a href="${url(`${x.slug}/`)}">${C.img(x.img, '')}<span><strong>${x.name}</strong><small>${L(x.tag)}</small></span></a></li>`)}</ul></div></section>
 ${sourceList([R.SOURCE])}`;
-    const headHtml = h`<header class="ph rt-ph lb-hero bt-hero bt-fam-hero">
-  <div class="wrap lb-hero-in"><div>
-    ${C.crumbs(crumbsFor(line, [{ label: fam.name }]))}
-    <p class="bt-kick mono">${L(X.use[fam.use])} · ${f(X.types, { n: allRows(fam).length })} · ${ahSpan(allRows(fam))}</p>
-    <h1 class="rise">${fam.name}</h1>
-    <p class="lede rise rise-d1">${L(fam.tag)}</p>
-    <div class="actions rise rise-d2">${C.waBtn(L(X.ask), shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]), 'wa')}</div>
-  </div><div class="bt-hero-img">${C.img(fam.img, fam.name, { eager: true, sizes: '(max-width: 960px) 100vw, 50vw' })}</div></div>
-</header>`;
+    const headHtml = detailHead({
+      line, crumbs: [{ label: fam.name }], kicker: `${B} · ${L(X.use[fam.use])}`, h1: fam.name, lede: L(fam.tag),
+      actions: C.waBtn(L(X.ask), shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]), 'wa'),
+      img: C.img(fam.img, fam.name, { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }), photo: true,
+      facts: [[L(T('Vehicle', 'Kendaraan', '车辆')), L(X.use[fam.use])], [L(X.type), f(X.types, { n: allRows(fam).length })], [L(X.capacity), ahSpan(allRows(fam))]],
+    });
     return linePage({ line, path, title: fam.name, description: `${L(fam.tag)}. ${fam.features.map((x) => L(x)).join(' ')}`.slice(0, 300), headHtml, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]), scripts: ['retail.js'] });
   }
 

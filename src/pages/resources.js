@@ -20,7 +20,6 @@ function resources() {
   const docs = sources.filter((x) => x.public && x.type === 'tds' && x.url);
   const catMsg = wa.link([t('msg.hello'), L(T.catalogDoc), '', t('msg.company')]);
   const body = h`${require('./knowledge').hubBlock()}
-${require('./business').guidesBlock()}
 <section class="sec"><div class="wrap">
   <div class="cat-dl rv">
     <div>

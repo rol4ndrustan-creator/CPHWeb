@@ -328,5 +328,6 @@ ${sourceList(['src-dunlop-website', 'src-cph-retail-stock'], [TX.notPromise])}`;
     return linePage({ line, path, title: `${L(G.fH1)} · ${L(line.name)}`, description: lead, head: head(G.fH1, lead), tabsHtml: tabs(line, TABS, 'fitment/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
   }
 
-  return [reading(), technology(), fitment()];
+  // The per-car fitment table is covered by the site-wide car finder (Cari per mobil), so it is not built.
+  return [reading(), technology()];
 };

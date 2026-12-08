@@ -7,7 +7,7 @@ const ctx = require('../../lib/ctx');
 const { L } = require('../../lib/i18n');
 const wa = require('../../lib/wa');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, shopMsg, sourceList, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, shopMsg, sourceList, linePage, TX, lineCatalog, detailHead, catCard, sizeKey, tabs } = require('./common');
 
 const X = {
   lead: T('Hankook and its sister brand Laufenn: car, SUV, 4x4 and van tyres. Type a size or pick a use.', 'Hankook dan merek saudaranya, Laufenn: ban mobil, SUV, 4x4 dan van. Ketik ukuran atau pilih kegunaan.', 'Hankook 及其姊妹品牌 Laufenn：轿车、SUV、四驱和厢式车轮胎。输入规格或选择用途。'),
@@ -32,6 +32,9 @@ const X = {
 };
 const f = (o, v = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
 const USES = ['car', 'suv', '4x4', 'van'];
+// Same tabs as the other tyre line: the tyre guides are shared.
+const DF = 'about/retail/dunlop-falken/';
+const TABS = () => [['', T('Range', 'Rangkaian', '产品系列')], [`${DF}reading-a-tyre/`, T('Reading a tyre', 'Membaca ban', '读懂轮胎')], [`${DF}technology/`, T('Technology', 'Teknologi', '技术')]];
 const BRANDS = ['Hankook', 'Laufenn'];
 
 // Picture for a card: the maker's photo, or a plain brand plate (Hankook photos are not on file yet).
@@ -48,28 +51,35 @@ const card = (line, p) => h`<li data-pf-item data-use="${p.use}" data-brand="${p
     <span class="pf-meta mono">${rimRange(p)} · ${f(X.sizesN, { n: p.sizes.length })}</span><span class="pf-hit mono" data-pf-hit></span></span>
   </a></li>`;
 
+// One catalogue card per pattern (overview and "other patterns").
+const item = (line, D, p, path) => ({
+  href: ctx.url(lineUrl(line, `${p.slug}/`)),
+  vis: p.img ? C.img(p.img, `${p.brand} ${p.name}`, { sizes: '240px' }) : h`<span class="pv-plate" role="img" aria-label="${p.brand} ${p.name}">${p.brand}</span>`,
+  kicker: `${p.brand} · ${L(D.USE[p.use])}${p.ev ? ' · EV' : ''}`,
+  title: p.name,
+  sub: p.codes.join(' · '),
+  specs: [[L(T('Rims', 'Pelek', '轮辋')), rimRange(p)], [L(T('Sizes', 'Ukuran', '规格')), String(p.sizes.length)]],
+  wa: shopMsg(path, X.askLine, [`${p.brand} ${p.name} (${p.codes.join('/')})`, `${L(X.size)}: `]),
+  f: { use: [p.use], brand: [p.brand], rim: p.rims.map(String) },
+  text: [p.brand, p.name, ...p.codes, ...p.sizes.map((z) => `${z.size} ${sizeKey(z.size)}`)].join(' '),
+});
+
+// Overview on the shared catalogue layout (common.js lineCatalog), the same as Dunlop & Falken.
 function overview(line, D) {
   const path = lineUrl(line);
   const total = D.patterns.reduce((a, p) => a + p.sizes.length, 0);
-  const chips = (name, list, label) => h`<div class="pf-chips" role="group" aria-label="${label}">
-    <button type="button" data-pf-${name}="" aria-pressed="true">${L(X.all)}</button>
-    ${list.map(([v, l]) => h`<button type="button" data-pf-${name}="${v}" aria-pressed="false">${l}</button>`)}</div>`;
-  const body = h`<section class="pf-sec"><div class="wrap">
-  <div class="pf-tools" data-pf>
-    <label class="pf-size"><span>${L(X.size)}</span><input type="search" inputmode="text" autocomplete="off" placeholder="${L(X.sizePh)}" data-pf-q></label>
-    ${chips('use', USES.map((u) => [u, L(D.USE[u])]), 'Use')}
-    ${chips('brand', BRANDS.map((b) => [b, b]), 'Brand')}
-  </div>
-  <p class="pf-none" data-pf-none hidden>${L(X.none)}</p>
-  <ul class="pf-grid" data-pf-list>${D.patterns.map((p) => card(line, p))}</ul>
-  <p class="rt-note">${L(TX.notPromise)}</p>
-</div></section>
-${sourceList(['src-cph-stock-hankook-laufenn', 'src-hankook-id-web', 'src-hankook-us-catalog-2025', 'src-laufenn-id-web', 'src-laufenn-catalog-2024'])}`;
-  return linePage({
-    line, path, title: L(line.name), description: L(line.summary),
-    head: { cls: 'ph-lite ph-compact', crumbs: crumbsFor(line).slice(0, 1).concat([{ label: L(line.name), href: path }]), h1: L(line.name), lead: h`${L(X.lead)} <span class="pf-stat mono">${f(X.stat, { p: D.patterns.length, s: total })}</span>` },
-    tabsHtml: '', body,
-    ctaMsg: shopMsg(path, X.askLine), scripts: ['retail.js'],
+  const allRims = [...new Set(D.patterns.flatMap((p) => p.rims))].sort((a, b) => a - b);
+  const items = D.patterns.map((p) => item(line, D, p, path));
+  const facets = [
+    { key: 'use', label: T('Vehicle', 'Kendaraan', '车辆'), values: USES.map((u) => [u, L(D.USE[u])]) },
+    { key: 'brand', label: T('Brand', 'Merek', '品牌'), values: BRANDS.map((b) => [b, b]) },
+    { key: 'rim', label: T('Rims', 'Pelek', '轮辋'), values: allRims.map((r) => [String(r), `${r}″`]) },
+  ];
+  return lineCatalog({
+    line, path, h1: L(line.name), lead: `${L(X.lead)} ${f(X.stat, { p: D.patterns.length, s: total })}.`,
+    heroImg: 'retail/hankook-laufenn/hk-k135', tabsList: TABS(), facets, items, ask: shopMsg(path, X.askLine),
+    searchPh: T('Pattern or size, e.g. 185/65R15', 'Pola atau ukuran, mis. 185/65R15', '花纹或规格，例如 185/65R15'),
+    sourcesHtml: sourceList(['src-cph-stock-hankook-laufenn', 'src-hankook-id-web', 'src-hankook-us-catalog-2025', 'src-laufenn-id-web', 'src-laufenn-catalog-2024']),
   });
 }
 
@@ -79,31 +89,27 @@ function patternPage(line, D, p) {
   const cars = D.carsFor(p);
   const others = D.patterns.filter((x) => x.use === p.use && x !== p).sort((a, b) => (b.brand === p.brand) - (a.brand === p.brand)).slice(0, 6);
   const msg = shopMsg(path, X.askLine, [`${p.brand} ${p.name} (${p.codes.join('/')})`, `${L(X.size)}: `]);
-  const body = h`<section class="pf-sec"><div class="wrap pd2">
-  <figure class="pd2-vis">${visual(p, true)}</figure>
-  <div class="pd2-info">
-    <p class="pd2-k">${p.brand} · ${L(D.USE[p.use])}${p.ev ? h` · ${L(X.ev)}` : ''}</p>
-    <h1>${p.name}</h1>
-    <p class="pd2-codes mono">${L(X.sizeCodes)}: ${p.codes.join(' · ')}${p.type ? h` · ${L(p.type)}` : ''}</p>
-    ${p.tag ? h`<p class="pd2-tag">${L(p.tag)}</p>` : ''}
-    ${p.pts ? h`<ul class="pd2-pts">${p.pts.map((x) => h`<li>${C.icon('check')}<span>${L(x)}</span></li>`)}</ul>` : h`<p class="pd2-tag">${L(X.noText)}</p>`}
-    ${p.note ? h`<p class="pd2-codes">${L(p.note)}</p>` : ''}
-    ${p.bars ? h`<div class="pd2-bars" data-bars><p>${L(X.bars)}</p><ul>${p.bars.map(([k, v]) => h`<li><span>${k}</span><i style="--v:${v}%"></i><b class="mono">${v}</b></li>`)}</ul><small>${L(X.barsNote)}</small></div>` : ''}
-    <p class="pd2-act">${C.waBtn(L(X.ask), msg)}</p>
-  </div>
-</div></section>
+  const about = p.pts || p.bars || p.note;
+  const body = h`${about ? h`<section class="pf-sec"><div class="wrap rt-two">
+  <div>${p.pts ? h`<ul class="pd2-pts">${p.pts.map((x) => h`<li>${C.icon('check')}<span>${L(x)}</span></li>`)}</ul>` : ''}${p.note ? h`<p class="pd2-codes">${L(p.note)}</p>` : ''}</div>
+  <div>${p.bars ? h`<div class="pd2-bars" data-bars><p>${L(X.bars)}</p><ul>${p.bars.map(([k, v]) => h`<li><span>${k}</span><i style="--v:${v}%"></i><b class="mono">${v}</b></li>`)}</ul><small>${L(X.barsNote)}</small></div>` : ''}</div>
+</div></section>` : h`<section class="pf-sec"><div class="wrap"><p class="pd2-tag">${L(X.noText)}</p></div></section>`}
 <section class="pf-sec pf-alt"><div class="wrap">
   <h2 class="pf-h">${L(X.sizes)} <span class="mono">${p.sizes.length}</span></h2>
   <dl class="pf-sizes">${byRim.map(([r, zs]) => h`<div><dt class="mono">R${r}</dt><dd>${zs.map((z) => h`<span class="mono">${z.size}${z.ss ? h` <small>${z.xl ? 'XL ' : ''}${z.ss}</small>` : ''}</span>`)}</dd></div>`)}</dl>
   ${p.brand === 'Laufenn' ? h`<p class="rt-note">${L(X.xl)}. ${L(TX.notPromise)}</p>` : h`<p class="rt-note">${L(TX.notPromise)}</p>`}
   ${cars.length ? h`<details class="pf-fits"><summary>${L(X.fits)} <span class="mono">${cars.length}</span></summary><p>${cars.join(' · ')}</p><small>${L(X.fitsNote)}</small></details>` : ''}
 </div></section>
-${others.length ? h`<section class="pf-sec"><div class="wrap"><h2 class="pf-h">${f(X.others, { u: L(D.USE[p.use]) })}</h2><ul class="pf-grid pf-grid-s">${others.map((x) => card(line, x))}</ul></div></section>` : ''}
+${others.length ? h`<section class="pf-sec"><div class="wrap"><h2 class="pf-h">${f(X.others, { u: L(D.USE[p.use]) })}</h2><div class="pgrid">${others.map((x) => catCard(item(line, D, x, path)))}</div></div></section>` : ''}
 ${p.sourceId ? sourceList(['src-cph-stock-hankook-laufenn', p.sourceId]) : sourceList(['src-cph-stock-hankook-laufenn'])}`;
   return linePage({
     line, path, title: `${p.brand} ${p.name}`, description: p.tag ? L(p.tag) : `${p.brand} ${p.name}: ${f(X.sizesN, { n: p.sizes.length })}`,
-    headHtml: h`<div class="pf-crumbs"><div class="wrap">${C.crumbs(crumbsFor(line, [{ label: p.name, href: path }]))}</div></div>`,
-    tabsHtml: '', body, ctaMsg: msg, scripts: ['retail.js'],
+    headHtml: detailHead({
+      line, crumbs: [{ label: p.name, href: path }], kicker: `${p.brand} · ${L(D.USE[p.use])}${p.ev ? ` · ${L(X.ev)}` : ''}`, h1: p.name,
+      lede: p.tag ? L(p.tag) : `${L(X.sizeCodes)}: ${p.codes.join(' · ')}`, actions: C.waBtn(L(X.ask), msg, 'wa'), img: visual(p, true),
+      facts: [[L(X.sizeCodes), h`<span class="mono">${p.codes.join(' · ')}</span>`], [L(T('Rims', 'Pelek', '轮辋')), rimRange(p)], [L(X.sizes), String(p.sizes.length)], ...(p.type ? [[L(T('Type', 'Tipe', '类型')), L(p.type)]] : [])],
+    }),
+    tabsHtml: tabs(line, TABS(), ''), body, ctaMsg: msg, scripts: ['retail.js'],
   });
 }
 

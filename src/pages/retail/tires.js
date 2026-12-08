@@ -6,7 +6,7 @@ const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L, s } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, TX, lineCatalog, extraFold, sizeKey } = require('./common');
 
 const X = {
   range: T('Range', 'Rangkaian', '产品系列'),
@@ -134,7 +134,7 @@ const ICONS = { tread: 'grid', compound: 'flask', construction: 'cog', sidewall:
 
 module.exports = function tires(line, R) {
   const url = (p = '') => ctx.url(lineUrl(line, p));
-  const TABS = [['', X.range], ['reading-a-tyre/', X.reading], ['technology/', X.technology], ['fitment/', X.fitment]];
+  const TABS = [['', X.range], ['reading-a-tyre/', X.reading], ['technology/', X.technology]];
   const P = R.patterns;
   const total = P.reduce((n, p) => n + p.sizes.length, 0);
   const lineAsk = (path) => shopMsg(path, X.askLine, [`${L(X.sizeLine)}: `]);
@@ -146,46 +146,35 @@ module.exports = function tires(line, R) {
     <span class="rt-card-body"><small>${L(p.group)}</small><strong>${pn(p)}</strong><span class="rt-card-meta mono">${rims(p)} · ${f(X.sizesN, { n: p.sizes.length })}</span>${p.oem ? oemTag(p) : ''}</span>
   </a></li>`;
 
-  const finderLaunch = () => {
-    const R2 = require('./index');
-    return R2.hasFinder() ? h`<section class="sec sec-tight rt" aria-label="${L(X.byCar)}"><div class="wrap">${require('./finder').launcher()}</div></section>` : '';
-  };
-
   // ------------------------------------------------------------ overview
+  // The shared catalogue layout (common.js lineCatalog): filters by brand, vehicle and rim, search by
+  // name or size. The "choose by what the customer wants" selector sits folded below it.
   function overview() {
     const path = lineUrl(line);
     const bySlug = (slug) => P.find((p) => p.slug === slug);
-    const segs = R.SEGMENTS.map((sg) => ({ ...sg, list: P.filter((p) => p.segment === sg.key) })).filter((sg) => sg.list.length);
-    const panel = (sg, i) => {
-      const cur = sg.list.filter((p) => p.status !== 'legacy').sort((a, b) => (b.oem - a.oem) || b.sizes.length - a.sizes.length);
-      return h`<div class="rt-panel" id="${sg.key}" data-seg-panel="${sg.key}"${i ? raw(' data-off') : ''}>
-  <div class="rt-head rt-head-row"><h3>${L(sg.name)}</h3><p>${f(X.patternsSizes, { p: sg.list.length, n: sg.list.reduce((n, p) => n + p.sizes.length, 0) })}</p></div>
-  <ul class="rt-cards">${cur.map(card)}</ul>
-</div>`;
-    };
-    const head = h`<header class="ph rt-ph rt-hero">
-  <div class="ph-bg" data-parallax>${C.img(R.HERO, '', { eager: true, sizes: '100vw' })}</div>
-  <div class="wrap">
-    ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name) }]))}
-    <h1 class="rise">${L(X.ovH1)}</h1>
-    <p class="lede rise rise-d1">${f(X.ovLead, { n: total, p: P.length })}</p>
-    <div class="actions rise rise-d2">${C.waBtn(L(X.ask), lineAsk(path), 'red')}<a class="btn btn-line" href="${require('./index').hasFinder() ? ctx.url(require('./finder').FIND_PATH) : url('fitment/')}"><span>${L(X.byCar)}</span></a></div>
-    <dl class="rt-stats rise rise-d2">
-      <div><dt>${L(X.statSizes)}</dt><dd>${total}</dd></div><div><dt>${L(X.statPatterns)}</dt><dd>${P.length}</dd></div>
-      <div><dt>${L(X.statModels)}</dt><dd>${R.vehicles.length}</dd></div><div><dt>${L(X.statSegs)}</dt><dd>${segs.length}</dd></div>
-    </dl>
-  </div>
-</header>`;
-    const body = h`
-<section class="sec sec-tight rt" aria-labelledby="h-segs"><div class="wrap">
-  <div class="rt-head"><h2 id="h-segs">${L(X.segsH)}</h2><p>${L(X.segsLead)}</p></div>
-  <ul class="rt-segs" role="tablist" data-segs>${segs.map((sg, i) => h`<li role="presentation"><a href="#${sg.key}" role="tab" data-seg="${sg.key}" aria-selected="${i ? 'false' : 'true'}">
-    ${C.img(sg.scene, '', { sizes: '(max-width: 760px) 50vw, 20vw' })}<span><strong>${L(sg.name)}</strong><small>${f(X.patternsSizes, { p: sg.list.length, n: sg.list.reduce((n, p) => n + p.sizes.length, 0) })}</small></span></a></li>`)}</ul>
-  ${segs.map(panel)}
-</div></section>
-<section class="sec rt nd-sec" aria-labelledby="h-ladder"><div class="wrap">
-  <div class="rt-head"><h2 id="h-ladder">${L(X.ladderShort)}</h2><p>${L(X.ladderLead)}</p></div>
-  <div class="nd" data-needs>
+    const segName = (k) => L((R.SEGMENTS.find((x) => x.key === k) || {}).name || k);
+    const rimList = (p) => [...new Set(p.sizes.map((x) => (x.size.match(/[-R](\d{2}(?:\.\d)?)\b/) || [])[1]).filter(Boolean))];
+    const segIx = (p) => R.SEGMENTS.findIndex((x) => x.key === p.segment);
+    const order = [...P].sort((a, b) => (a.status === 'legacy') - (b.status === 'legacy') || segIx(a) - segIx(b) || (b.oem - a.oem) || b.sizes.length - a.sizes.length);
+    const allRims = [...new Set(P.flatMap(rimList))].sort((a, b) => a - b);
+    const items = order.map((p) => ({
+      href: url(p.slug + '/'),
+      vis: tireVis(p),
+      kicker: `${p.brand} · ${segName(p.segment)}`,
+      title: p.name,
+      sub: p.status === 'legacy' ? L(X.legacy) : L(p.group),
+      specs: [[L(X.rims), rims(p)], [L(X.sizes), String(p.sizes.length)]],
+      wa: shopMsg(path, X.askPattern, [pn(p), `${L(X.sizeLine)}: `]),
+      f: { brand: [p.brand], seg: [p.segment], rim: rimList(p), status: [p.status === 'legacy' ? 'legacy' : 'current'] },
+      text: [pn(p), L(p.group), ...p.sizes.map((z) => `${z.key} ${sizeKey(z.key)}`)].join(' '),
+    }));
+    const facets = [
+      { key: 'seg', label: X.segment, values: R.SEGMENTS.map((x) => [x.key, L(x.name)]) },
+      { key: 'brand', label: T('Brand', 'Merek', '品牌'), values: [['Dunlop', 'Dunlop'], ['Falken', 'Falken']] },
+      { key: 'rim', label: X.rims, values: allRims.map((r) => [r, `${r}″`]) },
+      { key: 'status', label: X.status, values: [['current', L(X.current)], ['legacy', L(X.legacy)]] },
+    ];
+    const ladder = h`<div class="nd" data-needs>
     <div class="nd-tabs" role="tablist" aria-label="${L(X.ladderShort)}">${LADDER.map((l, i) => h`<button type="button" role="tab" id="nd-t${i}" aria-controls="nd-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-nd="${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${L(l.tier)}</button>`)}<span class="nd-bar" aria-hidden="true"></span></div>
     <div class="nd-stage">${LADDER.map((l, i) => {
       const ps = l.patterns.map(bySlug).filter(Boolean);
@@ -200,13 +189,13 @@ module.exports = function tires(line, R) {
       </div>`;
     })}</div>
   </div>
-  <p class="rt-note">${L(X.ladderNote)}</p>
-</div></section>
-${finderLaunch()}
-${sourceList(allSources, [TX.notPromise, X.photo])}`;
-    return linePage({
-      line, path, title: L(X.ovH1), description: f(X.ovLead, { n: total, p: P.length }),
-      headHtml: head, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: lineAsk(path), scripts: ['retail.js'],
+  <p class="rt-note">${L(X.ladderNote)}</p>`;
+    return lineCatalog({
+      line, path, h1: L(line.name), lead: f(X.ovLead, { n: total, p: P.length }),
+      heroImg: (bySlug('sp-sport-maxx-050-plus') || P[0]).tire, tabsList: TABS, facets, items, ask: lineAsk(path),
+      searchPh: T('Pattern or size, e.g. 185/65R15', 'Pola atau ukuran, mis. 185/65R15', '花纹或规格，例如 185/65R15'),
+      extra: extraFold(X.ladderShort, X.ladderLead, ladder),
+      sourcesHtml: sourceList(allSources, [TX.notPromise, X.photo]),
     });
   }
 

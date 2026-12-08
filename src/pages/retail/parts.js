@@ -6,7 +6,7 @@ const { h } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, linePage, TX, lineCatalog, detailHead, extraFold } = require('./common');
 const finder = require('./finder');
 const guide = require('./battery-guide');
 
@@ -79,38 +79,41 @@ module.exports = function parts(line, R) {
   const ask = (path) => shopMsg(path, X.askLine, [`${L(X.part)}: `]);
   const catCount = (g) => R.parts.filter((p) => g.cats.includes(p.c)).length;
 
+  // Shared catalogue layout (common.js lineCatalog): one card per part group plus the battery range,
+  // filter by vehicle make, search by vehicle, OE or Aspira number.
   function overview() {
     const path = lineUrl(line);
-    const head = h`<header class="ph rt-ph lb-hero bt-hero">
-  <div class="wrap lb-hero-in">
-    <div>
-      ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name) }]))}
-      <h1 class="rise">${L(X.h1)}</h1>
-      <p class="lede rise rise-d1">${L(line.summary)}</p>
-      <div class="actions rise rise-d2"><a class="btn btn-red" href="${ctx.url(finder.FIND_PATH)}">${C.icon('search')}<span>${L(X.byCar)}</span></a>${C.waBtn(L(X.ask), ask(path), 'line')}</div>
-    </div>
-    <div class="bt-hero-img">${C.img(`${R.IMG}/cover`, 'Aspira', { eager: true, sizes: '(max-width: 960px) 100vw, 50vw' })}</div>
-  </div>
-  <div class="wrap"><dl class="rt-stats rise rise-d2"><div><dt>${L(X.statCats)}</dt><dd>${Object.keys(R.CATS).length}</dd></div><div><dt>${L(X.statLines)}</dt><dd>${R.parts.length}</dd></div><div><dt>${L(X.statBat)}</dt><dd>${R.BAT.length}</dd></div></dl></div>
-</header>`;
-    const groups = h`<section class="sec rt" aria-labelledby="h-groups"><div class="wrap">
-  <div class="sh sh-split"><div><h2 id="h-groups">${L(X.groupsH)}</h2></div><div><p class="lede">${L(X.groupsLead)}</p></div></div>
-  <ul class="ap-groups">${R.GROUPS.map((g, i) => h`<li class="rv" style="--j:${i % 4}"><a href="${url(`${g.slug}/`)}">
-    <span class="ap-g-img">${C.img(g.img, '', { sizes: '(max-width: 760px) 100vw, 33vw' })}</span>
-    <span class="ap-g-txt"><strong>${L(g.name)}</strong><small>${g.cats.map((c) => L(R.CATS[c].name)).join(' · ')}</small><span class="mono">${f(X.lines, { n: catCount(g) })}</span></span>
-  </a></li>`)}</ul>
-</div></section>`;
-    const bat = h`<section class="sec rt rt-band" aria-labelledby="h-bat"><div class="wrap rt-two">
-  <div><h2 id="h-bat">${L(X.batH)}</h2><p class="lede">${L(X.batLead)}</p>
-    <ul class="ap-ranges">${Object.values(R.BAT_RANGES).map((r) => h`<li><strong>${r.name}</strong><span>${L(r.tag)}</span></li>`)}</ul>
-    <p><a class="btn btn-primary" href="${url('battery/')}"><span>${L(X.batGo)}</span>${C.icon('arrow')}</a></p></div>
-  <figure class="ap-bat-img">${C.img(`${R.IMG}/battery`, 'Aspira')}</figure>
-</div></section>`;
-    const body = h`<section class="sec sec-tight rt"><div class="wrap">${finder.launcher({ title: X.byCar })}</div></section>
-${groups}${bat}
-<section class="sec sec-tight rt"><div class="wrap"><p class="rt-note">${L(TX.notPromise)}</p></div></section>
-${sourceList([R.SOURCE])}`;
-    return linePage({ line, path, title: L(X.h1), description: L(line.summary), headHtml: head, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: ask(path), scripts: ['retail.js'] });
+    const MAKES = ['Toyota', 'Mitsubishi', 'Daihatsu', 'Suzuki', 'Isuzu', 'Honda', 'Nissan', 'Hino'];
+    const items = R.GROUPS.map((g) => {
+      const rows = R.parts.filter((p) => g.cats.includes(p.c));
+      const mk = [...new Set(rows.flatMap((p) => makesOf(p.k)))];
+      return {
+        href: url(`${g.slug}/`), vis: C.img(g.img, '', { sizes: '240px' }), cover: true,
+        kicker: `Aspira · ${L(T('Spare parts', 'Suku cadang', '配件'))}`, title: L(g.name),
+        sub: g.cats.map((c) => L(R.CATS[c].name)).join(' · '),
+        specs: [[L(T('Part numbers', 'Nomor part', '零件号')), String(catCount(g))], [L(X.make), mk.filter((m) => MAKES.includes(m)).slice(0, 3).join(', ')]],
+        wa: shopMsg(path, X.askPart, [`${L(g.name)}: `]),
+        f: { make: mk.filter((m) => MAKES.includes(m)), kind: ['part'] },
+        text: [L(g.name), ...g.cats.map((c) => L(R.CATS[c].name)), ...new Set(rows.flatMap((p) => [p.k, readable(p.m), p.o, p.s]))].join(' '),
+      };
+    });
+    items.push({
+      href: url('battery/'), vis: C.img(`${R.IMG}/battery`, 'Aspira', { sizes: '240px' }), cover: true,
+      kicker: `Aspira · ${L(X.battery)}`, title: L(X.batH), sub: Object.values(R.BAT_RANGES).map((r) => r.name).join(' · '),
+      specs: [[L(X.type), f(X.typesN, { n: R.BAT.length })]],
+      wa: shopMsg(path, X.askBat, [`${L(X.type)}: `]),
+      f: { kind: ['battery'] },
+      text: [L(X.batH), ...R.BAT.map((b) => Object.values(b).filter((v) => typeof v === 'string').join(' '))].join(' '),
+    });
+    const facets = [
+      { key: 'kind', label: T('Product', 'Produk', '产品'), values: [['part', L(T('Spare parts', 'Suku cadang', '配件'))], ['battery', L(X.battery)]] },
+      { key: 'make', label: X.make, values: MAKES.map((m) => [m, m]) },
+    ];
+    return lineCatalog({
+      line, path, h1: L(line.name), lead: L(X.groupsLead), heroImg: `${R.IMG}/cover`, heroPhoto: true, tabsList: TABS, facets, items, ask: ask(path),
+      searchPh: X.qPh,
+      sourcesHtml: sourceList([R.SOURCE]),
+    });
   }
 
   function groupPage(g) {
@@ -150,13 +153,12 @@ ${sourceList([R.SOURCE])}`;
 ${sourceList([R.SOURCE])}`;
     return linePage({
       line, path, title: `Aspira: ${L(g.name)}`, description: `${cats.map((c) => L(R.CATS[c].name)).join(', ')}. ${L(X.groupsLead)}`,
-      headHtml: h`<header class="ph rt-ph ap-head"><div class="ph-bg">${C.img(g.img, '', { eager: true, sizes: '100vw' })}</div><div class="wrap">
-  ${C.crumbs(crumbsFor(line, [{ label: L(g.name) }]))}
-  <p class="bt-kick mono">Aspira · ${f(X.lines, { n: rows.length })}</p>
-  <h1 class="rise">${L(g.name)}</h1>
-  <p class="lede rise rise-d1">${cats.map((c) => L(R.CATS[c].name)).join(' · ')}</p>
-  <div class="actions rise rise-d2">${C.waBtn(L(X.ask), shopMsg(path, X.askPart, [`${L(X.part)}: `]), 'wa')}</div>
-</div></header>`,
+      headHtml: detailHead({
+        line, crumbs: [{ label: L(g.name) }], kicker: 'Aspira', h1: L(g.name), lede: cats.map((c) => L(R.CATS[c].name)).join(' · '),
+        actions: C.waBtn(L(X.ask), shopMsg(path, X.askPart, [`${L(X.part)}: `]), 'wa'),
+        img: C.img(g.img, L(g.name), { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }), photo: true,
+        facts: [[L(T('Part numbers', 'Nomor part', '零件号')), String(rows.length)], [L(X.make), String(makes.length)]],
+      }),
       tabsHtml: tabs(line, TABS, ''), body, ctaMsg: shopMsg(path, X.askPart, [`${L(X.part)}: `]), scripts: ['retail.js'],
     });
   }
@@ -187,12 +189,12 @@ ${sourceList([R.SOURCE])}`;
 ${sourceList([R.SOURCE])}`;
     return linePage({
       line, path, title: L(X.bH1), description: L(X.bLead),
-      headHtml: h`<header class="ph rt-ph lb-hero bt-hero"><div class="wrap lb-hero-in"><div>
-  ${C.crumbs(crumbsFor(line, [{ label: L(X.battery) }]))}
-  <h1 class="rise">${L(X.bH1)}</h1>
-  <p class="lede rise rise-d1">${L(X.bLead)}</p>
-  <div class="actions rise rise-d2">${C.waBtn(L(X.ask), shopMsg(path, X.askBat, [`${L(X.type)}: `]), 'wa')}</div>
-</div><div class="bt-hero-img">${C.img(`${R.IMG}/battery-mf`, 'Aspira Maintenance Free', { eager: true, sizes: '(max-width: 960px) 100vw, 50vw' })}</div></div></header>`,
+      headHtml: detailHead({
+        line, crumbs: [{ label: L(X.battery) }], kicker: 'Aspira', h1: L(X.bH1), lede: L(X.bLead),
+        actions: C.waBtn(L(X.ask), shopMsg(path, X.askBat, [`${L(X.type)}: `]), 'wa'),
+        img: C.img(`${R.IMG}/battery-mf`, 'Aspira Maintenance Free', { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }), photo: true,
+        facts: [[L(X.rangesH), String(Object.keys(R.BAT_RANGES).length)], [L(X.type), f(X.typesN, { n: R.BAT.length })]],
+      }),
       tabsHtml: tabs(line, TABS, 'battery/'), body, ctaMsg: shopMsg(path, X.askBat, [`${L(X.type)}: `]), scripts: ['retail.js'],
     });
   }

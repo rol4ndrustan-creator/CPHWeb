@@ -4,7 +4,7 @@ const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
 const { L } = require('../../lib/i18n');
 const C = require('../../lib/components');
-const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, linePage, TX } = require('./common');
+const { T, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, linePage, TX, lineCatalog, extraFold } = require('./common');
 const finder = require('./finder');
 
 const X = {
@@ -102,56 +102,49 @@ module.exports = function lubricants(line, R) {
   </a></li>`;
 
   // ------------------------------------------------------------ overview
+  // Shared catalogue layout (common.js lineCatalog): filters by fuel, type and viscosity. The engine
+  // test photos and the gearbox selector sit folded below it.
   function overview() {
     const path = lineUrl(line);
-    const head = h`<header class="ph rt-ph lb-hero">
-  <div class="ph-bg">${C.img('retail/dunlop-falken/scene/sp-sport-maxx-050-plus', '', { eager: true, sizes: '100vw' })}</div>
-  <div class="wrap lb-hero-in">
-    <div>
-      ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name) }]))}
-      <h1 class="rise">${L(X.h1)}</h1>
-      <p class="lede rise rise-d1">${f(X.lead, { p: engine.length, g: gear.length })}</p>
-      <div class="actions rise rise-d2"><a class="btn btn-red" href="${ctx.url(finder.FIND_PATH)}">${C.icon('search')}<span>${L(X.byCar)}</span></a>${C.waBtn(L(X.ask), lineAsk(path), 'line')}</div>
-    </div>
-    <div class="lb-hero-bottles">${C.img(R.HERO, 'Mobil 1', { eager: true, sizes: '(max-width: 960px) 100vw, 55vw' })}</div>
-  </div>
-  <div class="wrap"><dl class="rt-stats rise rise-d2"><div><dt>${L(X.statOils)}</dt><dd>${engine.length}</dd></div><div><dt>${L(X.statGear)}</dt><dd>${gear.length}</dd></div><div><dt>${L(X.statCars)}</dt><dd>${R.cars.length}</dd></div></dl></div>
-</header>`;
-    const chip = (group, key, label, on) => h`<li><button type="button" data-lb-${group}="${key}" aria-pressed="${on ? 'true' : 'false'}">${L(label)}</button></li>`;
-    const body = h`
-<section class="sec sec-tight rt" aria-label="${L(finder.F.h1)}"><div class="wrap">${finder.launcher()}</div></section>
-<section class="sec sec-tight rt rt-band" aria-labelledby="h-range"><div class="wrap" data-lb-filter data-count-t="${L(X.shown)}">
-  <div class="rt-head rt-head-row"><h2 id="h-range">${L(X.rangeH)}</h2><p>${L(X.rangeLead)}</p></div>
-  <div class="lb-filters">
-    <div><span>${L(X.fuelF)}</span><ul>${chip('fuel', '', X.all, true)}${['petrol', 'diesel', 'hybrid'].map((k) => chip('fuel', k, X[k]))}</ul></div>
-    <div><span>${L(X.typeF)}</span><ul>${chip('base', '', X.all, true)}${['full', 'tech', 'mineral', 'gear'].map((k) => chip('base', k, X[k]))}</ul></div>
-    <p class="lb-count mono" data-lb-count aria-live="polite">${f(X.shown, { n: R.products.length })}</p>
-  </div>
-  <ul class="lb-cards" data-lb-cards>${R.products.map(card)}</ul>
-  <p class="rt-empty" data-lb-empty hidden>${L(X.noneF)}</p>
-</div></section>
-<section class="sec rt lb-dark" aria-labelledby="h-cmp"><div class="wrap">
-  <div class="rt-head"><h2 id="h-cmp">${L(X.cmpH)}</h2><p>${L(X.cmpLead)}</p></div>
-  <div class="lb-cmps">${R.COMPARE.map((c) => h`<figure class="lb-cmp" data-cmp style="--p:50%">
+    const viscs = [...new Set(R.products.map((p) => p.visc))];
+    const items = R.products.map((p) => ({
+      href: url(p.slug + '/'),
+      vis: bottle(p),
+      kicker: p.kind === 'engine' ? `${L(X.tier[p.tier])} · ${baseName(p)}` : L(X.tier[p.tier]),
+      title: p.name.replace(` ${p.visc}`, ''),
+      name: p.name,
+      sub: p.fuel ? fuels(p) : '',
+      specs: [[L(X.visc), p.visc], [L(X.pack), (p.pack || []).join(' / ')]].filter(([, v]) => v),
+      wa: shopMsg(path, X.askProduct, [p.name]),
+      f: { fuel: p.fuel || [], base: [p.kind === 'engine' ? p.base : 'gear'], visc: [p.visc] },
+      text: [p.name, p.visc, (p.api || []).join(' '), baseName(p)].join(' '),
+    }));
+    const facets = [
+      { key: 'fuel', label: X.fuelF, values: ['petrol', 'diesel', 'hybrid'].map((k) => [k, L(X[k])]) },
+      { key: 'base', label: X.typeF, values: ['full', 'tech', 'mineral', 'gear'].map((k) => [k, L(X[k])]) },
+      { key: 'visc', label: X.visc, values: viscs.map((v) => [v, v]) },
+    ];
+    const cmp = h`<div class="lb-cmps">${R.COMPARE.map((c) => h`<figure class="lb-cmp" data-cmp style="--p:50%">
     <h3 class="lb-cmp-name">${L(X[c.key])}</h3>
     <div class="lb-cmp-frame">${C.img(c.b, `${L(X[c.key])}: Mobil 1`)}<div class="lb-cmp-a">${C.img(c.a, `${L(X[c.key])}: ${L(X.other)}`)}</div><span class="lb-cmp-line" aria-hidden="true"><i></i></span>
       <span class="lb-cmp-tag lb-cmp-tag-a">${L(X.other)}</span><span class="lb-cmp-tag lb-cmp-tag-b">Mobil 1</span>
       <input type="range" min="0" max="100" value="50" aria-label="${f(X.slider, { x: String(L(X[c.key])).toLowerCase() })}"></div>
-  </figure>`)}</div>
-</div></section>
-<section class="sec rt" aria-labelledby="h-tx"><div class="wrap">
-  <div class="rt-head"><h2 id="h-tx">${L(X.txH)}</h2><p>${L(X.txLead)}</p></div>
-  <div class="lb-tx" data-lb-tx>
+  </figure>`)}</div>`;
+    const tx = h`<div class="lb-tx" data-lb-tx>
     <div class="lb-tx-tabs" role="tablist" aria-label="${L(X.txH)}">${R.TRANSMISSIONS.map((x, i) => h`<button type="button" role="tab" id="tx-${x.key}" aria-controls="txp-${x.key}" aria-selected="${i ? 'false' : 'true'}" data-tx="${x.key}">${C.img(x.img, '')}<span>${L(x.name)}<small>${x.fluid}</small></span></button>`)}</div>
     ${R.TRANSMISSIONS.map((x, i) => { const p = R.bySlug(x.product); return h`<div class="lb-tx-panel" role="tabpanel" id="txp-${x.key}" aria-labelledby="tx-${x.key}" data-tx-panel="${x.key}"${i ? raw(' data-off') : ''}>
       <dl class="rt-defs"><div><dt>${L(X.txDoes)}</dt><dd>${L(x.does)}</dd></div><div><dt>${L(X.txVisc)}</dt><dd>${L(x.visc)}</dd></div><div><dt>${L(X.txSpec)}</dt><dd>${typeof x.spec === 'string' ? x.spec : L(x.spec)}</dd></div><div><dt>${L(X.txInt)}</dt><dd class="mono">${km(x.interval[0])} – ${km(x.interval[1])} km</dd></div></dl>
       <p class="rt-note">${L(x.note)}</p>
       <a class="lb-mini" href="${url(p.slug + '/')}"><span class="lb-mini-img">${bottle(p)}</span><span><small>${L(X.product)}</small><strong>${p.name}</strong><span>${L(p.fits)}</span></span>${C.icon('arrow')}</a>
     </div>`; })}
-  </div>
-</div></section>
-${sourceList(sources, [TX.notPromise])}`;
-    return linePage({ line, path, title: L(X.h1), description: f(X.lead, { p: engine.length, g: gear.length }), headHtml: head, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
+  </div>`;
+    return lineCatalog({
+      line, path, h1: L(line.name), lead: f(X.lead, { p: engine.length, g: gear.length }).replace(/ (Type|Ketik|输入).*$/, ''),
+      heroImg: R.HERO, tabsList: TABS, facets, items, ask: lineAsk(path),
+      searchPh: T('Product, viscosity or API, e.g. 5W-30', 'Produk, viskositas atau API, mis. 5W-30', '产品、黏度或 API，例如 5W-30'),
+      extra: h`${extraFold(X.txH, X.txLead, tx)}${extraFold(X.cmpH, X.cmpLead, cmp)}`,
+      sourcesHtml: sourceList(sources, [TX.notPromise]),
+    });
   }
 
   // ------------------------------------------------------------ product page
