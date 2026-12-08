@@ -116,10 +116,11 @@ function data() {
       p.sizes.forEach((z) => addTs(z.key, p.slug));
     });
   }
+  const tsAll = JSON.parse(JSON.stringify(ts));
   const usedSizes = new Set(cars.flatMap((c) => (c.t || []).flatMap((x) => x.z)));
   Object.keys(ts).forEach((k) => { if (!usedSizes.has(k)) delete ts[k]; });
   const gear = Object.fromEntries(M.TRANSMISSIONS.map((x) => [x.key, x.product]));
-  return { cars, oils, tyres, ts, gear, M, D, extra: EXTRA };
+  return { cars, oils, tyres, ts, tsAll, gear, M, D, extra: EXTRA };
 }
 
 // Batteries (GS Astra, INCOE) and Aspira parts per car. Rows are stored once (EXTRA) and cars point
@@ -208,6 +209,79 @@ function block(path, { id = 'cari', dark = false } = {}) {
 </div>`;
 }
 
+// ---- Search tabs: by car, by tyre size, oil by grade, battery by type code ----
+const TB = {
+  car: T('By car', 'Per mobil', '按车型'),
+  size: T('Tyre size', 'Ukuran ban', '轮胎规格'),
+  oil: T('Oil', 'Oli', '机油'),
+  battery: T('Battery', 'Aki', '蓄电池'),
+  w: T('Width', 'Lebar', '宽度'), a: T('Ratio', 'Rasio', '扁平比'), r: T('Rim', 'Pelek', '轮辋'),
+  pick: T('Choose', 'Pilih', '选择'), noRatio: T('none (e.g. 195R14)', 'tanpa (mis. 195R14)', '无（如 195R14）'),
+  sizeHint: T('Read the size on the old tyre’s sidewall, then pick it here. Every brand we stock in that size appears.', 'Baca ukuran di dinding ban lama, lalu pilih di sini. Semua merek yang kami pasok di ukuran itu akan muncul.', '读取旧胎胎侧的规格并在此选择，将显示我们在该规格供应的所有品牌。'),
+  sizeN: T('{n} patterns in {z}', '{n} pola di ukuran {z}', '{z} 共 {n} 款花纹'),
+  fuel: T('Engine', 'Mesin', '发动机'), visc: T('Viscosity', 'Viskositas', '粘度'), any: T('All', 'Semua', '全部'),
+  oilHint: T('Use the grade in the owner’s manual, e.g. 5W-30. Not sure? Search by car instead.', 'Pakai grade di buku manual, mis. 5W-30. Ragu? Cari per mobil saja.', '使用车主手册中的等级，如 5W-30。不确定？请按车型查找。'),
+  oilN: T('{n} oils', '{n} oli', '{n} 款机油'),
+  type: T('Type code', 'Kode tipe', '型号代码'),
+  batHint: T('The code is printed on the old battery, e.g. 46B24L or NS60.', 'Kode tercetak di aki lama, mis. 46B24L atau NS60.', '代码印在旧蓄电池上，如 46B24L 或 NS60。'),
+  batN: T('{n} batteries with code {c}', '{n} aki dengan kode {c}', '型号 {c} 共 {n} 款'),
+  learn: T('New to this? Learn to read the code', 'Baru belajar? Pelajari cara membaca kodenya', '初次了解？学习读懂代码'),
+};
+const FUELS = ['petrol', 'diesel'];
+function tabData() {
+  const d = data();
+  const live = require('./index').live().map((l) => l.slug);
+  // Tyres by size: every size we stock (not only sizes the car lists name).
+  const sizes = Object.keys(d.tsAll).map((k) => { const m = k.match(/^(\d+(?:\.\d+)?)(?:\/(\d+)|X(\d+\.\d+))?R(\d+(?:\.\d)?)$/); return m ? [m[1], m[2] || (m[3] ? `x${m[3]}` : ''), m[4], k] : null; }).filter(Boolean);
+  // Oils: engine oils with fuel and viscosity.
+  const oils = d.M.products.filter((p) => p.kind === 'engine').map((p) => [p.slug, p.visc, p.fuel.filter((x) => FUELS.includes(x))]);
+  // Batteries by JIS code (old NS names map to the same type).
+  const { key } = require('../../../data/retail/batteries/types');
+  const bat = {};
+  const add = (code, alt, row) => { const k = key(code); if (!k) return; if (!bat[k]) bat[k] = { c: code, o: alt || '', r: [] }; bat[k].r.push(row); };
+  ['gs-astra', 'incoe'].filter((x) => live.includes(x)).forEach((slug) => {
+    const R = require(`../../../data/retail/${slug}`);
+    R.FAMILIES.filter((f) => f.slug !== 'motorcycle' && f.kind !== 'moto').forEach((f) => [f.rows, f.mf, f.premium].filter(Boolean).flat().forEach((r) => add(r.n, r.o, [R.brand, typeof f.name === 'object' ? L(f.name) : f.name, r.ah || 0, ctx.url(`about/retail/${slug}/${f.slug}/`)])));
+  });
+  if (live.includes('aspira')) { const A = require('../../../data/retail/aspira'); A.BAT.forEach((b) => b.ranges.forEach((rg) => add(b.type, '', ['Aspira', A.BAT_RANGES[rg].name.replace('Aspira ', ''), b.ah, ctx.url('about/retail/aspira/battery/')]))); }
+  Object.values(bat).forEach((b) => { const seen = new Set(); b.r = b.r.filter((r) => { const k = r.join('|'); if (seen.has(k)) return false; seen.add(k); return true; }); });
+  return { d, sizes, oils, bat };
+}
+
+function searchTabs(path) {
+  const { d, sizes, oils, bat } = tabData();
+  const tabs = [['car', TB.car, 'truck'], ['size', TB.size, 'gauge'], ['oil', TB.oil, 'drop'], ['battery', TB.battery, 'battery']];
+  const sel = (k, label) => h`<div class="fd-sel"><label for="ft-${k}">${L(label)}</label><select id="ft-${k}" data-ft-${k} disabled><option value="">${L(TB.pick)}</option></select></div>`;
+  const viscs = [...new Set(oils.map((o) => o[1]))].sort();
+  const json = JSON.stringify({
+    sizes, ts: d.tsAll, tyres: d.tyres, oils: Object.fromEntries(oils.map(([sl, v, fu]) => [sl, { ...d.oils[sl], f: fu }])), bat,
+    t: { pick: L(TB.pick), noRatio: L(TB.noRatio), sizeN: L(TB.sizeN), oilN: L(TB.oilN), batN: L(TB.batN), fuel: Object.fromEntries(FUELS.map((x) => [x, L(F.fuel[x])])) },
+  }).replace(/</g, '\\u003c');
+  return h`<div class="ft" data-ft>
+  <div class="ft-tabs" role="tablist" aria-label="${L(F.h1)}">${tabs.map(([k, label, ic], i) => h`<button type="button" role="tab" id="ftt-${k}" aria-controls="ftp-${k}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-ft-tab="${k}">${C.icon(ic)}<span>${L(label)}</span></button>`)}</div>
+  <div class="ft-panel" role="tabpanel" id="ftp-car" aria-labelledby="ftt-car" data-ft-panel="car">${block(path, { id: 'cari' })}</div>
+  <div class="ft-panel" role="tabpanel" id="ftp-size" aria-labelledby="ftt-size" data-ft-panel="size" hidden>
+    <p class="ft-hint">${L(TB.sizeHint)} <a href="${ctx.url('resources/tyres/')}">${L(TB.learn)}</a></p>
+    <div class="ft-row">${sel('w', TB.w)}<span class="ft-sep" aria-hidden="true">/</span>${sel('a', TB.a)}<span class="ft-sep" aria-hidden="true">R</span>${sel('r', TB.r)}</div>
+    <div class="ft-out" data-ft-out="size" aria-live="polite"></div>
+  </div>
+  <div class="ft-panel" role="tabpanel" id="ftp-oil" aria-labelledby="ftt-oil" data-ft-panel="oil" hidden>
+    <p class="ft-hint">${L(TB.oilHint)} <a href="${ctx.url('resources/oil/')}">${L(TB.learn)}</a></p>
+    <div class="ft-row">
+      <div class="fd-sel"><span class="ft-lab">${L(TB.fuel)}</span><div class="ft-chips" role="group" aria-label="${L(TB.fuel)}"><button type="button" aria-pressed="true" data-ft-fuel="">${L(TB.any)}</button>${FUELS.map((x) => h`<button type="button" aria-pressed="false" data-ft-fuel="${x}">${L(F.fuel[x])}</button>`)}</div></div>
+      <div class="fd-sel"><label for="ft-v">${L(TB.visc)}</label><select id="ft-v" data-ft-v><option value="">${L(TB.any)}</option>${viscs.map((v) => h`<option value="${v}">${v}</option>`)}</select></div>
+    </div>
+    <div class="ft-out" data-ft-out="oil" aria-live="polite"></div>
+  </div>
+  <div class="ft-panel" role="tabpanel" id="ftp-battery" aria-labelledby="ftt-battery" data-ft-panel="battery" hidden>
+    <p class="ft-hint">${L(TB.batHint)} <a href="${ctx.url('resources/battery/')}">${L(TB.learn)}</a></p>
+    <div class="ft-row"><div class="fd-sel"><label for="ft-b">${L(TB.type)}</label><select id="ft-b" data-ft-b><option value="">${L(TB.pick)}</option>${Object.keys(bat).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).map((k) => h`<option value="${k}">${bat[k].c}${bat[k].o ? ` (${bat[k].o})` : ''}</option>`)}</select></div></div>
+    <div class="ft-out" data-ft-out="battery" aria-live="polite"></div>
+  </div>
+  <script type="application/json" data-ft-data>${raw(json)}</script>
+</div>`;
+}
+
 // A small search bar that opens the finder page. A plain GET form: it works without script.
 const FIND_PATH = 'about/retail/find-by-car/';
 function launcher({ title, lead, dark = false } = {}) {
@@ -247,7 +321,7 @@ function findPage() {
   </div>
 </header>`;
   const body = h`${hero}
-<section class="sec sec-tight rt fd-sec" aria-label="${L(F.h1)}"><div class="wrap">${block(path, { id: 'cari' })}${table()}</div></section>
+<section class="sec sec-tight rt fd-sec" aria-label="${L(F.h1)}"><div class="wrap">${searchTabs(path)}${table()}</div></section>
 ${sourceList(['src-mobil-4w-2026', 'src-dunlop-website'])}`;
   return { path, html: page({ title: L(F.h1), description: L(F.lead), path, section: 'partners', body, ctaMsg: wa.link([t('msg.hello'), L(F.askLine), '', pageLine(path)]), scripts: ['retail.js'] }) };
 }

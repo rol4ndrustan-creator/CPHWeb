@@ -257,13 +257,10 @@ function buildPage(lines) {
   <div class="bg-aid"><h3>${L(G.aidH)}</h3><ul class="rt-list">${G.aid.map((x) => h`<li>${L(x)}</li>`)}</ul></div>
 </div></section>
 
-<section class="sec rt" aria-labelledby="h-pages"><div class="wrap">
-  <div class="sh sh-split"><div><h2 id="h-pages">${L(G.pagesH)}</h2></div><div><p class="lede">${L(G.pagesLead)}</p></div></div>
-  ${sheets([...['25', '26', '27', '28', '29', '30'].map((n) => `${IMG}/gs-${n}`), ...['7', '38', '39'].map((n) => `${IMG}/incoe-${n}`)], G.page)}
-</div></section>
+<section class="sec-tight rt" id="h-pages"><div class="wrap">${C.fold(L(G.pagesH), L(G.pagesLead), sheets([...['25', '26', '27', '28', '29', '30'].map((n) => `${IMG}/gs-${n}`), ...['7', '38', '39'].map((n) => `${IMG}/incoe-${n}`)], G.page))}</div></section>
 ${sourceList(['src-gs-astra-2020', 'src-incoe-2019'])}`;
   const ctaMsg = wa.link([t('msg.hello'), L(G.askLine), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, '', pageLine(path)]);
-  return { path, html: page({ title: L(G.h1), description: L(G.lead), path, section: 'partners', body, ctaMsg, scripts: ['retail.js'] }) };
+  return { path, html: page({ title: L(G.h1), description: L(G.lead), path, section: 'resources', body: h`${require('../knowledge').knNav('battery')}${body}`, ctaMsg, scripts: ['retail.js'] }) };
 }
 
 module.exports = { PATH, buildPage, G };

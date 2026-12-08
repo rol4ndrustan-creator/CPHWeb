@@ -57,7 +57,7 @@ const zhNote = () => (ctx.lang === 'zh' ? h`<p class="rt-langnote">${TX.zhNote.z
 // A page in a brand line: the site layout with the line's head, tabs and closing call to action.
 const linePage = ({ line, path, title, description, head, headHtml, tabsHtml, body, ctaMsg, scripts = [] }) => ({
   path,
-  html: page({ title, description, path, section: 'partners', body: h`${headHtml || C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
+  html: page({ title, description, path, section: 'partners', body: h`${require('../knowledge').DEEP[path] ? require('../knowledge').knNav(require('../knowledge').DEEP[path]) : ''}${headHtml || C.pageHead({ ...head, cls: `rt-ph ${head.cls || ''}` })}${tabsHtml}${body}`, ctaMsg, scripts }),
 });
 
 module.exports = { T, L, lineUrl, crumbsFor, shopMsg, tabs, sourceList, sheets, zhNote, linePage, pageLine, TX };

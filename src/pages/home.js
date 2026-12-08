@@ -54,12 +54,6 @@ function story() {
     <h2 id="story-h" class="h-l rv" style="margin:20px 0 28px;max-width:16ch">${s('home.storyH')}</h2>
     <p class="big rv rv-d1">${s('home.storyP')}</p>
     <p class="rv rv-d2"><a class="link" href="${u('about/history/')}">${s('home.storyLink')}${C.icon('arrow')}</a></p>
-    <div class="facts rv rv-d2">
-      <div><b>1972</b><span>Bengkel Mahaputra, Makassar</span></div>
-      <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
-      <div><b>${clients.groups.reduce((a, g) => a + g.items.length, 0)}+</b><span>${s('home.clientsH')}</span></div>
-      <div><b>${company.recognition.items.reduce((n, r) => n + r.awards.length, 0)}</b><span>${s('home.fAw').replace('{n}', company.recognition.items.length)}</span></div>
-    </div>
   </div>
   <div class="story-media" data-grow>
     <figure class="rv-img">${C.img('makassar-tire-aisle', L({ en: 'Truck tires stacked along an aisle in the CPH Makassar warehouse', id: 'Ban truk tersusun di sepanjang lorong gudang CPH Makassar', zh: 'CPH 望加锡仓库通道旁堆放的卡车轮胎' }))}</figure>
@@ -123,12 +117,6 @@ function brandWall() {
 </div></section>`;
 }
 
-// Shops: find by car and the shop categories, straight from the shop hub.
-function shop() {
-  const B = require('./business');
-  return h`<div class="home-shop">${B.findBlock()}${B.catsBlock()}</div>`;
-}
-
 function network() {
   return h`<section class="sec dark" aria-labelledby="net-h"><div class="wrap">
   ${C.sectionHead(s('home.networkH'), s('home.networkLead'), { href: u('about/network/'), label: s('nav.network') }, '06 · ' + s('nav.network'), 'net-h')}
@@ -154,7 +142,7 @@ module.exports = () => [{
   path: '',
   html: page({
     title: s('home.title'), description: s('home.desc'), path: '', section: 'home', hero: true,
-    body: h`${hero()}${story()}${chapters()}${shop()}${industriesSwitch()}${support()}${brandWall()}${network()}${clientWall()}`,
+    body: h`${hero()}${story()}${chapters()}${industriesSwitch()}${support()}${brandWall()}${network()}${clientWall()}`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

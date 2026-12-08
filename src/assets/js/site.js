@@ -652,3 +652,24 @@ window.CPHpub = function (href) {
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { threshold: 0.3 });
   cards.forEach(function (c) { io.observe(c); });
 })();
+
+/* Knowledge decoder: tap a part of the code to read what it means (arrow keys move between parts). */
+(function () {
+  document.querySelectorAll('[data-kd]').forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('[data-kd-i]'));
+    var panes = [].slice.call(box.querySelectorAll('[data-kd-p]'));
+    var show = function (i, focus) {
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      panes.forEach(function (p, k) { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+    show(0);
+  });
+})();

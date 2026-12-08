@@ -57,7 +57,7 @@ const subnav = (cur) => h`<nav class="subnav" id="sub" aria-label="${s('nav.abou
 
 // Sub-navigation for the Partnership section (shops, workshops, brand guides).
 const partnersSubnav = (cur) => h`<nav class="subnav" id="sub" aria-label="${s('nav.partners')}"><div class="wrap"><ul>
-  ${[['about/retail/', s('nav.retail')], ...(require('./retail').hasFinder() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : []), ['about/retail/#guides', s('nav.productGuides')], ['about/workshop/', s('nav.workshop')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : href.split('/').length > 3 ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
+  ${[['about/retail/', s('nav.retail')], ...(require('./retail').hasFinder() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : []), ['resources/', s('nav.productGuides')], ['about/workshop/', s('nav.workshop')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : href.split('/').length > 3 ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
 </ul></div></nav>`;
 
 module.exports = { networkMap, EQ_CATS, SERVED, subnav, partnersSubnav };

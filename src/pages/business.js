@@ -76,6 +76,8 @@ const WS = {
   veh: [T('Car / MPV', 'Mobil / MPV', '轿车 / MPV'), T('SUV / 4x4', 'SUV / 4x4', 'SUV / 四驱'), T('Pickup / van', 'Pick-up / van', '皮卡 / 厢式车'), T('Truck / bus', 'Truk / bus', '卡车 / 客车')],
   fModel: T('Make and model (optional)', 'Merek dan tipe (opsional)', '品牌和车型（可选）'),
   fSvc: T('What do you need?', 'Butuh servis apa?', '需要什么服务？'),
+  qH: T('What does your car need?', 'Mobil Anda perlu apa?', '您的车需要什么？'),
+  qLead: T('Pick a service, choose the workshop and send it on WhatsApp.', 'Pilih layanan, pilih bengkel, lalu kirim lewat WhatsApp.', '选择服务和门店，然后通过 WhatsApp 发送。'),
   svcOpt: [T('Tires', 'Ban', '轮胎'), T('Wheel alignment and balancing', 'Spooring dan balancing', '定位和动平衡'), T('Oil change', 'Ganti oli', '换油'), T('Battery', 'Aki', '蓄电池'), T('AC service', 'Servis AC', '空调'), T('General service / repair', 'Servis umum / perbaikan', '保养 / 维修'), T('Car wash', 'Cuci mobil', '洗车')],
   fWs: T('Workshop', 'Bengkel', '门店'),
   fDate: T('Preferred day', 'Hari yang diinginkan', '希望日期'),
@@ -106,6 +108,7 @@ const WS = {
 };
 const FEATURED = ['tires/grandtrek-at5', 'tires/dynapro-mt2-rt05', 'tires/vantra-lt-ra18', 'tires/sp-lt-5', 'lubricants/mobil-delvac-modern-15w-40-super-defense', 'batteries/gs-astra-maintenance-free', 'batteries/incoe-premium', 'tires/ah35'];
 const SVC_ICONS = ['gauge', 'drop', 'wrench', 'shield'];
+const WS_SVC_IC = ['tyre', 'cog', 'drop', 'battery', 'thermo', 'wrench', 'wash'];
 
 function workshop() {
   const path = 'about/workshop/';
@@ -124,33 +127,28 @@ function workshop() {
   </div>
 </header>
 ${subnav(path)}
-<section class="sec dark ws-stats"><div class="wrap">
-  <div class="hero-strip" style="margin:0">${WS.stats.map(([n, l]) => h`<div><b>${n}</b><span>${L(l)}</span></div>`)}</div>
+<section class="sec-tight ws-quick" aria-labelledby="ws-q-h"><div class="wrap">
+  <div class="pf-hrow"><h2 class="pf-h" id="ws-q-h">${L(WS.qH)}</h2><p class="muted small">${L(WS.qLead)}</p></div>
+  <ul class="ws-tiles">${WS.svcOpt.map((v, i) => h`<li><a href="#booking" data-ws-pick="${i}"><span class="ws-tile-ic">${C.icon(WS_SVC_IC[i] || 'wrench')}</span><span>${L(v)}</span></a></li>`)}</ul>
 </div></section>
-<div class="ws-band" aria-hidden="true"><div class="marquee"><div class="marquee-row">${[...WS.marquee, ...WS.marquee].map((m) => h`<span>${L(m)}</span>`)}</div></div></div>
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(L(WS.whyH), null, null, '01 · ' + L(WS.whyIdx))}
-  <ul class="ws-why">${WS.why.map(([ic, t1, t2], i) => h`<li class="rv rv-d${(i % 3) + 1}"><span class="ws-ic">${C.icon(ic)}</span><h3>${L(t1)}</h3><p>${L(t2)}</p></li>`)}</ul>
-</div></section>
-<section class="sec dark grain" aria-labelledby="ws-ms-h"><div class="wrap">
-  ${C.sectionHead(L(WS.msH), L(WS.msLead), null, L(WS.msIdx), 'ws-ms-h')}
-  <ol class="ws-ms">${WS.ms.map(([y, tx], i) => h`<li class="rv rv-d${(i % 3) + 1}"><b>${y}</b><p>${L(tx)}</p></li>`)}</ol>
-</div></section>
-<section class="sec light2"><div class="wrap">
-  ${C.sectionHead(L(WS.galH), null, null, '02')}
-  <div class="ws-gal">${WS.gal.map(([src, cap], i) => h`<figure class="rv-img rv-d${i + 1}">${C.img(src, L(cap))}<figcaption>${L(cap)}</figcaption></figure>`)}</div>
-</div></section>
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('biz.svcH'), s('biz.svcLead'), null, '03')}
-  <div class="awards biz-svc">${SITE.biz.svc.map((g, i) => h`<div class="rv rv-d${i + 1}"><span class="ws-ic">${C.icon(SVC_ICONS[i])}</span><h3>${L(g.h)}</h3><ul>${g.items.map((x) => h`<li>${C.icon('check')}${L(x)}</li>`)}</ul></div>`)}</div>
-</div></section>
-<section class="sec light2"><div class="wrap">
-  ${C.sectionHead(L(WS.prodH), L(WS.prodLead), { href: u('products/'), label: L(WS.prodAll) }, '04 · ' + L(WS.prodIdx))}
-  <div class="pgrid ws-prod">${feat.map((p) => C.productCard(p))}</div>
+<section class="sec-tight ws-branches" id="lokasi"><div class="wrap">
+  <div class="pf-hrow"><h2 class="pf-h">${L(WS.locH)}</h2><p class="muted small">${L(WS.locLead)}</p></div>
+  <div class="ws-locs">${WORKSHOPS.map((w, i) => h`<article class="ws-loc rv rv-d${(i % 3) + 1}${w.photo ? ' has-photo' : ''}">
+    ${w.photo ? h`<figure>${C.img(w.photo, w.name, { sizes: '(max-width: 960px) 100vw, 33vw' })}</figure>` : h`<div class="ws-loc-ph" aria-hidden="true"><img src="${ctx.asset('img/workshop/mahaputra-logo.webp')}" alt="" width="56" height="47" loading="lazy"><span>${w.name.replace('Mahaputra ', '')}</span></div>`}
+    <div class="ws-loc-b">
+      <p class="role">${L(w.tag)}</p>
+      <h3>${w.name}</h3>
+      <address>${w.address}</address>
+      <p class="ws-hours">${C.icon('info')}${L(w.hours)}</p>
+      <p class="ws-loc-a">${C.waBtn(L(WS.waBranch), wa.to(w.wa, msg([L(WS.mWant), `- ${L(WS.fWs)}: ${w.name}`])), 'wa')}
+        <a class="btn btn-line" href="tel:${w.tel.replace(/\s/g, '')}"><span>${L(WS.call)} ${w.tel}</span></a>
+        <a class="link" href="${maps(w)}" target="_blank" rel="noopener">${L(WS.dir)}${C.icon('arrow')}</a></p>
+    </div>
+  </article>`)}</div>
 </div></section>
 <section class="sec dark grain" id="booking"><div class="wrap ws-plan">
   <div>
-    <p class="idx rv">05 · ${L(WS.planIdx)}</p>
+    <p class="idx rv">${L(WS.planIdx)}</p>
     <h2 class="h-l rv" style="margin:20px 0 24px">${L(WS.planH)}</h2>
     <p class="lede rv">${L(WS.planLead)}</p>
     <ul class="ws-perks">${WS.perks.map((x) => h`<li class="rv">${C.icon('check')}${L(x)}</li>`)}</ul>
@@ -170,23 +168,18 @@ ${subnav(path)}
     <p class="small muted" style="margin:12px 0 0">${L(WS.fNote)}</p>
   </form>
 </div></section>
-<section class="sec" id="lokasi"><div class="wrap">
-  ${C.sectionHead(L(WS.locH), L(WS.locLead), null, '06 · ' + L(WS.locIdx))}
-  <div class="ws-locs">${WORKSHOPS.map((w, i) => h`<article class="ws-loc rv rv-d${(i % 3) + 1}${w.photo ? ' has-photo' : ''}">
-    ${w.photo ? h`<figure>${C.img(w.photo, w.name, { sizes: '(max-width: 960px) 100vw, 33vw' })}</figure>` : h`<div class="ws-loc-ph" aria-hidden="true"><img src="${ctx.asset('img/workshop/mahaputra-logo.webp')}" alt="" width="56" height="47" loading="lazy"><span>${w.name.replace('Mahaputra ', '')}</span></div>`}
-    <div class="ws-loc-b">
-      <p class="role">${L(w.tag)}</p>
-      <h3>${w.name}</h3>
-      <address>${w.address}</address>
-      <p class="ws-hours">${C.icon('info')}${L(w.hours)}</p>
-      <p class="ws-loc-a">${C.waBtn(L(WS.waBranch), wa.to(w.wa, msg([L(WS.mWant), `- ${L(WS.fWs)}: ${w.name}`])), 'wa')}
-        <a class="btn btn-line" href="tel:${w.tel.replace(/\s/g, '')}"><span>${L(WS.call)} ${w.tel}</span></a>
-        <a class="link" href="${maps(w)}" target="_blank" rel="noopener">${L(WS.dir)}${C.icon('arrow')}</a></p>
-    </div>
-  </article>`)}</div>
+<section class="sec dark ws-stats"><div class="wrap">
+  <div class="hero-strip" style="margin:0">${WS.stats.map(([n, l]) => h`<div><b>${n}</b><span>${L(l)}</span></div>`)}</div>
 </div></section>
+<section class="sec-tight"><div class="wrap">${C.fold(L(WS.whyH), null, h`<ul class="ws-why">${WS.why.map(([ic, t1, t2]) => h`<li><span class="ws-ic">${C.icon(ic)}</span><h3>${L(t1)}</h3><p>${L(t2)}</p></li>`)}</ul>`)}</div></section>
+<section class="sec"><div class="wrap">
+  ${C.sectionHead(s('biz.svcH'), s('biz.svcLead'))}
+  <div class="awards biz-svc">${SITE.biz.svc.map((g, i) => h`<div class="rv rv-d${i + 1}"><span class="ws-ic">${C.icon(SVC_ICONS[i])}</span><h3>${L(g.h)}</h3><ul>${g.items.map((x) => h`<li>${C.icon('check')}${L(x)}</li>`)}</ul></div>`)}</div>
+</div></section>
+<section class="sec-tight"><div class="wrap">${C.fold(L(WS.msH), L(WS.msLead), h`<ol class="ws-ms">${WS.ms.map(([y, tx]) => h`<li><b>${y}</b><p>${L(tx)}</p></li>`)}</ol><div class="ws-gal" style="margin-top:20px">${WS.gal.map(([src, cap]) => h`<figure>${C.img(src, L(cap))}<figcaption>${L(cap)}</figcaption></figure>`)}</div>`)}</div></section>
+<section class="sec-tight"><div class="wrap">${C.fold(L(WS.prodH), L(WS.prodLead), h`<div class="pgrid ws-prod">${feat.map((p) => C.productCard(p))}</div><p style="margin:14px 0 0"><a class="link" href="${u('products/')}">${L(WS.prodAll)}${C.icon('arrow')}</a></p>`)}</div></section>
 <section class="sec light2"><div class="wrap two">
-  <div><p class="idx rv">07</p><h2 class="h-l rv" style="margin-top:20px">${L(WS.faqH)}</h2></div>
+  <div><h2 class="h-l rv" style="margin-top:20px">${L(WS.faqH)}</h2></div>
   <div class="ws-faq">${WS.faq.map(([q, a], i) => h`<details class="rv"${i === 0 ? raw(' open') : ''}><summary>${L(q)}${C.icon('plus')}</summary><p>${L(a)}${i === 3 ? h` <a class="link" href="https://www.tokopedia.com/bengkelmahaputra" target="_blank" rel="noopener">${L(WS.tokped)}${C.icon('ext')}</a>` : ''}</p></details>`)}</div>
 </div></section>
 <section class="cta ws-cta"><div class="wrap"><div class="cta-card rv">
@@ -209,6 +202,7 @@ function findBlock() {
 // Shop hub, by category: Ban, Oli, Aki, Suku cadang, each with its brands; general guides in one row.
 const HUB = {
   catH: T('What we supply to shops', 'Yang kami pasok untuk toko', '我们为门店供应的产品'),
+  guidesH: T('Full guides', 'Panduan lengkap', '完整指南'),
   guidesLead: T('General know-how, one page each.', 'Pengetahuan umum, satu halaman per topik.', '通用知识，每个主题一页。'),
 };
 function categories() {
@@ -224,7 +218,7 @@ function guides() {
   const G = require('./retail/catalog').GUIDES();
   if (!G.length) return '';
   return h`<section class="sec sec-tight pf-alt" id="guides" aria-labelledby="hub-guides"><div class="wrap">
-  <div class="pf-hrow"><h2 class="pf-h" id="hub-guides">${s('nav.productGuides')}</h2><p class="muted small">${L(HUB.guidesLead)}</p></div>
+  <div class="pf-hrow"><h2 class="pf-h" id="hub-guides">${L(HUB.guidesH)}</h2><p class="muted small">${L(HUB.guidesLead)}</p></div>
   <ul class="hub-guides">${G.map(([href, title, sub, icon]) => h`<li><a href="${u(href)}">${C.icon(icon)}<span><strong>${L(title)}</strong><small>${L(sub)}</small></span></a></li>`)}</ul>
 </div></section>`;
 }

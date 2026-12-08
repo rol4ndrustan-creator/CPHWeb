@@ -19,7 +19,7 @@ function resources() {
   const path = 'resources/';
   const docs = sources.filter((x) => x.public && x.type === 'tds' && x.url);
   const catMsg = wa.link([t('msg.hello'), L(T.catalogDoc), '', t('msg.company')]);
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.resources'), href: path }], h1: s('res.h1'), lead: s('res.lead'), photo: 'jakarta-racking-aisle' })}
+  const body = h`${require('./knowledge').hubBlock()}
 ${require('./business').guidesBlock()}
 <section class="sec"><div class="wrap">
   <div class="cat-dl rv">

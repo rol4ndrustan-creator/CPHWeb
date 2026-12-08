@@ -293,3 +293,33 @@ test.describe('tyres: Hankook & Laufenn', () => {
     await expect(row.locator('.fd-ty small', { hasText: 'Laufenn' }).first()).toBeVisible();
   });
 });
+
+test.describe('knowledge and search tabs', () => {
+  test('a chapter decodes its code and links the next chapter', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('id/resources/tyres/');
+    await expect(page.locator('.kn-nav [aria-current]')).toContainText('Ban');
+    await page.locator('[data-kd-i="4"]').click();
+    await expect(page.locator('[data-kd-p="4"]')).toBeVisible();
+    await expect(page.locator('[data-kd-p="4"]')).toContainText('670 kg');
+    await expect(page.locator('.kn-next')).toHaveAttribute('href', /resources\/oil\//);
+    expect(errors).toEqual([]);
+  });
+
+  test('finder tabs: tyre size drop-downs, oil and battery', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('id/about/retail/find-by-car/?tab=size');
+    await page.selectOption('[data-ft-w]', '185');
+    await page.selectOption('[data-ft-a]', '65');
+    await page.selectOption('[data-ft-r]', '15');
+    await expect(page.locator('[data-ft-out="size"] li').first()).toBeVisible();
+    await expect(page.locator('[data-ft-out="size"]')).toContainText('Hankook');
+    await page.locator('[data-ft-tab="oil"]').click();
+    await page.locator('[data-ft-fuel="diesel"]').click();
+    await expect(page.locator('[data-ft-out="oil"]')).toContainText('Delvac');
+    await page.locator('[data-ft-tab="battery"]').click();
+    await page.selectOption('[data-ft-b]', { index: 1 });
+    await expect(page.locator('[data-ft-out="battery"] li').first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});

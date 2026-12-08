@@ -562,3 +562,66 @@
     const u = new URLSearchParams(location.search).get('size'); if (u) { q.value = u; run(); }
   });
 })();
+
+/* Search tabs on the finder page: by car, tyre size (width → ratio → rim), oil by grade, battery by code. */
+(function () {
+  var box = document.querySelector('[data-ft]');
+  if (!box) return;
+  var D = JSON.parse(box.querySelector('[data-ft-data]').textContent);
+  var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmt = function (s, v) { return s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined ? v[k] : m; }); };
+  var params = new URLSearchParams(location.search);
+  // tabs
+  var tabs = [].slice.call(box.querySelectorAll('[data-ft-tab]'));
+  var show = function (k, focus) {
+    tabs.forEach(function (t) { var on = t.getAttribute('data-ft-tab') === k; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    box.querySelectorAll('[data-ft-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-ft-panel') !== k; });
+    var u = new URL(location.href); if (k === 'car') u.searchParams.delete('tab'); else u.searchParams.set('tab', k); history.replaceState(null, '', u);
+  };
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-ft-tab')); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!n) return;
+      e.preventDefault(); show(tabs[(i + n + tabs.length) % tabs.length].getAttribute('data-ft-tab'), true);
+    });
+  });
+  var want = params.get('tab'); if (want && box.querySelector('[data-ft-panel="' + want + '"]')) show(want);
+  var card = function (href, img, small, name, meta) {
+    return '<li><a class="ft-card" href="' + href + '"><span class="ft-card-img">' + (img ? '<img src="' + img + '" alt="" loading="lazy">' : '') + '</span><span><small>' + esc(small) + '</small><strong>' + esc(name) + '</strong>' + (meta ? '<em>' + esc(meta) + '</em>' : '') + '</span></a></li>';
+  };
+  // tyre size
+  var W = box.querySelector('[data-ft-w]'), A = box.querySelector('[data-ft-a]'), R = box.querySelector('[data-ft-r]'), outS = box.querySelector('[data-ft-out="size"]');
+  var fill = function (sel, vals, label) {
+    sel.innerHTML = '<option value="">' + esc(D.t.pick) + '</option>' + vals.map(function (v) { return '<option value="' + esc(v) + '">' + esc(label ? label(v) : v) + '</option>'; }).join('');
+    sel.disabled = !vals.length;
+  };
+  var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
+  var num = function (a, b) { return parseFloat(String(a).replace('x', '')) - parseFloat(String(b).replace('x', '')) || String(a).localeCompare(String(b)); };
+  var ratioLabel = function (v) { return v === '' ? D.t.noRatio : v.charAt(0) === 'x' ? 'x ' + v.slice(1) : v; };
+  fill(W, uniq(D.sizes.map(function (z) { return z[0]; })).sort(num));
+  var sizeOut = function () {
+    var hit = D.sizes.filter(function (z) { return z[0] === W.value && z[1] === A.value && z[2] === R.value; })[0];
+    if (!hit) { outS.innerHTML = ''; return; }
+    var list = (D.ts[hit[3]] || []).map(function (s) { return D.tyres[s]; }).filter(Boolean);
+    outS.innerHTML = '<p class="ft-n">' + esc(fmt(D.t.sizeN, { n: list.length, z: hit[3] })) + '</p><ul class="ft-cards">' + list.map(function (p) { return card(p.h, p.i, p.b, p.n.replace(p.b + ' ', '').replace(/^Dunlop /, ''), ''); }).join('') + '</ul>';
+  };
+  W.addEventListener('change', function () { fill(A, uniq(D.sizes.filter(function (z) { return z[0] === W.value; }).map(function (z) { return z[1]; })).sort(num), ratioLabel); fill(R, []); outS.innerHTML = ''; if (A.options.length === 2) { A.selectedIndex = 1; A.dispatchEvent(new Event('change')); } });
+  A.addEventListener('change', function () { fill(R, uniq(D.sizes.filter(function (z) { return z[0] === W.value && z[1] === A.value; }).map(function (z) { return z[2]; })).sort(num)); outS.innerHTML = ''; if (R.options.length === 2) { R.selectedIndex = 1; sizeOut(); } });
+  R.addEventListener('change', sizeOut);
+  // oil
+  var fuel = '', V = box.querySelector('[data-ft-v]'), outO = box.querySelector('[data-ft-out="oil"]');
+  var oilOut = function () {
+    var list = Object.keys(D.oils).map(function (k) { return D.oils[k]; }).filter(function (o) { return (!fuel || o.f.indexOf(fuel) >= 0) && (!V.value || o.v === V.value); });
+    outO.innerHTML = '<p class="ft-n">' + esc(fmt(D.t.oilN, { n: list.length })) + '</p><ul class="ft-cards">' + list.map(function (o) { return card(o.h, o.i, o.v, o.n, o.f.map(function (x) { return D.t.fuel[x]; }).join(' · ')); }).join('') + '</ul>';
+  };
+  box.querySelectorAll('[data-ft-fuel]').forEach(function (b) {
+    b.addEventListener('click', function () { fuel = b.getAttribute('data-ft-fuel'); box.querySelectorAll('[data-ft-fuel]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); oilOut(); });
+  });
+  V.addEventListener('change', oilOut); oilOut();
+  // battery
+  var B = box.querySelector('[data-ft-b]'), outB = box.querySelector('[data-ft-out="battery"]');
+  B.addEventListener('change', function () {
+    var b = D.bat[B.value]; if (!b) { outB.innerHTML = ''; return; }
+    outB.innerHTML = '<p class="ft-n">' + esc(fmt(D.t.batN, { n: b.r.length, c: b.c })) + '</p><ul class="ft-cards ft-cards-t">' + b.r.map(function (r) { return card(r[3], '', r[0], r[1], r[2] ? r[2] + ' Ah' : ''); }).join('') + '</ul>';
+  });
+})();

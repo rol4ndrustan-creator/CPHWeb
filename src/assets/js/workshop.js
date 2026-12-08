@@ -24,3 +24,21 @@
     window.open('https://wa.me/' + sel.value + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 })();
+
+// Service tiles: tick the service in the planner, then move to it.
+(function () {
+  'use strict';
+  var boxes = document.querySelectorAll('[data-ws-plan] [name=svc]');
+  document.querySelectorAll('[data-ws-pick]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var b = boxes[+a.getAttribute('data-ws-pick')]; if (!b) return;
+      b.checked = true; b.dispatchEvent(new Event('change', { bubbles: true }));
+      setTimeout(function () { var m = document.getElementById('ws-model'); if (m) m.focus({ preventScroll: true }); }, 400);
+    });
+  });
+  // Booking: a branch card's "book here" preselects that workshop.
+  var sel = document.getElementById('ws-branch');
+  document.querySelectorAll('[data-ws-branch]').forEach(function (a) {
+    a.addEventListener('click', function () { if (sel) sel.value = a.getAttribute('data-ws-branch'); });
+  });
+})();
