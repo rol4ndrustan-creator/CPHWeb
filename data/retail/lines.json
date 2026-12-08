@@ -133,27 +133,28 @@
   }
  },
  {
-  "slug": "hankook-laufen",
-  "kind": "tires",
+  "slug": "hankook-laufenn",
+  "kind": "tyrecat",
   "brands": [
    "hankook",
    "laufen"
   ],
-  "publish": "planned",
+  "publish": "live",
   "name": {
-   "en": "Hankook & Laufen",
-   "id": "Hankook & Laufen",
-   "zh": "韩泰与 Laufen"
+   "en": "Hankook & Laufenn",
+   "id": "Hankook & Laufenn",
+   "zh": "韩泰与 Laufenn"
   },
   "category": {
-   "en": "Car, SUV and light truck tyres",
-   "id": "Ban mobil, SUV dan truk ringan",
-   "zh": "轿车、SUV 及轻卡轮胎"
+   "en": "Car, SUV, 4x4 and van tyres",
+   "id": "Ban mobil, SUV, 4x4 dan van",
+   "zh": "轿车、SUV、四驱及厢式车轮胎"
   },
   "summary": {
-   "en": "Planned.",
-   "id": "Direncanakan.",
-   "zh": "计划中。"
-  }
+   "en": "Hankook and Laufenn car, SUV, 4x4 and van tyres: find a pattern by size or use, with the sizes we supply and the cars that use them.",
+   "id": "Ban Hankook dan Laufenn untuk mobil, SUV, 4x4 dan van: cari pola per ukuran atau kegunaan, lengkap dengan ukuran yang kami pasok dan mobil yang memakainya.",
+   "zh": "韩泰与 Laufenn 轿车、SUV、四驱及厢式车轮胎：按规格或用途查找花纹，附我们供应的规格及适配车型。"
+  },
+  "photo": "retail/hankook-laufenn/lh41"
  }
 ]

@@ -16,7 +16,7 @@ const { T, sourceList, pageLine } = require('./common');
 
 const F = {
   h1: T('Find by car', 'Cari per mobil', '按车型查找'),
-  lead: T('Type the car or pick the make. You get the oil Mobil recommends, the Dunlop or Falken tyres in its factory size, the battery it takes and the Aspira parts listed for it.', 'Ketik nama mobil atau pilih mereknya. Anda langsung melihat oli rekomendasi Mobil, ban Dunlop atau Falken untuk ukuran bawaannya, aki yang cocok dan suku cadang Aspira untuk mobil itu.', '输入车型或选择品牌，即可查看美孚推荐的机油、符合原厂规格的 Dunlop 或 Falken 轮胎、适配的蓄电池以及该车的 Aspira 配件。'),
+  lead: T('Type the car or pick the make. You get the oil Mobil recommends, every tyre we stock in its factory size (Dunlop, Falken, Hankook, Laufenn), the battery it takes and the Aspira parts listed for it.', 'Ketik nama mobil atau pilih mereknya. Anda langsung melihat oli rekomendasi Mobil, semua ban yang kami pasok di ukuran bawaannya (Dunlop, Falken, Hankook, Laufenn), aki yang cocok dan suku cadang Aspira untuk mobil itu.', '输入车型或选择品牌，即可查看美孚推荐的机油、符合原厂规格的 Dunlop 或 Falken 轮胎、适配的蓄电池以及该车的 Aspira 配件。'),
   search: T('Car model', 'Model mobil', '车型'),
   ph: T('For example Avanza, Xpander, CR-V', 'Misalnya Avanza, Xpander, CR-V', '例如 Avanza、Xpander、CR-V'),
   or: T('or', 'atau', '或'),
@@ -37,13 +37,14 @@ const F = {
   either: T('either one', 'salah satu', '任选其一'),
   noOil: T('Mobil’s table does not list this car. Ask us and we check the owner’s manual grade for you.', 'Tabel Mobil tidak mencantumkan mobil ini. Tanyakan kepada kami, kami cek grade oli dari buku manualnya.', '美孚推荐表未列出此车型。请联系我们，我们会根据车主手册为您确认机油等级。'),
   tyres: T('Tyres in its factory size', 'Ban untuk ukuran bawaannya', '原厂规格轮胎'),
-  noTyre: T('Dunlop’s fitment list does not include this car yet. Send us the size on the tyre sidewall.', 'Daftar ukuran Dunlop belum mencantumkan mobil ini. Kirimkan ukuran yang tertulis di dinding ban.', 'Dunlop 的适配表尚未收录此车型。请把轮胎侧面的规格发给我们。'),
+  noTyre: T('Our fitment list does not include this car yet. Send us the size on the tyre sidewall, or search by size on the tyre pages.', 'Daftar ukuran kami belum mencantumkan mobil ini. Kirimkan ukuran yang tertulis di dinding ban, atau cari per ukuran di halaman ban.', 'Dunlop 的适配表尚未收录此车型。请把轮胎侧面的规格发给我们。'),
   gear: T('Transmission fluid', 'Oli transmisi', '变速箱油'),
   manual: T('Check the owner’s manual for the exact grade. Mobil’s table is a guide.', 'Cek buku manual pemilik untuk grade yang tepat. Tabel Mobil adalah panduan.', '请以车主手册为准，美孚推荐表仅供参考。'),
   ask: T('Ask for this car on WhatsApp', 'Tanyakan untuk mobil ini lewat WhatsApp', '通过 WhatsApp 咨询此车型'),
   askLine: T('Hello CPH, I run a shop. I would like to order for this car:', 'Halo CPH, saya punya toko. Saya ingin pesan untuk mobil ini:', '您好 CPH，我经营一家门店，想为这款车订货：'),
   car: T('Car', 'Mobil', '车型'),
   tyre: T('Tyre', 'Ban', '轮胎'),
+  moreTyres: T('+{n} more', '+{n} lainnya', '另有 {n} 款'),
   cls: { std: T('Standard class', 'Kelas standar', '标准级'), prem: T('Premium class', 'Kelas premium', '高端级') },
   fuel: { petrol: T('Petrol', 'Bensin', '汽油'), diesel: T('Diesel', 'Solar', '柴油'), hybrid: T('Hybrid', 'Hybrid', '混动') },
   open: T('Open', 'Buka', '打开'),
@@ -101,9 +102,24 @@ function data() {
   const oils = {};
   M.products.forEach((p) => { oils[p.slug] = { n: p.name, v: p.visc, i: ctx.asset(`img/${p.img}.webp`), h: ctx.url(`about/retail/mobil-1/${p.slug}/`), tone: p.fam.tone }; });
   const tyres = {};
-  D.patterns.forEach((p) => { tyres[p.slug] = { n: `${p.brand === 'Falken' ? 'Falken ' : 'Dunlop '}${p.name}`, i: p.tire ? ctx.asset(`img/${p.tire}.webp`) : '', h: ctx.url(`about/retail/dunlop-falken/${p.slug}/`) }; });
+  D.patterns.forEach((p) => { tyres[p.slug] = { n: `${p.brand === 'Falken' ? 'Falken ' : 'Dunlop '}${p.name}`, b: p.brand, i: p.tire ? ctx.asset(`img/${p.tire}.webp`) : '', h: ctx.url(`about/retail/dunlop-falken/${p.slug}/`) }; });
+  // Every tyre brand we stock, by size: the finder lists all patterns in the car's factory size,
+  // not only the ones Dunlop's fitment list names (ts: size -> pattern slugs).
+  const ts = {};
+  const addTs = (key, slug) => { if (!key) return; if (!ts[key]) ts[key] = []; if (!ts[key].includes(slug)) ts[key].push(slug); };
+  D.patterns.filter((p) => p.segment !== 'moto').forEach((p) => p.sizes.forEach((z) => addTs(z.key, p.slug)));
+  const live = require('./index').live().map((l) => l.slug);
+  if (live.includes('hankook-laufenn')) {
+    const HL = require('../../../data/retail/hankook-laufenn');
+    HL.patterns.forEach((p) => {
+      tyres[p.slug] = { n: `${p.brand} ${p.name}`, b: p.brand, i: p.img ? ctx.asset(`img/${p.img}.webp`) : '', h: ctx.url(`about/retail/hankook-laufenn/${p.slug}/`) };
+      p.sizes.forEach((z) => addTs(z.key, p.slug));
+    });
+  }
+  const usedSizes = new Set(cars.flatMap((c) => (c.t || []).flatMap((x) => x.z)));
+  Object.keys(ts).forEach((k) => { if (!usedSizes.has(k)) delete ts[k]; });
   const gear = Object.fromEntries(M.TRANSMISSIONS.map((x) => [x.key, x.product]));
-  return { cars, oils, tyres, gear, M, D, extra: EXTRA };
+  return { cars, oils, tyres, ts, gear, M, D, extra: EXTRA };
 }
 
 // Batteries (GS Astra, INCOE) and Aspira parts per car. Rows are stored once (EXTRA) and cars point
@@ -166,14 +182,14 @@ function block(path, { id = 'cari', dark = false } = {}) {
   const top = ['Toyota', 'Daihatsu', 'Honda', 'Suzuki', 'Mitsubishi', 'Nissan', 'Hyundai', 'Wuling', 'Mazda', 'Kia'];
   const order = [...top.filter((m) => makes.includes(m)), ...makes.filter((m) => !top.includes(m)).sort()];
   const strings = {
-    none: L(F.none), oil: L(F.oil), first: L(F.first), second: L(F.second), either: L(F.either), noOil: L(F.noOil), tyres: L(F.tyres), noTyre: L(F.noTyre),
+    none: L(F.none), oil: L(F.oil), first: L(F.first), second: L(F.second), either: L(F.either), noOil: L(F.noOil), tyres: L(F.tyres), noTyre: L(F.noTyre), moreTyres: L(F.moreTyres),
     gear: L(F.gear), manual: L(F.manual), ask: L(F.ask), count: L(F.count), open: L(F.open),
     cls: { std: L(F.cls.std), prem: L(F.cls.prem) }, fuel: { petrol: L(F.fuel.petrol), diesel: L(F.fuel.diesel), hybrid: L(F.fuel.hybrid) }, tx: { mt: L(F.tx.mt), at: L(F.tx.at), cvt: F.tx.cvt },
     battery: L(F.battery), noBat: L(F.noBat), batCol: { std: L(F.batCol.std), up: L(F.batCol.up), cal: L(F.batCol.cal) }, batAspira: L(F.batAspira), batCheck: L(F.batCheck),
     parts: L(F.parts), partsN: L(F.partsN), partsNote: L(F.partsNote), oe: L(F.oe), moreBat: L(F.moreBat),
     wa: { base: `https://wa.me/${wa.NUMBER}?text=`, lines: [t('msg.hello'), L(F.askLine)], car: L(F.car), oil: L(F.oil), tyre: L(F.tyre), battery: L(F.battery1), parts: L(F.part1), tail: ['', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${L({ en: 'Quantity', id: 'Jumlah', zh: '数量' })}: `, '', pageLine(path)] },
   };
-  const json = JSON.stringify({ cars: d.cars, oils: d.oils, tyres: d.tyres, gear: d.gear, x: d.extra, t: strings }).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ cars: d.cars, oils: d.oils, tyres: d.tyres, ts: d.ts, gear: d.gear, x: d.extra, t: strings }).replace(/</g, '\\u003c');
   return h`<div class="fd${dark ? ' fd-dark' : ''}" id="${id}" data-finder>
   <div class="fd-top">
   <div class="fd-search">

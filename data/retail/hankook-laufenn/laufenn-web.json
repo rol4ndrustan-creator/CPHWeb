@@ -1,0 +1,664 @@
+{
+ "sfit.html": {
+  "nav": [
+   "S FIT AS",
+   "Ban Ultra-High Performance Segala Musim",
+   "Segala Musim",
+   "Kenyamanan",
+   "Keamanan",
+   "Struktur Ban",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [
+   "Kenyamanan , Pengendalian , Umur Pemakaian"
+  ],
+  "chart": [
+   [
+    "Umur pemakaian",
+    "70"
+   ],
+   [
+    "Pengendalian",
+    "100"
+   ],
+   [
+    "Pengereman",
+    "80"
+   ],
+   [
+    "Kenyamanan",
+    "80"
+   ],
+   [
+    "Kebisingan",
+    "80"
+   ]
+  ],
+  "feat": [
+   "Desain tapak asimetris",
+   "Segala Musim: Performa di jalan kering, basah, dan yang dioptimalkan",
+   "Umur tapak yang panjang",
+   "Stabilitas dan performa pengendalian yang unggul.",
+   "Berkendara dengan tenang dan mulus di segala kondisi jalan"
+  ],
+  "groupCode": [
+   "102"
+  ],
+  "tabs": [
+   [
+    "001",
+    "16 inch"
+   ],
+   [
+    "002",
+    "17 inch"
+   ],
+   [
+    "003",
+    "18 inch"
+   ],
+   [
+    "004",
+    "19 inch"
+   ],
+   [
+    "005",
+    "20 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/btn_product_video.gif",
+   "/id/front/images/product/sfit_as/bg_sfit.jpg",
+   "/id/front/images/product/sfit_as/icon_01.gif",
+   "/id/front/images/product/sfit_as/icon_02.gif",
+   "/id/front/images/product/sfit_as/icon_03.gif",
+   "/id/front/images/product/sfit_as/icon_04.gif",
+   "/id/front/images/product/sfit_as/img_tier.png",
+   "/id/front/images/product/sfit_as/img_tier2.png",
+   "/id/front/images/product/sfit_as/img_tier3.png",
+   "/id/front/images/product/sfit_as/img_tier4.png",
+   "/id/front/images/product/sfit_as/img_tire5_front.gif",
+   "/id/front/images/product/sfit_as/txt_tier2_detail_01_01.gif",
+   "/id/front/images/product/sfit_as/txt_tier3_detail_01_01.gif",
+   "/id/front/images/product/sfit_as/txt_tier3_detail_02_01.gif",
+   "/id/front/images/product/sfit_as/txt_tier3_detail_03_01.gif",
+   "/id/front/images/product/sfit_as/txt_tier3_detail_03_02.gif",
+   "/id/front/images/product/sfit_as/warranty_01.png"
+  ]
+ },
+ "sfit_eq_plus.html": {
+  "nav": [
+   "S FIT EQ+",
+   "Ban Mobil Musim Panas Ultra-High Performance ",
+   "Basah",
+   "Pengendalian & Menikung",
+   "Umur Pemakaian",
+   "Struktur Ban",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [],
+  "chart": [
+   [
+    "Basah",
+    "80"
+   ],
+   [
+    "Kering",
+    "80"
+   ],
+   [
+    "Kenyamanan",
+    "70"
+   ],
+   [
+    "Kebisingan",
+    "70"
+   ],
+   [
+    "Efisiensi bahan bakar",
+    "75"
+   ],
+   [
+    "Umur pemakaian",
+    "75"
+   ]
+  ],
+  "feat": [
+   "Desain tapak asimetris untuk berkendara yang aman",
+   "Umur pemakaian yang lama dan efisiensi bahan bakar yang lebih tinggi",
+   "Pengereman dan pengendalian yang mengesankan di jalan basah"
+  ],
+  "groupCode": [
+   "103"
+  ],
+  "tabs": [
+   [
+    "001",
+    "15 inch"
+   ],
+   [
+    "002",
+    "16 inch"
+   ],
+   [
+    "003",
+    "17 inch"
+   ],
+   [
+    "004",
+    "18 inch"
+   ],
+   [
+    "005",
+    "19 inch"
+   ],
+   [
+    "006",
+    "20 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/sfit_plus/icon_01.gif",
+   "/id/front/images/product/sfit_plus/icon_02.gif",
+   "/id/front/images/product/sfit_plus/icon_03.gif",
+   "/id/front/images/product/sfit_plus/icon_04.gif",
+   "/id/front/images/product/sfit_plus/img_tire.jpg",
+   "/id/front/images/product/sfit_plus/img_tire2.jpg",
+   "/id/front/images/product/sfit_plus/img_tire3.jpg",
+   "/id/front/images/product/sfit_plus/img_tire4.jpg",
+   "/id/front/images/product/sfit_plus/img_tire5_front.png",
+   "/id/front/images/product/sfit_plus/txt_tire2_detail_01_01.gif",
+   "/id/front/images/product/sfit_plus/txt_tire3_detail_01_01.gif",
+   "/id/front/images/product/sfit_plus/warranty_01.png"
+  ]
+ },
+ "gfit.html": {
+  "nav": [
+   "G FIT AS",
+   "Ban Segala Musim Berperforma Touring",
+   "Segala Musim",
+   "Umur Pemakaian",
+   "Kenyamanan",
+   "Struktur Ban",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [
+   "Kenyamanan , Kering , Umur Pemakaian"
+  ],
+  "chart": [
+   [
+    "Umur pemakaian",
+    "80"
+   ],
+   [
+    "Pengendalian",
+    "80"
+   ],
+   [
+    "Pengereman",
+    "70"
+   ],
+   [
+    "Kenyamanan",
+    "100"
+   ],
+   [
+    "Kebisingan",
+    "100"
+   ]
+  ],
+  "feat": [
+   "Segala Musim: Performa di Jalan Kering dan Basah yang Dioptimalkan",
+   "Umur tapak yang mengesankan",
+   "Berkendara dengan tenang dan mulus di segala kondisi jalan"
+  ],
+  "groupCode": [
+   "104"
+  ],
+  "tabs": [
+   [
+    "001",
+    "13 inch"
+   ],
+   [
+    "002",
+    "14 inch"
+   ],
+   [
+    "003",
+    "15 inch"
+   ],
+   [
+    "004",
+    "16 inch"
+   ],
+   [
+    "005",
+    "17 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/btn_product_video.gif",
+   "/id/front/images/product/gfit_as/icon_01.png",
+   "/id/front/images/product/gfit_as/icon_02.gif",
+   "/id/front/images/product/gfit_as/icon_03.png",
+   "/id/front/images/product/gfit_as/img_tier1.png",
+   "/id/front/images/product/gfit_as/img_tier2.png",
+   "/id/front/images/product/gfit_as/img_tier3.png",
+   "/id/front/images/product/gfit_as/img_tier4.png",
+   "/id/front/images/product/gfit_as/img_tire5_front.gif",
+   "/id/front/images/product/gfit_as/txt_tier2_detail_01_01.gif",
+   "/id/front/images/product/gfit_as/txt_tier2_detail_04_01.gif",
+   "/id/front/images/product/gfit_as/txt_tier3_detail_01_01.gif",
+   "/id/front/images/product/gfit_as/txt_tier3_detail_03_01.gif",
+   "/id/front/images/product/gfit_as/txt_tier4_detail_02_01.gif",
+   "/id/front/images/product/gfit_as/txt_tier4_detail_03_01.gif",
+   "/id/front/images/product/gfit_as/warranty_01.png"
+  ]
+ },
+ "gfit_eq_plus.html": {
+  "nav": [
+   "G FIT EQ+",
+   "Ban Mobil Musim Panas Berperforma Tinggi",
+   "Basah",
+   "Pengendalian & Menikung",
+   "Umur Pemakaian",
+   "Struktur Ban",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [],
+  "chart": [
+   [
+    "Basah",
+    "80"
+   ],
+   [
+    "Kering",
+    "80"
+   ],
+   [
+    "Kenyamanan",
+    "70"
+   ],
+   [
+    "Kebisingan",
+    "70"
+   ],
+   [
+    "Efisiensi bahan bakar",
+    "70"
+   ],
+   [
+    "Umur pemakaian",
+    "75"
+   ]
+  ],
+  "feat": [
+   "Pengendalian dan pengereman di jalan basah yang lebih unggul dibandingkan pendahulunya",
+   "Memberi pengalaman berkendara yang ramah lingkungan dan nyaman",
+   "Berkendara dengan tenang dan mulus di segala kondisi jalan",
+   "Umur tapak yang mengesankan dan efisiensi bahan bakar yang lebih baik"
+  ],
+  "groupCode": [
+   "105"
+  ],
+  "tabs": [
+   [
+    "001",
+    "13 inch"
+   ],
+   [
+    "002",
+    "14 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/gfit_plus/icon_01.gif",
+   "/id/front/images/product/gfit_plus/icon_02.gif",
+   "/id/front/images/product/gfit_plus/icon_03.gif",
+   "/id/front/images/product/gfit_plus/icon_04.gif",
+   "/id/front/images/product/gfit_plus/img_tier1.jpg",
+   "/id/front/images/product/gfit_plus/img_tier2.jpg",
+   "/id/front/images/product/gfit_plus/img_tier3.jpg",
+   "/id/front/images/product/gfit_plus/img_tier4.jpg",
+   "/id/front/images/product/gfit_plus/img_tier5_front.png",
+   "/id/front/images/product/gfit_plus/txt_tier3_detail_01_01.gif",
+   "/id/front/images/product/gfit_plus/txt_tier3_detail_04_01.gif",
+   "/id/front/images/product/gfit_plus/txt_tier4_detail_02_01.gif",
+   "/id/front/images/product/gfit_plus/txt_tier4_detail_03_01.gif",
+   "/id/front/images/product/gfit_plus/warranty_01.png"
+  ]
+ },
+ "xfit_ht.html": {
+  "nav": [
+   "X FIT HT",
+   "Ban SUV & Truk Ringan untuk Medan Jalan Raya",
+   "On-Road",
+   "Segala Musim",
+   "Keamanan",
+   "Struktur Ban",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [
+   "Pengendalian , Kenyamanan , Umur pemakaian"
+  ],
+  "chart": [
+   [
+    "Umur Pemakaian",
+    "80"
+   ],
+   [
+    "Off Road",
+    "60"
+   ],
+   [
+    "Pengendalian",
+    "90"
+   ],
+   [
+    "Kenyamanan",
+    "80"
+   ],
+   [
+    "Kebisingan",
+    "90"
+   ]
+  ],
+  "feat": [
+   "Segala Musim: Performa di Jalan Kering dan Basah yang Dioptimalkan",
+   "Stabilitas dan pengendalian yang aman",
+   "Umur tapak yang panjang",
+   "Dirancang untuk mencegah kerusakan akibat batu yang tembus dan dampak eksternal"
+  ],
+  "groupCode": [
+   "107"
+  ],
+  "tabs": [
+   [
+    "001",
+    "16 inch"
+   ],
+   [
+    "002",
+    "17 inch"
+   ],
+   [
+    "003",
+    "18 inch"
+   ],
+   [
+    "004",
+    "20 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/btn_product_video.gif",
+   "/id/front/images/product/xfit_ht/bg_xfit_ht.jpg",
+   "/id/front/images/product/xfit_ht/icon_01.png",
+   "/id/front/images/product/xfit_ht/icon_02.png",
+   "/id/front/images/product/xfit_ht/icon_03.png",
+   "/id/front/images/product/xfit_ht/icon_04.png",
+   "/id/front/images/product/xfit_ht/img_tire1.png",
+   "/id/front/images/product/xfit_ht/img_tire2.png",
+   "/id/front/images/product/xfit_ht/img_tire3.png",
+   "/id/front/images/product/xfit_ht/img_tire4.png",
+   "/id/front/images/product/xfit_ht/img_tire5_front.gif",
+   "/id/front/images/product/xfit_ht/txt_tire3_detail_03_01.gif",
+   "/id/front/images/product/xfit_ht/txt_tire4_detail_01_01.gif",
+   "/id/front/images/product/xfit_ht/txt_tire4_detail_02_01.gif",
+   "/id/front/images/product/xfit_ht/txt_tire4_detail_03_01.gif",
+   "/id/front/images/product/xfit_ht/warranty_01.png"
+  ]
+ },
+ "xfit_at.html": {
+  "nav": [
+   "X FIT AT",
+   "Ban SUV & Truk Ringan Segala Medan",
+   "Off-Road",
+   "On-Road &Off-Road",
+   "Keamanan",
+   "Struktur Ban",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [
+   "Pengendalian, Pengereman, Daya Tahan"
+  ],
+  "chart": [
+   [
+    "Umur Pemakaian",
+    "70"
+   ],
+   [
+    "Off Road",
+    "100"
+   ],
+   [
+    "Traksi",
+    "90"
+   ],
+   [
+    "Kenyamanan",
+    "60"
+   ],
+   [
+    "Kebisingan",
+    "60"
+   ]
+  ],
+  "feat": [
+   "Dirancang untuk menahan kerusakan eksternal",
+   "Peningkatan traksi dan pengereman",
+   "Traksi off-road yang ditingkatkan",
+   "Daya cengkeram yang unggul dalam kondisi basah"
+  ],
+  "groupCode": [
+   "108"
+  ],
+  "tabs": [
+   [
+    "001",
+    "15 inch"
+   ],
+   [
+    "002",
+    "16 inch"
+   ],
+   [
+    "003",
+    "17 inch"
+   ],
+   [
+    "004",
+    "18 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/btn_product_video.gif",
+   "/id/front/images/product/xfit_at/icon_01.gif",
+   "/id/front/images/product/xfit_at/icon_02.gif",
+   "/id/front/images/product/xfit_at/icon_03.gif",
+   "/id/front/images/product/xfit_at/icon_04.gif",
+   "/id/front/images/product/xfit_at/img_tire1.png",
+   "/id/front/images/product/xfit_at/img_tire2.png",
+   "/id/front/images/product/xfit_at/img_tire3.png",
+   "/id/front/images/product/xfit_at/img_tire4.png",
+   "/id/front/images/product/xfit_at/img_tire5_front.gif",
+   "/id/front/images/product/xfit_at/txt_tire2_detail_01_01.gif",
+   "/id/front/images/product/xfit_at/txt_tire2_detail_02_01.gif",
+   "/id/front/images/product/xfit_at/txt_tire3_detail_03_01.gif",
+   "/id/front/images/product/xfit_at/txt_tire4_detail_01_01.gif",
+   "/id/front/images/product/xfit_at/warranty_01.png"
+  ]
+ },
+ "xfit_van.html": {
+  "nav": [
+   "X FIT Van",
+   "Ban LT Van",
+   "Pengendalian & pengereman",
+   "Daya tahan",
+   "Umur pemakaian",
+   "Struktur Ban",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [
+   "Pengendalian, Pengereman, Daya Tahan"
+  ],
+  "chart": [],
+  "feat": [
+   "Performa yang Dioptimalkan di Jalan Basah",
+   "Stabilitas dan Pengendalian yang Presisi",
+   "Umur tapak yang panjang",
+   "Peningkatan Daya Tahan",
+   "Desain Tahan Tusukan"
+  ],
+  "groupCode": [
+   "109"
+  ],
+  "tabs": [
+   [
+    "001",
+    "14 inch"
+   ],
+   [
+    "002",
+    "15 inch"
+   ],
+   [
+    "003",
+    "16 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/btn_product_video.gif",
+   "/id/front/images/product/xfit/icon_01.gif",
+   "/id/front/images/product/xfit/icon_02.gif",
+   "/id/front/images/product/xfit/icon_03.gif",
+   "/id/front/images/product/xfit/icon_04.gif",
+   "/id/front/images/product/xfit/img_tier1.jpg",
+   "/id/front/images/product/xfit/img_tier2.jpg",
+   "/id/front/images/product/xfit/img_tier3.jpg",
+   "/id/front/images/product/xfit/img_tier4.jpg",
+   "/id/front/images/product/xfit/img_tier5_front.png",
+   "/id/front/images/product/xfit/logo-new.png",
+   "/id/front/images/product/xfit/txt_tier2_detail_01_01.gif",
+   "/id/front/images/product/xfit/txt_tier2_detail_03_01.gif",
+   "/id/front/images/product/xfit/txt_tier3_detail_01_01.gif",
+   "/id/front/images/product/xfit/txt_tier3_detail_02_01.gif",
+   "/id/front/images/product/xfit/txt_tier3_detail_03_01.gif",
+   "/id/front/images/product/xfit/txt_tier4_detail_01_01.gif",
+   "/id/front/images/product/xfit/txt_tier4_detail_02_01.gif",
+   "/id/front/images/product/xfit/warranty_01.png",
+   "/id/front/images/product/xfit/winter_ms.png"
+  ]
+ },
+ "xfit_hp.html": {
+  "nav": [
+   "X FIT HP",
+   "Ban SUV Berperforma Tinggi",
+   "Pengendaraan yang nyaman",
+   "Ban segala musim",
+   "Keamanan",
+   "Struktur Produk",
+   "Ukuran yang Tersedia",
+   "Melayani"
+  ],
+  "icon_alt": [
+   "Traksi, Pengendalian, Kenyamanan"
+  ],
+  "chart": [
+   [
+    "Traksi",
+    "90"
+   ],
+   [
+    "Pengendalian",
+    "90"
+   ],
+   [
+    "Kenyamanan",
+    "85"
+   ],
+   [
+    "Jarak Tempuh",
+    "85"
+   ],
+   [
+    "Kebisingan",
+    "80"
+   ]
+  ],
+  "feat": [
+   "Performa kontrol traksi yang dioptimalkan",
+   "Performa pengendalian yang luar biasa di jalan kering dan basah",
+   "Peningkatan kenyamanan berkendara dengan pengendaraan yang tenang"
+  ],
+  "groupCode": [
+   "106"
+  ],
+  "tabs": [
+   [
+    "001",
+    "17 inch"
+   ],
+   [
+    "002",
+    "18 inch"
+   ],
+   [
+    "003",
+    "20 inch"
+   ]
+  ],
+  "imgs": [
+   "/id/front/images/product/bg_size_DOT.gif",
+   "/id/front/images/product/btn_close2.gif",
+   "/id/front/images/product/btn_product_pdf.gif",
+   "/id/front/images/product/btn_product_video.gif",
+   "/id/front/images/product/xfit_hp/icon_01.gif",
+   "/id/front/images/product/xfit_hp/icon_02.gif",
+   "/id/front/images/product/xfit_hp/icon_03.gif",
+   "/id/front/images/product/xfit_hp/icon_04.gif",
+   "/id/front/images/product/xfit_hp/img_tier.png",
+   "/id/front/images/product/xfit_hp/img_tier2.jpg",
+   "/id/front/images/product/xfit_hp/img_tier3.jpg",
+   "/id/front/images/product/xfit_hp/img_tier4.jpg",
+   "/id/front/images/product/xfit_hp/img_tier5_front.png",
+   "/id/front/images/product/xfit_hp/logo-new.png",
+   "/id/front/images/product/xfit_hp/txt_tier1_detail_01_01.jpg",
+   "/id/front/images/product/xfit_hp/txt_tier1_detail_02_01.jpg",
+   "/id/front/images/product/xfit_hp/txt_tier2_detail_03_01.jpg",
+   "/id/front/images/product/xfit_hp/txt_tier3_detail_01_01.jpg",
+   "/id/front/images/product/xfit_hp/txt_tier3_detail_02_01.jpg",
+   "/id/front/images/product/xfit_hp/txt_tier3_detail_03_01.jpg",
+   "/id/front/images/product/xfit_hp/warranty_01.png"
+  ]
+ }
+}

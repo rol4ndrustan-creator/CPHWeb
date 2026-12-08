@@ -76,13 +76,13 @@
  },
  {
   "slug": "laufen",
-  "name": "Laufen",
+  "name": "Laufenn",
   "categories": [
    "tires"
   ],
   "inRoster": true,
-  "status": "pending",
-  "note": "Owner roster spelling. Verify whether \"Laufenn\" is intended before publication.",
+  "status": "confirmed",
+  "note": "Spelling confirmed on laufenn.com (Hankook Tire group), December 2026. Slug kept as laufen.",
   "logo": null
  },
  {

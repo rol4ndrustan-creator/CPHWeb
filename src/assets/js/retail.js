@@ -319,9 +319,19 @@
         <p class="fd-note">${esc(t.partsNote)}</p></details>`;
     };
     const render = (c, scroll) => {
-      const tyres = c.t ? c.t.slice(0, 4) : [];
       const oil = c.a ? `${c.a.map((s, i) => oilCard(s, c.a.length > 1 ? `${t.first} · ${t.either}` : t.first, i)).join('')}${c.b && c.b.length ? `<p class="fd-alt"><span>${esc(t.second)}</span>${c.b.map((s) => `<a href="${D.oils[s].h}">${esc(D.oils[s].n)}</a>`).join('')}</p>` : ''}` : `<p class="fd-none">${esc(t.noOil)}</p>`;
-      const ty = tyres.length ? `<ul class="fd-tyres">${tyres.map((x, i) => { const p = D.tyres[x.s]; return `<li style="--i:${i}"><a href="${p.h}">${p.i ? `<img src="${p.i}" alt="">` : ''}<span><strong>${esc(p.n)}</strong><span class="fd-sizes">${x.z.map((z) => `<b class="mono">${esc(z)}</b>`).join('')}</span></span></a></li>`; }).join('')}</ul>` : `<p class="fd-none">${esc(t.noTyre)}</p>`;
+      // Tyres by factory size: patterns Dunlop lists for this car first, then every other brand we stock in that size.
+      const sizes = [...new Set((c.t || []).flatMap((x) => x.z))].slice(0, 3);
+      const tyChip = (slug) => { const p = D.tyres[slug]; return p ? `<a class="fd-ty" href="${p.h}">${p.i ? `<img src="${p.i}" alt="" loading="lazy">` : `<i class="fd-ty-b">${esc(p.b.slice(0, 1))}</i>`}<span><small>${esc(p.b)}</small>${esc(p.n.replace(`${p.b} `, '').replace(/^Dunlop /, ''))}</span></a>` : ''; };
+      const ty = sizes.length ? `<ul class="fd-bysize">${sizes.map((z, i) => {
+        const first = (c.t || []).filter((x) => x.z.includes(z)).map((x) => x.s);
+        const pool = [...first, ...((D.ts || {})[z] || []).filter((x) => !first.includes(x))].filter((x) => D.tyres[x]);
+        // One pattern per brand first (Dunlop, Falken, Hankook, Laufenn), then the rest.
+        const seen = new Set(); const lead = pool.filter((x) => { const b = D.tyres[x].b; if (seen.has(b)) return false; seen.add(b); return true; });
+        const all = [...lead, ...pool.filter((x) => !lead.includes(x))];
+        const show = all.slice(0, 4);
+        return `<li style="--i:${i}"><p class="mono">${esc(z)}</p><div>${show.map(tyChip).join('')}${all.length > 4 ? `<details class="fd-more-ty"><summary>${esc(t.moreTyres.replace('{n}', all.length - 4))}</summary><div>${all.slice(4).map(tyChip).join('')}</div></details>` : ''}</div></li>`;
+      }).join('')}</ul>` : `<p class="fd-none">${esc(t.noTyre)}</p>`;
       const gear = ['mt', 'at', 'cvt'].map((k) => { const o = D.oils[D.gear[k]]; return `<a href="${o.h}"><small>${esc(t.tx[k])}</small>${esc(o.n)}</a>`; }).join('');
       out.innerHTML = `<article class="fd-res">
         <header class="fd-res-head"><p>${esc(c.k)}</p><h3>${esc(c.m)}</h3><p class="fd-tags">${c.a ? `<span>${esc(t.cls[c.c])}</span><span>${esc(t.fuel[c.u])}</span>` : ''}${c.y ? `<span>${esc(c.y)}</span>` : ''}</p></header>
@@ -525,5 +535,30 @@
     if (reduce) return;
     onView(root, () => { let i = 0; const tick = () => { if (root.dataset.touched) return; set(items[i]); i += 1; if (i < items.length) setTimeout(tick, 1400); else setTimeout(() => { if (!root.dataset.touched) set(null); }, 1600); }; tick(); }, 0.4);
     root.addEventListener('pointerdown', () => { root.dataset.touched = '1'; });
+  });
+  // Tyre line filter (Hankook & Laufenn): size search plus use and brand chips over the pattern cards.
+  // Sizes compare as digits only, so 185/65R15, 185/65 R15 and 1856515 all match; a partial size filters as you type.
+  document.querySelectorAll('[data-pf]').forEach((tools) => {
+    const sec = tools.closest('section'); const items = [...sec.querySelectorAll('[data-pf-item]')];
+    const none = sec.querySelector('[data-pf-none]'); const q = tools.querySelector('[data-pf-q]');
+    const norm = (x) => String(x).toUpperCase().replace(/[^0-9X.]/g, '');
+    const sizes = items.map((li) => li.dataset.sizes.split(' ').map((z) => [z, norm(z)]));
+    const st = { use: '', brand: '' };
+    const run = () => {
+      const want = norm(q.value); let n = 0;
+      items.forEach((li, i) => {
+        const hits = want ? sizes[i].filter(([, d]) => d.startsWith(want)).map(([z]) => z.replace(/^(\d{3})(\d{2})R/, '$1/$2R')) : [];
+        const ok = (!st.use || li.dataset.use === st.use) && (!st.brand || li.dataset.brand === st.brand) && (!want || hits.length);
+        li.hidden = !ok; if (ok) n += 1;
+        li.querySelector('[data-pf-hit]').textContent = want && hits.length ? hits.slice(0, 3).join(' · ') + (hits.length > 3 ? ' …' : '') : '';
+      });
+      none.hidden = n > 0;
+    };
+    ['use', 'brand'].forEach((k) => {
+      const btns = [...tools.querySelectorAll(`[data-pf-${k}]`)];
+      btns.forEach((b) => b.addEventListener('click', () => { st[k] = b.getAttribute(`data-pf-${k}`); btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); swap(run); }));
+    });
+    q.addEventListener('input', run);
+    const u = new URLSearchParams(location.search).get('size'); if (u) { q.value = u; run(); }
   });
 })();

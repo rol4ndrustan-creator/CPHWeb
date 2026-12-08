@@ -773,5 +773,77 @@
    "zh": "Aspira 价目表 2026 年 9 月（仅产品范围）"
   },
   "note": "Supplied to CPH by Astra Otoparts. Prices are deliberately not published."
+ },
+ {
+  "manufacturer": "PT Catur Putraharmonis",
+  "url": null,
+  "version": "December 2026",
+  "public": false,
+  "note": "A listing is not a stock promise: availability is confirmed per order on WhatsApp.",
+  "id": "src-cph-stock-hankook-laufenn",
+  "title": "CPH stock list, Hankook and Laufenn lines (szName column)",
+  "type": "internal-records",
+  "covers": "The Hankook and Laufenn sizes and patterns on the toko pages",
+  "accessed": "2026-12-08",
+  "status": "primary-internal",
+  "label": {
+   "en": "CPH stock list",
+   "id": "Daftar stok CPH",
+   "zh": "CPH 库存清单"
+  }
+ },
+ {
+  "manufacturer": "Hankook Tire America",
+  "url": "https://www.hankooktire.com/content/dam/hankooktire/local/pdf/pcr/2025-PCLT-Product-Catalog-2504-01-single-page-view.pdf",
+  "version": "2025",
+  "public": true,
+  "note": null,
+  "id": "src-hankook-us-catalog-2025",
+  "title": "Hankook 2025 Passenger and Light Truck Tire Product Catalog (USA)",
+  "type": "manufacturer-catalog",
+  "covers": "Product families by vehicle (car: iON, Ventus, Kinergy; SUV and 4x4: Dynapro; van: Vantra) and type labels for Ventus V2 concept2, Ventus ST, Ventus AS, iON evo AS SUV",
+  "accessed": "2026-12-08",
+  "status": "primary-manufacturer",
+  "label": {
+   "en": "Hankook catalogue 2025 (USA)",
+   "id": "Katalog Hankook 2025 (AS)",
+   "zh": "韩泰 2025 产品目录（美国）"
+  }
+ },
+ {
+  "manufacturer": "Hankook Tire & Technology (Laufenn)",
+  "url": "https://www.laufenn.com/id/front/id_front/index.do",
+  "version": null,
+  "public": true,
+  "note": null,
+  "id": "src-laufenn-id-web",
+  "title": "Laufenn Indonesia product pages",
+  "type": "manufacturer-web",
+  "covers": "Pattern descriptions, features, performance bars, size lists and product images for the eight Laufenn patterns",
+  "accessed": "2026-12-08",
+  "status": "primary-manufacturer",
+  "label": {
+   "en": "Laufenn Indonesia website",
+   "id": "Situs Laufenn Indonesia",
+   "zh": "Laufenn 印尼官网"
+  }
+ },
+ {
+  "manufacturer": "PT Hankook Tire Sales Indonesia",
+  "url": "https://www.laufenn.com/id/front/pdf/2024_Indonesia_Laufenn_Catalog_id_0219.pdf",
+  "version": "2024",
+  "public": true,
+  "note": null,
+  "id": "src-laufenn-catalog-2024",
+  "title": "Laufenn Katalog Produk 2024 (PT Hankook Tire Sales Indonesia)",
+  "type": "manufacturer-catalog",
+  "covers": "Pattern pages and the available size table (LH01, LH41, LK01, LK41, LA41, LD01, LC01, LV01)",
+  "accessed": "2026-12-08",
+  "status": "primary-manufacturer",
+  "label": {
+   "en": "Laufenn catalogue 2024",
+   "id": "Katalog Laufenn 2024",
+   "zh": "Laufenn 2024 目录"
+  }
  }
 ]
