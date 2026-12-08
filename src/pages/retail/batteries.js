@@ -201,9 +201,11 @@ module.exports = function batteries(line, R) {
     const maxH = Math.max(...rows.map((r) => r.H || 0));
     const maxAh = Math.max(...rows.map((r) => r.ah || 0));
     const maxCca = Math.max(...rows.map((r) => r.cca || 0));
+    const used = new Map(); // two rows can share a type code: the first keeps the plain id (links point there)
     const items = rows.map((r) => {
       const k = key(r.n); const d = decode(r.n); const cars = carsFor(k);
-      return { r, k, id: `t-${k.replace(/[()]/g, '')}`, side: d ? d.side : '', big: d ? d.big || r.term === 'A' : r.term === 'A', cars };
+      const base = `t-${k.replace(/[()]/g, '')}`; const n = (used.get(base) || 0) + 1; used.set(base, n);
+      return { r, k, id: n > 1 ? `${base}-${n}` : base, side: d ? d.side : '', big: d ? d.big || r.term === 'A' : r.term === 'A', cars };
     });
     const ex = h`<section class="sec rt bt-ex-sec" aria-labelledby="h-ex"><div class="wrap">
   <div class="sh sh-split"><div><h2 id="h-ex">${L(X.exH)}</h2></div><div><p class="lede">${L(X.exLead)}</p></div></div>

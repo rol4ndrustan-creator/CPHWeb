@@ -18,6 +18,9 @@ window.CPHpub = function (href) {
 
   /* ---------- Header: solid after the hero, hides on scroll down ---------- */
   var hdr = $('[data-hdr]'), lastY = 0, fab = $('[data-fab]'), cta = $('.cta');
+  // The page head's own WhatsApp button: while it is on screen the floating one stays away (no two of the same action).
+  var ownWa = $('.ph [data-wa], .hero [data-wa]'), ownSeen = false;
+  if (fab && ownWa && 'IntersectionObserver' in w) new IntersectionObserver(function (e) { ownSeen = e[0].isIntersecting; onScroll(); }).observe(ownWa);
   function onScroll() {
     var y = w.scrollY;
     if (hdr) {
@@ -26,7 +29,7 @@ window.CPHpub = function (href) {
       if (y < lastY - 4) hdr.classList.remove('is-hidden');
       body.classList.toggle('hdr-up', hdr.classList.contains('is-hidden'));
     }
-    if (fab) { var r = cta ? cta.getBoundingClientRect() : null; fab.classList.toggle('away', (r && r.top < w.innerHeight && r.bottom > 0) || (body.hasAttribute('data-hero') && y < w.innerHeight * 0.7)); }
+    if (fab) { var r = cta ? cta.getBoundingClientRect() : null; fab.classList.toggle('away', ownSeen || (r && r.top < w.innerHeight && r.bottom > 0) || (body.hasAttribute('data-hero') && y < w.innerHeight * 0.7)); }
     lastY = y;
   }
   w.addEventListener('scroll', onScroll, { passive: true }); onScroll();

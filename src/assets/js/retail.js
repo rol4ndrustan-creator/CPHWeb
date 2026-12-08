@@ -365,9 +365,11 @@
     md.addEventListener('change', () => { if (md.value) pick(md.value, true); });
     list.addEventListener('click', (e) => { const b = e.target.closest('[data-car]'); if (b) pick(b.dataset.car, true); });
     const p = new URLSearchParams(location.search);
-    if (p.get('car')) pick(p.get('car'), false);
-    else if (p.get('q')) {
-      q.value = p.get('q'); q.dispatchEvent(new Event('input'));
+    // An unknown ?car= (old link, renamed model) falls back to a search for its text, so the visitor sees suggestions.
+    const want = p.get('car') && !D.cars.some((x) => key(x) === p.get('car')) ? p.get('car').replace('|', ' ') : null;
+    if (p.get('car') && !want) pick(p.get('car'), false);
+    else if (want || p.get('q')) {
+      q.value = want || p.get('q'); q.dispatchEvent(new Event('input'));
       if (hits.length === 1) pick(key(hits[0]), false); else q.focus();
     }
   });

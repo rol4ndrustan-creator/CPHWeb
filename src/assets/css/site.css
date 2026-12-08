@@ -237,6 +237,7 @@ dl, dd { margin: 0; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(90deg, rgba(12,13,15,.92) 0%, rgba(12,13,15,.6) 45%, rgba(12,13,15,.15) 100%),
   linear-gradient(0deg, rgba(12,13,15,.95) 0%, rgba(12,13,15,0) 45%); }
+@media (max-width: 760px) { .hero::before { background: linear-gradient(0deg, rgba(12,13,15,.97) 0%, rgba(12,13,15,.88) 50%, rgba(12,13,15,.8) 100%); } }
 .hero-in { padding-top: calc(var(--hdr) + 48px); padding-bottom: 28px; display: grid; gap: 28px; }
 .hero h1 { font-size: var(--t-5xl); font-weight: 500; letter-spacing: -.035em; line-height: .92; font-stretch: 112%; }
 body[data-lang="zh"] .hero h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem); letter-spacing: 0; line-height: 1.1; }
@@ -457,8 +458,14 @@ body[data-lang="zh"] .ph h1 { font-size: var(--t-3xl); }
 
 /* WhatsApp floating (mobile) */
 .wa-fab { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px; background: var(--wa); color: #fff; border-radius: 26px; text-decoration: none; font-weight: 500; font-size: var(--t-s); box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: transform .4s var(--ease), opacity .3s; }
-.wa-fab.away { transform: translateY(90px); opacity: 0; }
+.wa-fab.away { transform: translateY(90px); opacity: 0; pointer-events: none; }
 @media (min-width: 1100px) { .wa-fab { right: 24px; bottom: 24px; } }
+/* Phones: an icon-only circle, so it covers less of the tabs and fields under it; the label stays for screen readers. */
+@media (max-width: 760px) {
+  .wa-fab { width: 52px; padding: 0; justify-content: center; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .wa-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-fab { transition: opacity .2s; } .wa-fab.away { transform: none; } }
 
 /* ---------- Catalogue ---------- */
 .cat-head { display: grid; gap: 20px; }
@@ -3409,3 +3416,11 @@ html { font-size: 93.75%; } /* 15px base */
 .dec-code { font-size: clamp(24px, 3.4vw, 36px); margin: 10px 0; }
 .dec-card { min-height: 0; padding: 20px 24px; }
 .dec-diag { max-width: 200px; }
+
+/* Touch screens: small text links get a taller hit area (footer lists, "more" links, folds), without changing the look. */
+@media (pointer: coarse) {
+  .ftr ul { gap: 2px; }
+  .ftr li a { display: inline-flex; align-items: center; min-height: 32px; }
+  .oc-more { display: inline-flex; align-items: center; min-height: 32px; }
+  .cs-more summary, .fd-more summary, .fd-more-ty summary { padding-block: 6px; }
+}

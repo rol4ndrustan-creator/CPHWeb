@@ -54,6 +54,7 @@ function credits() {
   const body = h`<section class="sec" style="padding-top:calc(var(--hdr) + 64px)"><div class="wrap">
   <h1 class="h-l" style="margin-bottom:16px">${s('common.photoCredits')}</h1>
   <p class="small muted" style="max-width:70ch">${s('res.creditsNote')}</p>
+  <h2 class="sr-only">${s('common.photoCredits')}</h2>
   <ul class="credits-list">${Object.values(PHOTOS).map((p) => h`<li><a href="${p.page}" target="_blank" rel="noopener">${p.title}</a> · ${p.author} · ${p.licenseUrl ? h`<a href="${p.licenseUrl}" target="_blank" rel="noopener license">${p.license}</a>` : p.license}</li>`)}</ul>
 </div></section>`;
   return { path, html: page({ title: s('common.photoCredits'), description: s('res.creditsNote'), path, section: 'resources', body, noCta: true }) };
