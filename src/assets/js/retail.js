@@ -459,6 +459,52 @@
       dlg.showModal();
     }));
   }
+  // Battery by vehicle: segment buttons (car / commercial / motorcycle), make chips, search, cards shown a
+  // page at a time. Newly shown cards rise in, staggered. State lives in the URL (?g=&m=&q=).
+  document.querySelectorAll('[data-bv]').forEach((root) => {
+    const cards = [...root.querySelectorAll('.bv-card')];
+    const segs = [...root.querySelectorAll('[data-bv-g]')];
+    const chips = [...root.querySelectorAll('[data-bv-m]')];
+    const q = root.querySelector('[data-bv-q]'); const count = root.querySelector('[data-bv-count]');
+    const empty = root.querySelector('[data-bv-empty]'); const more = root.querySelector('[data-bv-more]');
+    const step = Number(root.dataset.page) || 24;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const st = { g: '', m: '', q: '', n: step };
+    const norm = (x) => x.toLowerCase().replace(/\s+/g, ' ').trim();
+    const run = (grow) => {
+      const terms = norm(st.q).split(' ').filter(Boolean);
+      // Make chips follow the segment; a chosen make that is not in it is dropped.
+      chips.forEach((c) => { const ok = !c.dataset.bvM || !st.g || c.dataset.gs.split(' ').includes(st.g); c.hidden = !ok; if (!ok && st.m === c.dataset.bvM) st.m = ''; });
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.bvM === st.m)));
+      segs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bvG === st.g)));
+      const hits = cards.filter((c) => (!st.g || c.dataset.g === st.g) && (!st.m || c.dataset.make === st.m) && terms.every((x) => c.dataset.text.includes(x)));
+      const before = new Set(cards.filter((c) => !c.hidden));
+      cards.forEach((c) => { c.hidden = true; c.classList.remove('bv-in'); });
+      let k = 0;
+      hits.slice(0, st.n).forEach((c) => {
+        c.hidden = false;
+        if (!reduce && (!grow || !before.has(c))) { c.style.setProperty('--i', String(Math.min(k++, 16))); void c.offsetWidth; c.classList.add('bv-in'); }
+      });
+      const shown = Math.min(st.n, hits.length);
+      count.textContent = hits.length > shown ? fill(root.dataset.shownT, { a: shown, n: hits.length }) : fill(root.dataset.countT, { n: hits.length });
+      empty.hidden = hits.length > 0;
+      const left = hits.length - shown;
+      more.hidden = left <= 0;
+      if (left > 0) more.querySelector('span').textContent = fill(root.dataset.moreT, { n: Math.min(step, left) });
+      const u = new URL(location.href);
+      [['g', st.g], ['m', st.m], ['q', st.q.trim()]].forEach(([k2, v]) => (v ? u.searchParams.set(k2, v) : u.searchParams.delete(k2)));
+      history.replaceState(null, '', u);
+    };
+    segs.forEach((b) => b.addEventListener('click', () => { st.g = b.dataset.bvG; st.n = step; run(); }));
+    chips.forEach((c) => c.addEventListener('click', () => { st.m = st.m === c.dataset.bvM ? '' : c.dataset.bvM; st.n = step; run(); }));
+    let tm; q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { st.q = q.value; st.n = step; run(); }, 120); });
+    more.addEventListener('click', () => { st.n += step; run(true); });
+    const p = new URLSearchParams(location.search);
+    st.g = segs.some((b) => b.dataset.bvG === p.get('g')) ? p.get('g') : '';
+    st.m = p.get('m') || ''; st.q = p.get('q') || ''; q.value = st.q;
+    run();
+  });
+
   // Table filter: a search box (and a make list) over one or more tables on the page. Rows carry
   // data-text and data-make ("Isuzu|Nissan"); a group with no visible row hides itself.
   document.querySelectorAll('[data-tf]').forEach((ctl) => {

@@ -21,15 +21,9 @@ const X = {
   askType: T('Hello CPH, I run a shop and would like to order this battery:', 'Halo CPH, saya punya toko dan ingin memesan aki ini:', '您好 CPH，我经营一家门店，想订购这款蓄电池：'),
   type: T('Type', 'Tipe', '型号'),
   byCar: T('Find a battery by car', 'Cari aki per mobil', '按车型找蓄电池'),
-  statFam: T('battery families', 'keluarga aki', '个系列'),
-  statTypes: T('types in the tables', 'tipe di tabel', '个型号'),
-  statVeh: T('vehicles in the catalogue list', 'kendaraan di daftar katalog', '款车型在目录清单中'),
-  famH: T('Which battery for which customer', 'Aki mana untuk pelanggan mana', '哪种蓄电池适合哪位顾客'),
-  famLead: T('Each family in one view: what it is, why a customer picks it and the sizes it comes in.', 'Setiap keluarga dalam satu tampilan: jenisnya, alasan pelanggan memilihnya dan ukuran yang tersedia.', '一览每个系列：类型、顾客选择的理由以及可选规格。'),
   types: T('{n} types', '{n} tipe', '{n} 个型号'),
   ahRange: T('{a} to {b} Ah', '{a} sampai {b} Ah', '{a} 至 {b} Ah'),
   ahOne: T('{a} Ah', '{a} Ah', '{a} Ah'),
-  see: T('See the types and sizes', 'Lihat tipe dan ukuran', '查看型号与尺寸'),
   use: { car: T('Cars', 'Mobil', '轿车'), moto: T('Motorcycles', 'Motor', '摩托车'), truck: T('Trucks and buses', 'Truk dan bus', '卡车与客车'), heavy: T('Heavy equipment', 'Alat berat', '重型设备'), industrial: T('Industrial', 'Industri', '工业') },
   // comparison
   cmpH: T('Same size, more power', 'Ukuran sama, tenaga lebih', '同尺寸，更强动力'),
@@ -40,10 +34,15 @@ const X = {
   capacity: T('Capacity', 'Kapasitas', '容量'),
   cca: T('Starting power (CCA)', 'Tenaga start (CCA)', '启动力（CCA）'),
   more: T('+{n}%', '+{n}%', '+{n}%'),
-  // facts
-  factsH: T('About the maker', 'Tentang pabrikan', '关于制造商'),
-  certs: T('Certificates', 'Sertifikat', '认证'),
-  oemH: T('Factory fitment', 'Dipakai pabrikan', '原厂配套'),
+  // type catalogue
+  family: T('Family', 'Keluarga', '系列'),
+  inFams: T('Available as', 'Tersedia sebagai', '可选系列'),
+  fitsShort: T('Fits {x}', 'Cocok untuk {x}', '适用于 {x}'),
+  fitsMore: T('{x} and {n} more', '{x} dan {n} lainnya', '{x} 等另外 {n} 款'),
+  fitsAsk: T('Not in the catalogue’s vehicle list: ask us which vehicles take it', 'Tidak ada di daftar kendaraan katalog: tanyakan kendaraan yang memakainya', '目录车型清单未列出：欢迎询问适用车型'),
+  sizeShort: T('Size', 'Ukuran', '尺寸'),
+  ahBand: T('Capacity', 'Kapasitas', '容量'),
+  typeSearch: T('Type code or vehicle, e.g. 46B24L, Avanza', 'Kode tipe atau kendaraan, mis. 46B24L, Avanza', '型号或车型，例如 46B24L、Avanza'),
   guideH: T('Know your battery', 'Kenali aki', '认识蓄电池'),
   guideLead: T('What a battery does, how to read the type code, fitting, charging and safety. Shared by all our battery brands.', 'Fungsi aki, cara membaca kode tipe, pemasangan, penyetruman dan keselamatan. Berlaku untuk semua merek aki kami.', '蓄电池的作用、型号代码的读法、安装、充电与安全。适用于我们所有蓄电池品牌。'),
   guideGo: T('Open the guide', 'Buka panduan', '打开指南'),
@@ -78,9 +77,12 @@ const X = {
   count: T('{n} vehicles', '{n} kendaraan', '{n} 款车型'),
   empty: T('Nothing matches. Try a shorter name, or ask us on WhatsApp.', 'Tidak ada yang cocok. Coba nama yang lebih pendek, atau tanya kami lewat WhatsApp.', '没有匹配结果。请尝试更短的名称，或通过 WhatsApp 询问。'),
   grp: { car: T('Cars', 'Mobil', '轿车'), commercial: T('Commercial vehicles', 'Kendaraan komersial', '商用车'), moto: T('Motorcycles', 'Sepeda motor', '摩托车') },
-  model: T('Model', 'Model', '车型'), years: T('Years', 'Tahun', '年份'),
   col: { std: T('Standard', 'Standar', '标准'), up: T('Upgrade', 'Upgrade', '升级'), cal: T('Calcium', 'Calcium', 'Calcium'), gold: T('GS Gold', 'GS Gold', 'GS Gold') },
-  goldYes: T('Yes', 'Ya', '是'),
+  all: T('All', 'Semua', '全部'),
+  showMore: T('Show {n} more', 'Tampilkan {n} lagi', '再显示 {n} 款'),
+  shown: T('{a} of {n} vehicles', '{a} dari {n} kendaraan', '{n} 款中显示 {a} 款'),
+  segLabel: T('Vehicle type', 'Jenis kendaraan', '车辆类型'),
+  makeLabel: T('Make', 'Merek', '品牌'),
   vNote: T('From the catalogue’s vehicle list. Check the battery in the car before ordering: a previous owner may have fitted another size.', 'Dari daftar kendaraan di katalog. Cek aki di mobil sebelum memesan: pemilik sebelumnya mungkin memasang ukuran lain.', '数据来自目录的车型清单。订货前请核对车上的蓄电池，前车主可能换过其他规格。'),
 };
 // Column labels of the spec tables.
@@ -116,17 +118,9 @@ module.exports = function batteries(line, R) {
   const TABS = [['', X.range], ['by-vehicle/', X.byVehicle], [guide.PATH, X.know]];
   const B = R.brand;
   const V = vehicles(R);
-  // Which family carries a type key: the first family in catalogue order (sub-tables count too).
-  const famOf = new Map();
-  R.FAMILIES.forEach((fam) => allRows(fam).forEach((r) => { const k = key(r.n); if (!famOf.has(k)) famOf.set(k, fam); }));
-  const typeLink = (t, cls = '') => {
-    const fam = famOf.get(key(t));
-    return fam ? h`<a class="mono ${cls}" href="${url(`${fam.slug}/`)}#t-${key(t).replace(/[()]/g, '')}">${t}</a>` : h`<span class="mono ${cls}">${t}</span>`;
-  };
   const carsFor = (k) => V.filter((v) => v.o.some((o) => key(o.t) === k));
   const ahSpan = (rows) => { const a = rows.map((r) => r.ah).filter(Boolean); const lo = Math.min(...a); const hi = Math.max(...a); return lo === hi ? f(X.ahOne, { a: num(lo) }) : f(X.ahRange, { a: num(lo), b: num(hi) }); };
   const ask = (path) => shopMsg(path, { en: X.askLine.en.replace('{b}', B), id: X.askLine.id.replace('{b}', B), zh: X.askLine.zh.replace('{b}', B) }, [`${L(X.type)}: `]);
-  const typeCount = R.FAMILIES.reduce((n, fam) => n + allRows(fam).length, 0);
 
   // ------------------------------------------------------------ overview
   function overview() {
@@ -167,28 +161,47 @@ module.exports = function batteries(line, R) {
 </div>`;
     }
 
-    const F = R.FACTS;
-    const facts = h`<div class="bt-facts rt-two">
-  <div><p class="lede">${L(F.maker)}</p>${F.oem ? h`<p class="bt-oem">${L(F.oem)}</p>` : ''}${F.certs ? h`<dl><div><dt>${L(X.certs)}</dt><dd>${F.certs.join(' · ')}</dd></div></dl>` : ''}${F.genuine ? h`<p class="bt-oem">${L(F.genuine)}</p>` : ''}</div>
-  ${F.milestones ? h`<ol class="bt-time">${F.milestones.map(([y, x], i) => h`<li style="--j:${i}"><b class="mono">${y}</b><span>${L(x)}</span></li>`)}</ol>` : ''}
-</div>`;
-
-    const items = R.FAMILIES.map((fam) => {
-      const rows = allRows(fam);
+    // One card per type code: the families that carry it, its capacity and size, and the vehicles the
+    // catalogue's list names for it (the recommendation a shop needs at the counter).
+    const BANDS = [[0, 10, '≤ 10 Ah'], [10.01, 45, '11–45 Ah'], [45.01, 70, '46–70 Ah'], [70.01, 100, '71–100 Ah'], [100.01, 1e9, '> 100 Ah']];
+    const band = (ah) => (BANDS.find(([lo, hi]) => ah >= lo && ah <= hi) || [])[2];
+    const famShort = (fam) => fam.name.replace(/^(GS Astra|GS|INCOE) /, '');
+    const types = new Map();
+    R.FAMILIES.forEach((fam) => allRows(fam).forEach((r) => {
+      const k = key(r.n);
+      if (!types.has(k)) types.set(k, { k, n: r.n, o: r.o, rows: [], fams: [] });
+      const t = types.get(k); t.rows.push(r); if (!t.fams.includes(fam)) t.fams.push(fam);
+    }));
+    const useOrder = Object.keys(X.use);
+    const list = [...types.values()].map((t) => {
+      const ah = t.rows.map((r) => Number(r.ah)).filter((x) => x > 0);
+      return { ...t, use: [...new Set(t.fams.map((x) => x.use))], ah, lo: ah.length ? Math.min(...ah) : 0, hi: ah.length ? Math.max(...ah) : 0, size: t.rows.find((r) => r.L && r.W && r.H) };
+    }).sort((a, b) => useOrder.indexOf(a.use[0]) - useOrder.indexOf(b.use[0]) || a.lo - b.lo || a.n.localeCompare(b.n));
+    const items = list.map((t) => {
+      const cars = carsFor(t.k);
+      const models = [...new Set(cars.map((v) => nice(v.m).replace(/\s*\(.*$/, '')))];
+      const top = models.slice(0, 3).join(', ');
+      const fam = t.fams[0];
+      const ahTxt = t.lo ? (t.lo === t.hi ? `${num(t.lo)} Ah` : `${num(t.lo)}–${num(t.hi)} Ah`) : '';
       return {
-        href: url(`${fam.slug}/`), vis: C.img(fam.img, fam.name, { sizes: '240px' }),
-        kicker: `${B} · ${L(X.use[fam.use])}`, title: fam.name.replace(/^(GS Astra|INCOE) /, ''), name: fam.name, sub: L(fam.tag),
-        specs: [[L(X.type), f(X.types, { n: rows.length })], [L(X.capacity), ahSpan(rows)]],
-        wa: shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]),
-        f: { use: [fam.use] },
-        text: [fam.name, L(fam.tag), ...rows.map((r) => `${r.n} ${r.o || ''}`)].join(' '),
+        href: `${url(`${fam.slug}/`)}#t-${t.k.replace(/[()]/g, '')}`, vis: C.img(fam.img, `${B} ${famShort(fam)} ${t.n}`, { sizes: '240px' }),
+        kicker: `${B} · ${t.use.map((u) => L(X.use[u])).join(' · ')}`, title: t.n, name: `${B} ${t.n}`,
+        sub: models.length ? (models.length > 3 ? f(X.fitsMore, { x: f(X.fitsShort, { x: top }), n: models.length - 3 }) : f(X.fitsShort, { x: top })) : L(X.fitsAsk),
+        specs: [[L(X.inFams), t.fams.map(famShort).join(' · ')], ...(ahTxt ? [[L(X.capacity), ahTxt]] : []), ...(t.size ? [[L(X.sizeShort), `${t.size.L}×${t.size.W}×${t.size.H} mm`]] : [])],
+        wa: shopMsg(path, X.askType, [`${L(X.type)}: ${B} ${t.n}${t.fams.length === 1 ? ` (${famShort(fam)})` : ''}`]),
+        f: { use: t.use, fam: t.fams.map((x) => x.slug), ah: [...new Set(t.ah.map(band).filter(Boolean))] },
+        text: [t.n, t.k, t.o || '', ...t.rows.map((r) => r.o || ''), ...t.fams.map((x) => x.name), ...cars.map((v) => `${v.k} ${v.m}`)].join(' '),
       };
     });
-    const facets = [{ key: 'use', label: T('Vehicle', 'Kendaraan', '车辆'), values: Object.keys(X.use).map((k) => [k, L(X.use[k])]) }];
+    const facets = [
+      { key: 'use', label: T('Vehicle', 'Kendaraan', '车辆'), values: Object.keys(X.use).map((k) => [k, L(X.use[k])]) },
+      { key: 'fam', label: X.family, values: R.FAMILIES.map((x) => [x.slug, famShort(x)]) },
+      { key: 'ah', label: X.ahBand, values: BANDS.map(([, , b]) => [b, b]) },
+    ];
     return lineCatalog({
       line, path, h1: L(line.name), lead: L(line.summary), heroImg: R.FAMILIES[0].img, tabsList: TABS, facets, items, ask: ask(path),
-      searchPh: T('Family or type code, e.g. 46B24L', 'Keluarga atau kode tipe, mis. 46B24L', '系列或型号，例如 46B24L'),
-      extra: h`${cmp ? extraFold(cmpT, cmpL, cmp) : ''}${extraFold(X.factsH, null, facts)}`,
+      searchPh: X.typeSearch,
+      extra: cmp ? extraFold(cmpT, cmpL, cmp) : '',
       sourcesHtml: sourceList([R.SOURCE]),
     });
   }
@@ -261,24 +274,42 @@ ${sourceList([R.SOURCE])}`;
   // ------------------------------------------------------------ by vehicle
   function byVehicle() {
     const path = lineUrl(line, 'by-vehicle/');
-    const makes = [...new Set(V.map((v) => v.k))].sort();
     const groups = ['car', 'commercial', 'moto'].filter((g) => V.some((v) => v.g === g));
-    const cols = (g) => ['std', 'up', ...(g === 'moto' ? ['gold'] : V.some((v) => v.g === g && v.o.some((o) => o.c === 'cal')) ? ['cal'] : [])];
-    const cell = (v, c) => {
-      if (c === 'gold') return v.gold ? L(X.goldYes) : '—';
-      const o = v.o.find((x) => x.c === c);
-      return o ? h`${typeLink(o.t)}${o.ah ? h` <small>${num(o.ah)} Ah</small>` : ''}` : '—';
+    const gIcon = { car: 'car', commercial: 'truck', moto: 'moto' };
+    // Makes by number of vehicles, most first; each chip knows its groups so the JS can hide the ones not in the segment.
+    const makeN = new Map(); V.forEach((v) => makeN.set(v.k, (makeN.get(v.k) || 0) + 1));
+    const makes = [...makeN].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([m]) => m);
+    const makeGroups = (m) => [...new Set(V.filter((v) => v.k === m).map((v) => v.g))].join(' ');
+    // The family picture for a battery option: Calcium column → the Calcium family, otherwise the first family with the type.
+    const famFor = (o) => {
+      const k = key(o.t);
+      const cands = R.FAMILIES.filter((fam) => allRows(fam).some((r) => key(r.n) === k));
+      return (o.c === 'cal' && cands.find((x) => /calcium/i.test(x.name))) || cands[0];
     };
-    const hasYears = (g) => V.some((v) => v.g === g && v.y);
-    const body = h`<section class="sec rt"><div class="wrap">
-  <div class="rt-filter" data-tf data-count-t="${L(X.count)}">
-    <div class="rt-field rt-field-q"><label for="tf-q">${L(X.q)}</label><input id="tf-q" type="search" placeholder="${L(X.qPh)}" autocomplete="off" data-tf-q></div>
-    <div class="rt-field"><label for="tf-m">${L(X.make)}</label><select id="tf-m" data-tf-make><option value="">${L(X.allMakes)}</option>${makes.map((m) => h`<option value="${m}">${m}</option>`)}</select></div>
-    <p class="rt-count mono" data-tf-count aria-live="polite">${f(X.count, { n: V.length })}</p>
+    const opt = (o) => {
+      const fam = famFor(o);
+      const inner = h`${fam ? C.img(fam.img, '', { sizes: '56px', cls: 'bv-th' }) : h`<span class="bv-th bv-th-none">${C.icon('battery')}</span>`}<span class="bv-o-t"><small>${L(X.col[o.c])}</small><b class="mono">${o.t}</b>${fam ? h`<span class="sr-only"> (${fam.name})</span>` : ''}</span>${o.ah ? h`<span class="bv-o-ah mono">${num(o.ah)} Ah</span>` : ''}`;
+      return h`<li>${fam ? h`<a href="${url(`${fam.slug}/`)}#t-${key(o.t).replace(/[()]/g, '')}">${inner}</a>` : h`<span>${inner}</span>`}</li>`;
+    };
+    const card = (v) => h`<li class="bv-card" data-g="${v.g}" data-make="${v.k}" data-text="${[v.k, nice(v.m), v.y, ...v.o.map((o) => `${o.t} ${key(o.t)}`)].join(' ').toLowerCase()}">
+      <div class="bv-head"><span class="bv-ic" aria-hidden="true">${C.icon(gIcon[v.g])}</span><div><p class="bv-make">${v.k}</p><h3 class="bv-model">${nice(v.m)}</h3></div>${v.y ? h`<span class="bv-y mono">${v.y}</span>` : ''}</div>
+      <ul class="bv-opts">${v.o.map(opt)}</ul>
+      ${v.gold ? h`<p class="bv-gold">GS Gold</p>` : ''}
+    </li>`;
+    const segBtn = (g, n) => h`<button type="button" class="bv-seg-b" data-bv-g="${g}" aria-pressed="${g ? 'false' : 'true'}">${g ? C.icon(gIcon[g]) : ''}<span>${g ? L(X.grp[g]) : L(X.all)}</span><small class="mono">${n}</small></button>`;
+    const body = h`<section class="sec rt bv-sec"><div class="wrap">
+  <div class="bv" data-bv data-page="24" data-count-t="${L(X.count)}" data-shown-t="${L(X.shown)}" data-more-t="${L(X.showMore)}">
+    <div class="bv-bar">
+      ${groups.length > 1 ? h`<div class="bv-seg" role="group" aria-label="${L(X.segLabel)}">${segBtn('', V.length)}${groups.map((g) => segBtn(g, V.filter((v) => v.g === g).length))}</div>` : ''}
+      <div class="bv-q"><label class="sr-only" for="bv-q">${L(X.q)}</label>${C.icon('search')}<input id="bv-q" type="search" placeholder="${L(X.qPh)}" autocomplete="off" data-bv-q></div>
+    </div>
+    <div class="bv-makes" role="group" aria-label="${L(X.makeLabel)}"><button type="button" class="bv-chip" data-bv-m="" aria-pressed="true">${L(X.allMakes)}</button>${makes.map((m) => h`<button type="button" class="bv-chip" data-bv-m="${m}" data-gs="${makeGroups(m)}" aria-pressed="false">${m}<small>${makeN.get(m)}</small></button>`)}</div>
+    <p class="bv-count mono" data-bv-count aria-live="polite">${f(X.count, { n: V.length })}</p>
+    <h2 class="sr-only">${L(X.q)}</h2>
+    <ul class="bv-grid" data-bv-grid>${V.map(card)}</ul>
+    <p class="rt-empty" data-bv-empty hidden>${L(X.empty)}</p>
+    <p class="bv-more-row"><button type="button" class="btn btn-line" data-bv-more hidden><span></span></button></p>
   </div>
-  ${groups.map((g) => h`<div class="bt-vgrp" data-tf-group><h2 class="bt-sub">${L(X.grp[g])}</h2><div class="rt-scroll"><table class="rt-table bt-vtable" data-tf-list><thead><tr><th scope="col">${L(X.make)}</th><th scope="col">${L(X.model)}</th>${hasYears(g) ? h`<th scope="col">${L(X.years)}</th>` : ''}${cols(g).map((c) => h`<th scope="col">${L(X.col[c])}</th>`)}</tr></thead>
-  <tbody>${V.filter((v) => v.g === g).map((v) => h`<tr data-make="${v.k}" data-text="${[v.k, v.m, v.y, ...v.o.map((o) => `${o.t} ${key(o.t)}`)].join(' ').toLowerCase()}"><td>${v.k}</td><th scope="row">${nice(v.m)}</th>${hasYears(g) ? h`<td class="mono">${v.y || '—'}</td>` : ''}${cols(g).map((c) => h`<td>${cell(v, c)}</td>`)}</tr>`)}</tbody></table></div></div>`)}
-  <p class="rt-empty" data-tf-empty hidden>${L(X.empty)}</p>
   <p class="rt-note">${L(X.vNote)}</p>
 </div></section>
 ${sourceList([R.SOURCE])}`;

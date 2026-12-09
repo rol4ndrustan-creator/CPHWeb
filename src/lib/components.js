@@ -19,6 +19,8 @@ const groupName = (p) => {
 const P = {
   trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',
   battery: '<rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M7 4.5v2.5M17 4.5v2.5M6 13.5h3.5M14.5 13.5H18M16.25 11.75v3.5"/>',
+  car: '<path d="M3 16.5v-3.2l2-4.6A2 2 0 0 1 6.8 7.5h10.4a2 2 0 0 1 1.8 1.2l2 4.6v3.2"/><path d="M3 13.5h18M2.5 16.5h19"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  moto: '<circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M5.5 16.5l4-6h5l4 6M9.5 10.5L8 7.5H5.5M14.5 10.5l1.5-3h2.5"/>',
   truck: '<path d="M2.5 7h11v9h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
   factory: '<path d="M3 20V10l5 3V10l5 3V6h3l1 14z"/><path d="M3 20h18"/>',
   flame: '<path d="M12 21c4 0 6.5-2.6 6.5-6.2 0-3.4-2.5-5.4-3.6-8.8-1.6 1.7-2.4 3.2-2.5 5-1.3-.8-2-2.2-2.1-4C7.6 9 5.5 11.6 5.5 14.8 5.5 18.4 8 21 12 21z"/>',

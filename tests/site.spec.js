@@ -267,11 +267,22 @@ test.describe('shop guides: batteries and parts', () => {
     await expect(page.locator('.jis-old')).toContainText('46B24L');
     await expect(page.locator('.jis-where a').first()).toBeVisible();
     await page.goto('en/about/retail/gs-astra/by-vehicle/');
-    await page.fill('[data-tf-q]', 'avanza');
-    const n = await page.locator('[data-tf-list] tbody tr:not([hidden])').count();
-    expect(n).toBeGreaterThan(2);
-    await page.fill('[data-tf-q]', 'zzzz');
-    await expect(page.locator('[data-tf-empty]')).toBeVisible();
+    const cards = page.locator('.bv-card:not([hidden])');
+    await expect(cards).toHaveCount(24);
+    await page.click('[data-bv-more]');
+    await expect(cards).toHaveCount(48);
+    await page.click('[data-bv-g="moto"]');
+    await expect(page.locator('.bv-card:not([hidden])[data-g="car"]')).toHaveCount(0);
+    await page.click('[data-bv-g=""]');
+    await page.fill('[data-bv-q]', 'avanza');
+    await expect.poll(() => cards.count()).toBeGreaterThan(2);
+    await expect(page).toHaveURL(/q=avanza/);
+    await page.fill('[data-bv-q]', 'zzzz');
+    await expect(page.locator('[data-bv-empty]')).toBeVisible();
+    // Range: one card per type code, a family filter and vehicle search
+    await page.goto('en/about/retail/gs-astra/');
+    await page.fill('#cq', 'avanza');
+    await expect.poll(() => page.locator('.pc:not([hidden])').count()).toBeGreaterThan(1);
   });
 
   test('the Aspira pages show no prices', async ({ page }) => {
