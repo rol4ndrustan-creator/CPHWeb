@@ -106,7 +106,7 @@ function category(c) {
   </div>
 </header>
 ${c.slug === 'lubricants' ? h`<section class="sec sec-tight light2 lmap-sec"><div class="wrap">${C.fold(s('lm.h'), s('svc.pubH'), h`${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}`)}</div></section>` : ''}
-${browser(c.slug, items, path)}`;
+${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map((p) => C.productCard(p)), path) : browser(c.slug, items, path)}`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
   return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug) }) };
 }
@@ -198,4 +198,4 @@ ${related.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHe
   return { path, html: page({ title: C.fullName(p), description: `${C.fullName(p)}: ${L(p.label)}. ${t('catalog.notStock')}`, path, section: 'products', body, jsonld: ld, ctaMsg: wa.msg.product(p, brand, path), ogImage: p.image ? ctx.site + ctx.asset('img/' + p.image.src) : null }) };
 }
 
-module.exports = () => [catalog(), ...categories.map(category), ...products.map(detail)];
+module.exports = () => [catalog(), ...categories.map(category), ...products.map(detail), ...require('./hdbatteries').pages()];

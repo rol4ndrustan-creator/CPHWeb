@@ -3479,3 +3479,19 @@ html { font-size: 93.75%; } /* 15px base */
   .bv-seg { display: grid; grid-template-columns: repeat(2, 1fr); border-radius: var(--r-m); }
   .bv-seg-b { justify-content: center; border-radius: 12px; }
 }
+
+/* Industrial batteries: one card and one page per truck / heavy-equipment size (2026-12-09) */
+.hb-intro { margin: 24px 0 8px; max-width: 68ch; }
+.hb-intro .h-m { margin: 0 0 6px; }
+.hb-intro p { margin: 0; }
+.hb-card .pc-media { position: relative; }
+.hb-g { position: absolute; left: 12px; top: 12px; font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; }
+.hb-vers { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line-l); display: grid; gap: 4px; }
+.hb-vers li { font-size: var(--t-xs); line-height: 1.4; color: var(--mute); }
+.hb-vers b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.hb-fam { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 600; }
+.hb-fam:hover span { text-decoration: underline; }
+.hb-th { width: 40px; height: 40px; object-fit: contain; flex: none; background: #fff; border-radius: 6px; }
+.hb-other a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.hb-other small { color: inherit; opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .hb-other { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .hb-other a { white-space: nowrap; } }

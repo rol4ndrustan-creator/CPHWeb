@@ -285,6 +285,21 @@ test.describe('shop guides: batteries and parts', () => {
     await expect.poll(() => page.locator('.pc:not([hidden])').count()).toBeGreaterThan(1);
   });
 
+  test('industrial batteries: one card per truck and heavy-equipment size, size pages list versions and units', async ({ page }) => {
+    await page.goto('en/products/batteries/');
+    const cards = page.locator('.hb-card:not([hidden])');
+    expect(await cards.count()).toBeGreaterThan(10);
+    await expect(page.locator('.hb-card', { hasText: '34B19' })).toHaveCount(0);
+    await page.fill('#cq', 'pc400');
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toContainText('145G51');
+    await cards.first().locator('.pc-title a').click();
+    await expect(page).toHaveURL(/products\/batteries\/145g51\/$/);
+    await expect(page.locator('h1')).toContainText('N150');
+    await expect(page.locator('.dtab-t').first()).toContainText('INCOE HD');
+    await expect(page.locator('.dtab-t').nth(1)).toContainText('PC400');
+  });
+
   test('the Aspira pages show no prices', async ({ page }) => {
     for (const p of ['', 'filters/', 'brakes/', 'engine/', 'drivetrain/', 'steering/', 'suspension/', 'body-electrical/', 'tyres/', 'battery/']) {
       await page.goto(`id/about/retail/aspira/${p}`);
