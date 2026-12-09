@@ -67,6 +67,12 @@ const F = {
   make: T('Make', 'Merek', '品牌'),
   statCars: T('car models', 'model mobil', '款车型'),
   statMakes: T('makes', 'merek', '个品牌'),
+  kit: { oil: T('Oil', 'Oli', '机油'), tyre: T('Tyres', 'Ban', '轮胎'), bat: T('Battery', 'Aki', '蓄电池'), parts: T('Parts', 'Suku cadang', '配件') },
+  kitLabel: T('Products for this car', 'Produk untuk mobil ini', '适用此车型的产品'),
+  sizesN: T('{n} sizes', '{n} ukuran', '{n} 个规格'),
+  partsShort: T('{n} parts', '{n} part', '{n} 个零件'),
+  sizeLabel: T('Factory tyre size', 'Ukuran ban bawaan', '原厂轮胎规格'),
+  none2: T('Ask us', 'Tanyakan', '请咨询'),
 };
 const f = (o, v = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
 
@@ -194,6 +200,8 @@ function block(path, { id = 'cari', dark = false } = {}) {
     gear: L(F.gear), manual: L(F.manual), ask: L(F.ask), count: L(F.count), open: L(F.open),
     cls: { std: L(F.cls.std), prem: L(F.cls.prem) }, fuel: { petrol: L(F.fuel.petrol), diesel: L(F.fuel.diesel), hybrid: L(F.fuel.hybrid) }, tx: { mt: L(F.tx.mt), at: L(F.tx.at), cvt: F.tx.cvt },
     battery: L(F.battery), noBat: L(F.noBat), batCol: { std: L(F.batCol.std), up: L(F.batCol.up), cal: L(F.batCol.cal) }, batAspira: L(F.batAspira), batCheck: L(F.batCheck),
+    kit: { oil: L(F.kit.oil), tyre: L(F.kit.tyre), bat: L(F.kit.bat), parts: L(F.kit.parts) }, kitLabel: L(F.kitLabel), sizesN: L(F.sizesN), partsShort: L(F.partsShort), sizeLabel: L(F.sizeLabel), none2: L(F.none2),
+    ic: { oil: String(C.icon('drop')), tyre: String(C.icon('tyre')), bat: String(C.icon('battery')), parts: String(C.icon('wrench')) },
     parts: L(F.parts), partsN: L(F.partsN), partsNote: L(F.partsNote), oe: L(F.oe), moreBat: L(F.moreBat),
     wa: { base: `https://wa.me/${wa.NUMBER}?text=`, lines: [t('msg.hello'), L(F.askLine)], car: L(F.car), oil: L(F.oil), tyre: L(F.tyre), battery: L(F.battery1), parts: L(F.part1), tail: ['', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${L({ en: 'Quantity', id: 'Jumlah', zh: '数量' })}: `, '', pageLine(path)] },
   };

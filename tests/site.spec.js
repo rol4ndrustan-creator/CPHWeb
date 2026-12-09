@@ -249,9 +249,13 @@ test.describe('shop guides: batteries and parts', () => {
   test('finder shows battery and Aspira parts for a car', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('en/about/retail/find-by-car/?car=Toyota%7CNew%20Avanza');
+    await expect(page.locator('[data-fk="bat"]')).toContainText(/\d/);
+    await page.click('[data-fk="bat"]');
     await expect(page.locator('.fd-bats li').first()).toBeVisible();
     await expect(page.locator('.fd-bats').first()).toContainText('NS40');
+    await page.click('[data-fk="parts"]');
     await expect(page.locator('.fd-parts summary')).toContainText('Aspira');
+    await expect(page.locator('#fk-p-bat')).toBeHidden();
     const wa = await page.locator('.fd-res-foot a[data-wa]').getAttribute('href');
     expect(decodeURIComponent(wa)).toContain('Battery:');
     expect(errors).toEqual([]);
@@ -333,7 +337,10 @@ test.describe('tyres: Hankook & Laufenn', () => {
     await expect(page.locator('h1')).toContainText('G FIT AS');
     await expect(page.locator('.pf-sizes')).toContainText('185/65R15');
     await page.goto('id/about/retail/find-by-car/?car=Toyota%7CNew%20Avanza');
-    const row = page.locator('.fd-bysize > li').filter({ hasText: '185/65R15' });
+    await page.click('[data-fk="tyre"]');
+    const pill = page.locator('[data-fk-size="185/65R15"]');
+    if (await pill.count()) await pill.click();
+    const row = page.locator('[data-fk-ty]');
     await expect(row.locator('.fd-ty small', { hasText: 'Hankook' }).first()).toBeVisible();
     await expect(row.locator('.fd-ty small', { hasText: 'Laufenn' }).first()).toBeVisible();
   });

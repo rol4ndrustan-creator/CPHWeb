@@ -3495,3 +3495,41 @@ html { font-size: 93.75%; } /* 15px base */
 .hb-other a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .hb-other small { color: inherit; opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .hb-other { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .hb-other a { white-space: nowrap; } }
+
+/* Car finder result as a kit: four tiles (oil, tyres, battery, parts) switch one panel (2026-12-09) */
+.fk { gap: 20px; scroll-margin-top: calc(var(--hdr) + 16px); }
+.fk .fd-res-head h3 { font-size: var(--t-2xl); margin: 4px 0 8px; }
+.fk-tabs { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+.fk-tabs [role="tab"] { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 14px 16px; border: 1px solid var(--line-l); border-radius: var(--r-m); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); }
+.fk-tabs [role="tab"]:hover { border-color: var(--ink); transform: translateY(-2px); }
+.fk-tabs [aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fk-ic { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--red); transition: background .3s, color .3s; }
+.fk-ic svg { width: 22px; height: 22px; }
+.fk-tabs [aria-selected="true"] .fk-ic { background: var(--red); color: #fff; }
+.fk-l { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+.fk-v { font: 700 var(--t-l)/1.15 var(--f-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fk-v small { font: 500 var(--t-xs)/1 var(--f-body); opacity: .7; }
+.fk-bar { position: absolute; left: 0; top: 0; width: var(--bw, 0); height: 3px; transform: translate(var(--bx, 0), calc(var(--by, 0) + 6px)); background: var(--red); border-radius: 3px; transition: transform .4s var(--ease), width .4s var(--ease); }
+.fk-stage { position: relative; overflow: hidden; padding-top: 8px; }
+.fk-stage.fk-anim { transition: height .38s var(--ease); }
+.fk-p[hidden] { display: none; }
+.fk-p { display: grid; gap: 20px; }
+@keyframes fk-in { from { opacity: 0; transform: translateX(var(--dx, 0)); } to { opacity: 1; transform: none; } }
+.fk-in { animation: fk-in .38s var(--ease) both; }
+.fk-in .fd-ty, .fk-p.fk-in .fd-pick { animation: fd-rise .45s var(--ease) both; animation-delay: calc(60ms + var(--i, 0) * 45ms); }
+.fk-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+.fk-sizes button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-l); background: #fff; font-size: var(--t-s); font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.fk-sizes button:hover { border-color: var(--ink); }
+.fk-sizes button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fk-size1 { margin: 0; font-weight: 700; }
+.fk-tygrid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.fk [data-fk-ty] { display: grid; gap: 10px; }
+.fk .fd-gear { padding-top: 16px; border-top: 1px solid var(--line-l); }
+.fk-p .fd-pick { max-width: 640px; }
+@media (max-width: 700px) {
+  .fk-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fk-tabs [role="tab"] { padding: 12px; }
+  .fk-ic { width: 34px; height: 34px; }
+  .fk-v { font-size: var(--t-m); }
+}
+@media (prefers-reduced-motion: reduce) { .fk-in, .fk-in .fd-ty, .fk-p.fk-in .fd-pick { animation: none; } .fk-bar, .fk-tabs [role="tab"] { transition: none; } }

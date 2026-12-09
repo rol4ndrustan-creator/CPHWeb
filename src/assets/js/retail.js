@@ -323,26 +323,68 @@
       // Tyres by factory size: patterns Dunlop lists for this car first, then every other brand we stock in that size.
       const sizes = [...new Set((c.t || []).flatMap((x) => x.z))].slice(0, 3);
       const tyChip = (slug) => { const p = D.tyres[slug]; return p ? `<a class="fd-ty" href="${p.h}">${p.i ? `<img src="${p.i}" alt="" loading="lazy">` : `<i class="fd-ty-b">${esc(p.b.slice(0, 1))}</i>`}<span><small>${esc(p.b)}</small>${esc(p.n.replace(`${p.b} `, '').replace(/^Dunlop /, ''))}</span></a>` : ''; };
-      const ty = sizes.length ? `<ul class="fd-bysize">${sizes.map((z, i) => {
+      // Tyres: one factory size at a time (size pills), patterns Dunlop lists for the car first, one per brand.
+      const tyFor = (z) => {
         const first = (c.t || []).filter((x) => x.z.includes(z)).map((x) => x.s);
         const pool = [...first, ...((D.ts || {})[z] || []).filter((x) => !first.includes(x))].filter((x) => D.tyres[x]);
-        // One pattern per brand first (Dunlop, Falken, Hankook, Laufenn), then the rest.
         const seen = new Set(); const lead = pool.filter((x) => { const b = D.tyres[x].b; if (seen.has(b)) return false; seen.add(b); return true; });
         const all = [...lead, ...pool.filter((x) => !lead.includes(x))];
-        const show = all.slice(0, 4);
-        return `<li style="--i:${i}"><p class="mono">${esc(z)}</p><div>${show.map(tyChip).join('')}${all.length > 4 ? `<details class="fd-more-ty"><summary>${esc(t.moreTyres.replace('{n}', all.length - 4))}</summary><div>${all.slice(4).map(tyChip).join('')}</div></details>` : ''}</div></li>`;
-      }).join('')}</ul>` : `<p class="fd-none">${esc(t.noTyre)}</p>`;
+        return `<div class="fk-tygrid">${all.slice(0, 6).map((x, i) => tyChip(x).replace('class="fd-ty"', `class="fd-ty" style="--i:${i}"`)).join('')}</div>${all.length > 6 ? `<details class="fd-more-ty"><summary>${esc(t.moreTyres.replace('{n}', all.length - 6))}</summary><div class="fk-tygrid">${all.slice(6).map(tyChip).join('')}</div></details>` : ''}`;
+      };
+      const ty = sizes.length ? `${sizes.length > 1 ? `<div class="fk-sizes" role="group" aria-label="${esc(t.sizeLabel)}">${sizes.map((z, i) => `<button type="button" class="mono" data-fk-size="${esc(z)}" aria-pressed="${i === 0}">${esc(z)}</button>`).join('')}</div>` : `<p class="fk-size1 mono">${esc(sizes[0])}</p>`}<div data-fk-ty>${tyFor(sizes[0])}</div>` : `<p class="fd-none">${esc(t.noTyre)}</p>`;
       const gear = ['mt', 'at', 'cvt'].map((k) => { const o = D.oils[D.gear[k]]; return `<a href="${o.h}"><small>${esc(t.tx[k])}</small>${esc(o.n)}</a>`; }).join('');
-      out.innerHTML = `<article class="fd-res">
+      const bat1 = (() => { const r = (c.bt || []).map((i) => X.bats[i])[0]; return r && r[3] && r[3][0] ? r[3][0][1] : ''; })();
+      const nParts = (c.p || []).length;
+      const tiles = [
+        ['oil', c.a ? D.oils[c.a[0]].v : t.none2],
+        ['tyre', sizes[0] ? sizes[0] + (sizes.length > 1 ? ` <small>+${sizes.length - 1}</small>` : '') : t.none2],
+        ['bat', bat1 || t.none2],
+        ...(nParts ? [['parts', esc(t.partsShort.replace('{n}', nParts))]] : []),
+      ];
+      const panels = {
+        oil: `${oil}<div class="fd-gear"><h4>${esc(t.gear)}</h4><div>${gear}</div></div>`,
+        tyre: ty,
+        bat: batHtml(c),
+        parts: nParts ? partsHtml(c).replace('<details class="fd-parts">', '<details class="fd-parts" open>') : '',
+      };
+      out.innerHTML = `<article class="fd-res fk">
         <header class="fd-res-head"><p>${esc(c.k)}</p><h3>${esc(c.m)}</h3><p class="fd-tags">${c.a ? `<span>${esc(t.cls[c.c])}</span><span>${esc(t.fuel[c.u])}</span>` : ''}${c.y ? `<span>${esc(c.y)}</span>` : ''}</p></header>
-        <div class="fd-res-grid"><section><h4>${esc(t.oil)}</h4>${oil}</section><section><h4>${esc(t.tyres)}</h4>${ty}</section></div>
-        <div class="fd-res-grid fd-res-grid2"><section><h4>${esc(t.battery)}</h4>${batHtml(c)}</section><section>${(c.p || []).length ? `<h4>${esc(t.parts)}</h4>${partsHtml(c)}` : ''}</section></div>
-        <div class="fd-gear"><h4>${esc(t.gear)}</h4><div>${gear}</div></div>
+        <div class="fk-tabs" role="tablist" aria-label="${esc(t.kitLabel)}" style="--n:${tiles.length}">${tiles.map(([k, v], i) => `<button type="button" role="tab" id="fk-t-${k}" aria-controls="fk-p-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-fk="${k}" style="--i:${i}"><span class="fk-ic">${t.ic[k]}</span><span class="fk-l">${esc(t.kit[k])}</span><b class="fk-v">${k === 'tyre' || k === 'parts' ? v : esc(v)}</b></button>`).join('')}<i class="fk-bar" aria-hidden="true"></i></div>
+        <div class="fk-stage">${tiles.map(([k], i) => `<section class="fk-p" role="tabpanel" id="fk-p-${k}" aria-labelledby="fk-t-${k}" data-fk-p="${k}"${i ? ' hidden' : ''}>${panels[k]}</section>`).join('')}</div>
         <footer class="fd-res-foot"><p>${esc(t.manual)}</p><a class="btn btn-wa" href="${waLink(c)}" target="_blank" rel="noopener" data-wa><span>${esc(t.ask)}</span></a></footer>
       </article>`;
+      const tabsEl = out.querySelector('.fk-tabs'); const stage = out.querySelector('.fk-stage');
+      const btns = [...tabsEl.querySelectorAll('[data-fk]')]; const ps = [...stage.querySelectorAll('[data-fk-p]')];
+      let cur = 0;
+      const bar = () => { const b = btns[cur]; tabsEl.style.setProperty('--bx', `${b.offsetLeft}px`); tabsEl.style.setProperty('--bw', `${b.offsetWidth}px`); tabsEl.style.setProperty('--by', `${b.offsetTop + b.offsetHeight}px`); };
+      // Switch panel: the stage eases from the old height to the new one, the new panel slides in from the side it comes from.
+      const go = (i, focus) => {
+        if (i === cur) return;
+        const dir = i > cur ? 1 : -1; const from = stage.offsetHeight;
+        btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+        ps[cur].hidden = true; ps[i].hidden = false; cur = i; bar();
+        if (!reduce) {
+          const to = stage.offsetHeight;
+          stage.style.height = `${from}px`; void stage.offsetHeight; stage.classList.add('fk-anim'); stage.style.height = `${to}px`;
+          const done = () => { stage.style.height = ''; stage.classList.remove('fk-anim'); stage.removeEventListener('transitionend', done); };
+          stage.addEventListener('transitionend', done); setTimeout(done, 450);
+          ps[i].style.setProperty('--dx', `${dir * 28}px`); ps[i].classList.remove('fk-in'); void ps[i].offsetWidth; ps[i].classList.add('fk-in');
+        }
+        if (focus) btns[i].focus();
+      };
+      btns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+      tabsEl.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go((cur + d + btns.length) % btns.length, true); } });
+      requestAnimationFrame(bar); window.addEventListener('resize', bar, { passive: true });
+      // Size pills swap the tyre list in place.
+      out.querySelectorAll('[data-fk-size]').forEach((b) => b.addEventListener('click', () => {
+        out.querySelectorAll('[data-fk-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const box = out.querySelector('[data-fk-ty]'); const from = stage.offsetHeight;
+        box.innerHTML = tyFor(b.dataset.fkSize);
+        if (!reduce) { const to = stage.offsetHeight; stage.style.height = `${from}px`; void stage.offsetHeight; stage.classList.add('fk-anim'); stage.style.height = `${to}px`; setTimeout(() => { stage.style.height = ''; stage.classList.remove('fk-anim'); }, 400); box.classList.remove('fk-in'); void box.offsetWidth; box.classList.add('fk-in'); }
+      }));
       out.classList.remove('fd-in'); void out.offsetWidth; out.classList.add('fd-in');
       const u = new URL(location.href); u.searchParams.set('car', key(c)); history.replaceState(null, '', u);
-      if (scroll) out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+      if (scroll) out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     };
     const pick = (k, scroll) => { const c = D.cars.find((x) => key(x) === k); if (!c) return; list.hidden = true; q.value = `${c.k} ${c.m}`; clear.hidden = false; mk.value = c.k; fillModels(c.k, k); render(c, scroll); };
     q.addEventListener('input', () => {
