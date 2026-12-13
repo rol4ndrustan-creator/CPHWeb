@@ -1,0 +1,18 @@
+{
+ "_note": "Vehicle types common in Indonesia, used to draw an illustration next to a vehicle or unit name (battery fitment lists, finder, unit tables). 'match' is a case-insensitive regular expression tried on the unit name, in list order: put narrow types first. 'examples' are common models on Indonesian roads and sites, for reference only (no fitment claim).",
+ "types": [
+  {"id": "haul-truck", "name": {"id": "Dump truck tambang", "en": "Mining dump truck", "zh": "矿用自卸车"}, "match": "\\b(HD ?\\d{3}|dump ?tru[ck]k?|dum truk|haul|77[37]|785|789|793)\\b", "examples": ["Komatsu HD465", "Komatsu HD785", "Caterpillar 777", "Caterpillar 785"]},
+  {"id": "excavator", "name": {"id": "Ekskavator", "en": "Excavator", "zh": "挖掘机"}, "match": "\\b(excavator|ekskavator|PC ?\\d{2,4}|ZX ?\\d{3}|320D|330D|SY\\d{3})", "examples": ["Komatsu PC200", "Komatsu PC400", "Komatsu PC2000", "Hitachi ZX200", "Caterpillar 320"]},
+  {"id": "dozer", "name": {"id": "Buldoser", "en": "Bulldozer", "zh": "推土机"}, "match": "\\b(do[sz]+er|D ?\\d{2}[A-Z]*ESS|D ?(65|68|85|155|375)\\b)", "examples": ["Komatsu D65", "Komatsu D85", "Komatsu D155", "Caterpillar D6", "Caterpillar D9"]},
+  {"id": "grader", "name": {"id": "Motor grader", "en": "Motor grader", "zh": "平地机"}, "match": "\\b(grader|greder|GD ?\\d{3})", "examples": ["Komatsu GD511", "Komatsu GD825", "Caterpillar 14M"]},
+  {"id": "loader", "name": {"id": "Wheel loader", "en": "Wheel loader", "zh": "轮式装载机"}, "match": "\\b(wheel ?loader|loader|WA ?\\d{3}|950[GHL]?|966)", "examples": ["Komatsu WA380", "Komatsu WA500", "Caterpillar 950", "LiuGong 856"]},
+  {"id": "bus", "name": {"id": "Bus", "en": "Bus", "zh": "客车"}, "match": "\\b(bus|OH ?\\d{4}|RK8|RN285)\\b", "examples": ["Mercedes-Benz OH 1526", "Hino RK8", "Mitsubishi Fuso BM155L"]},
+  {"id": "light-truck", "name": {"id": "Truk ringan", "en": "Light truck", "zh": "轻型卡车"}, "match": "\\b(elf|NKR|NHR|NMR|dutro|hino 300|colt diesel|canter|FE ?\\d|FE series|K-?27|big up|traga|N-?series)\\b", "examples": ["Mitsubishi Colt Diesel FE", "Isuzu Elf", "Hino Dutro", "Isuzu Traga"]},
+  {"id": "heavy-truck", "name": {"id": "Truk besar", "en": "Heavy truck", "zh": "重型卡车"}, "match": "\\b(fuso|FM\\d|FN\\d|FG|FL|FM|SG ?\\d|hino 500|ranger|fighter|quester|LPT|mercedes|benz|actros|axor|scania|volvo|hongyan|howo|sitrak|HDMT|tronton|trailer)\\b", "examples": ["Hino 500 (FG, FL, FM)", "Mitsubishi Fuso Fighter", "UD Quester", "Mercedes-Benz Axor", "Isuzu Giga"]},
+  {"id": "pickup", "name": {"id": "Pikap dan double cabin", "en": "Pickup and double cab", "zh": "皮卡与双排座"}, "match": "\\b(L-?200|L-?300|triton|strada|hilux|d-?max|navara|ranger|pick ?up|double cabin|mega cabin|gran ?max|carry|T120)\\b", "examples": ["Toyota Hilux", "Mitsubishi Triton", "Isuzu D-Max", "Mitsubishi L300", "Suzuki Carry Pick Up"]},
+  {"id": "car", "name": {"id": "Mobil penumpang", "en": "Passenger car", "zh": "乘用车"}, "match": "\\b(avanza|xenia|innova|fortuner|pajero|xpander|ertiga|brio|agya|ayla|rush|terios|sedan|MPV|SUV)\\b", "examples": ["Toyota Avanza", "Toyota Innova", "Mitsubishi Xpander", "Toyota Fortuner", "Honda Brio"]},
+  {"id": "motorcycle", "name": {"id": "Sepeda motor", "en": "Motorcycle", "zh": "摩托车"}, "match": "\\b(beat|vario|scoopy|nmax|aerox|mio|supra|revo|vixion|CBR|PCX|ADV|motor)\\b", "examples": ["Honda Beat", "Honda Vario", "Yamaha NMAX", "Honda Supra X"]},
+  {"id": "genset", "name": {"id": "Genset dan mesin stasioner", "en": "Genset and stationary engine", "zh": "发电机组与固定式发动机"}, "match": "\\b(genset|generator|gen-?set|pump|pompa|compressor|kompresor)\\b", "examples": ["Cummins genset", "Perkins genset", "Caterpillar genset"]}
+ ],
+ "default": "heavy-truck"
+}

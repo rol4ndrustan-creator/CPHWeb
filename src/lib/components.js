@@ -87,8 +87,18 @@ const img = (name, alt, opts = {}) => {
 // Product visual: catalogue cut-out on a light plate. Products without an image show a labelled plate.
 const productAlt = (p) => `${fullName(p)}, ${L(p.label)}`;
 const productVisual = (p, size = 'card') => (p.image
-  ? img(p.image.src, productAlt(p), size === 'large' ? { eager: true } : {})
+  ? img(p.image.src, productAlt(p), { ...(size === 'large' ? { eager: true } : {}), ...(p.image.photo ? { cls: 'is-photo' } : {}) })
+  : ['lubricants', 'grease'].includes(p.category) ? packPlate(p)
   : h`<span class="pv-plate" role="img" aria-label="${fullName(p)}">${brandName(p.brand)}</span>`);
+
+// Drawn, unbranded pail for oils without a pack shot on file: shows the product name, not a label.
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const packPlate = (p) => {
+  const words = p.model.replace(/^Mobil(?=\s)/, '').trim().split(/\s+/);
+  const lines = []; words.forEach((w) => { const l = lines[lines.length - 1]; if (l && (l + ' ' + w).length <= 12) lines[lines.length - 1] = l + ' ' + w; else lines.push(w); });
+  const txt = lines.slice(0, 3).map((l, i) => `<text x="100" y="${128 + i * 17 - (Math.min(lines.length, 3) - 1) * 8}" text-anchor="middle">${esc(l)}</text>`).join('');
+  return h`<span class="pv-pack" role="img" aria-label="${fullName(p)}">${raw(`<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M48 52 Q100 6 152 52" fill="none" stroke="#3a3b3e" stroke-width="5"/><path d="M34 56h132l-9 150H43z" fill="#EDEDE9" stroke="#3a3b3e" stroke-width="3"/><rect x="28" y="46" width="144" height="16" rx="4" fill="#2a2b2e"/><path d="M38 80h124" stroke="#3a3b3e" stroke-width="2" opacity=".3"/><rect x="50" y="94" width="100" height="78" rx="4" fill="#fff" stroke="#d9d9d4"/><rect x="50" y="94" width="100" height="10" rx="4" fill="#C8102E"/><g font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="13" fill="#0C0D0F">${txt}</g></svg>`)}<span class="pv-note">${s('common.packIllu')}</span></span>`;
+};
 
 const productUrl = (p, lang) => ctx.url(`products/${p.category}/${p.slug}/`, lang);
 

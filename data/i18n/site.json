@@ -647,6 +647,11 @@
    "id": "Kredit foto",
    "en": "Photo credits",
    "zh": "图片来源"
+  },
+  "packIllu": {
+   "id": "Ilustrasi kemasan, foto menyusul",
+   "en": "Pack illustration, photo to follow",
+   "zh": "包装示意图，实物照片待补"
   }
  },
  "catIntro": {

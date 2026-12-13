@@ -267,7 +267,7 @@ function detail(z, i, list) {
     <div class="dtab-scroll" tabindex="0" role="region" aria-label="${L(X.uH)}">
       <table class="dtab-t">
         <thead><tr><th scope="col">${L(X.col.unit)}</th><th scope="col">${L(X.use)}</th><th scope="col">${L(X.col.as)}</th><th scope="col">${L(X.col.n)}</th></tr></thead>
-        <tbody>${z.units.map((u) => h`<tr><th scope="row">${u.name}${u.y ? h` <span class="muted">(${u.y})</span>` : ''}</th><td>${L(X.g[u.g])}</td><td>${L(X.fitAs[u.c])}</td><td class="mono">${u.t}</td></tr>`)}</tbody>
+        <tbody>${z.units.map((u) => h`<tr><th scope="row"><span class="vh-row">${require('../lib/vehicles').pic(require('../lib/vehicles').classify(u.name))}</span>${u.name}${u.y ? h` <span class="muted">(${u.y})</span>` : ''}</th><td>${L(X.g[u.g])}</td><td>${L(X.fitAs[u.c])}</td><td class="mono">${u.t}</td></tr>`)}</tbody>
       </table>
     </div>
     <p class="small muted">${L(X.uNote)}</p>

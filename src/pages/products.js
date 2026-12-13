@@ -144,6 +144,13 @@ const cell = (v) => (v && typeof v === 'object' ? L(v) : v);
 const dataTable = (x, p) => {
   const src = sources.find((y) => y.id === x.source);
   const notes = [x.title === 'props' && x.note !== 'limits' ? t('tbl.typical') : '', x.note === 'limits' ? t('tbl.limits') : '', x.title === 'sizes' && p.category === 'tires' && p.sizes ? t('tbl.sizesNote') : '', x.note === 'moly' ? t('tbl.moly') : '', x.note === 'fit' ? t('tbl.fitNote') : ''].filter(Boolean);
+  if (x.title === 'fit' && x.cols[0] === 'unit') {
+    return h`<div class="dtab dtab-fit rv">
+  <h2 class="h-m">${t('tbl.' + x.title)}</h2>
+  ${require('../lib/vehicles').cards(x.rows.map((r) => ({ name: cell(r[0]), value: cell(r[1]) })))}
+  <p class="small muted">${[...notes, src && src.label ? t('tbl.source', { s: L(src.label) }) : ''].filter(Boolean).join(' ')}</p>
+</div>`;
+  }
   return h`<div class="dtab rv">
   <h2 class="h-m">${t('tbl.' + x.title)}</h2>
   <div class="dtab-scroll" tabindex="0" role="region" aria-label="${t('tbl.' + x.title)}: ${p.model}">

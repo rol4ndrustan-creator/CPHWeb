@@ -1908,7 +1908,8 @@
   "image": {
    "src": "products/tires/mr881.webp",
    "source": "src-cph-photo-tires",
-   "alt": null
+   "alt": null,
+   "photo": true
   },
   "tds": null,
   "facets": {
@@ -1966,7 +1967,8 @@
   "image": {
    "src": "products/tires/mx882.webp",
    "source": "src-cph-photo-tires",
-   "alt": null
+   "alt": null,
+   "photo": true
   },
   "tds": null,
   "facets": {
@@ -5026,7 +5028,7 @@
     "无锌配方，沉积物少"
    ]
   },
-  "tds": "src-mobil-dte10excel",
+  "tds": "src-pds-mobil-dte-10-excel",
   "image": {
    "src": "products/lubricants/mobil-dte-10-excel.webp",
    "source": "src-cph-catalog",
@@ -5162,7 +5164,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-dte-20-ultra",
   "facets": {
    "type": "hydraulic"
   },
@@ -5285,7 +5287,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-nuto-h",
   "facets": {
    "type": "hydraulic"
   },
@@ -5401,7 +5403,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-shc-gear",
   "facets": {
    "type": "gear",
    "base": "synthetic"
@@ -5493,7 +5495,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-shc-600",
   "facets": {
    "type": "gear",
    "base": "synthetic"
@@ -5583,7 +5585,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobilgear-600-xp",
   "facets": {
    "type": "gear",
    "base": "mineral"
@@ -5662,7 +5664,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobilgear-ep",
   "facets": {
    "type": "gear",
    "base": "mineral"
@@ -5742,7 +5744,7 @@
     "控制油泥和漆膜"
    ]
   },
-  "tds": "src-mobil-delvac1-5w40",
+  "tds": "src-pds-mobil-delvac-1-5w-40",
   "image": {
    "src": "products/lubricants/mobil-delvac-1-5w-40.webp",
    "source": "src-cph-catalog",
@@ -5869,7 +5871,7 @@
     "一种油品适用混合车队"
    ]
   },
-  "tds": "src-mobil-delvac-modern-fp",
+  "tds": "src-pds-mobil-delvac-modern-15w-40-super-defense",
   "image": {
    "src": "products/lubricants/mobil-delvac-modern-15w-40-super-defense.webp",
    "source": "src-cph-catalog",
@@ -5962,7 +5964,7 @@
     "剪切稳定性"
    ]
   },
-  "tds": "src-mobil-delvac-legend",
+  "tds": "src-pds-mobil-delvac-legend-15w-40",
   "image": {
    "src": "products/lubricants/mobil-delvac-legend-15w-40.webp",
    "source": "src-cph-catalog",
@@ -6054,7 +6056,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-dte-700",
   "facets": {
    "type": "turbine"
   },
@@ -6136,7 +6138,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-dte-named",
   "facets": {
    "type": "turbine"
   },
@@ -6213,7 +6215,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-shc-800",
   "facets": {
    "type": "turbine",
    "base": "synthetic"
@@ -6291,7 +6293,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-jenbacher-n-oil-40",
   "facets": {
    "type": "gas-engine"
   },
@@ -6376,7 +6378,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-pegasus-1107",
   "facets": {
    "type": "gas-engine"
   },
@@ -6456,7 +6458,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-pegasus-1005",
   "facets": {
    "type": "gas-engine"
   },
@@ -6538,7 +6540,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-rarus-shc-1020",
   "facets": {
    "type": "compressor",
    "base": "synthetic"
@@ -6613,7 +6615,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-vacuoline-500",
   "facets": {
    "type": "circulating"
   },
@@ -6687,7 +6689,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-vactra-no-2",
   "facets": {
    "type": "slideway"
   },
@@ -6765,7 +6767,7 @@
    ]
   },
   "image": null,
-  "tds": null,
+  "tds": "src-pds-mobil-delvac-modern-15w-40-super-fleet",
   "facets": {
    "type": "engine",
    "viscosity": "15W-40"
@@ -6974,7 +6976,7 @@
    ]
   },
   "image": null,
-  "tds": null,
+  "tds": "src-pds-mobil-delvac-1-gear-oil-75w-90",
   "facets": {
    "type": "axle",
    "viscosity": "75W-90"
@@ -7072,7 +7074,7 @@
    ]
   },
   "image": null,
-  "tds": null,
+  "tds": "src-pds-mobilube-hd",
   "facets": {
    "type": "axle",
    "viscosity": "80W-90, 85W-140"
@@ -7183,7 +7185,7 @@
    ]
   },
   "image": null,
-  "tds": null,
+  "tds": "src-pds-mobil-delvac-1-atf",
   "facets": {
    "type": "transmission"
   },
@@ -7285,7 +7287,7 @@
    ]
   },
   "image": null,
-  "tds": null,
+  "tds": "src-pds-mobiltrans-hd",
   "facets": {
    "type": "transmission",
    "viscosity": "10W, 30, 50, 60"
@@ -7427,7 +7429,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobilith-shc",
   "facets": {
    "type": "synthetic"
   },
@@ -7515,7 +7517,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobil-polyrex-em",
   "facets": {
    "type": "synthetic",
    "thickener": "polyurea"
@@ -7600,7 +7602,7 @@
     "XHP 462 Moly 含 3% 二硫化钼，适用于铲斗销轴和牵引座（第五轮）"
    ]
   },
-  "tds": "src-mobil-xhp220",
+  "tds": "src-pds-mobilgrease-xhp",
   "image": {
    "src": "products/grease/mobilgrease-xhp.webp",
    "source": "src-cph-catalog",
@@ -7749,7 +7751,7 @@
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": null,
+  "tds": "src-pds-mobilux-ep",
   "facets": {
    "type": "mineral"
   },
