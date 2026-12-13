@@ -58,5 +58,25 @@
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Fire_truck,_MHE_shop_drives_Spangdahlem%27s_heavy_equipment_forward_(6207372).jpg",
   "source": "Wikimedia Commons"
+ },
+ "veh-pc200": {
+  "src": "vehicles/pc200",
+  "alt": "",
+  "title": "Komatsu PC200-8 Hydraulic Excavator -Rakhu Bhagawati,Myagdi-0462.jpg (background removed)",
+  "author": "Bijay Chaurasia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Komatsu_PC200-8_Hydraulic_Excavator_-Rakhu_Bhagawati,Myagdi-0462.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-pc2000": {
+  "src": "vehicles/pc2000",
+  "alt": "",
+  "title": "Komatsu PC8000, Super Pit, 2016.jpg (background removed)",
+  "author": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Komatsu_PC8000,_Super_Pit,_2016.jpg",
+  "source": "Wikimedia Commons"
  }
 }

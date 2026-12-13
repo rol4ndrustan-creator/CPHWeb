@@ -27,6 +27,7 @@ function hero() {
   return h`<section class="hero grain" aria-labelledby="hero-h">
   <div class="hero-media" data-hero-seq>
     ${shots.map(([src, cap], i) => h`<figure class="${i === 0 ? 'on' : ''}" data-cap="${cap}">${C.img(src, '', i === 0 ? { eager: true, sizes: '100vw' } : { sizes: '100vw' })}</figure>`)}
+    <video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" data-hero-film data-wide="${ctx.asset('video/hero')}" data-tall="${ctx.asset('video/hero-tall')}" data-shot="3.5"></video>
   </div>
   <img class="hero-tire" src="${ctx.asset('img/products/tires/ms401.webp')}" alt="" data-hero-tire width="232" height="174">
   <p class="hero-cap" aria-hidden="true"><i></i><span data-hero-cap>${shots[0][1]}</span></p>

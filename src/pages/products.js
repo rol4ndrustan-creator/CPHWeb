@@ -128,6 +128,7 @@ function category(c) {
 </header>
 ${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map((p) => C.productCard(p)), path) : browser(c.slug, items, path)}
 ${['lubricants', 'grease'].includes(c.slug) ? packBand(c.slug) : ''}
+${c.slug === 'batteries' ? require('../lib/vehicles').strip() : ''}
 ${c.slug === 'grease' ? h`<section class="sec sec-tight light2"><div class="wrap">${C.fold(s('cs.h'), s('svc.pubH'), require('../lib/cases').caseStudies({ cat: 'grease', head: false }))}</div></section>` : ''}
 ${c.slug === 'lubricants' ? h`<section class="sec sec-tight light2 lmap-sec"><div class="wrap">${C.fold(s('lm.h'), s('svc.pubH'), h`${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}`)}</div></section>` : ''}`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };

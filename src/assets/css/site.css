@@ -3548,17 +3548,6 @@ html { font-size: 93.75%; } /* 15px base */
 .pack-k{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-top:4px}
 @media (max-width:760px){.pack{grid-template-columns:1fr}.pack-row{justify-content:flex-start}}
 
-/* Vehicle drawings (src/lib/vehicles.js) */
-.vh { display: block; width: 100%; height: auto; }
-.vh .vh-hub, .vh .vh-win { fill: var(--paper); }
-.vh-grid { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
-.vh-card { background: #fff; border: 1px solid var(--line-l); border-radius: 14px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
-.vh-art { display: block; color: var(--ink); background: radial-gradient(circle at 50% 70%, #fff, #EFEFEB 80%); border-radius: 10px; padding: 12px 18px 8px; margin-bottom: 8px; }
-.vh-type { font: 500 10px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-.vh-name { font-weight: 600; font-size: var(--t-sm, .9rem); line-height: 1.3; }
-.vh-val { margin-top: auto; padding-top: 8px; font: 600 var(--t-sm, .9rem)/1 var(--f-mono); color: var(--red); }
-.dtab-fit { max-width: none; }
-.vh-row { display: inline-block; width: 46px; vertical-align: middle; margin-right: 10px; color: var(--ink); }
 /* Product images share one canvas (scripts/normalize-images.py); field photos fill the frame */
 .pc-media { padding: 10px; }
 .pd-stage { padding: 5%; }
@@ -3573,3 +3562,49 @@ html { font-size: 93.75%; } /* 15px base */
 @media (min-width: 1100px) { .pd-data .wrap:has(> .dtab + .dtab) { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); align-items: start; } }
 .pd-data .dtab-fit, .pd-data .cs { grid-column: 1 / -1; }
 .pv-pack svg { width: 80%; }
+/* Hero film (Remotion, video/): fades in over the photo once it plays */
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease-io); }
+.has-film .hero-film { opacity: 1; }
+
+/* Fleet cards (src/lib/vehicles.js): dark bay, real cut-out photos on a lit floor */
+.dtab-fit { background: radial-gradient(120% 80% at 50% 0%, #1b1d22 0%, #0C0D0F 60%); color: #fff; border-radius: 24px; padding: clamp(22px, 3vw, 40px); position: relative; overflow: hidden; }
+.dtab-fit::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 32px 100%; mask: linear-gradient(180deg, #000, transparent 70%); pointer-events: none; }
+.dtab-fit .h-m { color: #fff; position: relative; }
+.dtab-fit .muted, .dtab-fit .small { color: rgba(255,255,255,.55); position: relative; }
+.fl-grid { list-style: none; margin: 18px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; position: relative; }
+.fl-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; border-radius: 18px; background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.015) 55%); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(6px); overflow: hidden; transition: transform .5s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease); }
+.fl-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.10) 50%, transparent 65%); transform: translateX(-120%); transition: transform 1s var(--ease); pointer-events: none; }
+.fl-card:hover { transform: translateY(-4px); border-color: rgba(200,16,46,.55); box-shadow: 0 18px 40px -18px rgba(200,16,46,.45); }
+.fl-card:hover::after { transform: translateX(120%); }
+.fl-n { position: absolute; top: 12px; left: 14px; font: 500 10px/1 var(--f-mono); letter-spacing: .14em; color: rgba(255,255,255,.4); z-index: 2; }
+.fl-stage { position: relative; display: block; aspect-ratio: 16 / 10; margin: 0 -6px 8px; }
+.fl-stage::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 6%; height: 34%; background: radial-gradient(50% 50% at 50% 70%, rgba(200,16,46,.38), transparent 75%); filter: blur(10px); }
+.fl-img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)); transition: transform .6s var(--ease); }
+.fl-card:hover .fl-img { transform: scale(1.05) translateY(-2px); }
+.fl-floor { position: absolute; left: 4%; right: 4%; bottom: 2%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,90,110,.9), transparent); box-shadow: 0 0 12px 1px rgba(200,16,46,.7); }
+.fl-cls { font: 500 10px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.fl-name { font: 600 var(--t-sm, .92rem)/1.3 var(--f-display); color: #fff; }
+.fl-val { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; font: 600 .95rem/1 var(--f-mono); color: #fff; }
+.fl-val i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px 2px rgba(200,16,46,.8); }
+.fl-ph { font: 400 9.5px/1.3 var(--f-mono); color: rgba(255,255,255,.35); margin-top: 6px; }
+.fl-thumb { display: inline-block; width: 56px; height: 36px; vertical-align: middle; margin-right: 10px; border-radius: 8px; background: radial-gradient(60% 60% at 50% 80%, rgba(200,16,46,.25), #15161a); overflow: hidden; }
+.fl-thumb img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 90%; }
+@media (prefers-reduced-motion: reduce) { .fl-card, .fl-card::after, .fl-img { transition: none; } }
+/* Fleet strip: 30 vehicles drift past on a dark lit floor */
+.fs-sec { background: radial-gradient(90% 70% at 50% 100%, #2a0d14 0%, #0C0D0F 55%); color: #fff; overflow: hidden; }
+.fs-sec .idx, .fs-sec .lede { color: rgba(255,255,255,.62); }
+.fs-sec .h-l { color: #fff; max-width: 22ch; }
+.fs-head { display: grid; gap: 12px; max-width: 760px; margin-bottom: clamp(24px, 4vw, 48px); }
+.fs-track { overflow: hidden; mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); outline-offset: -4px; }
+.fs-row { list-style: none; margin: 0; padding: 0 0 10px; display: flex; gap: 18px; width: max-content; animation: fs-move 90s linear infinite; }
+.fs-track:hover .fs-row, .fs-track:focus .fs-row { animation-play-state: paused; }
+@keyframes fs-move { to { transform: translateX(-50%); } }
+.fs-item { width: 230px; flex: none; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 16px; border-radius: 18px; background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.01) 60%); border: 1px solid rgba(255,255,255,.08); }
+.fs-stage { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 8px; }
+.fs-stage::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 3%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,90,110,.85), transparent); box-shadow: 0 0 12px 1px rgba(200,16,46,.6); }
+.fs-stage img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 12px rgba(0,0,0,.65)); }
+.fs-cls { font: 500 10px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.fs-item strong { font: 600 .92rem/1.25 var(--f-display); }
+.fs-note { color: rgba(255,255,255,.42); margin-top: 18px; max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { .fs-row { animation: none; } .fs-track { overflow-x: auto; } }
+.fl-none { display: grid; place-items: center; height: 100%; font: 600 .8rem/1.2 var(--f-display); color: rgba(255,255,255,.5); }

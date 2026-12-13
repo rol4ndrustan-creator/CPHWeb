@@ -652,6 +652,11 @@
    "id": "Ilustrasi kemasan, foto menyusul",
    "en": "Pack illustration, photo to follow",
    "zh": "包装示意图，实物照片待补"
+  },
+  "photoRef": {
+   "id": "Foto acuan",
+   "en": "Reference photo",
+   "zh": "参考图片"
   }
  },
  "catIntro": {
@@ -2327,6 +2332,28 @@
    "id": "Saya ingin menanyakan gemuk Mobil dalam kemasan pail 16 kg / drum 180 kg.",
    "en": "I would like to ask about Mobil greases in 16 kg pails / 180 kg drums.",
    "zh": "我想咨询 16 公斤小桶 / 180 公斤大桶装的美孚润滑脂。"
+  }
+ },
+ "fleet": {
+  "k": {
+   "id": "Armada di lapangan",
+   "en": "Fleet in the field",
+   "zh": "现场车队"
+  },
+  "h": {
+   "id": "Kendaraan dan alat yang paling banyak di Sulawesi",
+   "en": "The vehicles and machines most common in Sulawesi",
+   "zh": "苏拉威西最常见的车辆与设备"
+  },
+  "lead": {
+   "id": "Tiga puluh unit yang paling sering kami temui di tambang, smelter, jalan dan kota. Sebutkan unit Anda di WhatsApp, kami carikan aki, ban dan pelumasnya.",
+   "en": "Thirty units we meet most at mines, smelters, on the road and in town. Name yours on WhatsApp and we find its battery, tyres and lubricants.",
+   "zh": "我们在矿山、冶炼厂、公路和城市中最常见的三十种车辆与设备。在 WhatsApp 告诉我们您的设备，我们为您匹配蓄电池、轮胎和润滑油。"
+  },
+  "note": {
+   "id": "Daftar disusun dari data penjualan GAIKINDO, jaringan dealer di Makassar dan unit di kawasan tambang nikel Sulawesi. Foto: Wikimedia Commons, kredit di halaman kredit foto.",
+   "en": "Compiled from GAIKINDO sales data, Makassar dealer networks and the units at Sulawesi nickel sites. Photos: Wikimedia Commons, credited on the photo credits page.",
+   "zh": "根据 GAIKINDO 销售数据、望加锡经销网络及苏拉威西镍矿区设备整理。图片：Wikimedia Commons，致谢见图片版权页。"
   }
  }
 }

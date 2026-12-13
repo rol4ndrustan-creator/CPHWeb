@@ -95,6 +95,18 @@ window.CPHpub = function (href) {
   var seq = $('[data-hero-seq]');
   if (seq) {
     var figs = $$('figure', seq), cap = $('[data-hero-cap]'), i = 0;
+    // Remotion hero film (video/): plays when motion is allowed and the connection is not on data saver.
+    var film = $('[data-hero-film]', seq), conn = navigator.connection || {};
+    if (film && !reduce && !conn.saveData) {
+      var tall = w.innerHeight > w.innerWidth * 1.05, base = film.getAttribute(tall ? 'data-tall' : 'data-wide');
+      var canWebm = film.canPlayType('video/webm; codecs="vp9"');
+      film.src = base + (canWebm ? '.webm' : '.mp4');
+      film.addEventListener('playing', function () { seq.classList.add('has-film'); }, { once: true });
+      var shot = parseFloat(film.getAttribute('data-shot')) || 3.5, last = -1, caps = figs.map(function (x) { return x.getAttribute('data-cap'); });
+      film.addEventListener('timeupdate', function () { var k = Math.floor(film.currentTime / shot) % caps.length; if (k !== last && cap) { last = k; cap.textContent = caps[k]; } });
+      var p = film.play(); if (p && p.catch) p.catch(function () {});
+      figs = [];
+    }
     if (!reduce && figs.length > 1) setInterval(function () {
       if (d.hidden) return;
       figs[i].classList.remove('on'); i = (i + 1) % figs.length; figs[i].classList.add('on');
