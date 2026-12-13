@@ -1,5 +1,22 @@
 [
  {
+  "id": "btr-mobilith-shc1500",
+  "products": ["mobilith-shc"],
+  "customer": "PT BTR New Energy Materials Indonesia",
+  "where": {"id": "IMIP Morowali, Sulawesi Tengah", "en": "IMIP Morowali, Central Sulawesi", "zh": "中苏拉威西 莫罗瓦利 IMIP 园区"},
+  "equipment": {"id": "Bantalan roda kereta tunnel kiln (66 kereta, 396 bantalan)", "en": "Tunnel kiln cart wheel bearings (66 carts, 396 bearings)", "zh": "隧道窑窑车车轮轴承（66 辆窑车，396 个轴承）"},
+  "product": "Mobilith SHC 1500",
+  "headline": {"id": "Gemuk tidak lagi meleleh di tunnel kiln", "en": "No more grease melting in the tunnel kiln", "zh": "隧道窑内润滑脂不再熔化"},
+  "situation": {"id": "Pabrik material anoda grafit (130.000 t/tahun). Bantalan roda kereta kiln berputar di bawah 10 rpm dengan beban tinggi, debu, dan kiln hingga 1.200 °C dalam siklus 36 jam. Gemuk lithium mineral NLGI 2 meleleh, pelumasan berlebih, dan bantalan rusak.", "en": "An anode graphite plant (130,000 t/yr). Kiln cart wheel bearings turn below 10 rpm under high load and dust, with the kiln at up to 1,200 °C on a 36-hour cycle. A mineral lithium NLGI 2 grease was melting, bearings were over-greased and failing.", "zh": "负极石墨材料工厂（年产 130,000 吨）。窑车车轮轴承转速低于 10 rpm，负荷高、粉尘大，窑温最高 1,200 °C，每周期 36 小时。原用矿物油锂基 NLGI 2 润滑脂出现熔化、过量加脂和轴承损坏。"},
+  "action": {"id": "CPH dan ExxonMobil menginspeksi pelumasan di lokasi, lalu mengganti ke Mobilith SHC 1500 (sintetis, NLGI 1,5, base oil ISO VG 1500, -30 sampai 150 °C) dengan jadwal pelumasan terkendali dan analisis gemuk Mobil Serv. Uji coba 2 siklus (72 jam): bantalan 60–65 °C, gemuk tidak meleleh, terlumasi penuh, tanpa kontaminasi.", "en": "CPH and ExxonMobil inspected lubrication on site, then switched to Mobilith SHC 1500 (synthetic, NLGI 1.5, ISO VG 1500 base oil, -30 to 150 °C) with controlled greasing and Mobil Serv grease analysis. Trial over 2 cycles (72 h): bearings at 60–65 °C, no melting, fully greased, no contamination.", "zh": "CPH 与埃克森美孚现场检查润滑状况，改用 Mobilith SHC 1500（合成、NLGI 1.5、ISO VG 1500 基础油、-30 至 150 °C），并实施受控加脂和 Mobil Serv 润滑脂分析。两个周期（72 小时）试用：轴承 60–65 °C，无熔化，润滑充分，无污染。"},
+  "stats": [
+   {"v": "240 → 80", "l": {"id": "pelumasan ulang per tahun", "en": "re-greasing jobs per year", "zh": "每年重新加脂次数"}},
+   {"v": "3,168 kg", "l": {"id": "limbah gemuk berkurang per tahun", "en": "less grease waste per year", "zh": "每年减少废脂"}},
+   {"v": "US$1,132,014", "l": {"id": "potensi manfaat per tahun (estimasi)", "en": "potential benefit per year (estimate)", "zh": "每年潜在效益（估算）"}}
+  ],
+  "note": {"id": "Sumber: Engineering Benefit Report ExxonMobil Lubricants Indonesia dan PT Catur Putraharmonis. Angka per tahun adalah estimasi dari asumsi harga, nilai produksi dan kurs Rp 15.000/US$, bukan hasil terukur.", "en": "Source: Engineering Benefit Report by ExxonMobil Lubricants Indonesia and PT Catur Putraharmonis. Annual figures are estimates built on assumed prices, production value and Rp 15,000/US$, not measured results.", "zh": "来源：埃克森美孚润滑油印尼公司与 PT Catur Putraharmonis 联合编写的工程效益报告。年度数字基于假设价格、产值和 1 美元兑 15,000 印尼盾的估算，并非实测结果。"}
+ },
+ {
   "id": "karunia-armada-xhp462moly",
   "products": ["mobilgrease-xhp"],
   "customer": "PT Karunia Armada Indonesia",

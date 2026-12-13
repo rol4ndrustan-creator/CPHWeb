@@ -188,9 +188,9 @@
    "zh": "运输不断。"
   },
   "lead": {
-   "en": "Tires, lubricants, grease and batteries for mines, smelters and fleets across Sulawesi and Eastern Indonesia. Stocked in five warehouses, backed by our own technical team.",
-   "id": "Ban, pelumas, gemuk dan aki untuk tambang, smelter dan armada di Sulawesi dan Indonesia Timur. Stok di lima gudang, didukung tim teknis kami sendiri.",
-   "zh": "为苏拉威西及印尼东部的矿山、冶炼厂和车队供应轮胎、润滑油、润滑脂和蓄电池。五座仓库备货，自有技术团队支持。"
+   "en": "Tires, lubricants, grease and batteries for mines, smelters and fleets across Sulawesi and Eastern Indonesia. Stocked in five warehouses, backed by a specialist technical team.",
+   "id": "Ban, pelumas, gemuk dan aki untuk tambang, smelter dan armada di Sulawesi dan Indonesia Timur. Stok di lima gudang, didukung tim teknis spesialis.",
+   "zh": "为苏拉威西及印尼东部的矿山、冶炼厂和车队供应轮胎、润滑油、润滑脂和蓄电池。五座仓库备货，专业技术团队支持。"
   },
   "explore": {
    "en": "Explore products",
@@ -651,9 +651,9 @@
  },
  "catIntro": {
   "tires": {
-   "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Hankook, Michelin, Dunlop, Westlake, MAXAM, Maxima, Apollo and MRF.",
-   "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pick-up dan van, serta ban off-the-road untuk dump truck, loader dan grader. Hankook, Michelin, Dunlop, Westlake, MAXAM, Maxima, Apollo dan MRF.",
-   "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括韩泰、米其林、邓禄普、西湖、MAXAM、Maxima、阿波罗和 MRF。"
+   "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Westlake, MAXAM, Hankook, Michelin, Dunlop, Maxima, Apollo and MRF.",
+   "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pick-up dan van, serta ban off-the-road untuk dump truck, loader dan grader. Westlake, MAXAM, Hankook, Michelin, Dunlop, Maxima, Apollo dan MRF.",
+   "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括西湖（Westlake）、MAXAM、韩泰、米其林、邓禄普、Maxima、阿波罗和 MRF。"
   },
   "lubricants": {
    "en": "Mobil engine, hydraulic, gear, turbine, gas engine, compressor and slideway oils for mobile fleets and fixed plant.",
@@ -1356,9 +1356,9 @@
    "zh": "摘自我们2024–2026年与埃克森美孚润滑油印尼公司共同编写的工程效益方案。各数字均为试用前的预估，并非实测结果。客户名称已隐去。"
   },
   "pubH": {
-   "en": "Results ExxonMobil has published",
-   "id": "Hasil yang dipublikasikan ExxonMobil",
-   "zh": "埃克森美孚公布的成果"
+   "en": "Results reported by ExxonMobil",
+   "id": "Hasil yang dilaporkan ExxonMobil",
+   "zh": "埃克森美孚报告的成果"
   }
  },
  "res": {
@@ -1876,14 +1876,14 @@
    "zh": "实际案例"
   },
   "h": {
-   "id": "Hasil di tambang Indonesia",
-   "en": "Results at Indonesian mines",
-   "zh": "印尼矿山的实际成果"
+   "id": "Hasil di tambang dan smelter Indonesia",
+   "en": "Results at Indonesian mines and smelters",
+   "zh": "印尼矿山与冶炼厂的实际成果"
   },
   "lead": {
-   "id": "Dipublikasikan oleh ExxonMobil Lubricants Indonesia untuk pelumas Mobil di lokasi tambang Kalimantan.",
-   "en": "Published by ExxonMobil Lubricants Indonesia for Mobil lubricants at Kalimantan mining sites.",
-   "zh": "由 ExxonMobil Lubricants Indonesia 发布，涉及加里曼丹矿区使用的美孚润滑油。"
+   "id": "Dari ExxonMobil Lubricants Indonesia untuk pelumas Mobil di tambang Kalimantan dan kawasan industri Morowali.",
+   "en": "From ExxonMobil Lubricants Indonesia, for Mobil lubricants at Kalimantan mines and the Morowali industrial park.",
+   "zh": "来自埃克森美孚润滑油印尼公司，涵盖加里曼丹矿山和莫罗瓦利工业园区的美孚润滑油应用。"
   },
   "sit": {
    "id": "Situasi",
@@ -1901,9 +1901,9 @@
    "zh": "查看案例"
   },
   "disc": {
-   "id": "Setiap hasil didasarkan pada pengalaman satu pelanggan, sebagaimana dipublikasikan ExxonMobil. Hasil aktual dapat berbeda tergantung peralatan, perawatan, kondisi operasi dan pelumas sebelumnya.",
-   "en": "Each result is based on the experience of a single customer, as published by ExxonMobil. Actual results vary with equipment, maintenance, operating conditions and the lubricant used before.",
-   "zh": "每项结果均基于 ExxonMobil 发布的单一客户经验。实际结果因设备、维护、工况及此前所用润滑油而异。"
+   "id": "Setiap hasil didasarkan pada pengalaman satu pelanggan, sebagaimana dilaporkan ExxonMobil. Hasil aktual dapat berbeda tergantung peralatan, perawatan, kondisi operasi dan pelumas sebelumnya.",
+   "en": "Each result is based on the experience of a single customer, as reported by ExxonMobil. Actual results vary with equipment, maintenance, operating conditions and the lubricant used before.",
+   "zh": "每项结果均基于埃克森美孚报告的单一客户经验。实际结果因设备、维护、工况及此前所用润滑油而异。"
   },
   "pd": {
    "id": "Bukti kinerja",
@@ -2270,6 +2270,58 @@
    "en": "site photos from the visits",
    "id": "foto lapangan dari kunjungan",
    "zh": "张现场照片"
+  }
+ },
+ "pack": {
+  "k": {
+   "id": "Kemasan",
+   "en": "Packaging",
+   "zh": "包装"
+  },
+  "hLube": {
+   "id": "Pelumas dalam pail 20 L dan drum 208 L",
+   "en": "Lubricants in 20 L pails and 208 L drums",
+   "zh": "润滑油提供 20 升桶装与 208 升大桶"
+  },
+  "hGrease": {
+   "id": "Gemuk Mobil dalam pail 16 kg dan drum 180 kg",
+   "en": "Mobil greases in 16 kg pails and 180 kg drums",
+   "zh": "美孚润滑脂提供 16 公斤桶装与 180 公斤大桶"
+  },
+  "leadLube": {
+   "id": "Pail untuk servis harian dan lokasi kecil, drum untuk workshop dan kontrak armada. Sebutkan kemasan saat bertanya di WhatsApp.",
+   "en": "Pails for daily service and small sites, drums for workshops and fleet contracts. Name the pack when you ask on WhatsApp.",
+   "zh": "小桶适合日常保养和小型现场，大桶适合维修车间和车队合同。在 WhatsApp 询价时请注明包装。"
+  },
+  "leadGrease": {
+   "id": "Pail untuk pompa gemuk dan servis lapangan, drum untuk sistem pelumasan otomatis dan pemakaian besar. Sebutkan kemasan saat bertanya di WhatsApp.",
+   "en": "Pails for grease guns and field service, drums for automatic lube systems and high use. Name the pack when you ask on WhatsApp.",
+   "zh": "小桶适合黄油枪和现场保养，大桶适合自动润滑系统和大用量。在 WhatsApp 询价时请注明包装。"
+  },
+  "pail": {
+   "id": "Pail",
+   "en": "Pail",
+   "zh": "小桶"
+  },
+  "drum": {
+   "id": "Drum",
+   "en": "Drum",
+   "zh": "大桶"
+  },
+  "ask": {
+   "id": "Tanya kemasan",
+   "en": "Ask about packs",
+   "zh": "咨询包装"
+  },
+  "msgLube": {
+   "id": "Saya ingin menanyakan pelumas Mobil dalam kemasan pail 20 L / drum 208 L.",
+   "en": "I would like to ask about Mobil lubricants in 20 L pails / 208 L drums.",
+   "zh": "我想咨询 20 升小桶 / 208 升大桶装的美孚润滑油。"
+  },
+  "msgGrease": {
+   "id": "Saya ingin menanyakan gemuk Mobil dalam kemasan pail 16 kg / drum 180 kg.",
+   "en": "I would like to ask about Mobil greases in 16 kg pails / 180 kg drums.",
+   "zh": "我想咨询 16 公斤小桶 / 180 公斤大桶装的美孚润滑脂。"
   }
  }
 }

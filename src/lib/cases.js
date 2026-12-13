@@ -22,8 +22,9 @@ const card = (c) => {
 };
 
 // list: case objects; head: whether to print the section heading
-const caseStudies = ({ slug = null, head = true } = {}) => {
-  const list = slug ? CASES.filter((c) => c.products.includes(slug)) : CASES;
+const caseStudies = ({ slug = null, cat = null, head = true } = {}) => {
+  const inCat = (c) => c.products.some((x) => (products.find((p) => p.slug === x) || {}).category === cat);
+  const list = slug ? CASES.filter((c) => c.products.includes(slug)) : cat ? CASES.filter(inCat) : CASES;
   if (!list.length) return '';
   return h`<div class="cs">
   ${head ? h`<div class="cs-head"><p class="idx">${s('cs.idx')}</p><h2 class="h-l">${s('cs.h')}</h2><p class="lede">${s('cs.lead')}</p></div>` : h`<h2 class="h-m">${s('cs.pd')}</h2>`}

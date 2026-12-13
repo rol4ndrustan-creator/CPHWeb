@@ -1,303 +1,5 @@
 [
  {
-  "id": "tires/ah51",
-  "slug": "ah51",
-  "category": "tires",
-  "group": "tbr-longhaul",
-  "brand": "hankook",
-  "model": "AH51",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "rental"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Long haul, regional and urban",
-   "id": "Jarak jauh, antarkota dan dalam kota",
-   "zh": "长途、城际及城市运输"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Full-depth 3D sipes keep traction through the life of the tread and lock adjacent blocks together",
-    "Hidden grooves open up as the tread wears, restoring water channels for wet grip",
-    "Tread Wear Equalised Stepper (T.W.E.S.): small stepped blocks even out wear and help prevent stone trapping",
-    "Wide blocks add tread strength"
-   ],
-   "id": [
-    "Sipe 3D sedalam tapak menjaga traksi sepanjang umur ban dan mengunci antarblok",
-    "Alur tersembunyi muncul saat tapak aus, membuka saluran air untuk cengkeraman basah",
-    "T.W.E.S.: blok kecil bertingkat meratakan keausan dan mencegah batu terjebak",
-    "Blok lebar menambah kekuatan tapak"
-   ],
-   "zh": [
-    "全深度3D刀槽在整个胎面寿命内保持牵引力并锁定花纹块",
-    "隐藏沟槽随磨损显露，恢复排水以提升湿地抓地力",
-    "T.W.E.S. 阶梯式小花纹块使磨耗均匀并防止夹石",
-    "宽花纹块提升胎面强度"
-   ]
-  },
-  "image": {
-   "src": "products/tires/ah51.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "highway",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "4–5"
-  }
- },
- {
-  "id": "tires/ah35",
-  "slug": "ah35",
-  "category": "tires",
-  "group": "tbr-longhaul",
-  "brand": "hankook",
-  "model": "AH35",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "rental"
-  ],
-  "sizes": [
-   "7.50R16 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Long haul, regional and urban",
-   "id": "Jarak jauh, antarkota dan dalam kota",
-   "zh": "长途、城际及城市运输"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Wide tread footprint for mileage",
-    "Four wavy straight grooves for traction and water drainage on long-haul and regional routes",
-    "3D sipes for traction",
-    "Profile designed with Stiffness Control Contour Theory (SCCT) for handling, braking and durability"
-   ],
-   "id": [
-    "Tapak lebar untuk jarak tempuh lebih panjang",
-    "Empat alur lurus bergelombang untuk traksi dan pembuangan air",
-    "Sipe 3D untuk traksi",
-    "Profil SCCT untuk handling, pengereman dan daya tahan"
-   ],
-   "zh": [
-    "宽胎面提升行驶里程",
-    "四条波浪直沟提供牵引力和排水",
-    "3D刀槽提升牵引力",
-    "SCCT轮廓设计兼顾操控、制动与耐久"
-   ]
-  },
-  "image": {
-   "src": "products/tires/ah35.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "highway",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "4, 6"
-  }
- },
- {
-  "id": "tires/am09",
-  "slug": "am09",
-  "category": "tires",
-  "group": "tbr-mixed",
-  "brand": "hankook",
-  "model": "AM09",
-  "publish": "live",
-  "industries": [
-   "construction",
-   "mining",
-   "plantation",
-   "logistics"
-  ],
-  "sizes": [
-   "7.50R16 14PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Mixed service",
-   "id": "Pemakaian campuran",
-   "zh": "混合工况"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Closed shoulder blocks with shoulder lugs for driving stability and lower tread temperature",
-    "Polygonal blocks with stepped edge grooves for braking and stability",
-    "Wide tread profile for even contact and tread life",
-    "High-structure carbon black compound",
-    "Stone ejectors keep grooves clear"
-   ],
-   "id": [
-    "Blok bahu tertutup dengan lug untuk stabilitas dan suhu tapak lebih rendah",
-    "Blok poligonal dan alur tepi bertingkat untuk pengereman",
-    "Profil tapak lebar untuk kontak merata",
-    "Kompon carbon black berstruktur tinggi",
-    "Pelontar batu menjaga alur tetap bersih"
-   ],
-   "zh": [
-    "封闭式胎肩带花纹块，提升稳定性并降低胎面温度",
-    "多边形花纹块与阶梯边沟提升制动",
-    "宽胎面实现均匀接地",
-    "高结构炭黑胶料",
-    "排石器保持沟槽清洁"
-   ]
-  },
-  "image": {
-   "src": "products/tires/am09.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "mixed",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "4, 7"
-  }
- },
- {
-  "id": "tires/dm04",
-  "slug": "dm04",
-  "category": "tires",
-  "group": "tbr-mixed",
-  "brand": "hankook",
-  "model": "DM04",
-  "publish": "live",
-  "industries": [
-   "construction",
-   "mining",
-   "plantation"
-  ],
-  "sizes": [
-   "7.50R16 14PR",
-   "10.00R20 16PR",
-   "11.00R20 16PR",
-   "12.00R20 18PR",
-   "11R22.5 16PR",
-   "12.00R24 18PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Mixed service, drive axle",
-   "id": "Pemakaian campuran, sumbu penggerak",
-   "zh": "混合工况，驱动轴"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Aggressive lug pattern with open shoulder blocks for grip and stone ejection",
-    "Four-belt casing construction with a protective layer",
-    "Large tread blocks and compound for resistance to cuts, chipping and abrasion"
-   ],
-   "id": [
-    "Pola lug agresif dengan bahu terbuka untuk cengkeraman dan pelontaran batu",
-    "Konstruksi 4 sabuk dengan lapisan pelindung",
-    "Blok besar dan kompon tahan sayat, gompal dan abrasi"
-   ],
-   "zh": [
-    "开放式胎肩的强力块状花纹，抓地并排石",
-    "四层带束层加保护层结构",
-    "大花纹块及胶料抗割、抗崩块、耐磨"
-   ]
-  },
-  "image": {
-   "src": "products/tires/dm04.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "mixed",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "4, 8"
-  }
- },
- {
   "id": "tires/as868",
   "slug": "as868",
   "category": "tires",
@@ -1789,24 +1491,26 @@
   ]
  },
  {
-  "id": "tires/sp343",
-  "slug": "sp343",
+  "id": "tires/cb760",
+  "slug": "cb760",
   "category": "tires",
-  "group": "tbr-other",
-  "brand": "dunlop",
-  "model": "SP343",
+  "group": "otr",
+  "brand": "westlake",
+  "model": "CB760",
   "publish": "live",
   "industries": [
-   "logistics"
+   "mining",
+   "construction",
+   "ports"
   ],
   "sizes": [
-   "11R22.5"
+   "23.5R25 TL E3/L3"
   ],
   "withheld": false,
   "label": {
-   "en": "Commercial radial",
-   "id": "Radial komersial",
-   "zh": "商用子午线胎"
+   "en": "OTR radial for loaders and earthmovers",
+   "id": "Radial OTR untuk loader dan alat pemindah tanah",
+   "zh": "装载机及土方设备用工程子午胎"
   },
   "applications": {
    "en": [],
@@ -1819,107 +1523,53 @@
    "zh": []
   },
   "image": {
-   "src": "products/tires/sp343.webp",
-   "source": "src-cph-catalog",
+   "src": "products/tires/cb760.webp",
+   "source": "src-westlake-otr-2025",
    "alt": null
   },
   "tds": null,
   "facets": {
-   "construction": "tbr",
-   "terrain": null,
-   "vehicle": "truck-bus"
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
+    "value": "otr",
+    "source": "src-westlake-otr-2025"
    }
   ],
   "internal": {
    "claims": [],
-   "note": "Application and sizes are in catalog graphics, not the text extract."
+   "note": "Application inferred from size class; confirm with the OTR data book."
   },
   "source": {
-   "id": "src-cph-catalog",
-   "page": "19–20"
+   "id": "src-westlake-otr-2025",
+   "page": null
   }
  },
  {
-  "id": "tires/sp320",
-  "slug": "sp320",
+  "id": "tires/cb771",
+  "slug": "cb771",
   "category": "tires",
-  "group": "tbr-other",
-  "brand": "dunlop",
-  "model": "SP320",
+  "group": "otr",
+  "brand": "westlake",
+  "model": "CB771",
   "publish": "live",
   "industries": [
-   "logistics"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Commercial radial",
-   "id": "Radial komersial",
-   "zh": "商用子午线胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": {
-   "src": "products/tires/sp320.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": null,
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": "Application and sizes are in catalog graphics."
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "19–20"
-  }
- },
- {
-  "id": "tires/sp571",
-  "slug": "sp571",
-  "category": "tires",
-  "group": "tbr-other",
-  "brand": "dunlop",
-  "model": "SP571",
-  "publish": "live",
-  "industries": [
-   "logistics"
+   "mining",
+   "construction",
+   "ports"
   ],
   "sizes": [
-   "7.50R16",
-   "10.00R20"
+   "14.00R25 16PR TT"
   ],
   "withheld": false,
   "label": {
-   "en": "Commercial radial",
-   "id": "Radial komersial",
-   "zh": "商用子午线胎"
+   "en": "OTR radial, 14.00R25",
+   "id": "Ban OTR radial, 14.00R25",
+   "zh": "工程子午胎，14.00R25"
   },
   "applications": {
    "en": [],
@@ -1932,81 +1582,21 @@
    "zh": []
   },
   "image": {
-   "src": "products/tires/sp571.webp",
-   "source": "src-cph-catalog",
+   "src": "products/tires/cb771.webp",
+   "source": "src-westlake-otr-2025",
    "alt": null
   },
   "tds": null,
   "facets": {
-   "construction": "tbr",
-   "terrain": null,
-   "vehicle": "truck-bus"
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": "Application and sizes are in catalog graphics."
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "19–20"
-  }
- },
- {
-  "id": "tires/asr35",
-  "slug": "asr35",
-  "category": "tires",
-  "group": "tbr-longhaul",
-  "brand": "aeolus",
-  "model": "ASR35",
-  "publish": "hold",
-  "industries": [],
-  "sizes": [
-   "7.50R15"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Steer, regional",
-   "id": "Roda depan (steer), antarkota",
-   "zh": "转向轴，城际运输"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": {
-   "src": "products/tires/asr35.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "highway",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   },
-   {
-    "key": "sizes",
-    "value": "7.50R15",
-    "source": "src-cph-catalog"
+    "value": "otr",
+    "source": "src-westlake-otr-2025"
    }
   ],
   "internal": {
@@ -2014,29 +1604,87 @@
    "note": null
   },
   "source": {
-   "id": "src-cph-catalog",
-   "page": "21"
+   "id": "src-westlake-otr-2025",
+   "page": null
   }
  },
  {
-  "id": "tires/neo-mine-g",
-  "slug": "neo-mine-g",
+  "id": "tires/cl729w",
+  "slug": "cl729w",
   "category": "tires",
-  "group": "tbr-mixed",
-  "brand": "aeolus",
-  "model": "NEO MINE G",
+  "group": "otr",
+  "brand": "westlake",
+  "model": "CL729W",
   "publish": "hold",
-  "industries": [],
+  "industries": [
+   "mining",
+   "construction",
+   "ports"
+  ],
   "sizes": [
-   "7.50R16",
-   "12.00R24",
-   "325/95R24"
+   "17.5-25 16PR E3/L3"
   ],
   "withheld": false,
   "label": {
-   "en": "Drive, on and off road",
-   "id": "Roda penggerak (drive), jalan aspal dan non-aspal",
-   "zh": "驱动轴，公路及非公路"
+   "en": "Loader, earthmover and grader, 17.5-25",
+   "id": "Loader, alat pemindah tanah dan grader, 17.5-25",
+   "zh": "装载机、土方设备及平地机，17.5-25"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "otr",
+   "terrain": "offroad",
+   "vehicle": "haul-loader"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "otr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Westlake TBR catalog 2025 lists CL729 17.5-25 (12/16 ply, E-3/L-3); confirm CL729W is the same casing before adding its table."
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/cb981",
+  "slug": "cb981",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "westlake",
+  "model": "CB981",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 18PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service, on and off road",
+   "id": "Campuran, jalan aspal dan off-road",
+   "zh": "混合工况，铺装与非铺装路面"
   },
   "applications": {
    "en": [],
@@ -2049,8 +1697,8 @@
    "zh": []
   },
   "image": {
-   "src": "products/tires/neo-mine-g.webp",
-   "source": "src-cph-catalog",
+   "src": "products/tires/cb981.webp",
+   "source": "src-westlake-tbr-2025",
    "alt": null
   },
   "tds": null,
@@ -2063,11 +1711,104 @@
    {
     "key": "construction",
     "value": "tbr",
-    "source": "src-cph-catalog"
-   },
+    "source": "src-westlake-tbr-2025"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-westlake-tbr-2025",
+   "page": null
+  },
+  "tables": [
    {
-    "key": "sizes",
-    "value": "7.50R16, 12.00R24, 325/95R24",
+    "title": "sizes",
+    "cols": [
+     "size",
+     "lr",
+     "si",
+     "rim",
+     "od",
+     "sw",
+     "load"
+    ],
+    "rows": [
+     [
+      "7.50R16",
+      "G/14",
+      "122/118L",
+      "6.00G",
+      "815",
+      "215",
+      "1500"
+     ],
+     [
+      "10.00R20",
+      "H/16",
+      "146/143K",
+      "7.5",
+      "1065",
+      "278",
+      "3000"
+     ],
+     [
+      "10.00R20",
+      "J/18",
+      "149/146J",
+      "7.5",
+      "1065",
+      "278",
+      "3250"
+     ]
+    ],
+    "source": "src-westlake-tbr-2025"
+   }
+  ]
+ },
+ {
+  "id": "tires/md777",
+  "slug": "md777",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "westlake",
+  "model": "MD777",
+  "publish": "hold",
+  "industries": [
+   "logistics",
+   "mining"
+  ],
+  "sizes": [
+   "315/80R22.5 20PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck radial, 315/80R22.5",
+   "id": "Radial truk, 315/80R22.5",
+   "zh": "卡车子午胎，315/80R22.5"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
     "source": "src-cph-catalog"
    }
   ],
@@ -2076,29 +1817,83 @@
    "note": null
   },
   "source": {
-   "id": "src-cph-catalog",
-   "page": "21"
+   "id": "src-cph-quotes",
+   "page": null
   }
  },
  {
-  "id": "tires/neo-agc23",
-  "slug": "neo-agc23",
+  "id": "tires/cr976",
+  "slug": "cr976",
   "category": "tires",
-  "group": "tbr-mixed",
-  "brand": "aeolus",
-  "model": "Neo AGC23",
+  "group": "tbr-other",
+  "brand": "westlake",
+  "model": "CR976",
   "publish": "hold",
-  "industries": [],
+  "industries": [
+   "logistics"
+  ],
   "sizes": [
-   "7.50R16",
-   "8.25R16",
-   "10.00R20"
+   "11R22.5 16PR TL"
   ],
   "withheld": false,
   "label": {
-   "en": "All position",
-   "id": "Semua posisi",
-   "zh": "全轮位"
+   "en": "Truck radial, 11R22.5 tubeless",
+   "id": "Radial truk, 11R22.5 tubeless",
+   "zh": "卡车子午胎，11R22.5 无内胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/mr881",
+  "slug": "mr881",
+  "category": "tires",
+  "group": "lt",
+  "brand": "westlake",
+  "model": "MR881",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light truck, 7.50-16",
+   "id": "Truk ringan, 7.50-16",
+   "zh": "轻型卡车，7.50-16"
   },
   "applications": {
    "en": [],
@@ -2111,25 +1906,20 @@
    "zh": []
   },
   "image": {
-   "src": "products/tires/neo-agc23.webp",
-   "source": "src-cph-catalog",
+   "src": "products/tires/mr881.webp",
+   "source": "src-cph-photo-tires",
    "alt": null
   },
   "tds": null,
   "facets": {
-   "construction": "tbr",
-   "terrain": "mixed",
-   "vehicle": "truck-bus"
+   "construction": "lt-nylon",
+   "terrain": null,
+   "vehicle": "light-truck"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
-   },
-   {
-    "key": "sizes",
-    "value": "7.50R16, 8.25R16, 10.00R20",
+    "value": "lt-nylon",
     "source": "src-cph-catalog"
    }
   ],
@@ -2138,8 +1928,66 @@
    "note": null
   },
   "source": {
-   "id": "src-cph-catalog",
-   "page": "21"
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/mx882",
+  "slug": "mx882",
+  "category": "tires",
+  "group": "lt",
+  "brand": "westlake",
+  "model": "MX882",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR TT"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light truck, 7.50-16",
+   "id": "Truk ringan, 7.50-16",
+   "zh": "轻型卡车，7.50-16"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/mx882.webp",
+   "source": "src-cph-photo-tires",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lt-nylon",
+   "terrain": null,
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lt-nylon",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
   }
  },
  {
@@ -2820,26 +2668,23 @@
   }
  },
  {
-  "id": "tires/cb760",
-  "slug": "cb760",
+  "id": "tires/ah51",
+  "slug": "ah51",
   "category": "tires",
-  "group": "otr",
-  "brand": "westlake",
-  "model": "CB760",
+  "group": "tbr-longhaul",
+  "brand": "hankook",
+  "model": "AH51",
   "publish": "live",
   "industries": [
-   "mining",
-   "construction",
-   "ports"
+   "logistics",
+   "rental"
   ],
-  "sizes": [
-   "23.5R25 TL E3/L3"
-  ],
+  "sizes": null,
   "withheld": false,
   "label": {
-   "en": "OTR radial for loaders and earthmovers",
-   "id": "Radial OTR untuk loader dan alat pemindah tanah",
-   "zh": "装载机及土方设备用工程子午胎"
+   "en": "Long haul, regional and urban",
+   "id": "Jarak jauh, antarkota dan dalam kota",
+   "zh": "长途、城际及城市运输"
   },
   "applications": {
    "en": [],
@@ -2847,85 +2692,41 @@
    "zh": []
   },
   "features": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "Full-depth 3D sipes keep traction through the life of the tread and lock adjacent blocks together",
+    "Hidden grooves open up as the tread wears, restoring water channels for wet grip",
+    "Tread Wear Equalised Stepper (T.W.E.S.): small stepped blocks even out wear and help prevent stone trapping",
+    "Wide blocks add tread strength"
+   ],
+   "id": [
+    "Sipe 3D sedalam tapak menjaga traksi sepanjang umur ban dan mengunci antarblok",
+    "Alur tersembunyi muncul saat tapak aus, membuka saluran air untuk cengkeraman basah",
+    "T.W.E.S.: blok kecil bertingkat meratakan keausan dan mencegah batu terjebak",
+    "Blok lebar menambah kekuatan tapak"
+   ],
+   "zh": [
+    "全深度3D刀槽在整个胎面寿命内保持牵引力并锁定花纹块",
+    "隐藏沟槽随磨损显露，恢复排水以提升湿地抓地力",
+    "T.W.E.S. 阶梯式小花纹块使磨耗均匀并防止夹石",
+    "宽花纹块提升胎面强度"
+   ]
   },
   "image": {
-   "src": "products/tires/cb760.webp",
-   "source": "src-westlake-otr-2025",
+   "src": "products/tires/ah51.webp",
+   "source": "src-cph-catalog",
    "alt": null
   },
   "tds": null,
   "facets": {
-   "construction": "otr",
-   "terrain": "offroad",
-   "vehicle": "haul-loader"
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "otr",
-    "source": "src-westlake-otr-2025"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": "Application inferred from size class; confirm with the OTR data book."
-  },
-  "source": {
-   "id": "src-westlake-otr-2025",
-   "page": null
-  }
- },
- {
-  "id": "tires/cb771",
-  "slug": "cb771",
-  "category": "tires",
-  "group": "otr",
-  "brand": "westlake",
-  "model": "CB771",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "construction",
-   "ports"
-  ],
-  "sizes": [
-   "14.00R25 16PR TT"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "OTR radial, 14.00R25",
-   "id": "Ban OTR radial, 14.00R25",
-   "zh": "工程子午胎，14.00R25"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": {
-   "src": "products/tires/cb771.webp",
-   "source": "src-westlake-otr-2025",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "otr",
-   "terrain": "offroad",
-   "vehicle": "haul-loader"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "otr",
-    "source": "src-westlake-otr-2025"
+    "value": "tbr",
+    "source": "src-cph-catalog"
    }
   ],
   "internal": {
@@ -2933,31 +2734,30 @@
    "note": null
   },
   "source": {
-   "id": "src-westlake-otr-2025",
-   "page": null
+   "id": "src-cph-catalog",
+   "page": "4–5"
   }
  },
  {
-  "id": "tires/cl729w",
-  "slug": "cl729w",
+  "id": "tires/ah35",
+  "slug": "ah35",
   "category": "tires",
-  "group": "otr",
-  "brand": "westlake",
-  "model": "CL729W",
-  "publish": "hold",
+  "group": "tbr-longhaul",
+  "brand": "hankook",
+  "model": "AH35",
+  "publish": "live",
   "industries": [
-   "mining",
-   "construction",
-   "ports"
+   "logistics",
+   "rental"
   ],
   "sizes": [
-   "17.5-25 16PR E3/L3"
+   "7.50R16 16PR"
   ],
   "withheld": false,
   "label": {
-   "en": "Loader, earthmover and grader, 17.5-25",
-   "id": "Loader, alat pemindah tanah dan grader, 17.5-25",
-   "zh": "装载机、土方设备及平地机，17.5-25"
+   "en": "Long haul, regional and urban",
+   "id": "Jarak jauh, antarkota dan dalam kota",
+   "zh": "长途、城际及城市运输"
   },
   "applications": {
    "en": [],
@@ -2965,55 +2765,74 @@
    "zh": []
   },
   "features": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "Wide tread footprint for mileage",
+    "Four wavy straight grooves for traction and water drainage on long-haul and regional routes",
+    "3D sipes for traction",
+    "Profile designed with Stiffness Control Contour Theory (SCCT) for handling, braking and durability"
+   ],
+   "id": [
+    "Tapak lebar untuk jarak tempuh lebih panjang",
+    "Empat alur lurus bergelombang untuk traksi dan pembuangan air",
+    "Sipe 3D untuk traksi",
+    "Profil SCCT untuk handling, pengereman dan daya tahan"
+   ],
+   "zh": [
+    "宽胎面提升行驶里程",
+    "四条波浪直沟提供牵引力和排水",
+    "3D刀槽提升牵引力",
+    "SCCT轮廓设计兼顾操控、制动与耐久"
+   ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ah35.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
   "tds": null,
   "facets": {
-   "construction": "otr",
-   "terrain": "offroad",
-   "vehicle": "haul-loader"
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "otr",
+    "value": "tbr",
     "source": "src-cph-catalog"
    }
   ],
   "internal": {
    "claims": [],
-   "note": "Westlake TBR catalog 2025 lists CL729 17.5-25 (12/16 ply, E-3/L-3); confirm CL729W is the same casing before adding its table."
+   "note": null
   },
   "source": {
-   "id": "src-cph-quotes",
-   "page": null
+   "id": "src-cph-catalog",
+   "page": "4, 6"
   }
  },
  {
-  "id": "tires/cb981",
-  "slug": "cb981",
+  "id": "tires/am09",
+  "slug": "am09",
   "category": "tires",
   "group": "tbr-mixed",
-  "brand": "westlake",
-  "model": "CB981",
+  "brand": "hankook",
+  "model": "AM09",
   "publish": "live",
   "industries": [
-   "mining",
    "construction",
-   "plantation"
+   "mining",
+   "plantation",
+   "logistics"
   ],
   "sizes": [
-   "7.50R16 14PR",
-   "10.00R20 18PR"
+   "7.50R16 14PR"
   ],
   "withheld": false,
   "label": {
-   "en": "Mixed service, on and off road",
-   "id": "Campuran, jalan aspal dan off-road",
-   "zh": "混合工况，铺装与非铺装路面"
+   "en": "Mixed service",
+   "id": "Pemakaian campuran",
+   "zh": "混合工况"
   },
   "applications": {
    "en": [],
@@ -3021,13 +2840,31 @@
    "zh": []
   },
   "features": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "Closed shoulder blocks with shoulder lugs for driving stability and lower tread temperature",
+    "Polygonal blocks with stepped edge grooves for braking and stability",
+    "Wide tread profile for even contact and tread life",
+    "High-structure carbon black compound",
+    "Stone ejectors keep grooves clear"
+   ],
+   "id": [
+    "Blok bahu tertutup dengan lug untuk stabilitas dan suhu tapak lebih rendah",
+    "Blok poligonal dan alur tepi bertingkat untuk pengereman",
+    "Profil tapak lebar untuk kontak merata",
+    "Kompon carbon black berstruktur tinggi",
+    "Pelontar batu menjaga alur tetap bersih"
+   ],
+   "zh": [
+    "封闭式胎肩带花纹块，提升稳定性并降低胎面温度",
+    "多边形花纹块与阶梯边沟提升制动",
+    "宽胎面实现均匀接地",
+    "高结构炭黑胶料",
+    "排石器保持沟槽清洁"
+   ]
   },
   "image": {
-   "src": "products/tires/cb981.webp",
-   "source": "src-westlake-tbr-2025",
+   "src": "products/tires/am09.webp",
+   "source": "src-cph-catalog",
    "alt": null
   },
   "tds": null,
@@ -3040,7 +2877,7 @@
    {
     "key": "construction",
     "value": "tbr",
-    "source": "src-westlake-tbr-2025"
+    "source": "src-cph-catalog"
    }
   ],
   "internal": {
@@ -3048,7 +2885,817 @@
    "note": null
   },
   "source": {
-   "id": "src-westlake-tbr-2025",
+   "id": "src-cph-catalog",
+   "page": "4, 7"
+  }
+ },
+ {
+  "id": "tires/dm04",
+  "slug": "dm04",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "hankook",
+  "model": "DM04",
+  "publish": "live",
+  "industries": [
+   "construction",
+   "mining",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50R16 14PR",
+   "10.00R20 16PR",
+   "11.00R20 16PR",
+   "12.00R20 18PR",
+   "11R22.5 16PR",
+   "12.00R24 18PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Mixed service, drive axle",
+   "id": "Pemakaian campuran, sumbu penggerak",
+   "zh": "混合工况，驱动轴"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Aggressive lug pattern with open shoulder blocks for grip and stone ejection",
+    "Four-belt casing construction with a protective layer",
+    "Large tread blocks and compound for resistance to cuts, chipping and abrasion"
+   ],
+   "id": [
+    "Pola lug agresif dengan bahu terbuka untuk cengkeraman dan pelontaran batu",
+    "Konstruksi 4 sabuk dengan lapisan pelindung",
+    "Blok besar dan kompon tahan sayat, gompal dan abrasi"
+   ],
+   "zh": [
+    "开放式胎肩的强力块状花纹，抓地并排石",
+    "四层带束层加保护层结构",
+    "大花纹块及胶料抗割、抗崩块、耐磨"
+   ]
+  },
+  "image": {
+   "src": "products/tires/dm04.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "4, 8"
+  }
+ },
+ {
+  "id": "tires/dynapro-mt2-rt05",
+  "slug": "dynapro-mt2-rt05",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Dynapro MT2 (RT05)",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "215/75R15",
+   "235/75R15",
+   "32X11.50R15",
+   "33X12.50R15",
+   "285/70R17",
+   "33X12.50R20",
+   "LT285/55R20"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and pickup, mud terrain",
+   "id": "4x4 dan pick-up, mud terrain",
+   "zh": "四驱车及皮卡，泥地胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Sidewall puncture guards protect the sidewall",
+    "Large tread blocks, designed with 3D engineering, for off-road traction with on-road comfort",
+    "Tread and shoulder lugs work together for traction on hard terrain",
+    "Ejects mud and stones and protects the grooves from stone damage",
+    "Large V-shaped shoulder lugs for extra sidewall protection and off-road traction",
+    "ProMileage technology spreads load evenly under acceleration, braking and cornering for mileage"
+   ],
+   "id": [
+    "Pelindung dinding samping dari tusukan",
+    "Blok tapak besar hasil rekayasa 3D untuk traksi off-road tanpa mengorbankan kenyamanan di jalan",
+    "Tapak dan lug bahu bersama-sama menambah traksi di medan keras",
+    "Mengeluarkan lumpur dan batu serta melindungi alur dari batu",
+    "Lug bahu besar berbentuk V untuk perlindungan dinding samping dan traksi off-road",
+    "Teknologi ProMileage membagi beban merata saat akselerasi, pengereman dan menikung untuk jarak tempuh"
+   ],
+   "zh": [
+    "胎侧防刺保护",
+    "3D工程设计的大花纹块，兼顾越野牵引力与公路舒适性",
+    "胎面与胎肩花纹配合，提升硬质地形牵引力",
+    "排出泥石，保护花纹沟免受石子损伤",
+    "大型V形胎肩花纹，加强胎侧保护与越野牵引力",
+    "ProMileage技术在加速、制动和转弯时均匀分布受力，提升里程"
+   ]
+  },
+  "image": {
+   "src": "products/tires/dynapro-mt2-rt05.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "offroad",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-fleet-list"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-fleet-list",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dynapro-mt-rt03",
+  "slug": "dynapro-mt-rt03",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Dynapro MT (RT03)",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "30X9.50R15",
+   "31X10.50R15",
+   "245/75R16",
+   "265/75R16",
+   "265/65R17",
+   "265/70R17",
+   "265/60R18"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and pickup, mud terrain",
+   "id": "4x4 dan pick-up, mud terrain",
+   "zh": "四驱车及皮卡，泥地胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/dynapro-mt-rt03.webp",
+   "source": "src-cph-fleet-list",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "offroad",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-fleet-list"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Image is a low-resolution pattern reference from the fleet list."
+  },
+  "source": {
+   "id": "src-cph-fleet-list",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dynapro-at2-xtreme-rf12",
+  "slug": "dynapro-at2-xtreme-rf12",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Dynapro AT2 Xtreme (RF12)",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "245/75R16",
+   "265/65R17",
+   "265/70R17"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and SUV, all terrain",
+   "id": "4x4 dan SUV, all terrain",
+   "zh": "四驱车及SUV，全地形胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Tread designed for traction in all directions",
+    "Cross-combination scoops on the shoulder for off-road traction",
+    "Deep sidewall blocks protect against cuts and damage off road",
+    "Noise barrier and stabilised tread blocks for a quieter, more comfortable ride on road",
+    "Durable compound and mileage technology for long tread life"
+   ],
+   "id": [
+    "Tapak dirancang untuk traksi ke segala arah",
+    "Scoop kombinasi silang di bahu untuk traksi off-road",
+    "Blok dinding samping yang dalam melindungi dari sobekan dan kerusakan di off-road",
+    "Penghalang suara dan blok tapak yang stabil untuk berkendara lebih senyap dan nyaman di jalan",
+    "Kompon tahan lama dan teknologi jarak tempuh untuk umur tapak panjang"
+   ],
+   "zh": [
+    "胎面设计在各个方向都有抓地力",
+    "胎肩交叉组合凹槽，提升越野牵引力",
+    "加深胎侧花纹块，越野时防割防损",
+    "降噪结构及稳定花纹块，公路行驶更安静舒适",
+    "耐用胶料与里程技术，延长胎面寿命"
+   ]
+  },
+  "image": {
+   "src": "products/tires/dynapro-at2-xtreme-rf12.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "mixed",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/vantra-lt-ra18",
+  "slug": "vantra-lt-ra18",
+  "category": "tires",
+  "group": "lv",
+  "brand": "hankook",
+  "model": "Vantra LT (RA18)",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": [
+   "195R14",
+   "185R14C"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Van and light commercial",
+   "id": "Van dan kendaraan niaga ringan",
+   "zh": "厢式车及轻型商用车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Wide tread with straight vertical and strong lateral grooves for durability, mileage and wet braking",
+    "Wide square profile and long-wearing compound for tread life",
+    "Slim bead filler reduces stress in the bead area for bead durability",
+    "Folded belt-edge tape for high-speed stability and belt durability",
+    "Groove layout shaped for cornering stability"
+   ],
+   "id": [
+    "Tapak lebar dengan alur vertikal lurus dan alur horizontal kuat untuk daya tahan, jarak tempuh dan pengereman di jalan basah",
+    "Profil persegi lebar dan kompon tahan lama untuk umur tapak",
+    "Pengisi bead ramping mengurangi tekanan di area bead",
+    "Tape ujung sabuk lipat untuk stabilitas kecepatan tinggi dan ketahanan sabuk",
+    "Tata letak alur untuk stabilitas saat menikung"
+   ],
+   "zh": [
+    "宽胎面配直纵沟和强横沟，提升耐久、里程及湿地制动",
+    "宽方形轮廓与耐磨胶料，延长胎面寿命",
+    "纤细胎圈填充胶降低胎圈应力，提高耐久",
+    "带束层端部折叠包边，提升高速稳定性与带束耐久",
+    "花纹沟布局提升过弯稳定性"
+   ]
+  },
+  "image": {
+   "src": "products/tires/vantra-lt-ra18.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "highway",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/ah30",
+  "slug": "ah30",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "hankook",
+  "model": "AH30",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental"
+  ],
+  "sizes": [
+   "10.00R20 18PR",
+   "11.00R20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Regional, steer position",
+   "id": "Antarkota, roda depan (steer)",
+   "zh": "城际运输，转向轮"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Wide tread profile for stability, handling and tread life",
+    "Three aggressive zig-zag main grooves for traction and braking",
+    "Asymmetric groove angles help prevent stone retention",
+    "Shoulder lug design and footprint for long, even wear"
+   ],
+   "id": [
+    "Profil tapak lebar untuk stabilitas, handling dan umur tapak",
+    "Tiga alur utama zig-zag agresif untuk traksi dan pengereman",
+    "Sudut alur asimetris membantu mencegah batu tersangkut",
+    "Desain lug bahu dan jejak tapak untuk aus panjang dan merata"
+   ],
+   "zh": [
+    "宽胎面轮廓，提升稳定性、操控与胎面寿命",
+    "三条锯齿主沟，提升牵引与制动",
+    "非对称沟角，防止夹石",
+    "胎肩花纹与接地面设计，磨耗均匀持久"
+   ]
+  },
+  "image": {
+   "src": "products/tires/ah30.webp",
+   "source": "src-hankook-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dm06",
+  "slug": "dm06",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "hankook",
+  "model": "DM06",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "7.50R16 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus radial",
+   "id": "Radial truk & bus",
+   "zh": "卡客车子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/ah31",
+  "slug": "ah31",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "hankook",
+  "model": "AH31",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus radial",
+   "id": "Radial truk & bus",
+   "zh": "卡客车子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/sp343",
+  "slug": "sp343",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "dunlop",
+  "model": "SP343",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Commercial radial",
+   "id": "Radial komersial",
+   "zh": "商用子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/sp343.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Application and sizes are in catalog graphics, not the text extract."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "19–20"
+  }
+ },
+ {
+  "id": "tires/sp320",
+  "slug": "sp320",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "dunlop",
+  "model": "SP320",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Commercial radial",
+   "id": "Radial komersial",
+   "zh": "商用子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/sp320.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Application and sizes are in catalog graphics."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "19–20"
+  }
+ },
+ {
+  "id": "tires/sp571",
+  "slug": "sp571",
+  "category": "tires",
+  "group": "tbr-other",
+  "brand": "dunlop",
+  "model": "SP571",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "7.50R16",
+   "10.00R20"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Commercial radial",
+   "id": "Radial komersial",
+   "zh": "商用子午线胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/sp571.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Application and sizes are in catalog graphics."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "19–20"
+  }
+ },
+ {
+  "id": "tires/grandtrek-mt2",
+  "slug": "grandtrek-mt2",
+  "category": "tires",
+  "group": "lv",
+  "brand": "dunlop",
+  "model": "Grandtrek MT2",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
+  ],
+  "sizes": [
+   "27X8.50R14",
+   "30X9.50R15",
+   "31X10.50R15",
+   "235/75R15",
+   "265/75R16",
+   "265/65R17"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "4x4 and SUV, mud terrain",
+   "id": "4x4 dan SUV, mud terrain",
+   "zh": "四驱车及SUV，泥地胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "All-terrain and off-road tire for SUVs and 4x4s",
+    "Resists cuts and splinters on rocks and mud"
+   ],
+   "id": [
+    "Ban all terrain dan off-road untuk SUV dan 4x4",
+    "Tahan sayatan dan serpihan di bebatuan dan lumpur"
+   ],
+   "zh": [
+    "适用于SUV及四驱车的全地形越野胎",
+    "在岩石和泥地中抗割抗刺"
+   ]
+  },
+  "image": {
+   "src": "products/tires/grandtrek-mt2.webp",
+   "source": "src-dunlop-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "offroad",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-fleet-list"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-fleet-list",
    "page": null
   },
   "tables": [
@@ -3056,66 +3703,77 @@
     "title": "sizes",
     "cols": [
      "size",
-     "lr",
-     "si",
-     "rim",
-     "od",
      "sw",
-     "load"
+     "od",
+     "rim"
     ],
     "rows": [
      [
-      "7.50R16",
-      "G/14",
-      "122/118L",
-      "6.00G",
-      "815",
-      "215",
-      "1500"
+      "27X8.50R14LT 95Q",
+      "218",
+      "680",
+      "7 in"
      ],
      [
-      "10.00R20",
-      "H/16",
-      "146/143K",
-      "7.5",
-      "1065",
-      "278",
-      "3000"
+      "30X9.50R15LT 104Q",
+      "240",
+      "756",
+      "7.5 in"
      ],
      [
-      "10.00R20",
-      "J/18",
-      "149/146J",
-      "7.5",
-      "1065",
-      "278",
-      "3250"
+      "31X10.50R15LT 109Q",
+      "268",
+      "775",
+      "8.5 in"
+     ],
+     [
+      "235/75R15 105Q",
+      "240",
+      "737",
+      "6.5 in"
+     ],
+     [
+      "LT265/75R16 112/109Q",
+      "267",
+      "804",
+      "7.5 in"
+     ],
+     [
+      "265/65R17 112Q",
+      "272",
+      "776",
+      "8 in"
      ]
     ],
-    "source": "src-westlake-tbr-2025"
+    "source": "src-dunlop-id-web"
    }
   ]
  },
  {
-  "id": "tires/md777",
-  "slug": "md777",
+  "id": "tires/grandtrek-at5",
+  "slug": "grandtrek-at5",
   "category": "tires",
-  "group": "tbr-other",
-  "brand": "westlake",
-  "model": "MD777",
-  "publish": "hold",
+  "group": "lv",
+  "brand": "dunlop",
+  "model": "Grandtrek AT5",
+  "publish": "live",
   "industries": [
-   "logistics",
-   "mining"
+   "mining",
+   "plantation",
+   "construction",
+   "rental"
   ],
   "sizes": [
-   "315/80R22.5 20PR"
+   "205/70R15",
+   "235/70R15",
+   "245/75R16",
+   "265/70R16"
   ],
   "withheld": false,
   "label": {
-   "en": "Truck radial, 315/80R22.5",
-   "id": "Radial truk, 315/80R22.5",
-   "zh": "卡车子午胎，315/80R22.5"
+   "en": "SUV and crossover, all terrain",
+   "id": "SUV dan crossover, all terrain",
+   "zh": "SUV及跨界车，全地形胎"
   },
   "applications": {
    "en": [],
@@ -3123,22 +3781,35 @@
    "zh": []
   },
   "features": {
-   "en": [],
-   "id": [],
-   "zh": []
+   "en": [
+    "All-terrain tire for SUVs and crossovers, from asphalt to off-road",
+    "Deep, wide tread pattern for off-road grip and traction on uneven roads"
+   ],
+   "id": [
+    "Ban all terrain untuk SUV dan crossover, dari aspal hingga off-road",
+    "Pola tapak dalam dan lebar untuk cengkeraman off-road dan traksi di jalan tidak rata"
+   ],
+   "zh": [
+    "适用于SUV及跨界车的全地形胎，铺装路面到越野均可",
+    "深而宽的花纹，越野抓地并提升不平路面牵引力"
+   ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/grandtrek-at5.webp",
+   "source": "src-dunlop-id-web",
+   "alt": null
+  },
   "tds": null,
   "facets": {
-   "construction": "tbr",
-   "terrain": null,
-   "vehicle": "truck-bus"
+   "construction": "lv-radial",
+   "terrain": "mixed",
+   "vehicle": "light-vehicle"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-catalog"
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
    }
   ],
   "internal": {
@@ -3148,27 +3819,177 @@
   "source": {
    "id": "src-cph-quotes",
    "page": null
-  }
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "sw",
+     "od",
+     "rim"
+    ],
+    "rows": [
+     [
+      "205/70R15 96T",
+      "209",
+      "671",
+      "6 in"
+     ],
+     [
+      "235/70R15 107S XL",
+      "245",
+      "708",
+      "7 in"
+     ],
+     [
+      "245/75R16 111S",
+      "255",
+      "772",
+      "7 in"
+     ],
+     [
+      "265/70R16 112T",
+      "274",
+      "779",
+      "8 in"
+     ]
+    ],
+    "source": "src-dunlop-id-web"
+   }
+  ]
  },
  {
-  "id": "tires/cr976",
-  "slug": "cr976",
+  "id": "tires/sp-lt-5",
+  "slug": "sp-lt-5",
   "category": "tires",
-  "group": "tbr-other",
-  "brand": "westlake",
-  "model": "CR976",
-  "publish": "hold",
+  "group": "lv",
+  "brand": "dunlop",
+  "model": "SP LT 5",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": [
+   "165R13C 8PR",
+   "175R13C 8PR",
+   "185R14C 8PR",
+   "195R14C 8PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Light commercial vehicle, 8PR",
+   "id": "Kendaraan niaga ringan, 8PR",
+   "zh": "轻型商用车，8层级"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Designed for light commercial vehicles",
+    "Sturdy construction for a range of road conditions",
+    "Built for a long service life"
+   ],
+   "id": [
+    "Dirancang untuk kendaraan niaga ringan",
+    "Konstruksi kokoh untuk berbagai kondisi jalan",
+    "Dibuat untuk masa pakai panjang"
+   ],
+   "zh": [
+    "专为轻型商用车设计",
+    "结构坚固，适应多种路况",
+    "使用寿命长"
+   ]
+  },
+  "image": {
+   "src": "products/tires/sp-lt-5.webp",
+   "source": "src-dunlop-id-web",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "lv-radial",
+   "terrain": "highway",
+   "vehicle": "light-vehicle"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "lv-radial",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "sw",
+     "od",
+     "rim"
+    ],
+    "rows": [
+     [
+      "165R13C 8PR",
+      "167",
+      "599",
+      "4.5 in"
+     ],
+     [
+      "175R13C 8PR",
+      "178",
+      "612",
+      "5 in"
+     ],
+     [
+      "185R14C 8PR",
+      "188",
+      "653",
+      "5.5 in"
+     ],
+     [
+      "195R14C 8PR",
+      "198",
+      "670",
+      "5.5 in"
+     ]
+    ],
+    "source": "src-dunlop-id-web"
+   }
+  ]
+ },
+ {
+  "id": "tires/dunlop-dr2",
+  "slug": "dunlop-dr2",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "dunlop",
+  "model": "DR2",
+  "publish": "live",
   "industries": [
    "logistics"
   ],
   "sizes": [
-   "11R22.5 16PR TL"
+   "7.50-16 14PR"
   ],
   "withheld": false,
   "label": {
-   "en": "Truck radial, 11R22.5 tubeless",
-   "id": "Radial truk, 11R22.5 tubeless",
-   "zh": "卡车子午胎，11R22.5 无内胎"
+   "en": "Truck & bus bias",
+   "id": "Bias truk & bus",
+   "zh": "卡客车斜交胎"
   },
   "applications": {
    "en": [],
@@ -3183,8 +4004,826 @@
   "image": null,
   "tds": null,
   "facets": {
-   "construction": "tbr",
+   "construction": "tbb",
    "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dunlop-rm9",
+  "slug": "dunlop-rm9",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "dunlop",
+  "model": "RM9",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "10.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus bias",
+   "id": "Bias truk & bus",
+   "zh": "卡客车斜交胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/dunlop-le",
+  "slug": "dunlop-le",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "dunlop",
+  "model": "LE",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck & bus bias",
+   "id": "Bias truk & bus",
+   "zh": "卡客车斜交胎"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": null,
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": null,
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  }
+ },
+ {
+  "id": "tires/mrf-m77",
+  "slug": "mrf-m77",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "mrf",
+  "model": "M77",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "plantation",
+   "logistics"
+  ],
+  "sizes": [
+   "7.50-16 14PR (M77-R)",
+   "10.00-20 16PR",
+   "11.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck bias, lug pattern",
+   "id": "Bias truk, pola lug",
+   "zh": "卡车斜交胎，块状花纹"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/m77.webp",
+   "source": "src-mrf-tbb",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "tread",
+     "load",
+     "psi",
+     "rim"
+    ],
+    "rows": [
+     [
+      "7.50-16",
+      "14",
+      "18.0",
+      "1495",
+      "100",
+      "6.00x16"
+     ],
+     [
+      "10.00-20",
+      "16",
+      "21.6",
+      "3000",
+      "115",
+      "7.50x20"
+     ],
+     [
+      "11.00-20",
+      "16",
+      "21.6",
+      "3265",
+      "115",
+      "8.00x20"
+     ]
+    ],
+    "source": "src-mrf-tbb"
+   }
+  ]
+ },
+ {
+  "id": "tires/mrf-muscle-miler",
+  "slug": "mrf-muscle-miler",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "mrf",
+  "model": "Muscle Miler (MMR)",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "10.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Truck bias, rib pattern",
+   "id": "Bias truk, pola rib",
+   "zh": "卡车斜交胎，条形花纹"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/muscle-miler.webp",
+   "source": "src-mrf-tbb",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "ply",
+     "tread",
+     "load",
+     "psi",
+     "rim"
+    ],
+    "rows": [
+     [
+      "10.00-20",
+      "16",
+      "18.0",
+      "3000",
+      "115",
+      "7.50x20"
+     ]
+    ],
+    "source": "src-mrf-tbb"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-awr-hd",
+  "slug": "apollo-awr-hd",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "apollo",
+  "model": "AWR-HD",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "7.50-16 14PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Bias, rib pattern, all positions",
+   "id": "Bias, pola rib, semua posisi",
+   "zh": "斜交胎，条形花纹，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "High-denier fabric for a strong casing",
+    "Resists cuts and punctures",
+    "Graded ply stiffness"
+   ],
+   "id": [
+    "Kain denier tinggi untuk casing yang kuat",
+    "Tahan sayatan dan tusukan",
+    "Kekakuan lapisan (ply) bertingkat"
+   ],
+   "zh": [
+    "高旦尼尔帘布，胎体坚固",
+    "抗割抗刺",
+    "分级帘布层刚度"
+   ]
+  },
+  "image": {
+   "src": "products/tires/awr-hd.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "highway",
+   "vehicle": "light-truck"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "7.50-16 14PR",
+      "6",
+      "812",
+      "214",
+      "12",
+      "122/121 K"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-xpr-hd",
+  "slug": "apollo-xpr-hd",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "apollo",
+  "model": "XPR HD",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "plantation"
+  ],
+  "sizes": [
+   "10.00-20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Bias, rib pattern, heavy commercial",
+   "id": "Bias, pola rib, kendaraan komersial berat",
+   "zh": "斜交胎，条形花纹，重型商用车"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Thick tread",
+    "Cut- and puncture-resistant compound",
+    "Strong casing that can be retreaded several times"
+   ],
+   "id": [
+    "Tapak tebal",
+    "Kompon tahan sayatan dan tusukan",
+    "Casing kuat, bisa divulkanisir berkali-kali"
+   ],
+   "zh": [
+    "胎面厚",
+    "抗割抗刺胶料",
+    "胎体坚固，可多次翻新"
+   ]
+  },
+  "image": {
+   "src": "products/tires/xpr-hd.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "10.00-20 16PR",
+      "7.5",
+      "1080",
+      "282",
+      "17.5",
+      "146/142 K"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-minelug",
+  "slug": "apollo-minelug",
+  "category": "tires",
+  "group": "tbb",
+  "brand": "apollo",
+  "model": "Minelug",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction"
+  ],
+  "sizes": [
+   "12.00-24 20PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Bias, off-road mining, all positions",
+   "id": "Bias, off-road tambang, semua posisi",
+   "zh": "斜交胎，矿区越野，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "4R compound resists wear, cuts, heat and cracking",
+    "Strong casing for retreading"
+   ],
+   "id": [
+    "Kompon 4R tahan aus, sayatan, panas dan retak",
+    "Casing kuat untuk vulkanisir"
+   ],
+   "zh": [
+    "4R胶料耐磨、抗割、耐热、抗裂",
+    "胎体坚固，可翻新"
+   ]
+  },
+  "image": {
+   "src": "products/tires/minelug.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbb",
+   "terrain": "offroad",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbb",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "12.00-24 20PR",
+      "8.5",
+      "1249",
+      "318",
+      "22.5",
+      "155 F"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-endurace-ma326",
+  "slug": "apollo-endurace-ma326",
+  "category": "tires",
+  "group": "tbr-mixed",
+  "brand": "apollo",
+  "model": "Endurace MA326",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics"
+  ],
+  "sizes": [
+   "10.00R20 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Radial, mixed service, all positions",
+   "id": "Radial, pemakaian campuran, semua posisi",
+   "zh": "子午线胎，混合工况，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Tread with multi-step grooves for mileage, traction and wet grip",
+    "Stronger shoulder to reduce slippage and uneven wear",
+    "Stress-free carcass for durability and retreadability",
+    "Tread compound with special carbon filler for fuel efficiency and mileage"
+   ],
+   "id": [
+    "Tapak dengan alur bertingkat untuk jarak tempuh, traksi dan cengkeraman basah",
+    "Bahu lebih kuat untuk mengurangi selip dan aus tidak rata",
+    "Karkas bebas tegangan untuk daya tahan dan vulkanisir",
+    "Kompon tapak dengan pengisi karbon khusus untuk efisiensi bahan bakar dan jarak tempuh"
+   ],
+   "zh": [
+    "多级花纹沟，兼顾里程、牵引力与湿地抓地",
+    "加强胎肩，减少打滑和偏磨",
+    "低应力胎体，耐用且可翻新",
+    "特殊炭黑填充胎面胶，节油耐磨"
+   ]
+  },
+  "image": {
+   "src": "products/tires/endurace-ma326.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "10.00R20 16PR",
+      "7.5x20",
+      "1082",
+      "280",
+      "18.1",
+      "148/143 K"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/apollo-endurace-ra",
+  "slug": "apollo-endurace-ra",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "apollo",
+  "model": "Endurace RA",
+  "publish": "live",
+  "industries": [
+   "logistics"
+  ],
+  "sizes": [
+   "11R22.5 16PR"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Radial, regional, all positions",
+   "id": "Radial, antarkota, semua posisi",
+   "zh": "子午线胎，城际运输，全轮位"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [
+    "Four or five ribs with a zig-zag design for cornering",
+    "Reinforced tread compound for mileage",
+    "Groove base protector against stone drilling",
+    "Belts designed to resist wear from misalignment"
+   ],
+   "id": [
+    "Empat atau lima rib dengan desain zig-zag untuk menikung",
+    "Kompon tapak diperkuat untuk jarak tempuh",
+    "Pelindung dasar alur terhadap tusukan batu",
+    "Sabuk dirancang menahan aus akibat misalignment"
+   ],
+   "zh": [
+    "四至五条锯齿形纵向花纹，利于过弯",
+    "加强胎面胶，提升里程",
+    "沟底保护，防止石子钻入",
+    "带束层设计抵抗定位不准造成的磨损"
+   ]
+  },
+  "image": {
+   "src": "products/tires/endurace-ra.webp",
+   "source": "src-apollo-leaflet",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
+   "vehicle": "truck-bus"
+  },
+  "specs": [
+   {
+    "key": "construction",
+    "value": "tbr",
+    "source": "src-cph-quotes"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-quotes",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "sizes",
+    "cols": [
+     "size",
+     "rim",
+     "od",
+     "sw",
+     "tread",
+     "si"
+    ],
+    "rows": [
+     [
+      "11R22.5 16PR",
+      "8.25x22.5",
+      "1061",
+      "227",
+      "17.1",
+      "148/145 L"
+     ]
+    ],
+    "source": "src-apollo-leaflet"
+   }
+  ]
+ },
+ {
+  "id": "tires/asr35",
+  "slug": "asr35",
+  "category": "tires",
+  "group": "tbr-longhaul",
+  "brand": "aeolus",
+  "model": "ASR35",
+  "publish": "hold",
+  "industries": [],
+  "sizes": [
+   "7.50R15"
+  ],
+  "withheld": false,
+  "label": {
+   "en": "Steer, regional",
+   "id": "Roda depan (steer), antarkota",
+   "zh": "转向轴，城际运输"
+  },
+  "applications": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/tires/asr35.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": null,
+  "facets": {
+   "construction": "tbr",
+   "terrain": "highway",
    "vehicle": "truck-bus"
   },
   "specs": [
@@ -3192,6 +4831,11 @@
     "key": "construction",
     "value": "tbr",
     "source": "src-cph-catalog"
+   },
+   {
+    "key": "sizes",
+    "value": "7.50R15",
+    "source": "src-cph-catalog"
    }
   ],
   "internal": {
@@ -3199,30 +4843,29 @@
    "note": null
   },
   "source": {
-   "id": "src-cph-quotes",
-   "page": null
+   "id": "src-cph-catalog",
+   "page": "21"
   }
  },
  {
-  "id": "tires/mr881",
-  "slug": "mr881",
+  "id": "tires/neo-mine-g",
+  "slug": "neo-mine-g",
   "category": "tires",
-  "group": "lt",
-  "brand": "westlake",
-  "model": "MR881",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "plantation"
-  ],
+  "group": "tbr-mixed",
+  "brand": "aeolus",
+  "model": "NEO MINE G",
+  "publish": "hold",
+  "industries": [],
   "sizes": [
-   "7.50-16 14PR TT"
+   "7.50R16",
+   "12.00R24",
+   "325/95R24"
   ],
   "withheld": false,
   "label": {
-   "en": "Light truck, 7.50-16",
-   "id": "Truk ringan, 7.50-16",
-   "zh": "轻型卡车，7.50-16"
+   "en": "Drive, on and off road",
+   "id": "Roda penggerak (drive), jalan aspal dan non-aspal",
+   "zh": "驱动轴，公路及非公路"
   },
   "applications": {
    "en": [],
@@ -3235,20 +4878,25 @@
    "zh": []
   },
   "image": {
-   "src": "products/tires/mr881.webp",
-   "source": "src-cph-photo-tires",
+   "src": "products/tires/neo-mine-g.webp",
+   "source": "src-cph-catalog",
    "alt": null
   },
   "tds": null,
   "facets": {
-   "construction": "lt-nylon",
-   "terrain": null,
-   "vehicle": "light-truck"
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "lt-nylon",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "sizes",
+    "value": "7.50R16, 12.00R24, 325/95R24",
     "source": "src-cph-catalog"
    }
   ],
@@ -3257,30 +4905,29 @@
    "note": null
   },
   "source": {
-   "id": "src-cph-quotes",
-   "page": null
+   "id": "src-cph-catalog",
+   "page": "21"
   }
  },
  {
-  "id": "tires/mx882",
-  "slug": "mx882",
+  "id": "tires/neo-agc23",
+  "slug": "neo-agc23",
   "category": "tires",
-  "group": "lt",
-  "brand": "westlake",
-  "model": "MX882",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "plantation"
-  ],
+  "group": "tbr-mixed",
+  "brand": "aeolus",
+  "model": "Neo AGC23",
+  "publish": "hold",
+  "industries": [],
   "sizes": [
-   "7.50-16 14PR TT"
+   "7.50R16",
+   "8.25R16",
+   "10.00R20"
   ],
   "withheld": false,
   "label": {
-   "en": "Light truck, 7.50-16",
-   "id": "Truk ringan, 7.50-16",
-   "zh": "轻型卡车，7.50-16"
+   "en": "All position",
+   "id": "Semua posisi",
+   "zh": "全轮位"
   },
   "applications": {
    "en": [],
@@ -3293,20 +4940,25 @@
    "zh": []
   },
   "image": {
-   "src": "products/tires/mx882.webp",
-   "source": "src-cph-photo-tires",
+   "src": "products/tires/neo-agc23.webp",
+   "source": "src-cph-catalog",
    "alt": null
   },
   "tds": null,
   "facets": {
-   "construction": "lt-nylon",
-   "terrain": null,
-   "vehicle": "light-truck"
+   "construction": "tbr",
+   "terrain": "mixed",
+   "vehicle": "truck-bus"
   },
   "specs": [
    {
     "key": "construction",
-    "value": "lt-nylon",
+    "value": "tbr",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "sizes",
+    "value": "7.50R16, 8.25R16, 10.00R20",
     "source": "src-cph-catalog"
    }
   ],
@@ -3315,8 +4967,8 @@
    "note": null
   },
   "source": {
-   "id": "src-cph-quotes",
-   "page": null
+   "id": "src-cph-catalog",
+   "page": "21"
   }
  },
  {
@@ -6955,1658 +8607,6 @@
   "source": {
    "id": "src-cph-catalog",
    "page": "50, 55"
-  }
- },
- {
-  "id": "tires/dynapro-mt2-rt05",
-  "slug": "dynapro-mt2-rt05",
-  "category": "tires",
-  "group": "lv",
-  "brand": "hankook",
-  "model": "Dynapro MT2 (RT05)",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "plantation",
-   "construction",
-   "rental"
-  ],
-  "sizes": [
-   "215/75R15",
-   "235/75R15",
-   "32X11.50R15",
-   "33X12.50R15",
-   "285/70R17",
-   "33X12.50R20",
-   "LT285/55R20"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "4x4 and pickup, mud terrain",
-   "id": "4x4 dan pick-up, mud terrain",
-   "zh": "四驱车及皮卡，泥地胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Sidewall puncture guards protect the sidewall",
-    "Large tread blocks, designed with 3D engineering, for off-road traction with on-road comfort",
-    "Tread and shoulder lugs work together for traction on hard terrain",
-    "Ejects mud and stones and protects the grooves from stone damage",
-    "Large V-shaped shoulder lugs for extra sidewall protection and off-road traction",
-    "ProMileage technology spreads load evenly under acceleration, braking and cornering for mileage"
-   ],
-   "id": [
-    "Pelindung dinding samping dari tusukan",
-    "Blok tapak besar hasil rekayasa 3D untuk traksi off-road tanpa mengorbankan kenyamanan di jalan",
-    "Tapak dan lug bahu bersama-sama menambah traksi di medan keras",
-    "Mengeluarkan lumpur dan batu serta melindungi alur dari batu",
-    "Lug bahu besar berbentuk V untuk perlindungan dinding samping dan traksi off-road",
-    "Teknologi ProMileage membagi beban merata saat akselerasi, pengereman dan menikung untuk jarak tempuh"
-   ],
-   "zh": [
-    "胎侧防刺保护",
-    "3D工程设计的大花纹块，兼顾越野牵引力与公路舒适性",
-    "胎面与胎肩花纹配合，提升硬质地形牵引力",
-    "排出泥石，保护花纹沟免受石子损伤",
-    "大型V形胎肩花纹，加强胎侧保护与越野牵引力",
-    "ProMileage技术在加速、制动和转弯时均匀分布受力，提升里程"
-   ]
-  },
-  "image": {
-   "src": "products/tires/dynapro-mt2-rt05.webp",
-   "source": "src-hankook-id-web",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "lv-radial",
-   "terrain": "offroad",
-   "vehicle": "light-vehicle"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "lv-radial",
-    "source": "src-cph-fleet-list"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-fleet-list",
-   "page": null
-  }
- },
- {
-  "id": "tires/dynapro-mt-rt03",
-  "slug": "dynapro-mt-rt03",
-  "category": "tires",
-  "group": "lv",
-  "brand": "hankook",
-  "model": "Dynapro MT (RT03)",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "plantation",
-   "construction",
-   "rental"
-  ],
-  "sizes": [
-   "30X9.50R15",
-   "31X10.50R15",
-   "245/75R16",
-   "265/75R16",
-   "265/65R17",
-   "265/70R17",
-   "265/60R18"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "4x4 and pickup, mud terrain",
-   "id": "4x4 dan pick-up, mud terrain",
-   "zh": "四驱车及皮卡，泥地胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": {
-   "src": "products/tires/dynapro-mt-rt03.webp",
-   "source": "src-cph-fleet-list",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "lv-radial",
-   "terrain": "offroad",
-   "vehicle": "light-vehicle"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "lv-radial",
-    "source": "src-cph-fleet-list"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": "Image is a low-resolution pattern reference from the fleet list."
-  },
-  "source": {
-   "id": "src-cph-fleet-list",
-   "page": null
-  }
- },
- {
-  "id": "tires/dynapro-at2-xtreme-rf12",
-  "slug": "dynapro-at2-xtreme-rf12",
-  "category": "tires",
-  "group": "lv",
-  "brand": "hankook",
-  "model": "Dynapro AT2 Xtreme (RF12)",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "plantation",
-   "construction",
-   "rental"
-  ],
-  "sizes": [
-   "245/75R16",
-   "265/65R17",
-   "265/70R17"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "4x4 and SUV, all terrain",
-   "id": "4x4 dan SUV, all terrain",
-   "zh": "四驱车及SUV，全地形胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Tread designed for traction in all directions",
-    "Cross-combination scoops on the shoulder for off-road traction",
-    "Deep sidewall blocks protect against cuts and damage off road",
-    "Noise barrier and stabilised tread blocks for a quieter, more comfortable ride on road",
-    "Durable compound and mileage technology for long tread life"
-   ],
-   "id": [
-    "Tapak dirancang untuk traksi ke segala arah",
-    "Scoop kombinasi silang di bahu untuk traksi off-road",
-    "Blok dinding samping yang dalam melindungi dari sobekan dan kerusakan di off-road",
-    "Penghalang suara dan blok tapak yang stabil untuk berkendara lebih senyap dan nyaman di jalan",
-    "Kompon tahan lama dan teknologi jarak tempuh untuk umur tapak panjang"
-   ],
-   "zh": [
-    "胎面设计在各个方向都有抓地力",
-    "胎肩交叉组合凹槽，提升越野牵引力",
-    "加深胎侧花纹块，越野时防割防损",
-    "降噪结构及稳定花纹块，公路行驶更安静舒适",
-    "耐用胶料与里程技术，延长胎面寿命"
-   ]
-  },
-  "image": {
-   "src": "products/tires/dynapro-at2-xtreme-rf12.webp",
-   "source": "src-hankook-id-web",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "lv-radial",
-   "terrain": "mixed",
-   "vehicle": "light-vehicle"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "lv-radial",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  }
- },
- {
-  "id": "tires/vantra-lt-ra18",
-  "slug": "vantra-lt-ra18",
-  "category": "tires",
-  "group": "lv",
-  "brand": "hankook",
-  "model": "Vantra LT (RA18)",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "rental"
-  ],
-  "sizes": [
-   "195R14",
-   "185R14C"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Van and light commercial",
-   "id": "Van dan kendaraan niaga ringan",
-   "zh": "厢式车及轻型商用车"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Wide tread with straight vertical and strong lateral grooves for durability, mileage and wet braking",
-    "Wide square profile and long-wearing compound for tread life",
-    "Slim bead filler reduces stress in the bead area for bead durability",
-    "Folded belt-edge tape for high-speed stability and belt durability",
-    "Groove layout shaped for cornering stability"
-   ],
-   "id": [
-    "Tapak lebar dengan alur vertikal lurus dan alur horizontal kuat untuk daya tahan, jarak tempuh dan pengereman di jalan basah",
-    "Profil persegi lebar dan kompon tahan lama untuk umur tapak",
-    "Pengisi bead ramping mengurangi tekanan di area bead",
-    "Tape ujung sabuk lipat untuk stabilitas kecepatan tinggi dan ketahanan sabuk",
-    "Tata letak alur untuk stabilitas saat menikung"
-   ],
-   "zh": [
-    "宽胎面配直纵沟和强横沟，提升耐久、里程及湿地制动",
-    "宽方形轮廓与耐磨胶料，延长胎面寿命",
-    "纤细胎圈填充胶降低胎圈应力，提高耐久",
-    "带束层端部折叠包边，提升高速稳定性与带束耐久",
-    "花纹沟布局提升过弯稳定性"
-   ]
-  },
-  "image": {
-   "src": "products/tires/vantra-lt-ra18.webp",
-   "source": "src-hankook-id-web",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "lv-radial",
-   "terrain": "highway",
-   "vehicle": "light-vehicle"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "lv-radial",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  }
- },
- {
-  "id": "tires/grandtrek-mt2",
-  "slug": "grandtrek-mt2",
-  "category": "tires",
-  "group": "lv",
-  "brand": "dunlop",
-  "model": "Grandtrek MT2",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "plantation",
-   "construction",
-   "rental"
-  ],
-  "sizes": [
-   "27X8.50R14",
-   "30X9.50R15",
-   "31X10.50R15",
-   "235/75R15",
-   "265/75R16",
-   "265/65R17"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "4x4 and SUV, mud terrain",
-   "id": "4x4 dan SUV, mud terrain",
-   "zh": "四驱车及SUV，泥地胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "All-terrain and off-road tire for SUVs and 4x4s",
-    "Resists cuts and splinters on rocks and mud"
-   ],
-   "id": [
-    "Ban all terrain dan off-road untuk SUV dan 4x4",
-    "Tahan sayatan dan serpihan di bebatuan dan lumpur"
-   ],
-   "zh": [
-    "适用于SUV及四驱车的全地形越野胎",
-    "在岩石和泥地中抗割抗刺"
-   ]
-  },
-  "image": {
-   "src": "products/tires/grandtrek-mt2.webp",
-   "source": "src-dunlop-id-web",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "lv-radial",
-   "terrain": "offroad",
-   "vehicle": "light-vehicle"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "lv-radial",
-    "source": "src-cph-fleet-list"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-fleet-list",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "sw",
-     "od",
-     "rim"
-    ],
-    "rows": [
-     [
-      "27X8.50R14LT 95Q",
-      "218",
-      "680",
-      "7 in"
-     ],
-     [
-      "30X9.50R15LT 104Q",
-      "240",
-      "756",
-      "7.5 in"
-     ],
-     [
-      "31X10.50R15LT 109Q",
-      "268",
-      "775",
-      "8.5 in"
-     ],
-     [
-      "235/75R15 105Q",
-      "240",
-      "737",
-      "6.5 in"
-     ],
-     [
-      "LT265/75R16 112/109Q",
-      "267",
-      "804",
-      "7.5 in"
-     ],
-     [
-      "265/65R17 112Q",
-      "272",
-      "776",
-      "8 in"
-     ]
-    ],
-    "source": "src-dunlop-id-web"
-   }
-  ]
- },
- {
-  "id": "tires/grandtrek-at5",
-  "slug": "grandtrek-at5",
-  "category": "tires",
-  "group": "lv",
-  "brand": "dunlop",
-  "model": "Grandtrek AT5",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "plantation",
-   "construction",
-   "rental"
-  ],
-  "sizes": [
-   "205/70R15",
-   "235/70R15",
-   "245/75R16",
-   "265/70R16"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "SUV and crossover, all terrain",
-   "id": "SUV dan crossover, all terrain",
-   "zh": "SUV及跨界车，全地形胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "All-terrain tire for SUVs and crossovers, from asphalt to off-road",
-    "Deep, wide tread pattern for off-road grip and traction on uneven roads"
-   ],
-   "id": [
-    "Ban all terrain untuk SUV dan crossover, dari aspal hingga off-road",
-    "Pola tapak dalam dan lebar untuk cengkeraman off-road dan traksi di jalan tidak rata"
-   ],
-   "zh": [
-    "适用于SUV及跨界车的全地形胎，铺装路面到越野均可",
-    "深而宽的花纹，越野抓地并提升不平路面牵引力"
-   ]
-  },
-  "image": {
-   "src": "products/tires/grandtrek-at5.webp",
-   "source": "src-dunlop-id-web",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "lv-radial",
-   "terrain": "mixed",
-   "vehicle": "light-vehicle"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "lv-radial",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "sw",
-     "od",
-     "rim"
-    ],
-    "rows": [
-     [
-      "205/70R15 96T",
-      "209",
-      "671",
-      "6 in"
-     ],
-     [
-      "235/70R15 107S XL",
-      "245",
-      "708",
-      "7 in"
-     ],
-     [
-      "245/75R16 111S",
-      "255",
-      "772",
-      "7 in"
-     ],
-     [
-      "265/70R16 112T",
-      "274",
-      "779",
-      "8 in"
-     ]
-    ],
-    "source": "src-dunlop-id-web"
-   }
-  ]
- },
- {
-  "id": "tires/sp-lt-5",
-  "slug": "sp-lt-5",
-  "category": "tires",
-  "group": "lv",
-  "brand": "dunlop",
-  "model": "SP LT 5",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "rental",
-   "plantation"
-  ],
-  "sizes": [
-   "165R13C 8PR",
-   "175R13C 8PR",
-   "185R14C 8PR",
-   "195R14C 8PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Light commercial vehicle, 8PR",
-   "id": "Kendaraan niaga ringan, 8PR",
-   "zh": "轻型商用车，8层级"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Designed for light commercial vehicles",
-    "Sturdy construction for a range of road conditions",
-    "Built for a long service life"
-   ],
-   "id": [
-    "Dirancang untuk kendaraan niaga ringan",
-    "Konstruksi kokoh untuk berbagai kondisi jalan",
-    "Dibuat untuk masa pakai panjang"
-   ],
-   "zh": [
-    "专为轻型商用车设计",
-    "结构坚固，适应多种路况",
-    "使用寿命长"
-   ]
-  },
-  "image": {
-   "src": "products/tires/sp-lt-5.webp",
-   "source": "src-dunlop-id-web",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "lv-radial",
-   "terrain": "highway",
-   "vehicle": "light-vehicle"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "lv-radial",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "sw",
-     "od",
-     "rim"
-    ],
-    "rows": [
-     [
-      "165R13C 8PR",
-      "167",
-      "599",
-      "4.5 in"
-     ],
-     [
-      "175R13C 8PR",
-      "178",
-      "612",
-      "5 in"
-     ],
-     [
-      "185R14C 8PR",
-      "188",
-      "653",
-      "5.5 in"
-     ],
-     [
-      "195R14C 8PR",
-      "198",
-      "670",
-      "5.5 in"
-     ]
-    ],
-    "source": "src-dunlop-id-web"
-   }
-  ]
- },
- {
-  "id": "tires/mrf-m77",
-  "slug": "mrf-m77",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "mrf",
-  "model": "M77",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "construction",
-   "plantation",
-   "logistics"
-  ],
-  "sizes": [
-   "7.50-16 14PR (M77-R)",
-   "10.00-20 16PR",
-   "11.00-20 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Truck bias, lug pattern",
-   "id": "Bias truk, pola lug",
-   "zh": "卡车斜交胎，块状花纹"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": {
-   "src": "products/tires/m77.webp",
-   "source": "src-mrf-tbb",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": "mixed",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "ply",
-     "tread",
-     "load",
-     "psi",
-     "rim"
-    ],
-    "rows": [
-     [
-      "7.50-16",
-      "14",
-      "18.0",
-      "1495",
-      "100",
-      "6.00x16"
-     ],
-     [
-      "10.00-20",
-      "16",
-      "21.6",
-      "3000",
-      "115",
-      "7.50x20"
-     ],
-     [
-      "11.00-20",
-      "16",
-      "21.6",
-      "3265",
-      "115",
-      "8.00x20"
-     ]
-    ],
-    "source": "src-mrf-tbb"
-   }
-  ]
- },
- {
-  "id": "tires/mrf-muscle-miler",
-  "slug": "mrf-muscle-miler",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "mrf",
-  "model": "Muscle Miler (MMR)",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "plantation"
-  ],
-  "sizes": [
-   "10.00-20 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Truck bias, rib pattern",
-   "id": "Bias truk, pola rib",
-   "zh": "卡车斜交胎，条形花纹"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": {
-   "src": "products/tires/muscle-miler.webp",
-   "source": "src-mrf-tbb",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": "highway",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "ply",
-     "tread",
-     "load",
-     "psi",
-     "rim"
-    ],
-    "rows": [
-     [
-      "10.00-20",
-      "16",
-      "18.0",
-      "3000",
-      "115",
-      "7.50x20"
-     ]
-    ],
-    "source": "src-mrf-tbb"
-   }
-  ]
- },
- {
-  "id": "tires/apollo-awr-hd",
-  "slug": "apollo-awr-hd",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "apollo",
-  "model": "AWR-HD",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "plantation"
-  ],
-  "sizes": [
-   "7.50-16 14PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Bias, rib pattern, all positions",
-   "id": "Bias, pola rib, semua posisi",
-   "zh": "斜交胎，条形花纹，全轮位"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "High-denier fabric for a strong casing",
-    "Resists cuts and punctures",
-    "Graded ply stiffness"
-   ],
-   "id": [
-    "Kain denier tinggi untuk casing yang kuat",
-    "Tahan sayatan dan tusukan",
-    "Kekakuan lapisan (ply) bertingkat"
-   ],
-   "zh": [
-    "高旦尼尔帘布，胎体坚固",
-    "抗割抗刺",
-    "分级帘布层刚度"
-   ]
-  },
-  "image": {
-   "src": "products/tires/awr-hd.webp",
-   "source": "src-apollo-leaflet",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": "highway",
-   "vehicle": "light-truck"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "rim",
-     "od",
-     "sw",
-     "tread",
-     "si"
-    ],
-    "rows": [
-     [
-      "7.50-16 14PR",
-      "6",
-      "812",
-      "214",
-      "12",
-      "122/121 K"
-     ]
-    ],
-    "source": "src-apollo-leaflet"
-   }
-  ]
- },
- {
-  "id": "tires/apollo-xpr-hd",
-  "slug": "apollo-xpr-hd",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "apollo",
-  "model": "XPR HD",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "plantation"
-  ],
-  "sizes": [
-   "10.00-20 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Bias, rib pattern, heavy commercial",
-   "id": "Bias, pola rib, kendaraan komersial berat",
-   "zh": "斜交胎，条形花纹，重型商用车"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Thick tread",
-    "Cut- and puncture-resistant compound",
-    "Strong casing that can be retreaded several times"
-   ],
-   "id": [
-    "Tapak tebal",
-    "Kompon tahan sayatan dan tusukan",
-    "Casing kuat, bisa divulkanisir berkali-kali"
-   ],
-   "zh": [
-    "胎面厚",
-    "抗割抗刺胶料",
-    "胎体坚固，可多次翻新"
-   ]
-  },
-  "image": {
-   "src": "products/tires/xpr-hd.webp",
-   "source": "src-apollo-leaflet",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": "highway",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "rim",
-     "od",
-     "sw",
-     "tread",
-     "si"
-    ],
-    "rows": [
-     [
-      "10.00-20 16PR",
-      "7.5",
-      "1080",
-      "282",
-      "17.5",
-      "146/142 K"
-     ]
-    ],
-    "source": "src-apollo-leaflet"
-   }
-  ]
- },
- {
-  "id": "tires/apollo-minelug",
-  "slug": "apollo-minelug",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "apollo",
-  "model": "Minelug",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "construction"
-  ],
-  "sizes": [
-   "12.00-24 20PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Bias, off-road mining, all positions",
-   "id": "Bias, off-road tambang, semua posisi",
-   "zh": "斜交胎，矿区越野，全轮位"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "4R compound resists wear, cuts, heat and cracking",
-    "Strong casing for retreading"
-   ],
-   "id": [
-    "Kompon 4R tahan aus, sayatan, panas dan retak",
-    "Casing kuat untuk vulkanisir"
-   ],
-   "zh": [
-    "4R胶料耐磨、抗割、耐热、抗裂",
-    "胎体坚固，可翻新"
-   ]
-  },
-  "image": {
-   "src": "products/tires/minelug.webp",
-   "source": "src-apollo-leaflet",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": "offroad",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "rim",
-     "od",
-     "sw",
-     "tread",
-     "si"
-    ],
-    "rows": [
-     [
-      "12.00-24 20PR",
-      "8.5",
-      "1249",
-      "318",
-      "22.5",
-      "155 F"
-     ]
-    ],
-    "source": "src-apollo-leaflet"
-   }
-  ]
- },
- {
-  "id": "tires/apollo-endurace-ma326",
-  "slug": "apollo-endurace-ma326",
-  "category": "tires",
-  "group": "tbr-mixed",
-  "brand": "apollo",
-  "model": "Endurace MA326",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "construction",
-   "logistics"
-  ],
-  "sizes": [
-   "10.00R20 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Radial, mixed service, all positions",
-   "id": "Radial, pemakaian campuran, semua posisi",
-   "zh": "子午线胎，混合工况，全轮位"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Tread with multi-step grooves for mileage, traction and wet grip",
-    "Stronger shoulder to reduce slippage and uneven wear",
-    "Stress-free carcass for durability and retreadability",
-    "Tread compound with special carbon filler for fuel efficiency and mileage"
-   ],
-   "id": [
-    "Tapak dengan alur bertingkat untuk jarak tempuh, traksi dan cengkeraman basah",
-    "Bahu lebih kuat untuk mengurangi selip dan aus tidak rata",
-    "Karkas bebas tegangan untuk daya tahan dan vulkanisir",
-    "Kompon tapak dengan pengisi karbon khusus untuk efisiensi bahan bakar dan jarak tempuh"
-   ],
-   "zh": [
-    "多级花纹沟，兼顾里程、牵引力与湿地抓地",
-    "加强胎肩，减少打滑和偏磨",
-    "低应力胎体，耐用且可翻新",
-    "特殊炭黑填充胎面胶，节油耐磨"
-   ]
-  },
-  "image": {
-   "src": "products/tires/endurace-ma326.webp",
-   "source": "src-apollo-leaflet",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "mixed",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "rim",
-     "od",
-     "sw",
-     "tread",
-     "si"
-    ],
-    "rows": [
-     [
-      "10.00R20 16PR",
-      "7.5x20",
-      "1082",
-      "280",
-      "18.1",
-      "148/143 K"
-     ]
-    ],
-    "source": "src-apollo-leaflet"
-   }
-  ]
- },
- {
-  "id": "tires/apollo-endurace-ra",
-  "slug": "apollo-endurace-ra",
-  "category": "tires",
-  "group": "tbr-longhaul",
-  "brand": "apollo",
-  "model": "Endurace RA",
-  "publish": "live",
-  "industries": [
-   "logistics"
-  ],
-  "sizes": [
-   "11R22.5 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Radial, regional, all positions",
-   "id": "Radial, antarkota, semua posisi",
-   "zh": "子午线胎，城际运输，全轮位"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Four or five ribs with a zig-zag design for cornering",
-    "Reinforced tread compound for mileage",
-    "Groove base protector against stone drilling",
-    "Belts designed to resist wear from misalignment"
-   ],
-   "id": [
-    "Empat atau lima rib dengan desain zig-zag untuk menikung",
-    "Kompon tapak diperkuat untuk jarak tempuh",
-    "Pelindung dasar alur terhadap tusukan batu",
-    "Sabuk dirancang menahan aus akibat misalignment"
-   ],
-   "zh": [
-    "四至五条锯齿形纵向花纹，利于过弯",
-    "加强胎面胶，提升里程",
-    "沟底保护，防止石子钻入",
-    "带束层设计抵抗定位不准造成的磨损"
-   ]
-  },
-  "image": {
-   "src": "products/tires/endurace-ra.webp",
-   "source": "src-apollo-leaflet",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "highway",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "sizes",
-    "cols": [
-     "size",
-     "rim",
-     "od",
-     "sw",
-     "tread",
-     "si"
-    ],
-    "rows": [
-     [
-      "11R22.5 16PR",
-      "8.25x22.5",
-      "1061",
-      "227",
-      "17.1",
-      "148/145 L"
-     ]
-    ],
-    "source": "src-apollo-leaflet"
-   }
-  ]
- },
- {
-  "id": "tires/ah30",
-  "slug": "ah30",
-  "category": "tires",
-  "group": "tbr-longhaul",
-  "brand": "hankook",
-  "model": "AH30",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "rental"
-  ],
-  "sizes": [
-   "10.00R20 18PR",
-   "11.00R20 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Regional, steer position",
-   "id": "Antarkota, roda depan (steer)",
-   "zh": "城际运输，转向轮"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [
-    "Wide tread profile for stability, handling and tread life",
-    "Three aggressive zig-zag main grooves for traction and braking",
-    "Asymmetric groove angles help prevent stone retention",
-    "Shoulder lug design and footprint for long, even wear"
-   ],
-   "id": [
-    "Profil tapak lebar untuk stabilitas, handling dan umur tapak",
-    "Tiga alur utama zig-zag agresif untuk traksi dan pengereman",
-    "Sudut alur asimetris membantu mencegah batu tersangkut",
-    "Desain lug bahu dan jejak tapak untuk aus panjang dan merata"
-   ],
-   "zh": [
-    "宽胎面轮廓，提升稳定性、操控与胎面寿命",
-    "三条锯齿主沟，提升牵引与制动",
-    "非对称沟角，防止夹石",
-    "胎肩花纹与接地面设计，磨耗均匀持久"
-   ]
-  },
-  "image": {
-   "src": "products/tires/ah30.webp",
-   "source": "src-hankook-id-web",
-   "alt": null
-  },
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": "highway",
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  }
- },
- {
-  "id": "tires/dm06",
-  "slug": "dm06",
-  "category": "tires",
-  "group": "tbr-other",
-  "brand": "hankook",
-  "model": "DM06",
-  "publish": "live",
-  "industries": [
-   "logistics"
-  ],
-  "sizes": [
-   "7.50R16 14PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Truck & bus radial",
-   "id": "Radial truk & bus",
-   "zh": "卡客车子午线胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": null,
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": null,
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  }
- },
- {
-  "id": "tires/ah31",
-  "slug": "ah31",
-  "category": "tires",
-  "group": "tbr-other",
-  "brand": "hankook",
-  "model": "AH31",
-  "publish": "live",
-  "industries": [
-   "logistics"
-  ],
-  "sizes": [
-   "11R22.5 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Truck & bus radial",
-   "id": "Radial truk & bus",
-   "zh": "卡客车子午线胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": null,
-  "tds": null,
-  "facets": {
-   "construction": "tbr",
-   "terrain": null,
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbr",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  }
- },
- {
-  "id": "tires/dunlop-dr2",
-  "slug": "dunlop-dr2",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "dunlop",
-  "model": "DR2",
-  "publish": "live",
-  "industries": [
-   "logistics"
-  ],
-  "sizes": [
-   "7.50-16 14PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Truck & bus bias",
-   "id": "Bias truk & bus",
-   "zh": "卡客车斜交胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": null,
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": null,
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  }
- },
- {
-  "id": "tires/dunlop-rm9",
-  "slug": "dunlop-rm9",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "dunlop",
-  "model": "RM9",
-  "publish": "live",
-  "industries": [
-   "logistics"
-  ],
-  "sizes": [
-   "10.00-20 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Truck & bus bias",
-   "id": "Bias truk & bus",
-   "zh": "卡客车斜交胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": null,
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": null,
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
-  }
- },
- {
-  "id": "tires/dunlop-le",
-  "slug": "dunlop-le",
-  "category": "tires",
-  "group": "tbb",
-  "brand": "dunlop",
-  "model": "LE",
-  "publish": "live",
-  "industries": [
-   "logistics"
-  ],
-  "sizes": [
-   "11.00-20 16PR"
-  ],
-  "withheld": false,
-  "label": {
-   "en": "Truck & bus bias",
-   "id": "Bias truk & bus",
-   "zh": "卡客车斜交胎"
-  },
-  "applications": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": null,
-  "tds": null,
-  "facets": {
-   "construction": "tbb",
-   "terrain": null,
-   "vehicle": "truck-bus"
-  },
-  "specs": [
-   {
-    "key": "construction",
-    "value": "tbb",
-    "source": "src-cph-quotes"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-quotes",
-   "page": null
   }
  }
 ]

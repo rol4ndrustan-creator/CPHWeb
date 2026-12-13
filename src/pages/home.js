@@ -70,7 +70,8 @@ function chapters() {
     const list = products.filter((p) => p.category === cat && p.image);
     const out = []; const seen = {};
     for (let round = 0; out.length < 6 && round < 6; round++) list.forEach((p) => { if (out.length < 6 && !out.includes(p) && (seen[p.brand] || 0) === round) { out.push(p); seen[p.brand] = round + 1; } });
-    return out;
+    const { rank } = require('../lib/order');
+    return out.map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
   };
   return h`<section class="sec dark" aria-labelledby="prod-h"><div class="wrap">
   ${C.sectionHead(s('home.productsH'), s('home.productsLead'), { href: u('products/'), label: s('nav.allProducts') }, '02 · ' + s('nav.products'))}
@@ -109,7 +110,7 @@ function support() {
 }
 
 function brandWall() {
-  const order = ['mobil', 'hankook', 'westlake', 'dunlop', 'maxam', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'mrf', 'apollo', 'exxonmobil'];
+  const order = ['mobil', 'westlake', 'maxam', 'hankook', 'dunlop', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'mrf', 'apollo', 'exxonmobil'];
   const list = order.map((slug) => brands.find((b) => b.slug === slug) || (slug === 'exxonmobil' ? null : null)).filter(Boolean);
   return h`<section class="sec white" aria-labelledby="br-h"><div class="wrap">
   ${C.sectionHead(s('home.brandsH'), s('home.brandsLead'), null, '05 · ' + s('home.brandsH'), 'br-h')}

@@ -47,6 +47,27 @@ function facets(scope, items) {
   });
 }
 
+// Packaging band (lubricants, Mobil grease). Sizes stated by CPH, 2026-12-13.
+const PACKS = { lubricants: [['pail', '20 L'], ['drum', '208 L']], grease: [['pail', '16 kg'], ['drum', '180 kg']] };
+const packFor = (p) => (p.category === 'lubricants' && !/coolant/.test(p.slug) ? PACKS.lubricants : p.category === 'grease' && p.brand === 'mobil' ? PACKS.grease : null);
+const packText = (packs) => packs.map(([k, v]) => `${s('pack.' + k)} ${v}`).join(' · ');
+const packSvg = (kind) => (kind === 'pail'
+  ? raw('<svg viewBox="0 0 130 120" aria-hidden="true"><path d="M22 30 Q65 -6 108 30" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 32h102l-6 82H20z" fill="var(--pk-fill)" stroke="currentColor" stroke-width="3"/><rect x="10" y="26" width="110" height="10" rx="3" fill="currentColor"/><path d="M17 48h96" stroke="currentColor" stroke-width="2" opacity=".35"/><rect x="34" y="58" width="62" height="34" rx="2" fill="var(--pk-label)"/></svg>')
+  : raw('<svg viewBox="0 0 120 160" aria-hidden="true"><rect x="20" y="10" width="80" height="140" rx="6" fill="var(--pk-fill)" stroke="currentColor" stroke-width="3"/><path d="M20 22h80M20 138h80M20 58h80M20 102h80" stroke="currentColor" stroke-width="3"/><rect x="34" y="66" width="52" height="28" rx="2" fill="var(--pk-label)"/><circle cx="40" cy="16" r="3.5" fill="currentColor"/><circle cx="82" cy="16" r="5" fill="currentColor"/></svg>'));
+const packBand = (cat) => {
+  const g = cat === 'grease' ? 'Grease' : 'Lube';
+  const packs = PACKS[cat];
+  return h`<section class="sec sec-tight pack-sec"><div class="wrap pack">
+  <div class="pack-copy">
+    <p class="idx">${s('pack.k')}</p>
+    <h2 class="h-m">${s('pack.h' + g)}</h2>
+    <p class="lede">${s('pack.lead' + g)}</p>
+    ${C.waBtn(s('pack.ask'), wa.link([t('msg.hello'), s('pack.msg' + g), '', `${t('msg.page')}: ${ctx.pub(`products/${cat}/`)}`]), 'line')}
+  </div>
+  <ul class="pack-row">${packs.map(([k, v]) => h`<li class="pack-${k}">${packSvg(k)}<span class="pack-v">${v}</span><span class="pack-k">${s('pack.' + k)}</span></li>`)}</ul>
+</div></section>`;
+};
+
 const tabs = (current) => h`<nav class="cat-tabs" aria-label="${t('f.category')}">
   <a href="${ctx.url('products/')}"${current === 'all' ? raw(' aria-current="page"') : ''}>${t('cat.all')}</a>
   ${categories.map((c) => h`<a href="${ctx.url(`products/${c.slug}/`)}"${current === c.slug ? raw(' aria-current="page"') : ''}>${L(c.name)}</a>`)}
@@ -105,8 +126,10 @@ function category(c) {
     <div class="cat-hero-img rise rise-d2"><img src="${catImg(c.slug)}" alt=""${catDims(c.slug)} fetchpriority="high"></div>
   </div>
 </header>
-${c.slug === 'lubricants' ? h`<section class="sec sec-tight light2 lmap-sec"><div class="wrap">${C.fold(s('lm.h'), s('svc.pubH'), h`${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}`)}</div></section>` : ''}
-${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map((p) => C.productCard(p)), path) : browser(c.slug, items, path)}`;
+${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map((p) => C.productCard(p)), path) : browser(c.slug, items, path)}
+${['lubricants', 'grease'].includes(c.slug) ? packBand(c.slug) : ''}
+${c.slug === 'grease' ? h`<section class="sec sec-tight light2"><div class="wrap">${C.fold(s('cs.h'), s('svc.pubH'), require('../lib/cases').caseStudies({ cat: 'grease', head: false }))}</div></section>` : ''}
+${c.slug === 'lubricants' ? h`<section class="sec sec-tight light2 lmap-sec"><div class="wrap">${C.fold(s('lm.h'), s('svc.pubH'), h`${require('../lib/lubemap').lubeMap('lm-cat')}${require('../lib/cases').caseStudies()}`)}</div></section>` : ''}`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
   return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug) }) };
 }
@@ -164,6 +187,7 @@ function detail(p) {
       <tbody>
         <tr><th scope="row">${t('spec.application')}</th><td>${L(p.label)}</td></tr>
         ${p.specs.map((x) => h`<tr><th scope="row">${t('spec.' + x.key)}</th><td>${C.specValue(x)}</td></tr>`)}
+        ${packFor(p) ? h`<tr><th scope="row">${s('pack.k')}</th><td>${packText(packFor(p))}</td></tr>` : ''}
         <tr><th scope="row">${t('f.industry')}</th><td>${p.industries.map((i) => L(industries.find((x) => x.slug === i).name)).join(', ') || '—'}</td></tr>
       </tbody>
     </table>

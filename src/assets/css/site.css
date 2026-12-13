@@ -3533,3 +3533,17 @@ html { font-size: 93.75%; } /* 15px base */
   .fk-v { font-size: var(--t-m); }
 }
 @media (prefers-reduced-motion: reduce) { .fk-in, .fk-in .fd-ty, .fk-p.fk-in .fd-pick { animation: none; } .fk-bar, .fk-tabs [role="tab"] { transition: none; } }
+
+/* Packaging band (lubricants, grease) */
+.pack-sec{border-top:1px solid var(--line-l)}
+.pack{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.pack-copy .h-m{margin:6px 0 10px}
+.pack-copy .lede{margin-bottom:20px;max-width:52ch}
+.pack-row{list-style:none;margin:0;padding:0;display:flex;gap:clamp(16px,3vw,40px);justify-content:center;align-items:flex-end}
+.pack-row li{display:flex;flex-direction:column;align-items:center;color:var(--ink);--pk-fill:#fff;--pk-label:var(--red)}
+.pack-row svg{display:block;height:auto}
+.pack-pail svg{width:118px}
+.pack-drum svg{width:112px}
+.pack-v{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.5rem;margin-top:10px;line-height:1}
+.pack-k{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-top:4px}
+@media (max-width:760px){.pack{grid-template-columns:1fr}.pack-row{justify-content:flex-start}}
