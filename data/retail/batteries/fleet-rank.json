@@ -1,0 +1,25 @@
+{
+ "_note": "CPH fleet battery sales ranking (internal sales report, December 2026). Order only: quantities are not published. Each entry: shop line, family preferred, old type name as sold. 'mf' picks the maintenance-free row where a family lists both.",
+ "rank": [
+  {"label": "INCOE MF N100", "line": "incoe", "fam": "commercial", "code": "N100", "mf": true},
+  {"label": "INCOE MF N120", "line": "incoe", "fam": "commercial", "code": "N120", "mf": true},
+  {"label": "GS Astra Hybrid NS40", "line": "gs-astra", "fam": "hybrid", "code": "NS40"},
+  {"label": "GS Astra Hybrid NS40ZL", "line": "gs-astra", "fam": "hybrid", "code": "NS40ZL"},
+  {"label": "GS Astra Premium N100", "line": "gs-astra", "fam": "premium", "code": "N100"},
+  {"label": "GS Astra Premium N120", "line": "gs-astra", "fam": "premium", "code": "N120"},
+  {"label": "GS Astra Premium N70", "line": "gs-astra", "fam": "premium", "code": "N70"},
+  {"label": "INCOE MF NX120-7", "line": "incoe", "fam": "maintenance-free", "code": "NX120-7"},
+  {"label": "GS Astra Premium N50", "line": "gs-astra", "fam": "premium", "code": "N50"},
+  {"label": "INCOE MF 580-24", "line": "incoe", "fam": "din", "code": "580-24", "mf": true},
+  {"label": "INCOE MF N150", "line": "incoe", "fam": "commercial", "code": "N150", "mf": true},
+  {"label": "INCOE Premium N150", "line": "incoe", "fam": "commercial", "code": "N150"},
+  {"label": "INCOE Premium N100", "line": "incoe", "fam": "commercial", "code": "N100"},
+  {"label": "GS Astra Hybrid NS70", "line": "gs-astra", "fam": "hybrid", "code": "NS70"},
+  {"label": "GS Astra Premium NS70", "line": "gs-astra", "fam": "premium", "code": "NS70"},
+  {"label": "INCOE Hybrid NS40ZL", "line": "incoe", "fam": "gold", "code": "NS40ZL"},
+  {"label": "INCOE Premium NS70", "line": "incoe", "fam": "premium", "code": "NS70"},
+  {"label": "GS Astra Hybrid N70", "line": "gs-astra", "fam": "hybrid", "code": "N70"},
+  {"label": "GS Astra Premium N50Z", "line": "gs-astra", "fam": "premium", "code": "N50Z"},
+  {"label": "INCOE Premium N120", "line": "incoe", "fam": "commercial", "code": "N120"}
+ ]
+}

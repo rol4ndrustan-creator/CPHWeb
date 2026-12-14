@@ -18,8 +18,10 @@ const f = (o, v = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (v[k] !== 
 const num = (v) => (typeof v === 'number' ? (ctx.lang === 'id' ? String(v).replace('.', ',') : String(v)) : v);
 
 const X = {
-  sizesH: T('Battery sizes for trucks and heavy equipment', 'Ukuran aki untuk truk dan alat berat', '卡车与重型设备蓄电池规格'),
-  sizesLead: T('One card per size. Each lists the GS Astra and INCOE versions we supply and the units the catalogues fit it to. Car and motorcycle sizes are on the shop pages.', 'Satu kartu per ukuran. Tiap kartu memuat versi GS Astra dan INCOE yang kami pasok serta unit yang memakainya menurut katalog. Ukuran mobil dan motor ada di halaman toko.', '每张卡片对应一个规格，列出我们供应的 GS Astra 与 INCOE 版本，以及目录中适配的车辆和设备。轿车与摩托车规格请见门店页面。'),
+  sizesH: T('Fleet batteries, best sellers first', 'Aki armada, terlaris lebih dulu', '车队蓄电池（按畅销排序）'),
+  otherSizes: T('Other truck and heavy-equipment sizes', 'Ukuran truk dan alat berat lainnya', '其他卡车与重型设备规格'),
+  rankNote: T('Order follows CPH fleet battery sales.', 'Urutan mengikuti penjualan aki armada CPH.', '排序依据 CPH 车队蓄电池销量。'),
+  sizesLead: T('The 20 batteries our fleet customers buy most, in order. Each card shows the JIS type, capacity and the units the catalogues fit it to.', 'Dua puluh aki yang paling banyak dibeli pelanggan armada kami, berurutan. Tiap kartu memuat tipe JIS, kapasitas dan unit yang memakainya menurut katalog.', '车队客户购买最多的 20 款蓄电池，按顺序排列。每张卡片显示 JIS 型号、容量及目录中适配的车辆与设备。'),
   search: T('Size, old code or unit, e.g. N150, 145G51, PC400', 'Ukuran, kode lama atau unit, mis. N150, 145G51, PC400', '规格、旧型号或设备，例如 N150、145G51、PC400'),
   brand: T('Brand', 'Merek', '品牌'),
   series: T('Series', 'Seri', '系列'),
@@ -142,6 +144,53 @@ const seriesOf = (v) => v.name.replace(/^(GS|INCOE) /, '');
 const msg = (z, path, kind = 'product') => wa.link([t('msg.hello'), t(kind === 'product' ? 'msg.product' : 'msg.availability'), `- ${f(X.msgSize, { x: title(z) })} (${ahText(z)})`, '', `${t('msg.page')}: ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]);
 const srcLine = () => f(X.src, { x: ['src-gs-astra-2020', 'src-incoe-2019'].map((id) => sources.find((x) => x.id === id)).filter(Boolean).map((x) => (x.titleL && x.titleL[ctx.lang]) || x.title).join('; ') });
 
+// ---- best sellers (data/retail/batteries/fleet-rank.json) ----
+const RANK = require('../../data/retail/batteries/fleet-rank.json').rank;
+const LINE_DATA = Object.fromEntries(LINES);
+const famRows = (fam) => [...(fam.rows || []), ...Object.keys(fam).filter((k) => k !== 'rows' && Array.isArray(fam[k]) && fam[k][0] && fam[k][0].n).flatMap((k) => fam[k])];
+const strip = (x) => (x || '').replace(/^MF/, '');
+function rankItems() {
+  return RANK.map((e, i) => {
+    const fams = LINE_DATA[e.line].FAMILIES; const pref = fams.find((f) => f.slug === e.fam);
+    for (const fam of [pref, ...fams.filter((f) => f !== pref)]) {
+      const rows = famRows(fam).filter((r) => [r.o, r.n].some((x) => strip(x) === e.code));
+      const r = rows.find((x) => (e.mf ? /^MF/.test(x.n) || /^MF/.test(x.o || '') : !/^MF/.test(x.n))) || rows[0];
+      if (!r) continue;
+      const z = SIZES().find((x) => x.id === sid(r.n));
+      return { i: i + 1, e, fam, r, z, line: e.line, jis: strip(r.n), href: z ? ctx.url(pathOf(z)) : ctx.url(`about/retail/${e.line}/${fam.slug}/`) };
+    }
+    return null;
+  }).filter(Boolean);
+}
+const rankBand = (it) => X.bands.filter(([a, b]) => it.r.ah >= a && it.r.ah <= b).map(([, , l]) => l);
+function rankCard(it) {
+  const units = it.z ? unitNames(it.z) : [];
+  const fd = { brand: [it.line], series: [it.fam.name], cap: rankBand(it) };
+  const text = [it.e.label, it.jis, it.e.code, it.fam.name, ...units].join(' ').toLowerCase().replace(/"/g, '');
+  const m = wa.link([t('msg.hello'), t('msg.product'), `- ${it.e.label} (${it.jis}, ${num(it.r.ah)} Ah)`, '', `${t('msg.page')}: ${ctx.pub('products/batteries/')}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]);
+  return h`<article class="pc hb-card" data-f='${raw(JSON.stringify(fd).replace(/'/g, '&#39;'))}' data-text="${text}">
+  <div class="pc-media">${C.img(it.fam.img, '', { sizes: '(max-width: 600px) 50vw, 240px' })}<span class="hb-rank mono">#${it.i}</span></div>
+  <div class="pc-body">
+    <p class="pc-brand">${BRAND[it.line]} · ${it.fam.name.replace(/^(GS|INCOE) /, '')}</p>
+    <h3 class="pc-title"><a href="${it.href}">${it.e.label}</a></h3>
+    <p class="pc-app">${units.length ? f(X.fits, { x: units.length > 3 ? f(X.fitsMore, { x: units.slice(0, 3).join(', '), n: units.length - 3 }) : units.join(', ') }) : L(X.noUnits)}</p>
+    <dl class="pc-specs"><div><dt>JIS</dt><dd>${it.jis}</dd></div><div><dt>${L(X.cap)}</dt><dd>${num(it.r.ah)} Ah</dd></div></dl>
+  </div>
+  <div class="pc-act">
+    <a class="btn btn-line btn-sm" href="${it.href}"><span>${L(X.details)}</span></a>
+    <a class="btn btn-wa btn-sm btn-icon" href="${m}" target="_blank" rel="noopener" data-wa aria-label="WhatsApp: ${it.e.label}">${C.icon('chat')}</a>
+  </div>
+</article>`;
+}
+function rankFacets(items) {
+  const defs = [['brand', X.brand, Object.keys(BRAND).map((b) => [b, BRAND[b]]), (it) => [it.line]], ['series', X.series, [...new Set(items.map((it) => it.fam.name))].map((x) => [x, x.replace(/^GS /, 'GS Astra ')]), (it) => [it.fam.name]], ['cap', X.cap, X.bands.map(([, , l]) => [l, l]), rankBand]];
+  return defs.map(([k, label, vals, get]) => {
+    const counted = vals.map(([v, l]) => [v, l, items.filter((it) => get(it).includes(v)).length]).filter((x) => x[2]);
+    if (counted.length < 2) return '';
+    return h`<fieldset class="facet" data-facet="${k}"><legend>${L(label)}</legend>${counted.map(([v, l, n]) => h`<label class="chk"><input type="checkbox" name="${k}" value="${v}"><span>${l}</span><small>${n}</small></label>`)}</fieldset>`;
+  });
+}
+
 // ---- category grid (replaces the generic grid on products/batteries/) ----
 function sizeCard(z) {
   const path = pathOf(z);
@@ -180,13 +229,14 @@ function facetsHtml(list) {
 // The size grid, filters and search; uses catalog.js like every other category.
 function grid(tabsHtml, seriesCards, path) {
   const list = SIZES();
+  const items = rankItems();
   return h`<section class="sec" style="padding-top:clamp(32px,4vw,56px)" data-catalog><div class="wrap">
   ${tabsHtml}
   <div class="hb-intro"><h2 class="h-m">${L(X.sizesH)}</h2><p class="muted">${L(X.sizesLead)}</p></div>
   <div class="cat-layout">
     <aside class="cat-filters" id="filters" aria-label="${t('btn.filters')}" data-filters>
       <div class="cf-head"><h2>${t('btn.filters')}</h2><button type="button" class="link" data-clear>${t('btn.clear')}</button><button type="button" class="cf-close" data-filters-close aria-label="${s('nav.close')}">${C.icon('close')}</button></div>
-      ${facetsHtml(list)}
+      ${rankFacets(items)}
       <button type="button" class="btn btn-red cf-apply" data-filters-close><span>${t('btn.applyFilters')}</span></button>
     </aside>
     <div>
@@ -195,17 +245,18 @@ function grid(tabsHtml, seriesCards, path) {
         <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
         <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
       </div>
-      <div class="pgrid" data-grid>${list.map(sizeCard)}</div>
+      <div class="pgrid" data-grid>${items.map(rankCard)}</div>
       <div class="empty" data-empty hidden>
         <h2 class="h-m">${t('catalog.empty')}</h2>
         <p class="muted">${t('catalog.emptyHelp')}</p>
         <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub(path)}`]), 'wa')}</p>
       </div>
-      <p class="small muted" style="margin-top:20px">${t('catalog.notStock')} ${srcLine()}</p>
+      <p class="small muted" style="margin-top:20px">${L(X.rankNote)} ${t('catalog.notStock')} ${srcLine()}</p>
+      <h3 class="h-s" style="margin:36px 0 14px">${L(X.otherSizes)}</h3>
+      <ul class="chips hb-other">${list.map((o) => h`<li><a href="${ctx.url(pathOf(o))}">${title(o)} <small>${ahText(o)}</small></a></li>`)}</ul>
     </div>
   </div>
-</div></section>
-<section class="sec light2"><div class="wrap">${C.sectionHead(L(X.seriesH), L(X.seriesLead))}<div class="pgrid">${seriesCards}</div></div></section>`;
+</div></section>`;
 }
 
 // ---- one page per size ----

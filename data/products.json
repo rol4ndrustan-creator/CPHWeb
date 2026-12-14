@@ -4974,85 +4974,77 @@
   }
  },
  {
-  "id": "lubricants/mobil-dte-10-excel",
-  "slug": "mobil-dte-10-excel",
+  "id": "lubricants/mobil-nuto-h",
+  "slug": "mobil-nuto-h",
   "category": "lubricants",
   "group": "hydraulic",
   "brand": "mobil",
-  "model": "Mobil DTE 10 Excel Series",
+  "model": "Mobil Nuto H Series",
   "publish": "live",
   "industries": [
-   "mining",
-   "construction",
    "manufacturing",
-   "smelters"
+   "construction",
+   "ports",
+   "mining"
   ],
   "sizes": null,
-  "withheld": true,
+  "withheld": false,
   "label": {
-   "en": "High-pressure, high-temperature hydraulic systems",
-   "id": "Sistem hidrolik tekanan dan suhu tinggi",
-   "zh": "高压高温液压系统"
+   "en": "General hydraulic systems",
+   "id": "Sistem hidrolik umum",
+   "zh": "通用液压系统"
   },
   "applications": {
    "en": [
-    "Hydraulic systems in industrial and mobile equipment operating at high pressure and temperature",
-    "Systems prone to deposit build-up",
-    "Systems with cold starts and high operating temperatures",
-    "Systems needing high load-carrying capacity and anti-wear protection"
+    "Systems with gear, vane, radial and axial piston pumps",
+    "Systems with gears and bearings needing mild anti-wear properties",
+    "Where contamination or leakage cannot be avoided",
+    "Where small amounts of water cannot be avoided"
    ],
    "id": [
-    "Sistem hidrolik industri dan alat berat bertekanan dan bersuhu tinggi",
-    "Sistem yang rawan endapan",
-    "Sistem dengan start dingin dan suhu operasi tinggi",
-    "Sistem yang membutuhkan daya dukung beban dan perlindungan anti-aus tinggi"
+    "Sistem dengan pompa roda gigi, vane, piston radial dan aksial",
+    "Sistem roda gigi dan bearing yang butuh sifat anti-aus ringan",
+    "Kondisi kontaminasi atau kebocoran yang tidak terhindarkan",
+    "Kondisi yang tidak terhindar dari sedikit kandungan air"
    ],
    "zh": [
-    "高压高温工况下的工业及工程机械液压系统",
-    "易产生沉积物的系统",
-    "冷启动且运行温度高的系统",
-    "需要高承载能力和抗磨保护的系统"
+    "齿轮泵、叶片泵、径向及轴向柱塞泵系统",
+    "需要轻度抗磨性能的齿轮和轴承系统",
+    "无法避免污染或泄漏的场合",
+    "含少量水分的场合"
    ]
   },
   "features": {
    "en": [
-    "Hydraulic efficiency",
-    "Zinc-free formulation with low deposit formation"
+    "Anti-wear performance",
+    "Corrosion protection",
+    "Filterability, including with water present"
    ],
    "id": [
-    "Efisiensi hidrolik",
-    "Formula bebas seng dengan pembentukan endapan rendah"
+    "Kinerja anti-aus",
+    "Perlindungan korosi",
+    "Kemampuan filtrasi, juga saat ada air"
    ],
    "zh": [
-    "液压效率",
-    "无锌配方，沉积物少"
+    "抗磨性能",
+    "防腐蚀",
+    "过滤性好，含水时亦然"
    ]
   },
-  "tds": "src-pds-mobil-dte-10-excel",
   "image": {
-   "src": "products/lubricants/mobil-dte-10-excel.webp",
+   "src": "products/lubricants/mobil-nuto-h.webp",
    "source": "src-cph-catalog",
    "alt": null
   },
+  "tds": "src-pds-mobil-nuto-h",
   "facets": {
-   "type": "hydraulic",
-   "viscosity": "ISO VG 15-150"
+   "type": "hydraulic"
   },
   "specs": [
    {
     "key": "type",
     "value": "hydraulic",
     "source": "src-cph-catalog"
-   },
-   {
-    "key": "viscosity",
-    "value": "ISO VG 15, 22, 32, 46, 68, 100, 150",
-    "source": "src-mobil-dte10excel"
-   },
-   {
-    "key": "standard",
-    "value": "ISO L-HM (ISO 11158)",
-    "source": "src-mobil-dte10excel"
    }
   ],
   "internal": {
@@ -5061,7 +5053,7 @@
   },
   "source": {
    "id": "src-cph-catalog",
-   "page": "26–27"
+   "page": "26, 28"
   },
   "tables": [
    {
@@ -5071,36 +5063,271 @@
      "vi",
      "flash",
      "pour",
-     "fzg",
-     "foam"
+     "demul",
+     "cu"
     ],
     "rows": [
      [
       "32",
-      "164",
-      "225",
-      "-48",
-      "12",
-      "20/0"
+      "98",
+      "212",
+      "-24",
+      "15",
+      "1A"
      ],
      [
       "46",
-      "163",
-      "230",
-      "-45",
-      "12",
-      "30/0"
+      "98",
+      "226",
+      "-24",
+      "15",
+      "1A"
      ],
      [
       "68",
-      "155",
-      "260",
-      "-42",
-      "12",
-      "30/0"
+      "98",
+      "234",
+      "-18",
+      "20",
+      "1A"
      ]
     ],
     "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "id": "lubricants/mobil-delvac-modern-15w-40-super-fleet",
+  "slug": "mobil-delvac-modern-15w-40-super-fleet",
+  "category": "lubricants",
+  "group": "engine",
+  "brand": "mobil",
+  "model": "Mobil Delvac Modern 15W-40 Super Fleet",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Diesel engines in mining and heavy equipment",
+   "id": "Mesin diesel alat tambang dan alat berat",
+   "zh": "矿山及重型设备柴油发动机"
+  },
+  "applications": {
+   "en": [
+    "Diesel engines of haul trucks, excavators and other mining equipment (lubrication point B in the Mobil mining map)",
+    "Mixed fleets of on-highway trucks and off-highway equipment"
+   ],
+   "id": [
+    "Mesin diesel dump truck, excavator dan alat tambang lain (titik pelumasan B di peta pelumasan tambang Mobil)",
+    "Armada campuran truk jalan raya dan alat off-highway"
+   ],
+   "zh": [
+    "矿用自卸车、挖掘机等矿山设备柴油发动机（美孚矿山润滑图 B 点）",
+    "公路卡车与非公路设备混合车队"
+   ]
+  },
+  "features": {
+   "en": [
+    "API CI-4",
+    "Biodiesel compatibility tested to CEC L-109-14 with palm-oil B100"
+   ],
+   "id": [
+    "API CI-4",
+    "Kompatibel dengan biodiesel, diuji sesuai CEC L-109-14 memakai B100 dari sawit"
+   ],
+   "zh": [
+    "API CI-4",
+    "按 CEC L-109-14 以棕榈 B100 测试生物柴油兼容性"
+   ]
+  },
+  "image": null,
+  "tds": "src-pds-mobil-delvac-modern-15w-40-super-fleet",
+  "facets": {
+   "type": "engine",
+   "viscosity": "15W-40"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "engine",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 15W-40",
+    "source": "src-mobil-mining-id"
+   },
+   {
+    "key": "api",
+    "value": "API CI-4",
+    "source": "src-mobil-mining-id"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-mobil-mining-id",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "flash",
+     "pour",
+     "tbn"
+    ],
+    "rows": [
+     [
+      "15W-40",
+      "109.3",
+      "14.3",
+      "133",
+      "220",
+      "-33",
+      "11"
+     ]
+    ],
+    "source": "src-mobil-mining-id"
+   }
+  ]
+ },
+ {
+  "category": "lubricants",
+  "group": "drivetrain",
+  "brand": "mobil",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "logistics",
+   "rental",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "id": "lubricants/mobilube-hd-80w-90",
+  "slug": "mobilube-hd-80w-90",
+  "model": "Mobilube HD 80W-90",
+  "label": {
+   "en": "Heavy-duty automotive gear oil, API GL-5",
+   "id": "Pelumas roda gigi otomotif medan berat, API GL-5",
+   "zh": "重负荷车辆齿轮油，API GL-5"
+  },
+  "applications": {
+   "en": [
+    "Heavy-duty axles and final drives needing API GL-5",
+    "Cars, light and heavy-duty trucks and commercial vehicles",
+    "Construction, mining, quarrying and agriculture",
+    "Hypoid gears under high-speed shock loads or low-speed high torque"
+   ],
+   "id": [
+    "As dan penggerak akhir medan berat yang memerlukan API GL-5",
+    "Mobil penumpang, truk ringan dan medan berat, kendaraan komersial",
+    "Konstruksi, tambang, penggalian dan pertanian",
+    "Roda gigi hipoid dengan beban guncang kecepatan tinggi atau torsi tinggi kecepatan rendah"
+   ],
+   "zh": [
+    "需要 API GL-5 的重负荷车桥与终传动",
+    "乘用车、轻型及重型卡车和商用车",
+    "建筑、采矿、采石及农业",
+    "高速冲击负荷或低速高扭矩下的准双曲面齿轮"
+   ]
+  },
+  "features": {
+   "en": [
+    "Thermal stability and resistance to high-temperature oxidation",
+    "Protection against low-speed/high-torque wear and high-speed scoring",
+    "Rust and corrosion protection",
+    "Effective low-temperature lubrication",
+    "Compatible with common automotive seals and gaskets"
+   ],
+   "id": [
+    "Stabilitas termal dan tahan oksidasi suhu tinggi",
+    "Perlindungan aus kecepatan rendah/torsi tinggi dan lecet kecepatan tinggi",
+    "Perlindungan karat dan korosi",
+    "Pelumasan efektif pada suhu rendah",
+    "Kompatibel dengan seal dan gasket otomotif umum"
+   ],
+   "zh": [
+    "热稳定性好，耐高温氧化",
+    "防止低速高扭矩磨损与高速擦伤",
+    "防锈防腐",
+    "低温润滑有效",
+    "与常见汽车密封件和垫片相容"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobilube-hd-80w-90.webp",
+   "source": "src-mobil-id-mobilube-hd-80w90",
+   "alt": null
+  },
+  "tds": "src-mobil-id-mobilube-hd-80w90",
+  "facets": {
+   "type": "axle",
+   "viscosity": "80W-90"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "axle",
+    "source": "src-mobil-id-mobilube-hd-80w90"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 80W-90",
+    "source": "src-mobil-id-mobilube-hd-80w90"
+   },
+   {
+    "key": "api",
+    "value": "API GL-5",
+    "source": "src-mobil-id-mobilube-hd-80w90"
+   }
+  ],
+  "source": {
+   "id": "src-mobil-id-mobilube-hd-80w90",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "pour",
+     "flash",
+     "density"
+    ],
+    "rows": [
+     [
+      "80W-90",
+      "136",
+      "14.5",
+      "105",
+      "-30",
+      "202",
+      "0.90"
+     ]
+    ],
+    "source": "src-mobil-id-mobilube-hd-80w90"
    }
   ]
  },
@@ -5225,76 +5452,76 @@
   ]
  },
  {
-  "id": "lubricants/mobil-nuto-h",
-  "slug": "mobil-nuto-h",
+  "id": "lubricants/mobilgear-600-xp",
+  "slug": "mobilgear-600-xp",
   "category": "lubricants",
-  "group": "hydraulic",
+  "group": "gear",
   "brand": "mobil",
-  "model": "Mobil Nuto H Series",
+  "model": "Mobilgear 600 XP Series",
   "publish": "live",
   "industries": [
    "manufacturing",
-   "construction",
+   "mining",
    "ports",
-   "mining"
+   "smelters"
   ],
   "sizes": null,
-  "withheld": false,
+  "withheld": true,
   "label": {
-   "en": "General hydraulic systems",
-   "id": "Sistem hidrolik umum",
-   "zh": "通用液压系统"
+   "en": "Industrial and marine enclosed gears",
+   "id": "Roda gigi tertutup industri dan kelautan",
+   "zh": "工业及船舶闭式齿轮"
   },
   "applications": {
    "en": [
-    "Systems with gear, vane, radial and axial piston pumps",
-    "Systems with gears and bearings needing mild anti-wear properties",
-    "Where contamination or leakage cannot be avoided",
-    "Where small amounts of water cannot be avoided"
+    "Industrial gears for conveyors, agitators, dryers, extruders, fans, mixers, presses, pulpers, pumps and screens",
+    "Marine gearing including main propulsion, centrifuges, deck machinery such as cranes, turning gears, pumps, elevators and rudder carriers",
+    "Non-gear applications including shaft couplings and slow-speed heavily loaded gearboxes"
    ],
    "id": [
-    "Sistem dengan pompa roda gigi, vane, piston radial dan aksial",
-    "Sistem roda gigi dan bearing yang butuh sifat anti-aus ringan",
-    "Kondisi kontaminasi atau kebocoran yang tidak terhindarkan",
-    "Kondisi yang tidak terhindar dari sedikit kandungan air"
+    "Roda gigi industri untuk konveyor, agitator, pengering, ekstruder, kipas, mixer, press, pompa dan screen",
+    "Roda gigi kapal: propulsi utama, sentrifugal, mesin dek seperti derek, turning gear, pompa, elevator dan rudder carrier",
+    "Kopling poros dan gearbox beban berat kecepatan rendah"
    ],
    "zh": [
-    "齿轮泵、叶片泵、径向及轴向柱塞泵系统",
-    "需要轻度抗磨性能的齿轮和轴承系统",
-    "无法避免污染或泄漏的场合",
-    "含少量水分的场合"
+    "输送机、搅拌器、干燥机、挤出机、风机、混合机、压机、泵及筛分设备的工业齿轮",
+    "船舶推进、离心机、甲板吊机、盘车装置、泵及升降机",
+    "轴联轴器及低速重载齿轮箱"
    ]
   },
   "features": {
    "en": [
-    "Anti-wear performance",
-    "Corrosion protection",
-    "Filterability, including with water present"
+    "Micropitting protection for gears",
+    "Bearing wear protection"
    ],
    "id": [
-    "Kinerja anti-aus",
-    "Perlindungan korosi",
-    "Kemampuan filtrasi, juga saat ada air"
+    "Perlindungan micropitting roda gigi",
+    "Perlindungan keausan bearing"
    ],
    "zh": [
-    "抗磨性能",
-    "防腐蚀",
-    "过滤性好，含水时亦然"
+    "齿轮抗微点蚀",
+    "轴承抗磨保护"
    ]
   },
   "image": {
-   "src": "products/lubricants/mobil-nuto-h.webp",
+   "src": "products/lubricants/mobilgear-600-xp.webp",
    "source": "src-cph-catalog",
    "alt": null
   },
-  "tds": "src-pds-mobil-nuto-h",
+  "tds": "src-pds-mobilgear-600-xp",
   "facets": {
-   "type": "hydraulic"
+   "type": "gear",
+   "base": "mineral"
   },
   "specs": [
    {
     "key": "type",
-    "value": "hydraulic",
+    "value": "gear",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "mineral",
     "source": "src-cph-catalog"
    }
   ],
@@ -5304,7 +5531,414 @@
   },
   "source": {
    "id": "src-cph-catalog",
-   "page": "26, 28"
+   "page": "29, 31"
+  }
+ },
+ {
+  "id": "lubricants/mobilgear-ep",
+  "slug": "mobilgear-ep",
+  "category": "lubricants",
+  "group": "gear",
+  "brand": "mobil",
+  "model": "Mobilgear EP Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "mining",
+   "plantation"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Steel-on-steel gearing",
+   "id": "Roda gigi baja ke baja",
+   "zh": "钢对钢齿轮"
+  },
+  "applications": {
+   "en": [
+    "Worm, helical and bevel gears, steel on steel, including drives for conveyors, agitators, dryers, fans, mixers, pulpers, pumps, screens and extruders"
+   ],
+   "id": [
+    "Worm, heliks dan bevel baja ke baja untuk konveyor, agitator, pengering, kipas, mixer, pompa, screen dan ekstruder"
+   ],
+   "zh": [
+    "输送机、搅拌器、干燥机、风机、混合机、泵、筛分及挤出机的钢对钢蜗轮、斜齿及锥齿轮"
+   ]
+  },
+  "features": {
+   "en": [
+    "Extreme-pressure wear protection",
+    "Demulsibility",
+    "Oxidation resistance"
+   ],
+   "id": [
+    "Perlindungan aus tekanan ekstrem",
+    "Demulsibilitas",
+    "Ketahanan oksidasi"
+   ],
+   "zh": [
+    "极压抗磨保护",
+    "抗乳化性",
+    "抗氧化性"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobilgear-ep.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": "src-pds-mobilgear-ep",
+  "facets": {
+   "type": "gear",
+   "base": "mineral"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "gear",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "base",
+    "value": "mineral",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "29, 31"
+  }
+ },
+ {
+  "id": "lubricants/mobil-delvac-legend-15w-40",
+  "slug": "mobil-delvac-legend-15w-40",
+  "category": "lubricants",
+  "group": "engine",
+  "brand": "mobil",
+  "model": "Mobil Delvac Legend 15W-40 Standard Defense",
+  "publish": "live",
+  "industries": [
+   "logistics",
+   "construction",
+   "plantation",
+   "rental"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Diesel trucks and heavy equipment",
+   "id": "Truk diesel dan alat berat",
+   "zh": "柴油卡车及工程机械"
+  },
+  "applications": {
+   "en": [
+    "Diesel heavy equipment from leading engine manufacturers",
+    "Light- and heavy-duty on-highway trucks",
+    "Truck fleets, construction, quarrying and agriculture"
+   ],
+   "id": [
+    "Alat berat bermesin diesel dari pabrikan terkemuka",
+    "Truk ringan dan berat di jalan raya",
+    "Armada truk, konstruksi, quarry dan pertanian"
+   ],
+   "zh": [
+    "主流制造商的柴油工程机械",
+    "公路轻型和重型卡车",
+    "卡车车队、建筑、采石和农业"
+   ]
+  },
+  "features": {
+   "en": [
+    "Thermal and oxidation stability",
+    "Detergency and dispersancy for soot and deposit control",
+    "Shear stability"
+   ],
+   "id": [
+    "Stabilitas termal dan oksidasi",
+    "Daya deterjen dan dispersan untuk jelaga dan endapan",
+    "Stabilitas geser"
+   ],
+   "zh": [
+    "热稳定性和氧化稳定性",
+    "清净分散性控制烟炱和沉积物",
+    "剪切稳定性"
+   ]
+  },
+  "tds": "src-pds-mobil-delvac-legend-15w-40",
+  "image": {
+   "src": "products/lubricants/mobil-delvac-legend-15w-40.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "facets": {
+   "type": "engine",
+   "viscosity": "15W-40"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "engine",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "SAE 15W-40",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "32, 34"
+  }
+ },
+ {
+  "id": "lubricants/mobil-dte-named",
+  "slug": "mobil-dte-named",
+  "category": "lubricants",
+  "group": "turbine",
+  "brand": "mobil",
+  "model": "Mobil DTE Named Series",
+  "publish": "live",
+  "industries": [
+   "power",
+   "manufacturing",
+   "ports"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Steam, hydro and gas turbine circulation systems",
+   "id": "Sistem sirkulasi turbin uap, air dan gas",
+   "zh": "蒸汽、水力及燃气轮机循环系统"
+  },
+  "applications": {
+   "en": [
+    "Land and marine steam turbines, hydro turbines and some gas turbine circulation systems, including pumps, valves and auxiliaries",
+    "Continuous service on plain and rolling bearings and parallel-shaft gears",
+    "Turbines lubricated by splash, bath, ring-oiling or other mechanical feed",
+    "Moderate-duty hydraulic pumps"
+   ],
+   "id": [
+    "Turbin uap darat dan laut, turbin air dan sistem sirkulasi turbin gas",
+    "Bearing luncur, bearing gelinding dan roda gigi poros paralel yang beroperasi terus-menerus",
+    "Turbin dengan pelumasan percikan, rendam atau ring oiling",
+    "Pompa hidrolik beban sedang"
+   ],
+   "zh": [
+    "陆用及船用汽轮机、水轮机及燃气轮机循环系统",
+    "滑动及滚动轴承和平行轴齿轮",
+    "飞溅、油浴或油环润滑的涡轮机",
+    "中等负荷液压泵"
+   ]
+  },
+  "features": {
+   "en": [
+    "Chemical and thermal stability",
+    "Water release",
+    "Anti-wear protection"
+   ],
+   "id": [
+    "Stabilitas kimia dan termal",
+    "Pelepasan air",
+    "Perlindungan anti-aus"
+   ],
+   "zh": [
+    "化学及热稳定性",
+    "释水性",
+    "抗磨保护"
+   ]
+  },
+  "image": {
+   "src": "products/lubricants/mobil-dte-named.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": "src-pds-mobil-dte-named",
+  "facets": {
+   "type": "turbine"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "turbine",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "35–36"
+  }
+ },
+ {
+  "id": "lubricants/mobil-vacuoline-500",
+  "slug": "mobil-vacuoline-500",
+  "category": "lubricants",
+  "group": "specialty",
+  "brand": "mobil",
+  "model": "Mobil Vacuoline 500 Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Circulating systems and rolling mills",
+   "id": "Sistem sirkulasi dan rolling mill",
+   "zh": "循环系统及轧机"
+  },
+  "applications": {
+   "en": [
+    "Non-twist rod mills",
+    "Moderate-duty spur, bevel, helical and herringbone gear units",
+    "Circulating systems",
+    "Vacuoline 525, 528 and 533 also in hydraulic systems with gear, vane, radial and axial piston pumps needing high-viscosity anti-wear fluid"
+   ],
+   "id": [
+    "Rod mill tanpa puntiran",
+    "Unit roda gigi spur, bevel, heliks dan herringbone beban sedang",
+    "Sistem sirkulasi",
+    "Vacuoline 525, 528, 533 juga untuk sistem hidrolik viskositas tinggi anti-aus"
+   ],
+   "zh": [
+    "无扭转线材轧机",
+    "中等负荷直齿、锥齿、斜齿及人字齿轮装置",
+    "循环系统",
+    "Vacuoline 525、528、533亦适用于高粘度抗磨液压系统"
+   ]
+  },
+  "features": {
+   "en": [],
+   "id": [],
+   "zh": []
+  },
+  "image": {
+   "src": "products/lubricants/mobil-vacuoline-500.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": "src-pds-mobil-vacuoline-500",
+  "facets": {
+   "type": "circulating"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "circulating",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": "Feature lines on p.42 repeat the compressor oil text and are not used."
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "41–42"
+  }
+ },
+ {
+  "id": "lubricants/mobil-dte-10-excel",
+  "slug": "mobil-dte-10-excel",
+  "category": "lubricants",
+  "group": "hydraulic",
+  "brand": "mobil",
+  "model": "Mobil DTE 10 Excel Series",
+  "publish": "live",
+  "industries": [
+   "mining",
+   "construction",
+   "manufacturing",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": true,
+  "label": {
+   "en": "High-pressure, high-temperature hydraulic systems",
+   "id": "Sistem hidrolik tekanan dan suhu tinggi",
+   "zh": "高压高温液压系统"
+  },
+  "applications": {
+   "en": [
+    "Hydraulic systems in industrial and mobile equipment operating at high pressure and temperature",
+    "Systems prone to deposit build-up",
+    "Systems with cold starts and high operating temperatures",
+    "Systems needing high load-carrying capacity and anti-wear protection"
+   ],
+   "id": [
+    "Sistem hidrolik industri dan alat berat bertekanan dan bersuhu tinggi",
+    "Sistem yang rawan endapan",
+    "Sistem dengan start dingin dan suhu operasi tinggi",
+    "Sistem yang membutuhkan daya dukung beban dan perlindungan anti-aus tinggi"
+   ],
+   "zh": [
+    "高压高温工况下的工业及工程机械液压系统",
+    "易产生沉积物的系统",
+    "冷启动且运行温度高的系统",
+    "需要高承载能力和抗磨保护的系统"
+   ]
+  },
+  "features": {
+   "en": [
+    "Hydraulic efficiency",
+    "Zinc-free formulation with low deposit formation"
+   ],
+   "id": [
+    "Efisiensi hidrolik",
+    "Formula bebas seng dengan pembentukan endapan rendah"
+   ],
+   "zh": [
+    "液压效率",
+    "无锌配方，沉积物少"
+   ]
+  },
+  "tds": "src-pds-mobil-dte-10-excel",
+  "image": {
+   "src": "products/lubricants/mobil-dte-10-excel.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "facets": {
+   "type": "hydraulic",
+   "viscosity": "ISO VG 15-150"
+  },
+  "specs": [
+   {
+    "key": "type",
+    "value": "hydraulic",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "viscosity",
+    "value": "ISO VG 15, 22, 32, 46, 68, 100, 150",
+    "source": "src-mobil-dte10excel"
+   },
+   {
+    "key": "standard",
+    "value": "ISO L-HM (ISO 11158)",
+    "source": "src-mobil-dte10excel"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "26–27"
   },
   "tables": [
    {
@@ -5314,33 +5948,33 @@
      "vi",
      "flash",
      "pour",
-     "demul",
-     "cu"
+     "fzg",
+     "foam"
     ],
     "rows": [
      [
       "32",
-      "98",
-      "212",
-      "-24",
-      "15",
-      "1A"
+      "164",
+      "225",
+      "-48",
+      "12",
+      "20/0"
      ],
      [
       "46",
-      "98",
-      "226",
-      "-24",
-      "15",
-      "1A"
+      "163",
+      "230",
+      "-45",
+      "12",
+      "30/0"
      ],
      [
       "68",
-      "98",
-      "234",
-      "-18",
-      "20",
-      "1A"
+      "155",
+      "260",
+      "-42",
+      "12",
+      "30/0"
      ]
     ],
     "source": "src-mobil-mining-id"
@@ -5526,168 +6160,6 @@
   "source": {
    "id": "src-cph-catalog",
    "page": "29–30"
-  }
- },
- {
-  "id": "lubricants/mobilgear-600-xp",
-  "slug": "mobilgear-600-xp",
-  "category": "lubricants",
-  "group": "gear",
-  "brand": "mobil",
-  "model": "Mobilgear 600 XP Series",
-  "publish": "live",
-  "industries": [
-   "manufacturing",
-   "mining",
-   "ports",
-   "smelters"
-  ],
-  "sizes": null,
-  "withheld": true,
-  "label": {
-   "en": "Industrial and marine enclosed gears",
-   "id": "Roda gigi tertutup industri dan kelautan",
-   "zh": "工业及船舶闭式齿轮"
-  },
-  "applications": {
-   "en": [
-    "Industrial gears for conveyors, agitators, dryers, extruders, fans, mixers, presses, pulpers, pumps and screens",
-    "Marine gearing including main propulsion, centrifuges, deck machinery such as cranes, turning gears, pumps, elevators and rudder carriers",
-    "Non-gear applications including shaft couplings and slow-speed heavily loaded gearboxes"
-   ],
-   "id": [
-    "Roda gigi industri untuk konveyor, agitator, pengering, ekstruder, kipas, mixer, press, pompa dan screen",
-    "Roda gigi kapal: propulsi utama, sentrifugal, mesin dek seperti derek, turning gear, pompa, elevator dan rudder carrier",
-    "Kopling poros dan gearbox beban berat kecepatan rendah"
-   ],
-   "zh": [
-    "输送机、搅拌器、干燥机、挤出机、风机、混合机、压机、泵及筛分设备的工业齿轮",
-    "船舶推进、离心机、甲板吊机、盘车装置、泵及升降机",
-    "轴联轴器及低速重载齿轮箱"
-   ]
-  },
-  "features": {
-   "en": [
-    "Micropitting protection for gears",
-    "Bearing wear protection"
-   ],
-   "id": [
-    "Perlindungan micropitting roda gigi",
-    "Perlindungan keausan bearing"
-   ],
-   "zh": [
-    "齿轮抗微点蚀",
-    "轴承抗磨保护"
-   ]
-  },
-  "image": {
-   "src": "products/lubricants/mobilgear-600-xp.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": "src-pds-mobilgear-600-xp",
-  "facets": {
-   "type": "gear",
-   "base": "mineral"
-  },
-  "specs": [
-   {
-    "key": "type",
-    "value": "gear",
-    "source": "src-cph-catalog"
-   },
-   {
-    "key": "base",
-    "value": "mineral",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "29, 31"
-  }
- },
- {
-  "id": "lubricants/mobilgear-ep",
-  "slug": "mobilgear-ep",
-  "category": "lubricants",
-  "group": "gear",
-  "brand": "mobil",
-  "model": "Mobilgear EP Series",
-  "publish": "live",
-  "industries": [
-   "manufacturing",
-   "mining",
-   "plantation"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Steel-on-steel gearing",
-   "id": "Roda gigi baja ke baja",
-   "zh": "钢对钢齿轮"
-  },
-  "applications": {
-   "en": [
-    "Worm, helical and bevel gears, steel on steel, including drives for conveyors, agitators, dryers, fans, mixers, pulpers, pumps, screens and extruders"
-   ],
-   "id": [
-    "Worm, heliks dan bevel baja ke baja untuk konveyor, agitator, pengering, kipas, mixer, pompa, screen dan ekstruder"
-   ],
-   "zh": [
-    "输送机、搅拌器、干燥机、风机、混合机、泵、筛分及挤出机的钢对钢蜗轮、斜齿及锥齿轮"
-   ]
-  },
-  "features": {
-   "en": [
-    "Extreme-pressure wear protection",
-    "Demulsibility",
-    "Oxidation resistance"
-   ],
-   "id": [
-    "Perlindungan aus tekanan ekstrem",
-    "Demulsibilitas",
-    "Ketahanan oksidasi"
-   ],
-   "zh": [
-    "极压抗磨保护",
-    "抗乳化性",
-    "抗氧化性"
-   ]
-  },
-  "image": {
-   "src": "products/lubricants/mobilgear-ep.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": "src-pds-mobilgear-ep",
-  "facets": {
-   "type": "gear",
-   "base": "mineral"
-  },
-  "specs": [
-   {
-    "key": "type",
-    "value": "gear",
-    "source": "src-cph-catalog"
-   },
-   {
-    "key": "base",
-    "value": "mineral",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "29, 31"
   }
  },
  {
@@ -5910,92 +6382,6 @@
   }
  },
  {
-  "id": "lubricants/mobil-delvac-legend-15w-40",
-  "slug": "mobil-delvac-legend-15w-40",
-  "category": "lubricants",
-  "group": "engine",
-  "brand": "mobil",
-  "model": "Mobil Delvac Legend 15W-40 Standard Defense",
-  "publish": "live",
-  "industries": [
-   "logistics",
-   "construction",
-   "plantation",
-   "rental"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Diesel trucks and heavy equipment",
-   "id": "Truk diesel dan alat berat",
-   "zh": "柴油卡车及工程机械"
-  },
-  "applications": {
-   "en": [
-    "Diesel heavy equipment from leading engine manufacturers",
-    "Light- and heavy-duty on-highway trucks",
-    "Truck fleets, construction, quarrying and agriculture"
-   ],
-   "id": [
-    "Alat berat bermesin diesel dari pabrikan terkemuka",
-    "Truk ringan dan berat di jalan raya",
-    "Armada truk, konstruksi, quarry dan pertanian"
-   ],
-   "zh": [
-    "主流制造商的柴油工程机械",
-    "公路轻型和重型卡车",
-    "卡车车队、建筑、采石和农业"
-   ]
-  },
-  "features": {
-   "en": [
-    "Thermal and oxidation stability",
-    "Detergency and dispersancy for soot and deposit control",
-    "Shear stability"
-   ],
-   "id": [
-    "Stabilitas termal dan oksidasi",
-    "Daya deterjen dan dispersan untuk jelaga dan endapan",
-    "Stabilitas geser"
-   ],
-   "zh": [
-    "热稳定性和氧化稳定性",
-    "清净分散性控制烟炱和沉积物",
-    "剪切稳定性"
-   ]
-  },
-  "tds": "src-pds-mobil-delvac-legend-15w-40",
-  "image": {
-   "src": "products/lubricants/mobil-delvac-legend-15w-40.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "facets": {
-   "type": "engine",
-   "viscosity": "15W-40"
-  },
-  "specs": [
-   {
-    "key": "type",
-    "value": "engine",
-    "source": "src-cph-catalog"
-   },
-   {
-    "key": "viscosity",
-    "value": "SAE 15W-40",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "32, 34"
-  }
- },
- {
   "id": "lubricants/mobil-dte-700",
   "slug": "mobil-dte-700",
   "category": "lubricants",
@@ -6077,88 +6463,6 @@
   }
  },
  {
-  "id": "lubricants/mobil-dte-named",
-  "slug": "mobil-dte-named",
-  "category": "lubricants",
-  "group": "turbine",
-  "brand": "mobil",
-  "model": "Mobil DTE Named Series",
-  "publish": "live",
-  "industries": [
-   "power",
-   "manufacturing",
-   "ports"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Steam, hydro and gas turbine circulation systems",
-   "id": "Sistem sirkulasi turbin uap, air dan gas",
-   "zh": "蒸汽、水力及燃气轮机循环系统"
-  },
-  "applications": {
-   "en": [
-    "Land and marine steam turbines, hydro turbines and some gas turbine circulation systems, including pumps, valves and auxiliaries",
-    "Continuous service on plain and rolling bearings and parallel-shaft gears",
-    "Turbines lubricated by splash, bath, ring-oiling or other mechanical feed",
-    "Moderate-duty hydraulic pumps"
-   ],
-   "id": [
-    "Turbin uap darat dan laut, turbin air dan sistem sirkulasi turbin gas",
-    "Bearing luncur, bearing gelinding dan roda gigi poros paralel yang beroperasi terus-menerus",
-    "Turbin dengan pelumasan percikan, rendam atau ring oiling",
-    "Pompa hidrolik beban sedang"
-   ],
-   "zh": [
-    "陆用及船用汽轮机、水轮机及燃气轮机循环系统",
-    "滑动及滚动轴承和平行轴齿轮",
-    "飞溅、油浴或油环润滑的涡轮机",
-    "中等负荷液压泵"
-   ]
-  },
-  "features": {
-   "en": [
-    "Chemical and thermal stability",
-    "Water release",
-    "Anti-wear protection"
-   ],
-   "id": [
-    "Stabilitas kimia dan termal",
-    "Pelepasan air",
-    "Perlindungan anti-aus"
-   ],
-   "zh": [
-    "化学及热稳定性",
-    "释水性",
-    "抗磨保护"
-   ]
-  },
-  "image": {
-   "src": "products/lubricants/mobil-dte-named.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": "src-pds-mobil-dte-named",
-  "facets": {
-   "type": "turbine"
-  },
-  "specs": [
-   {
-    "key": "type",
-    "value": "turbine",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "35–36"
-  }
- },
- {
   "id": "lubricants/mobil-shc-800",
   "slug": "mobil-shc-800",
   "category": "lubricants",
@@ -6172,74 +6476,129 @@
   "sizes": null,
   "withheld": false,
   "label": {
-   "en": "Heavy-duty stationary gas turbines",
-   "id": "Turbin gas stasioner tugas berat",
-   "zh": "重型固定式燃气轮机"
+   "en": "Synthetic gas turbine oil, ISO VG 32 and 46",
+   "id": "Oli turbin gas sintetis, ISO VG 32 dan 46",
+   "zh": "合成燃气轮机油，ISO VG 32 与 46"
   },
   "applications": {
    "en": [
-    "Heavy-duty stationary gas turbines, particularly units for standby power generation",
-    "Industrial gas turbines in low-temperature or remote locations",
-    "Total energy systems"
+    "Heavy-duty stationary gas turbines, especially units under 3,000 hp for standby power",
+    "Industrial gas turbines at low ambient temperatures in remote sites",
+    "Total energy and combined-cycle (gas/steam) systems"
    ],
    "id": [
-    "Turbin gas stasioner berat, terutama untuk pembangkit siaga",
-    "Turbin gas industri di lokasi dingin dan terpencil",
-    "Sistem energi total"
+    "Turbin gas stasioner berat, terutama unit di bawah 3.000 hp untuk pembangkit cadangan",
+    "Turbin gas industri pada suhu lingkungan rendah di lokasi terpencil",
+    "Sistem energi total dan siklus gabungan (gas/uap)"
    ],
    "zh": [
-    "重型固定式燃气轮机，尤其备用发电机组",
-    "低温及偏远地区的工业燃气轮机",
-    "总能量系统"
+    "重型固定式燃气轮机，尤其 3,000 hp 以下的备用发电机组",
+    "偏远低温地区的工业燃气轮机",
+    "总能量系统与联合循环（燃气/蒸汽）系统"
    ]
   },
   "features": {
    "en": [
-    "Thermal and oxidative stability with deposit control",
-    "Low-temperature fluidity",
-    "Naturally high viscosity index"
+    "Nominal 10,000-hour TOST life (ASTM D943 9,500 h)",
+    "High thermal/oxidative stability and deposit control",
+    "Excellent low-temperature fluidity (pour point below -54 °C for 824)",
+    "Naturally high viscosity index (135 and 145)",
+    "Good air release and foam resistance; anti-wear (FZG fail stage 8 and 10)",
+    "Approvals: Siemens TLV 9013 04 and 05; Mitsubishi Power MS04-MA-CL003 (824)"
    ],
    "id": [
-    "Stabilitas termal-oksidatif dan kontrol endapan",
-    "Fluiditas suhu rendah",
-    "Indeks viskositas tinggi alami"
+    "Usia TOST nominal 10.000 jam (ASTM D943 9.500 jam)",
+    "Stabilitas termal/oksidatif tinggi dan kontrol endapan",
+    "Fluiditas suhu rendah sangat baik (titik tuang di bawah -54 °C untuk 824)",
+    "Indeks viskositas tinggi alami (135 dan 145)",
+    "Pelepasan udara dan ketahanan busa baik; antiaus (FZG fail stage 8 dan 10)",
+    "Persetujuan: Siemens TLV 9013 04 dan 05; Mitsubishi Power MS04-MA-CL003 (824)"
    ],
    "zh": [
-    "热氧化稳定性与沉积物控制",
-    "低温流动性",
-    "天然高粘度指数"
+    "TOST 名义寿命 10,000 小时（ASTM D943 9,500 小时）",
+    "高热氧化稳定性与沉积物控制",
+    "低温流动性优异（824 倾点低于 -54 °C）",
+    "天然高粘度指数（135 与 145）",
+    "空气释放与抗泡性好；抗磨（FZG 失效级 8 与 10）",
+    "认可：Siemens TLV 9013 04 与 05；Mitsubishi Power MS04-MA-CL003（824）"
    ]
   },
   "image": {
    "src": "products/lubricants/mobil-shc-800.webp",
-   "source": "src-cph-catalog",
+   "source": "src-pds-mobil-shc-800",
    "alt": null
   },
   "tds": "src-pds-mobil-shc-800",
   "facets": {
    "type": "turbine",
-   "base": "synthetic"
+   "base": "synthetic",
+   "viscosity": "ISO VG 32, 46"
   },
   "specs": [
    {
     "key": "type",
     "value": "turbine",
-    "source": "src-cph-catalog"
+    "source": "src-pds-mobil-shc-800"
    },
    {
     "key": "base",
     "value": "synthetic",
-    "source": "src-cph-catalog"
+    "source": "src-pds-mobil-shc-800"
+   },
+   {
+    "key": "viscosity",
+    "value": "ISO VG 32 (824), 46 (825)",
+    "source": "src-pds-mobil-shc-800"
+   },
+   {
+    "key": "standard",
+    "value": "Siemens TLV 9013 04/05, Solar ES 9-224 Class I",
+    "source": "src-pds-mobil-shc-800"
    }
   ],
   "internal": {
    "claims": [],
-   "note": "Catalog text reads \"unit di bawah 3.00hp\"; figure unclear. Verify against TDS before quoting."
+   "note": "Pack photo supplied by CPH shows a Mobil Rarus 800 Series pail; replace with an SHC 800 pack shot when available."
   },
   "source": {
-   "id": "src-cph-catalog",
-   "page": "35, 37"
-  }
+   "id": "src-pds-mobil-shc-800",
+   "page": null
+  },
+  "tables": [
+   {
+    "title": "props",
+    "cols": [
+     "grade",
+     "kv40",
+     "kv100",
+     "vi",
+     "pour",
+     "flash",
+     "fzg"
+    ],
+    "rows": [
+     [
+      "824 (ISO VG 32)",
+      "31.5",
+      "5.9",
+      "135",
+      "< -54",
+      "248",
+      "8"
+     ],
+     [
+      "825 (ISO VG 46)",
+      "43.9",
+      "7.9",
+      "145",
+      "-45",
+      "248",
+      "10"
+     ]
+    ],
+    "source": "src-pds-mobil-shc-800"
+   }
+  ]
  },
  {
   "id": "lubricants/jenbacher-n-oil-40",
@@ -6567,75 +6926,6 @@
   }
  },
  {
-  "id": "lubricants/mobil-vacuoline-500",
-  "slug": "mobil-vacuoline-500",
-  "category": "lubricants",
-  "group": "specialty",
-  "brand": "mobil",
-  "model": "Mobil Vacuoline 500 Series",
-  "publish": "live",
-  "industries": [
-   "manufacturing",
-   "smelters"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Circulating systems and rolling mills",
-   "id": "Sistem sirkulasi dan rolling mill",
-   "zh": "循环系统及轧机"
-  },
-  "applications": {
-   "en": [
-    "Non-twist rod mills",
-    "Moderate-duty spur, bevel, helical and herringbone gear units",
-    "Circulating systems",
-    "Vacuoline 525, 528 and 533 also in hydraulic systems with gear, vane, radial and axial piston pumps needing high-viscosity anti-wear fluid"
-   ],
-   "id": [
-    "Rod mill tanpa puntiran",
-    "Unit roda gigi spur, bevel, heliks dan herringbone beban sedang",
-    "Sistem sirkulasi",
-    "Vacuoline 525, 528, 533 juga untuk sistem hidrolik viskositas tinggi anti-aus"
-   ],
-   "zh": [
-    "无扭转线材轧机",
-    "中等负荷直齿、锥齿、斜齿及人字齿轮装置",
-    "循环系统",
-    "Vacuoline 525、528、533亦适用于高粘度抗磨液压系统"
-   ]
-  },
-  "features": {
-   "en": [],
-   "id": [],
-   "zh": []
-  },
-  "image": {
-   "src": "products/lubricants/mobil-vacuoline-500.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": "src-pds-mobil-vacuoline-500",
-  "facets": {
-   "type": "circulating"
-  },
-  "specs": [
-   {
-    "key": "type",
-    "value": "circulating",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": "Feature lines on p.42 repeat the compressor oil text and are not used."
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "41–42"
-  }
- },
- {
   "id": "lubricants/mobil-vactra-no-2",
   "slug": "mobil-vactra-no-2",
   "category": "lubricants",
@@ -6715,114 +7005,6 @@
    "id": "src-cph-catalog",
    "page": "41, 43"
   }
- },
- {
-  "id": "lubricants/mobil-delvac-modern-15w-40-super-fleet",
-  "slug": "mobil-delvac-modern-15w-40-super-fleet",
-  "category": "lubricants",
-  "group": "engine",
-  "brand": "mobil",
-  "model": "Mobil Delvac Modern 15W-40 Super Fleet",
-  "publish": "live",
-  "industries": [
-   "mining",
-   "construction",
-   "logistics",
-   "rental",
-   "plantation"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Diesel engines in mining and heavy equipment",
-   "id": "Mesin diesel alat tambang dan alat berat",
-   "zh": "矿山及重型设备柴油发动机"
-  },
-  "applications": {
-   "en": [
-    "Diesel engines of haul trucks, excavators and other mining equipment (lubrication point B in the Mobil mining map)",
-    "Mixed fleets of on-highway trucks and off-highway equipment"
-   ],
-   "id": [
-    "Mesin diesel dump truck, excavator dan alat tambang lain (titik pelumasan B di peta pelumasan tambang Mobil)",
-    "Armada campuran truk jalan raya dan alat off-highway"
-   ],
-   "zh": [
-    "矿用自卸车、挖掘机等矿山设备柴油发动机（美孚矿山润滑图 B 点）",
-    "公路卡车与非公路设备混合车队"
-   ]
-  },
-  "features": {
-   "en": [
-    "API CI-4",
-    "Biodiesel compatibility tested to CEC L-109-14 with palm-oil B100"
-   ],
-   "id": [
-    "API CI-4",
-    "Kompatibel dengan biodiesel, diuji sesuai CEC L-109-14 memakai B100 dari sawit"
-   ],
-   "zh": [
-    "API CI-4",
-    "按 CEC L-109-14 以棕榈 B100 测试生物柴油兼容性"
-   ]
-  },
-  "image": null,
-  "tds": "src-pds-mobil-delvac-modern-15w-40-super-fleet",
-  "facets": {
-   "type": "engine",
-   "viscosity": "15W-40"
-  },
-  "specs": [
-   {
-    "key": "type",
-    "value": "engine",
-    "source": "src-cph-catalog"
-   },
-   {
-    "key": "viscosity",
-    "value": "SAE 15W-40",
-    "source": "src-mobil-mining-id"
-   },
-   {
-    "key": "api",
-    "value": "API CI-4",
-    "source": "src-mobil-mining-id"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-mobil-mining-id",
-   "page": null
-  },
-  "tables": [
-   {
-    "title": "props",
-    "cols": [
-     "grade",
-     "kv40",
-     "kv100",
-     "vi",
-     "flash",
-     "pour",
-     "tbn"
-    ],
-    "rows": [
-     [
-      "15W-40",
-      "109.3",
-      "14.3",
-      "133",
-      "220",
-      "-33",
-      "11"
-     ]
-    ],
-    "source": "src-mobil-mining-id"
-   }
-  ]
  },
  {
   "id": "lubricants/mobil-delvac-modern-coolant",
@@ -6938,7 +7120,7 @@
   "group": "drivetrain",
   "brand": "mobil",
   "model": "Mobil Delvac 1 Gear Oil 75W-90",
-  "publish": "live",
+  "publish": "hold",
   "industries": [
    "mining",
    "construction",
@@ -7027,12 +7209,9 @@
   ]
  },
  {
-  "id": "lubricants/mobilube-hd",
-  "slug": "mobilube-hd",
   "category": "lubricants",
   "group": "drivetrain",
   "brand": "mobil",
-  "model": "Mobilube HD",
   "publish": "live",
   "industries": [
    "mining",
@@ -7043,65 +7222,95 @@
   ],
   "sizes": null,
   "withheld": false,
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "id": "lubricants/mobilube-hd-85w-140",
+  "slug": "mobilube-hd-85w-140",
+  "model": "Mobilube HD 85W-140",
   "label": {
-   "en": "Axles and final drives, API GL-5",
-   "id": "Gardan dan final drive, API GL-5",
-   "zh": "车桥及终传动，API GL-5"
+   "en": "Heavy-duty commercial gear oil, API GL-5 and MT-1",
+   "id": "Pelumas roda gigi komersial medan berat, API GL-5 dan MT-1",
+   "zh": "重负荷商用齿轮油，API GL-5 与 MT-1"
   },
   "applications": {
    "en": [
-    "Differentials and final drives of trucks and heavy equipment (lubrication point E in the Mobil mining map)"
+    "Heavy-duty manual transmissions, axles and final drives needing API GL-5 and MT-1",
+    "On-highway trucks, buses and vans",
+    "Construction, mining, quarrying and agriculture",
+    "Not for applications that need API GL-4, nor transmissions that call for engine oil or ATF"
    ],
    "id": [
-    "Gardan dan final drive truk dan alat berat (titik E di peta pelumasan tambang Mobil)"
+    "Transmisi manual, gandar dan final drive medan berat yang mensyaratkan API GL-5 dan MT-1",
+    "Truk, bus dan minibus di jalan raya",
+    "Konstruksi, tambang, penggalian dan pertanian",
+    "Bukan untuk aplikasi API GL-4, atau transmisi yang memakai oli mesin atau ATF"
    ],
    "zh": [
-    "卡车及重型设备差速器与终传动（美孚矿山润滑图 E 点）"
+    "需要 API GL-5 与 MT-1 的重负荷手动变速箱、车桥与终传动",
+    "公路卡车、客车和面包车",
+    "建筑、采矿、采石及农业",
+    "不适用于需要 API GL-4 的场合，或要求使用机油或 ATF 的变速箱"
    ]
   },
   "features": {
    "en": [
-    "API GL-5",
-    "Two grades: SAE 80W-90 and 85W-140"
+    "Thermal stability and high-temperature oxidation resistance",
+    "Wear and scoring protection",
+    "Rust, stain and corrosion protection",
+    "Good foam resistance",
+    "Approvals: Mack GO-J, Volvo 97321"
    ],
    "id": [
-    "API GL-5",
-    "Dua grade: SAE 80W-90 dan 85W-140"
+    "Stabilitas termal dan tahan oksidasi suhu tinggi",
+    "Perlindungan aus dan lecet",
+    "Perlindungan karat, noda dan korosi",
+    "Ketahanan busa yang baik",
+    "Persetujuan: Mack GO-J, Volvo 97321"
    ],
    "zh": [
-    "API GL-5",
-    "两个粘度等级：SAE 80W-90 与 85W-140"
+    "热稳定性好，耐高温氧化",
+    "防磨损与擦伤",
+    "防锈、防污渍、防腐蚀",
+    "抗泡性好",
+    "认可：Mack GO-J、Volvo 97321"
    ]
   },
-  "image": null,
-  "tds": "src-pds-mobilube-hd",
+  "image": {
+   "src": "products/lubricants/mobilube-hd-85w-140.webp",
+   "source": "src-pds-mobilube-hd-85w140",
+   "alt": null
+  },
+  "tds": "src-pds-mobilube-hd-85w140",
   "facets": {
    "type": "axle",
-   "viscosity": "80W-90, 85W-140"
+   "viscosity": "85W-140"
   },
   "specs": [
    {
     "key": "type",
     "value": "axle",
-    "source": "src-mobil-mining-id"
+    "source": "src-pds-mobilube-hd-85w140"
    },
    {
     "key": "viscosity",
-    "value": "SAE 80W-90, 85W-140",
-    "source": "src-mobil-mining-id"
+    "value": "SAE 85W-140",
+    "source": "src-pds-mobilube-hd-85w140"
    },
    {
     "key": "api",
-    "value": "API GL-5",
-    "source": "src-mobil-mining-id"
+    "value": "API GL-5, MT-1",
+    "source": "src-pds-mobilube-hd-85w140"
+   },
+   {
+    "key": "standard",
+    "value": "Mack GO-J, Volvo 97321, MIL-PRF-2105E",
+    "source": "src-pds-mobilube-hd-85w140"
    }
   ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
   "source": {
-   "id": "src-mobil-mining-id",
+   "id": "src-pds-mobilube-hd-85w140",
    "page": null
   },
   "tables": [
@@ -7111,29 +7320,21 @@
      "grade",
      "kv40",
      "kv100",
-     "vi",
+     "pour",
      "flash",
-     "pour"
+     "density"
     ],
     "rows": [
      [
-      "80W-90",
-      "—",
-      "14.5",
-      "97",
-      "220",
-      "-30"
-     ],
-     [
       "85W-140",
-      "—",
-      "27.5",
-      "97",
-      "236",
-      "-24"
+      "360",
+      "26.5",
+      "-18",
+      "228",
+      "0.906"
      ]
     ],
-    "source": "src-mobil-mining-id"
+    "source": "src-pds-mobilube-hd-85w140"
    }
   ]
  },
@@ -7184,7 +7385,11 @@
     "倾点 -54 °C，粘度指数 168"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-delvac-1-atf.webp",
+   "source": "src-pds-mobil-delvac-1-atf",
+   "alt": null
+  },
   "tds": "src-pds-mobil-delvac-1-atf",
   "facets": {
    "type": "transmission"
@@ -7286,7 +7491,11 @@
     "四个粘度等级：SAE 10W、30、50、60"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobiltrans-hd.webp",
+   "source": "src-pds-mobiltrans-hd",
+   "alt": null
+  },
   "tds": "src-pds-mobiltrans-hd",
   "facets": {
    "type": "transmission",
@@ -7365,183 +7574,6 @@
     "source": "src-mobil-mining-id"
    }
   ]
- },
- {
-  "id": "grease/mobilith-shc",
-  "slug": "mobilith-shc",
-  "category": "grease",
-  "group": "synthetic",
-  "brand": "mobil",
-  "model": "Mobilith SHC Series",
-  "publish": "live",
-  "industries": [
-   "smelters",
-   "manufacturing",
-   "ports",
-   "mining"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "High and low temperature bearings",
-   "id": "Bearing suhu tinggi dan rendah",
-   "zh": "高低温轴承"
-  },
-  "applications": {
-   "en": [
-    "Mobilith SHC 460: steel mills, paper mills and marine applications",
-    "Mobilith SHC 1500: rotary kiln roller bearings and slag transfer car bearings",
-    "Mobilith SHC 100: high-speed applications such as electric motors",
-    "Mobilith SHC 220: heavy-duty automotive and industrial applications"
-   ],
-   "id": [
-    "Mobilith SHC 460: pabrik baja, pabrik kertas dan aplikasi kelautan",
-    "Mobilith SHC 1500: bearing rol rotary kiln dan kereta transfer slag",
-    "Mobilith SHC 100: aplikasi kecepatan tinggi seperti motor listrik",
-    "Mobilith SHC 220: otomotif dan industri tugas berat"
-   ],
-   "zh": [
-    "Mobilith SHC 460：钢厂、造纸厂及船舶应用",
-    "Mobilith SHC 1500：回转窑托轮轴承及渣车轴承",
-    "Mobilith SHC 100：电机等高速应用",
-    "Mobilith SHC 220：重载汽车及工业应用"
-   ]
-  },
-  "features": {
-   "en": [
-    "High- and low-temperature performance",
-    "Wear, rust and corrosion protection",
-    "Thermal and oxidation stability"
-   ],
-   "id": [
-    "Kinerja suhu tinggi dan rendah",
-    "Perlindungan aus, karat dan korosi",
-    "Stabilitas termal dan oksidasi"
-   ],
-   "zh": [
-    "高低温性能",
-    "抗磨、防锈、防腐",
-    "热及氧化稳定性"
-   ]
-  },
-  "image": {
-   "src": "products/grease/mobilith-shc.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": "src-pds-mobilith-shc",
-  "facets": {
-   "type": "synthetic"
-  },
-  "specs": [
-   {
-    "key": "greaseType",
-    "value": "synthetic",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "44–45"
-  }
- },
- {
-  "id": "grease/mobil-polyrex-em",
-  "slug": "mobil-polyrex-em",
-  "category": "grease",
-  "group": "synthetic",
-  "brand": "mobil",
-  "model": "Mobil Polyrex EM Series",
-  "publish": "live",
-  "industries": [
-   "manufacturing",
-   "power",
-   "smelters"
-  ],
-  "sizes": null,
-  "withheld": false,
-  "label": {
-   "en": "Electric motor and high-temperature bearings",
-   "id": "Bearing motor listrik dan suhu tinggi",
-   "zh": "电机及高温轴承"
-  },
-  "applications": {
-   "en": [
-    "Electric motor bearings",
-    "Fin fan bearings",
-    "High-temperature pump bearings",
-    "Factory-filled, sealed-for-life ball bearings",
-    "Ball and roller bearings at high temperature needing low oil separation",
-    "Noise-sensitive bearing applications"
-   ],
-   "id": [
-    "Bearing motor listrik",
-    "Bearing fin fan",
-    "Bearing pompa suhu tinggi",
-    "Bearing bola sealed-for-life",
-    "Bearing suhu tinggi dengan pemisahan oli rendah",
-    "Aplikasi sensitif kebisingan"
-   ],
-   "zh": [
-    "电机轴承",
-    "翅片风机轴承",
-    "高温泵轴承",
-    "终身密封球轴承",
-    "需低分油的高温轴承",
-    "对噪音敏感的场合"
-   ]
-  },
-  "features": {
-   "en": [
-    "Polyurea thickener",
-    "Water and corrosion resistance",
-    "Rust and corrosion protection"
-   ],
-   "id": [
-    "Pengental poliurea",
-    "Ketahanan air dan korosi",
-    "Perlindungan karat dan korosi"
-   ],
-   "zh": [
-    "聚脲稠化剂",
-    "抗水及防腐",
-    "防锈防腐"
-   ]
-  },
-  "image": {
-   "src": "products/grease/mobil-polyrex-em.webp",
-   "source": "src-cph-catalog",
-   "alt": null
-  },
-  "tds": "src-pds-mobil-polyrex-em",
-  "facets": {
-   "type": "synthetic",
-   "thickener": "polyurea"
-  },
-  "specs": [
-   {
-    "key": "greaseType",
-    "value": "synthetic",
-    "source": "src-cph-catalog"
-   },
-   {
-    "key": "thickener",
-    "value": "polyurea",
-    "source": "src-cph-catalog"
-   }
-  ],
-  "internal": {
-   "claims": [],
-   "note": null
-  },
-  "source": {
-   "id": "src-cph-catalog",
-   "page": "44–45"
-  }
  },
  {
   "id": "grease/mobilgrease-xhp",
@@ -7823,6 +7855,183 @@
     "source": "src-mobil-mining-id"
    }
   ]
+ },
+ {
+  "id": "grease/mobilith-shc",
+  "slug": "mobilith-shc",
+  "category": "grease",
+  "group": "synthetic",
+  "brand": "mobil",
+  "model": "Mobilith SHC Series",
+  "publish": "live",
+  "industries": [
+   "smelters",
+   "manufacturing",
+   "ports",
+   "mining"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "High and low temperature bearings",
+   "id": "Bearing suhu tinggi dan rendah",
+   "zh": "高低温轴承"
+  },
+  "applications": {
+   "en": [
+    "Mobilith SHC 460: steel mills, paper mills and marine applications",
+    "Mobilith SHC 1500: rotary kiln roller bearings and slag transfer car bearings",
+    "Mobilith SHC 100: high-speed applications such as electric motors",
+    "Mobilith SHC 220: heavy-duty automotive and industrial applications"
+   ],
+   "id": [
+    "Mobilith SHC 460: pabrik baja, pabrik kertas dan aplikasi kelautan",
+    "Mobilith SHC 1500: bearing rol rotary kiln dan kereta transfer slag",
+    "Mobilith SHC 100: aplikasi kecepatan tinggi seperti motor listrik",
+    "Mobilith SHC 220: otomotif dan industri tugas berat"
+   ],
+   "zh": [
+    "Mobilith SHC 460：钢厂、造纸厂及船舶应用",
+    "Mobilith SHC 1500：回转窑托轮轴承及渣车轴承",
+    "Mobilith SHC 100：电机等高速应用",
+    "Mobilith SHC 220：重载汽车及工业应用"
+   ]
+  },
+  "features": {
+   "en": [
+    "High- and low-temperature performance",
+    "Wear, rust and corrosion protection",
+    "Thermal and oxidation stability"
+   ],
+   "id": [
+    "Kinerja suhu tinggi dan rendah",
+    "Perlindungan aus, karat dan korosi",
+    "Stabilitas termal dan oksidasi"
+   ],
+   "zh": [
+    "高低温性能",
+    "抗磨、防锈、防腐",
+    "热及氧化稳定性"
+   ]
+  },
+  "image": {
+   "src": "products/grease/mobilith-shc.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": "src-pds-mobilith-shc",
+  "facets": {
+   "type": "synthetic"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "44–45"
+  }
+ },
+ {
+  "id": "grease/mobil-polyrex-em",
+  "slug": "mobil-polyrex-em",
+  "category": "grease",
+  "group": "synthetic",
+  "brand": "mobil",
+  "model": "Mobil Polyrex EM Series",
+  "publish": "live",
+  "industries": [
+   "manufacturing",
+   "power",
+   "smelters"
+  ],
+  "sizes": null,
+  "withheld": false,
+  "label": {
+   "en": "Electric motor and high-temperature bearings",
+   "id": "Bearing motor listrik dan suhu tinggi",
+   "zh": "电机及高温轴承"
+  },
+  "applications": {
+   "en": [
+    "Electric motor bearings",
+    "Fin fan bearings",
+    "High-temperature pump bearings",
+    "Factory-filled, sealed-for-life ball bearings",
+    "Ball and roller bearings at high temperature needing low oil separation",
+    "Noise-sensitive bearing applications"
+   ],
+   "id": [
+    "Bearing motor listrik",
+    "Bearing fin fan",
+    "Bearing pompa suhu tinggi",
+    "Bearing bola sealed-for-life",
+    "Bearing suhu tinggi dengan pemisahan oli rendah",
+    "Aplikasi sensitif kebisingan"
+   ],
+   "zh": [
+    "电机轴承",
+    "翅片风机轴承",
+    "高温泵轴承",
+    "终身密封球轴承",
+    "需低分油的高温轴承",
+    "对噪音敏感的场合"
+   ]
+  },
+  "features": {
+   "en": [
+    "Polyurea thickener",
+    "Water and corrosion resistance",
+    "Rust and corrosion protection"
+   ],
+   "id": [
+    "Pengental poliurea",
+    "Ketahanan air dan korosi",
+    "Perlindungan karat dan korosi"
+   ],
+   "zh": [
+    "聚脲稠化剂",
+    "抗水及防腐",
+    "防锈防腐"
+   ]
+  },
+  "image": {
+   "src": "products/grease/mobil-polyrex-em.webp",
+   "source": "src-cph-catalog",
+   "alt": null
+  },
+  "tds": "src-pds-mobil-polyrex-em",
+  "facets": {
+   "type": "synthetic",
+   "thickener": "polyurea"
+  },
+  "specs": [
+   {
+    "key": "greaseType",
+    "value": "synthetic",
+    "source": "src-cph-catalog"
+   },
+   {
+    "key": "thickener",
+    "value": "polyurea",
+    "source": "src-cph-catalog"
+   }
+  ],
+  "internal": {
+   "claims": [],
+   "note": null
+  },
+  "source": {
+   "id": "src-cph-catalog",
+   "page": "44–45"
+  }
  },
  {
   "id": "grease/champoil-heavy-loader",

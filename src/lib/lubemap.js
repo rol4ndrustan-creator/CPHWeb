@@ -12,7 +12,7 @@ const POINTS = [
   { k: 'B', x: 15, y: 40, items: ['mobil-delvac-modern-15w-40-super-fleet', 'mobil-delvac-1-5w-40'] },
   { k: 'C', x: 93, y: 54, items: ['mobilgrease-xhp', 'mobilux-ep'] },
   { k: 'D', x: 56, y: 46, items: ['mobil-dte-10-excel', 'mobil-dte-20-ultra', 'mobil-nuto-h'] },
-  { k: 'E', x: 72, y: 75, items: ['mobil-delvac-1-gear-oil-75w-90', 'mobilube-hd'] },
+  { k: 'E', x: 72, y: 75, items: ['mobilube-hd-80w-90', 'mobilube-hd-85w-140'] },
   { k: 'F', x: 38, y: 64, items: ['mobil-delvac-1-atf', 'mobiltrans-hd'] },
 ];
 

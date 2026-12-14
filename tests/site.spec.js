@@ -289,13 +289,14 @@ test.describe('shop guides: batteries and parts', () => {
     await expect.poll(() => page.locator('.pc:not([hidden])').count()).toBeGreaterThan(1);
   });
 
-  test('industrial batteries: one card per truck and heavy-equipment size, size pages list versions and units', async ({ page }) => {
+  test('industrial batteries: best sellers in sales order, size pages list versions and units', async ({ page }) => {
     await page.goto('en/products/batteries/');
     const cards = page.locator('.hb-card:not([hidden])');
-    expect(await cards.count()).toBeGreaterThan(10);
-    await expect(page.locator('.hb-card', { hasText: '34B19' })).toHaveCount(0);
+    await expect(cards).toHaveCount(20);
+    await expect(cards.first()).toContainText('INCOE MF N100');
+    await expect(page.locator('.hb-card .hb-rank').first()).toHaveText('#1');
     await page.fill('#cq', 'pc400');
-    await expect(cards).toHaveCount(1);
+    await expect(cards).toHaveCount(2);
     await expect(cards.first()).toContainText('145G51');
     await cards.first().locator('.pc-title a').click();
     await expect(page).toHaveURL(/products\/batteries\/145g51\/$/);

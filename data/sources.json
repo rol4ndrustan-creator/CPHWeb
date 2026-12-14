@@ -910,7 +910,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-dte-20-ultra",
@@ -923,7 +928,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-nuto-h",
@@ -936,7 +946,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-shc-gear",
@@ -949,7 +964,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-shc-600",
@@ -962,7 +982,12 @@
   "version": "PDS, web (en-srb)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobilgear-600-xp",
@@ -975,7 +1000,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobilgear-ep",
@@ -988,7 +1018,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-delvac-1-5w-40",
@@ -1001,7 +1036,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-delvac-modern-15w-40-super-defense",
@@ -1014,7 +1054,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-delvac-legend-15w-40",
@@ -1027,7 +1072,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-dte-700",
@@ -1040,7 +1090,12 @@
   "version": "PDS, web (en-sg)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-dte-named",
@@ -1053,7 +1108,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-shc-800",
@@ -1061,12 +1121,17 @@
   "manufacturer": "ExxonMobil",
   "url": "https://www.mobil.com/id-id/industrial/pds/gl-xx-mobil-shc-800-series",
   "type": "tds",
-  "covers": "Official product data sheet (typical properties, approvals)",
-  "accessed": "2026-12-13",
-  "version": "PDS, web (id-id)",
+  "covers": "Mobil SHC 824 (ISO VG 32), 825 (ISO VG 46); Siemens, Mitsubishi approvals; typical properties",
+  "accessed": "2026-12-14",
+  "version": "PDS 02-2026, Indonesia",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-jenbacher-n-oil-40",
@@ -1079,7 +1144,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-pegasus-1107",
@@ -1092,7 +1162,12 @@
   "version": "PDS, web (en-cn)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-pegasus-1005",
@@ -1105,7 +1180,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-rarus-shc-1020",
@@ -1118,7 +1198,12 @@
   "version": "PDS, web (en-sg)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-vacuoline-500",
@@ -1131,7 +1216,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-vactra-no-2",
@@ -1144,7 +1234,12 @@
   "version": "PDS, web (en-in)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-delvac-modern-15w-40-super-fleet",
@@ -1157,7 +1252,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-delvac-1-gear-oil-75w-90",
@@ -1170,7 +1270,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobilube-hd",
@@ -1183,7 +1288,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-delvac-1-atf",
@@ -1196,20 +1306,30 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobiltrans-hd",
-  "title": "Mobiltrans HD Series, product data sheet",
+  "title": "Mobiltrans HD Series, product page and data (mobil.co.id)",
   "manufacturer": "ExxonMobil",
-  "url": "https://www.mobil.com/id-id/commercial-vehicle-lube/pds/gl-xx-mobiltrans-hd-series",
+  "url": "https://www.mobil.co.id/id-id/our-products/product-series/mobiltrans-hd-series",
   "type": "tds",
-  "covers": "Official product data sheet (typical properties, approvals)",
-  "accessed": "2026-12-13",
+  "covers": "SAE 10W, 30, 50, 60; Caterpillar TO-4; ZF, Allison C-4, Komatsu KES 07.868.1",
+  "accessed": "2026-12-14",
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobilith-shc",
@@ -1222,7 +1342,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobil-polyrex-em",
@@ -1235,7 +1360,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobilgrease-xhp",
@@ -1248,7 +1378,12 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  },
  {
   "id": "src-pds-mobilux-ep",
@@ -1261,6 +1396,45 @@
   "version": "PDS, web (id-id)",
   "status": "official",
   "public": true,
-  "note": "Linked for reference. Specs on this site keep their own sources."
+  "note": "Linked for reference. Specs on this site keep their own sources.",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
+ },
+ {
+  "id": "src-mobil-id-mobilube-hd-80w90",
+  "manufacturer": "ExxonMobil",
+  "type": "tds",
+  "accessed": "2026-12-14",
+  "status": "official",
+  "public": true,
+  "title": "Mobilube HD 80W-90, product page and data (mobil.co.id)",
+  "url": "https://www.mobil.co.id/id-id/our-products/products/mobilube-hd-80w-90",
+  "covers": "API GL-5; typical properties for 80W-90 and 85W-140",
+  "version": "mobil.co.id product page, web",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
+ },
+ {
+  "id": "src-pds-mobilube-hd-85w140",
+  "manufacturer": "ExxonMobil",
+  "type": "tds",
+  "accessed": "2026-12-14",
+  "status": "official",
+  "public": true,
+  "title": "Mobilube HD Plus 85W-140, product data sheet",
+  "url": "https://www.mobil.com/id-id/commercial-vehicle-lube/pds/sp-xx-mobilube-hd-plus-85w-140",
+  "covers": "API GL-5, MT-1; Mack GO-J, Volvo 97321; typical properties",
+  "version": "PDS 05-2023, Indonesia",
+  "label": {
+   "en": "ExxonMobil product data sheet",
+   "id": "Lembar data produk ExxonMobil",
+   "zh": "埃克森美孚产品数据表"
+  }
  }
 ]
