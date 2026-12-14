@@ -36,28 +36,32 @@ function overview() {
   const path = 'about/';
   const body = h`${C.pageHead({ crumbs: crumb(), h1: s('about.h1'), lead: s('about.lead'), photo: 'makassar-branch-frontage' })}
 ${subnav(path)}
-<section class="sec"><div class="wrap two">
-  <div>
+<section class="sec ab-supply" aria-labelledby="ab-supply-h"><div class="wrap ab-sup">
+  <header class="ab-sup-head">
     <p class="idx rv">01 · ${s('about.whatH')}</p>
-    <h2 class="h-l rv" style="margin:20px 0 32px;max-width:14ch">${s('about.whatH')}</h2>
-    <ol class="ch-list">${s('about.what').map((x) => h`<li class="rv">${x}</li>`)}</ol>
+    <h2 class="h-l rv" id="ab-supply-h">${s('about.supplyH')}</h2>
+    <p class="lede rv rv-d1">${s('about.supplyLead')}</p>
+  </header>
+  <ol class="ab-offers">${require('../../data/i18n/site.json').about.offers.map((o, i) => h`<li class="rv"><span class="n">0${i + 1}</span><div><h3>${L(o.t)}</h3><p>${L(o.p)}</p></div></li>`)}</ol>
+  <p class="ab-sup-link rv"><a class="link" href="${u('services/')}">${s('about.supplyLink')}${C.icon('arrow')}</a></p>
+  <div class="ab-gal">
+  <figure class="ab-ph ab-ph-main rv-img">${C.img('kendari-drum-hall', L({ en: 'Lubricant drums in the CPH Kendari warehouse hall', id: 'Drum pelumas di gudang CPH Kendari', zh: 'CPH 肯达里仓库内的润滑油桶' }), { sizes: '(max-width: 900px) 100vw, 50vw' })}<figcaption>${s('about.capKendari')}</figcaption></figure>
+  <div class="ab-ph-sup">
+    <figure class="ab-ph rv-img rv-d1">${C.img('palu-tire-handling', L({ en: 'Tire handling at the CPH Palu warehouse', id: 'Penanganan ban di gudang CPH Palu', zh: 'CPH 帕卢仓库的轮胎搬运' }), { sizes: '(max-width: 900px) 50vw, 25vw' })}<figcaption>${s('about.capPalu')}</figcaption></figure>
+    <figure class="ab-ph rv-img rv-d2">${C.img('jakarta-racking-pallets', L({ en: 'Racked pallets in the CPH Jakarta warehouse', id: 'Palet di rak gudang CPH Jakarta', zh: 'CPH 雅加达仓库的托盘货架' }), { sizes: '(max-width: 900px) 50vw, 25vw' })}<figcaption>${s('about.capJakarta')}</figcaption></figure>
   </div>
-  <div class="story-media" style="grid-template-columns:1fr 1fr">
-    <figure class="rv-img" style="grid-column:span 2">${C.img('kendari-drum-hall', L({ en: 'Lubricant drums in the CPH Kendari warehouse hall', id: 'Drum pelumas di gudang CPH Kendari', zh: 'CPH 肯达里仓库内的润滑油桶' }))}</figure>
-    <figure class="rv-img rv-d1">${C.img('palu-tire-handling', L({ en: 'Tire handling at the CPH Palu warehouse', id: 'Penanganan ban di gudang CPH Palu', zh: 'CPH 帕卢仓库的轮胎搬运' }))}</figure>
-    <figure class="rv-img rv-d2">${C.img('jakarta-racking-pallets', L({ en: 'Racked pallets in the CPH Jakarta warehouse', id: 'Palet di rak gudang CPH Jakarta', zh: 'CPH 雅加达仓库的托盘货架' }))}</figure>
   </div>
 </div></section>
-<section class="sec dark grain"><div class="wrap">
-  <div class="two" style="margin-bottom:clamp(48px,6vw,88px)">
-    <div><p class="idx rv">02 · ${s('about.vmH')}</p><h2 class="h-l rv" style="margin-top:20px;max-width:14ch">${s('about.vmH')}</h2></div>
-    <dl class="vm">
-      <div class="rv"><dt>${s('about.vision')}</dt><dd>${L(company.vision)}</dd></div>
-      <div class="rv rv-d1"><dt>${s('about.mission')}</dt><dd>${L(company.mission)}</dd></div>
-    </dl>
-  </div>
-  <p class="lede rv" style="margin-bottom:24px">${s('about.valuesLead')}</p>
-  <ul class="values">${company.values.map((v, i) => h`<li class="rv rv-d${i % 3}"><b>${v.letter}</b><strong>${L(v.name)}</strong></li>`)}</ul>
+<section class="sec dark grain ab-dark" aria-labelledby="ab-vm-h"><div class="wrap">
+  <p class="idx rv">02 · ${s('about.vmH')}</p>
+  <h2 class="h-l rv" id="ab-vm-h">${s('about.vmH2')}</h2>
+  <dl class="ab-vm">
+    <div class="rv"><dt>${s('about.vision')}</dt><dd>${L(company.vision)}</dd></div>
+    <div class="rv rv-d1"><dt>${s('about.mission')}</dt><dd>${L(company.mission)}</dd></div>
+  </dl>
+  <div class="ab-rule" data-cv-rule aria-hidden="true"></div>
+  <h3 class="ab-how">${s('about.howH')}</h3>
+  <ul class="catur" data-cv>${company.values.map((v) => h`<li class="cv-item">${require('../lib/catur').art(v.letter)}<div><h4><b>${v.letter}</b> · ${L(v.name)}</h4><p>${L(v.line)}</p></div></li>`)}</ul>
 </div></section>
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '03')}
@@ -74,16 +78,30 @@ ${subnav(path)}
 
 function history() {
   const path = 'about/history/';
-  const photo = { 1972: 'cph-mahaputra-frontage', 1993: 'kendari-tire-yard', 1996: 'makassar-branch-frontage', 2005: 'palu-office-entrance', 2011: 'makassar-tire-aisle', 2026: 'morowali-office-exterior' };
+  const T = Object.fromEntries(company.timeline.map((e) => [e.year, e]));
+  const yrs = (src) => company.timeline.filter((e) => e.source === src).map((e) => e.year).join(', ');
+  const major = ['1993', '1996', '2005'];
+  const brief = ['2011', '2012', '2017', '2018', '2020'];
+  const fig = (img, cap, cls, sizes) => h`<figure class="hx-ph ${cls}">${C.img(img, cap, { sizes })}<figcaption>${cap}</figcaption></figure>`;
   const body = h`${C.pageHead({ crumbs: crumb(s('nav.history'), path), h1: s('about.historyH1'), lead: s('about.historyIntro'), photo: 'cph-mahaputra-frontage' })}
 ${subnav(path)}
-<section class="sec"><div class="wrap">
-  <ol class="hist">${company.timeline.map((e, i) => h`<li class="rv${i % 2 ? ' rv-d1' : ''}">
-    <b>${e.year}</b>
-    <p>${L(e.text)}</p>
-    ${photo[e.year] ? h`<figure>${C.img(photo[e.year], '', { sizes: '200px' })}</figure>` : h`<span></span>`}
-  </li>`)}</ol>
-  <p class="small muted" style="margin-top:64px">${s('about.historySource')}</p>
+<section class="sec hx" aria-label="${s('nav.history')}"><div class="wrap">
+  <article class="hx-ch hx-1" data-hx>
+    <div class="hx-txt"><p class="hx-yr">1972</p><h2 class="h-l">${s('about.hx1T')}</h2><p class="lede">${s('about.hx1P')}</p></div>
+    ${fig('workshop/pitgo-frontage', s('about.hx1Cap'), 'hx-ph-wide', '(max-width: 900px) 100vw, 50vw')}
+  </article>
+  <article class="hx-ch hx-2" data-hx>
+    <header class="hx-head"><p class="hx-yr">1993–2020</p><h2 class="h-l">${s('about.hx2T')}</h2></header>
+    <dl class="hx-major">${major.map((y) => h`<div><dt>${y}</dt><dd>${L(T[y].text)}</dd></div>`)}</dl>
+    <ul class="hx-brief">${brief.map((y) => h`<li><b>${y}</b><span>${L(T[y].text)}</span></li>`)}</ul>
+    <div class="hx-pics">${fig('kendari-tire-yard', s('about.hx2CapK'), 'hx-ph-k', '(max-width: 900px) 100vw, 40vw')}${fig('palu-office-entrance', s('about.hx2CapP'), 'hx-ph-p', '(max-width: 900px) 100vw, 40vw')}</div>
+  </article>
+  <article class="hx-ch hx-3" data-hx>
+    <div class="hx-txt"><p class="hx-yr">2026</p><h2 class="h-l">${s('about.hx3T')}</h2><p class="lede">${s('about.hx3P')}</p>
+      <p><a class="link" href="${u('about/network/')}">${s('about.hx3Link')}${C.icon('arrow')}</a></p></div>
+    ${fig('morowali-office-exterior', s('about.hx3Cap'), 'hx-ph-tall', '(max-width: 900px) 100vw, 36vw')}
+  </article>
+  <p class="small muted hx-src">${s('about.hxSrc', { a: yrs('src-cph-profile-2025v3'), b: yrs('src-cph-profile') })}</p>
 </div></section>
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '')}

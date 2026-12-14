@@ -590,6 +590,151 @@
    "id": "Foto penghargaan yang kami terima dari ExxonMobil, Dunlop, Hankook, Astra Otoparts dan mitra lain. Ketuk foto untuk melihat lebih jelas.",
    "en": "Photos of the awards we have received from ExxonMobil, Dunlop, Hankook, Astra Otoparts and other partners. Tap a photo to see it larger.",
    "zh": "我们获得的埃克森美孚、邓禄普、韩泰、Astra Otoparts 等合作伙伴颁发的奖项照片。点击照片可放大查看。"
+  },
+  "supplyH": {
+   "id": "Pasokan dan dukungan teknis untuk operasi Anda",
+   "en": "Supply and technical support for your operation",
+   "zh": "为您的运营提供供货与技术支持"
+  },
+  "supplyLead": {
+   "id": "Dari gudang hingga site, CPH membantu tim Anda memilih produk sesuai spesifikasi unit dan merencanakan pasokan sesuai kebutuhan operasi.",
+   "en": "From warehouse to site, CPH helps your team choose products to each unit's specification and plan supply around your operation.",
+   "zh": "从仓库到现场，CPH 协助贵司团队按设备规格选择产品，并根据运营需求规划供货。"
+  },
+  "offers": [
+   {
+    "t": {
+     "id": "Ban sesuai medan dan beban kerja",
+     "en": "Tyres matched to terrain and workload",
+     "zh": "适配路况与工况的轮胎"
+    },
+    "p": {
+     "id": "Ban radial, bias, dan OTR untuk truk, bus, loader, dan dump truck tambang. Pilihannya disesuaikan dengan kondisi jalan, beban angkut, dan pola pemakaian.",
+     "en": "Radial, bias and OTR tyres for trucks, buses, loaders and mine haul trucks, chosen for road conditions, payload and duty cycle.",
+     "zh": "适用于卡车、客车、装载机和矿用自卸车的子午线、斜交和工程轮胎，按路况、载重和使用方式选择。"
+    }
+   },
+   {
+    "t": {
+     "id": "Pelumas dan gemuk Mobil sesuai spesifikasi mesin",
+     "en": "Mobil lubricants and grease to engine specification",
+     "zh": "符合设备规格的美孚润滑油与润滑脂"
+    },
+    "p": {
+     "id": "Untuk armada, alat berat, dan mesin industri. Tim kami membantu mencocokkan produk dengan rekomendasi pabrikan dan kondisi kerja peralatan.",
+     "en": "For fleets, heavy equipment and industrial machines. Our team helps match products to the manufacturer's recommendation and the equipment's working conditions.",
+     "zh": "适用于车队、重型设备和工业机械。我们的团队协助按制造商建议和设备工况匹配产品。"
+    }
+   },
+   {
+    "t": {
+     "id": "Aki untuk armada dan alat berat",
+     "en": "Batteries for fleets and heavy equipment",
+     "zh": "车队与重型设备蓄电池"
+    },
+    "p": {
+     "id": "Aki GS Astra dan INCOE dengan pilihan kapasitas dan ukuran sesuai spesifikasi unit.",
+     "en": "GS Astra and INCOE batteries in the capacity and size each unit specifies.",
+     "zh": "GS Astra 与 INCOE 蓄电池，按设备规格提供相应容量和尺寸。"
+    }
+   },
+   {
+    "t": {
+     "id": "Inspeksi ban dan analisis oli",
+     "en": "Tyre inspection and oil analysis",
+     "zh": "轮胎巡检与油液分析"
+    },
+    "p": {
+     "id": "Bersama tim site, kami memeriksa pola keausan ban, membandingkan biaya ban per kilometer, dan membaca kondisi mesin dari hasil analisis oli.",
+     "en": "With your site team we check tyre wear patterns, compare tyre cost per kilometre and read engine condition from oil analysis results.",
+     "zh": "我们与现场团队一起检查轮胎磨损形态、比较每公里轮胎成本，并通过油液分析结果判断设备状况。"
+    }
+   }
+  ],
+  "supplyLink": {
+   "id": "Lihat layanan teknis CPH",
+   "en": "See CPH technical services",
+   "zh": "查看 CPH 技术服务"
+  },
+  "capKendari": {
+   "id": "Kendari · gudang pelumas",
+   "en": "Kendari · lubricant warehouse",
+   "zh": "肯达里 · 润滑油仓库"
+  },
+  "capPalu": {
+   "id": "Palu · penanganan ban",
+   "en": "Palu · tyre handling",
+   "zh": "帕卢 · 轮胎搬运"
+  },
+  "capJakarta": {
+   "id": "Jakarta · rak palet",
+   "en": "Jakarta · pallet racking",
+   "zh": "雅加达 · 托盘货架"
+  },
+  "vmH2": {
+   "id": "Visi, misi, dan cara kami bekerja",
+   "en": "Vision, mission and how we work",
+   "zh": "愿景、使命与工作方式"
+  },
+  "howH": {
+   "id": "Cara kami bekerja",
+   "en": "How we work",
+   "zh": "我们的工作方式"
+  },
+  "hx1T": {
+   "id": "Berawal di Makassar",
+   "en": "Where it began: Makassar",
+   "zh": "起步于望加锡"
+  },
+  "hx1P": {
+   "id": "Perjalanan Catur Putraharmonis dimulai pada 1972 dari Bengkel Mahaputra, sebuah bengkel mobil di Makassar.",
+   "en": "Catur Putraharmonis began in 1972 as Bengkel Mahaputra, a car workshop in Makassar.",
+   "zh": "Catur Putraharmonis 的历程始于 1972 年望加锡的一家汽车修理厂——Mahaputra 修理厂。"
+  },
+  "hx1Cap": {
+   "id": "Bengkel Mahaputra, Makassar",
+   "en": "Bengkel Mahaputra, Makassar",
+   "zh": "Mahaputra 修理厂，望加锡"
+  },
+  "hx2T": {
+   "id": "Cabang bertambah, layanan berkembang",
+   "en": "More branches, more services",
+   "zh": "网点扩展，服务拓展"
+  },
+  "hx2CapK": {
+   "id": "Gudang Kendari",
+   "en": "Kendari warehouse",
+   "zh": "肯达里仓库"
+  },
+  "hx2CapP": {
+   "id": "Kantor cabang Palu",
+   "en": "Palu branch office",
+   "zh": "帕卢分公司办公室"
+  },
+  "hx3T": {
+   "id": "Lebih dekat ke pelanggan di Morowali",
+   "en": "Closer to customers in Morowali",
+   "zh": "更贴近莫罗瓦利的客户"
+  },
+  "hx3P": {
+   "id": "Pembukaan cabang dan gudang di Bahomoleo mendekatkan pasokan ban dan pelumas CPH ke pelanggan di kawasan industri Morowali.",
+   "en": "Opening the branch and warehouse at Bahomoleo brings CPH's tyre and lubricant supply closer to customers in the Morowali industrial area.",
+   "zh": "在 Bahomoleo 开设分公司和仓库，使 CPH 的轮胎和润滑油供应更贴近莫罗瓦利工业区的客户。"
+  },
+  "hx3Cap": {
+   "id": "Fasilitas CPH di Bahomoleo, Morowali",
+   "en": "CPH facility at Bahomoleo, Morowali",
+   "zh": "CPH 莫罗瓦利 Bahomoleo 设施"
+  },
+  "hx3Link": {
+   "id": "Lihat jaringan dan fasilitas CPH",
+   "en": "See CPH's network and facilities",
+   "zh": "查看 CPH 网点与设施"
+  },
+  "hxSrc": {
+   "id": "Sumber tonggak: profil perusahaan CPH 2025 v3 ({a}) dan profil perusahaan CPH 2026 ({b}).",
+   "en": "Milestone sources: CPH company profile 2025 v3 ({a}) and CPH company profile 2026 ({b}).",
+   "zh": "里程碑来源：CPH 公司简介 2025 v3（{a}）及 CPH 公司简介 2026（{b}）。"
   }
  },
  "common": {

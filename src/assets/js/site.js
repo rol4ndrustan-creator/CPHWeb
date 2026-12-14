@@ -113,6 +113,25 @@ window.CPHpub = function (href) {
       if (cap) cap.textContent = figs[i].getAttribute('data-cap');
     }, 6000);
   }
+  /* C.A.T.U.R. illustrations (About): play once when in view; items entering together are staggered.
+     Without JS or with reduced motion the SVGs keep their final frame. */
+  var cvRow = $('[data-cv]'), cvRule = $('[data-cv-rule]');
+  if (cvRow && !reduce && 'IntersectionObserver' in w) {
+    cvRow.classList.add('cv-js'); if (cvRule) cvRule.parentNode.classList.add('cv-js');
+    var cvIo = new IntersectionObserver(function (es) {
+      var n = 0;
+      es.forEach(function (e) { if (!e.isIntersecting) return; e.target.style.setProperty('--d', (n++ * 140) + 'ms'); e.target.classList.add('cv-on'); cvIo.unobserve(e.target); });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.35 });
+    $$('.cv-item', cvRow).forEach(function (el) { cvIo.observe(el); });
+    if (cvRule) cvIo.observe(cvRule);
+  }
+  /* History chapters: the red chronology line fills once and the year marker turns red as each chapter enters. */
+  var hxs = $$('[data-hx]');
+  if (hxs.length && !reduce && 'IntersectionObserver' in w) {
+    hxs[0].parentNode.classList.add('hx-js');
+    var hxIo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('hx-on'); hxIo.unobserve(e.target); } }); }, { rootMargin: '0px 0px -25% 0px', threshold: 0 });
+    hxs.forEach(function (el) { hxIo.observe(el); });
+  }
   var G = w.gsap, ST = w.ScrollTrigger;
   if (G && ST && !reduce) {
     G.registerPlugin(ST);

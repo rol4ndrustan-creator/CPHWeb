@@ -47,6 +47,11 @@
     "en": "Creativity",
     "id": "Kreativitas",
     "zh": "创造力"
+   },
+   "line": {
+    "id": "Mencari pilihan saat spesifikasi standar kurang sesuai dengan kebutuhan unit.",
+    "en": "Finding options when a standard specification does not fit the unit.",
+    "zh": "当标准规格不适合设备时，寻找其他可选方案。"
    }
   },
   {
@@ -55,6 +60,11 @@
     "en": "Adaptability",
     "id": "Adaptabilitas",
     "zh": "适应力"
+   },
+   "line": {
+    "id": "Menyesuaikan rekomendasi dengan medan, beban, dan pola pemakaian.",
+    "en": "Adapting recommendations to terrain, load and operating pattern.",
+    "zh": "根据路况、负荷和使用方式调整建议。"
    }
   },
   {
@@ -63,6 +73,11 @@
     "en": "Trustworthy",
     "id": "Terpercaya",
     "zh": "诚信可靠"
+   },
+   "line": {
+    "id": "Memberi informasi yang jelas tentang spesifikasi, stok, dan estimasi pengiriman.",
+    "en": "Giving clear information on specifications, stock and delivery estimates.",
+    "zh": "就规格、库存和预计交货时间提供清晰信息。"
    }
   },
   {
@@ -71,6 +86,11 @@
     "en": "Unity",
     "id": "Kesatuan",
     "zh": "团结"
+   },
+   "line": {
+    "id": "Menyelaraskan kerja tim sales, gudang, dan teknis dengan kebutuhan tim site.",
+    "en": "Aligning our sales, warehouse and technical teams with what your site team needs.",
+    "zh": "让销售、仓储和技术团队与现场团队的需求保持一致。"
    }
   },
   {
@@ -79,6 +99,11 @@
     "en": "Results-driven",
     "id": "Berorientasi hasil",
     "zh": "结果导向"
+   },
+   "line": {
+    "id": "Membandingkan pilihan ban dengan data pemakaian dan biaya per kilometer.",
+    "en": "Comparing tyre options with usage data and cost per kilometre.",
+    "zh": "以使用数据和每公里成本比较轮胎方案。"
    }
   }
  ],
