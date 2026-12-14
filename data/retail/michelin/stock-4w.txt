@@ -1,0 +1,12 @@
+# Michelin car and van sizes CPH stocks, from Roland's 4W list screenshot (2026-12-08). size<TAB>pattern
+165/80R13	agilis-3
+185R14	agilis-3
+195/80R14	agilis-3
+195/80R15	agilis-3
+205/70R15	agilis-3
+215/70R16	agilis-3
+235/65R16	agilis-3
+175/80R13	xcd-2
+195/75R14	xcd-2
+205/75R14	xcd-2
+225/75R15	xcd-2

@@ -1,0 +1,226 @@
+[
+ {
+  "slug": "tires",
+  "lead": true,
+  "photo": "kendari-tire-racks",
+  "name": {
+   "en": "Tires",
+   "id": "Ban",
+   "zh": "轮胎"
+  },
+  "groups": [
+   {
+    "key": "tbr-longhaul",
+    "name": {
+     "en": "Truck & bus radial: long haul and regional",
+     "id": "Radial truk & bus: jarak jauh dan antarkota",
+     "zh": "卡客车子午线胎：长途及城际"
+    }
+   },
+   {
+    "key": "tbr-mixed",
+    "name": {
+     "en": "Truck & bus radial: mixed service",
+     "id": "Radial truk & bus: pemakaian campuran",
+     "zh": "卡客车子午线胎：混合工况"
+    }
+   },
+   {
+    "key": "tbr-other",
+    "name": {
+     "en": "Truck & bus radial: application to confirm",
+     "id": "Radial truk & bus: aplikasi perlu dikonfirmasi",
+     "zh": "卡客车子午线胎：用途待确认"
+    }
+   },
+   {
+    "key": "lt",
+    "name": {
+     "en": "Light truck",
+     "id": "Truk ringan",
+     "zh": "轻型卡车"
+    }
+   },
+   {
+    "key": "lv",
+    "name": {
+     "en": "Light vehicle: 4x4, SUV, pickup and van",
+     "id": "Kendaraan ringan: 4x4, SUV, pick-up dan van",
+     "zh": "轻型车：四驱、SUV、皮卡及厢式车"
+    }
+   },
+   {
+    "key": "tbb",
+    "name": {
+     "en": "Truck & bus bias: medium and heavy",
+     "id": "Bias truk & bus: menengah dan berat",
+     "zh": "卡客车斜交胎：中重型"
+    }
+   },
+   {
+    "key": "otr",
+    "name": {
+     "en": "Off-the-road: mining and earthmoving",
+     "id": "Off-the-road (OTR): tambang dan pemindahan tanah",
+     "zh": "工程胎：矿山及土方"
+    }
+   },
+   {
+    "key": "construction",
+    "name": {
+     "en": "Construction equipment",
+     "id": "Alat konstruksi",
+     "zh": "工程机械"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "lubricants",
+  "lead": true,
+  "photo": "makassar-drum-aisle",
+  "name": {
+   "en": "Lubricants",
+   "id": "Pelumas",
+   "zh": "润滑油"
+  },
+  "groups": [
+   {
+    "key": "engine",
+    "name": {
+     "en": "Heavy-duty diesel engine oils",
+     "id": "Oli mesin diesel tugas berat",
+     "zh": "重负荷柴油机油"
+    }
+   },
+   {
+    "key": "coolant",
+    "name": {
+     "en": "Engine coolant",
+     "id": "Coolant mesin",
+     "zh": "发动机冷却液"
+    }
+   },
+   {
+    "key": "hydraulic",
+    "name": {
+     "en": "Hydraulic oils",
+     "id": "Oli hidrolik",
+     "zh": "液压油"
+    }
+   },
+   {
+    "key": "drivetrain",
+    "name": {
+     "en": "Axle, final drive and transmission oils",
+     "id": "Oli gardan, final drive dan transmisi",
+     "zh": "车桥、终传动及变速箱油"
+    }
+   },
+   {
+    "key": "gear",
+    "name": {
+     "en": "Industrial gear oils",
+     "id": "Oli gear industri",
+     "zh": "工业齿轮油"
+    }
+   },
+   {
+    "key": "turbine",
+    "name": {
+     "en": "Turbine oils",
+     "id": "Oli turbin",
+     "zh": "涡轮机油"
+    }
+   },
+   {
+    "key": "gas-engine",
+    "name": {
+     "en": "Gas engine oils",
+     "id": "Oli mesin gas",
+     "zh": "燃气发动机油"
+    }
+   },
+   {
+    "key": "specialty",
+    "name": {
+     "en": "Compressor, circulating and slideway oils",
+     "id": "Oli kompresor, sirkulasi dan slideway",
+     "zh": "压缩机油、循环油及导轨油"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "grease",
+  "lead": false,
+  "photo": "kendari-pail-stock",
+  "name": {
+   "en": "Grease",
+   "id": "Gemuk",
+   "zh": "润滑脂"
+  },
+  "groups": [
+   {
+    "key": "synthetic",
+    "name": {
+     "en": "Synthetic grease",
+     "id": "Gemuk sintetis",
+     "zh": "合成润滑脂"
+    }
+   },
+   {
+    "key": "mineral",
+    "name": {
+     "en": "Mineral grease",
+     "id": "Gemuk mineral",
+     "zh": "矿物润滑脂"
+    }
+   },
+   {
+    "key": "heavy-duty",
+    "name": {
+     "en": "Heavy-duty and wheel grease",
+     "id": "Gemuk tugas berat dan hub roda",
+     "zh": "重载及轮毂润滑脂"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "batteries",
+  "lead": false,
+  "photo": "palu-carton-stock",
+  "name": {
+   "en": "Batteries",
+   "id": "Aki",
+   "zh": "蓄电池"
+  },
+  "groups": [
+   {
+    "key": "premium",
+    "name": {
+     "en": "Premium series",
+     "id": "Seri premium",
+     "zh": "高端系列"
+    }
+   },
+   {
+    "key": "mf",
+    "name": {
+     "en": "Maintenance-free",
+     "id": "Bebas perawatan",
+     "zh": "免维护"
+    }
+   },
+   {
+    "key": "hybrid",
+    "name": {
+     "en": "Hybrid series",
+     "id": "Seri hybrid",
+     "zh": "混合型系列"
+    }
+   }
+  ]
+ }
+]

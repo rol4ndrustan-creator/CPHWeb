@@ -1,0 +1,1204 @@
+{
+ "agilis-3": {
+  "name": "AGILIS 3",
+  "href": "https://www.michelin.co.id/auto/tyres/michelin-agilis-3",
+  "usages": [
+   "Daya tahan"
+  ],
+  "sizes": [
+   [
+    "215/70R16 108/106T",
+    "both",
+    ""
+   ],
+   [
+    "235/65R16 115/113T",
+    "both",
+    ""
+   ],
+   [
+    "165/80R13 90/88R",
+    "both",
+    ""
+   ],
+   [
+    "185R14 102/100R",
+    "both",
+    ""
+   ],
+   [
+    "195/80R14 106/104R",
+    "both",
+    ""
+   ],
+   [
+    "195/80R15 108/106R",
+    "both",
+    ""
+   ],
+   [
+    "205/70R15 106/104S",
+    "both",
+    ""
+   ]
+  ]
+ },
+ "anakee-adventure-2": {
+  "name": "ANAKEE ADVENTURE 2",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-anakee-adventure-2",
+  "usages": [
+   "Ban petualangan"
+  ],
+  "sizes": [
+   [
+    "110/80R18 58V",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "90/90-21 54V",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "120/70R17 58V",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "180/55R17 73V",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "150/70R17 69V",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "120/70R19 60V",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "170/60R17 72V",
+    "rear",
+    "Tubeless/Tubetype"
+   ]
+  ]
+ },
+ "anakee-adventure": {
+  "name": "ANAKEE ADVENTURE",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-anakee-adventure",
+  "usages": [
+   "Ban petualangan",
+   "Ban touring"
+  ],
+  "sizes": [
+   [
+    "170/60R17 72V",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "90/90-21 54V",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "150/70R17 69V",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "160/60R17 69V",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "110/80R19 59V",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "150/70R18 70V",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "120/70R19 60V",
+    "front",
+    "Tubeless/Tubetype"
+   ]
+  ]
+ },
+ "anakee-street": {
+  "name": "ANAKEE STREET",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-anakee-street",
+  "usages": [
+   "Ban petualangan"
+  ],
+  "sizes": [
+   [
+    "80/90-14 46P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "130/70-13 57P",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "90/90-14 52P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/80-17 46P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "110/80-14 59P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/80-14 43P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/80-14 49P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/80-14 48P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/80-17 53P",
+    "both",
+    "TubeLess"
+   ]
+  ]
+ },
+ "city-extra": {
+  "name": "CITY EXTRA",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-city-extra",
+  "usages": [
+   "Ban skuter"
+  ],
+  "sizes": [
+   [
+    "3.00/0-18 52S",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "120/70-13 53S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "110/70-12 47P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/90-14 52P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "110/80-14 59S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "60/90-17 36S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/90-12 54P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/80-14 48S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "2.25/0-17 38P",
+    "both",
+    "TubeType"
+   ],
+   [
+    "90/80-17 46S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "140/70-13 61S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70-12 58P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "70/90-14 40S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/90-14 57S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "70/90-17 43S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "110/70-13 48S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "2.50/0-17 43P",
+    "both",
+    "TubeType"
+   ],
+   [
+    "130/70-12 62P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/90-17 50S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "130/70-13 63S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/80-14 43S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/90-14 46P",
+    "both",
+    "TubeLess"
+   ]
+  ]
+ },
+ "city-grip-2": {
+  "name": "CITY GRIP 2",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-city-grip-2",
+  "usages": [
+   "Ban skuter"
+  ],
+  "sizes": [
+   [
+    "110/80-14 59S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "130/70-12 62S",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "110/70-12 47S",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "150/70-14 66S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "90/90-12 54S",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "110/70-13 48S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "120/70-15 56S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "120/70-10 54L",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70-12 58S",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "140/70-14 68S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "130/70-13 63S",
+    "both",
+    "TubeLess"
+   ]
+  ]
+ },
+ "city-grip": {
+  "name": "CITY GRIP",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-city-grip",
+  "usages": [
+   "Ban skuter"
+  ],
+  "sizes": [
+   [
+    "110/90-12 64P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/80-14 48P",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "100/90-12 64P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "110/70-14 50P",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "130/70-13 63P",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "90/90-12 54P",
+    "both",
+    "TubeLess"
+   ]
+  ]
+ },
+ "commander-iii-cruiser": {
+  "name": "COMMANDER III CRUISER",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-commander-iii-cruiser",
+  "usages": [
+   "Ban khusus"
+  ],
+  "sizes": [
+   [
+    "200/55R17 78V",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "140/75R17 67V",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "150/80B16 77H",
+    "rear",
+    "Tubeless/Tubetype"
+   ]
+  ]
+ },
+ "commander-iii-touring": {
+  "name": "COMMANDER III TOURING",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-commander-iii-touring",
+  "usages": [
+   "Ban khusus"
+  ],
+  "sizes": [
+   [
+    "130/60B19 61H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "130/80B17 65H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "180/55B18 80H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "180/65B16 81H",
+    "rear",
+    "Tubeless/Tubetype"
+   ]
+  ]
+ },
+ "enduro-medium": {
+  "name": "ENDURO MEDIUM",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-enduro-medium",
+  "usages": [
+   "Ban off-road"
+  ],
+  "sizes": [
+   [
+    "140/80-18 70R",
+    "rear",
+    "TubeType"
+   ]
+  ]
+ },
+ "pilot-moto-gp": {
+  "name": "PILOT MOTO GP",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-pilot-moto-gp",
+  "usages": [
+   "Ban skuter"
+  ],
+  "sizes": [
+   [
+    "80/90-14 46S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "70/90-17 43S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/80-17 46S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/90-14 52S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/90-17 50S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/80-14 49S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/90-14 57S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/80-14 48S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "70/90-14 40S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/80-17 52S",
+    "both",
+    "TubeLess"
+   ]
+  ]
+ },
+ "pilot-power-2ct": {
+  "name": "PILOT POWER 2CT",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-pilot-power-2ct",
+  "usages": [
+   "Ban sport / hyper-sport"
+  ],
+  "sizes": [
+   [
+    "160/60ZR17 (69W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR17 (58W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "180/55ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/60ZR17 (55W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "110/70ZR17 (54W)",
+    "front",
+    "TubeLess"
+   ]
+  ]
+ },
+ "pilot-street-2": {
+  "name": "PILOT STREET 2",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-pilot-street-2",
+  "usages": [
+   "Ban skuter",
+   "Ban touring"
+  ],
+  "sizes": [
+   [
+    "60/90-17 36S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "140/70-13 61S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "130/70-17 62S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "100/80-14 48S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/90-10 61P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "120/70-13 53S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "90/90-12 54S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/90-14 57S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "150/60B17 66S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "100/80-17 52S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "70/90-17 43S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "140/70-17 66S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70-14 61S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "110/80-14 59S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "120/70-17 58S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "110/70-17 54S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "80/90-16 48S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "70/90-14 40S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "70/90-16 42S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "110/70-13 48S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "90/80-14 49S",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/80-14 43S",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "130/70-13 63S",
+    "rear",
+    "TubeLess"
+   ]
+  ]
+ },
+ "pilot-street-radial": {
+  "name": "PILOT STREET RADIAL",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-pilot-street-radial",
+  "usages": [
+   "Ban skuter"
+  ],
+  "sizes": [
+   [
+    "130/70R17 62H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "120/70R17 58H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "160/60R17 69H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "110/70R17 54H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "140/70R17 66H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "150/60R17 66H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "180/55ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ]
+  ]
+ },
+ "pilot-street": {
+  "name": "PILOT STREET",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-pilot-street",
+  "usages": [
+   "Ban skuter"
+  ],
+  "sizes": [
+   [
+    "140/70-13 61S",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "90/80-17 46S",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "90/80-14 49P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/80-14 43P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "80/90-17 50S",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "90/90-14 52P",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "140/70-17 66H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "80/80-17 46P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "70/90-17 43S",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "110/80-14 59P",
+    "both",
+    "TubeLess"
+   ],
+   [
+    "100/80-14 48P",
+    "both",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "120/70-13 53S",
+    "front",
+    "TubeLess"
+   ]
+  ]
+ },
+ "power-6": {
+  "name": "POWER 6",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-power-6",
+  "usages": [
+   "Ban sport / hyper-sport"
+  ],
+  "sizes": [
+   [
+    "160/60ZR17 (69W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "240/45ZR17 (82W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "150/60ZR17 (66W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "180/55ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "190/50ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "110/70ZR17 (54W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "190/55ZR17 (75W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "200/55ZR17 (78W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR17 (58W)",
+    "front",
+    "TubeLess"
+   ]
+  ]
+ },
+ "power-cup-2": {
+  "name": "POWER CUP 2",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-power-cup-2",
+  "usages": [
+   "Ban sport / hyper-sport",
+   "Ban balap / lintasan"
+  ],
+  "sizes": [
+   [
+    "200/55ZR17 (78W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "190/55ZR17 (75W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR17 (58W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "180/55ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ]
+  ]
+ },
+ "power-cup-evo": {
+  "name": "Power Cup Evo",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-power-cup-evo",
+  "usages": [
+   "Ban sport / hyper-sport",
+   "Ban balap / lintasan"
+  ],
+  "sizes": [
+   [
+    "140/70ZR17 66W",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "110/70ZR17 (54W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "150/60ZR17 66W",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "160/60ZR17 (69W)",
+    "rear",
+    "TubeLess"
+   ]
+  ]
+ },
+ "power-gp2": {
+  "name": "POWER GP2",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-power-gp2",
+  "usages": [
+   "Ban sport / hyper-sport"
+  ],
+  "sizes": [
+   [
+    "190/55ZR17 (75W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "160/60ZR17 (69W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "180/55ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR17 (58W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "190/50ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "200/55ZR17 (78W)",
+    "rear",
+    "TubeLess"
+   ]
+  ]
+ },
+ "road-6": {
+  "name": "ROAD 6",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-road-6",
+  "usages": [
+   "Ban touring",
+   "Ban petualangan"
+  ],
+  "sizes": [
+   [
+    "180/55ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "150/70ZR17 (69W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "160/60ZR17 (69W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR18 (59W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "190/55ZR17 (75W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "190/50ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "180/55ZR17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "110/70ZR17 54W",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR19 (60W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "170/60ZR17 (72W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "140/70ZR17 66W",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "150/60ZR17 66W",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR17 (58W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "160/60ZR17 (69W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR17 (58W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "120/60ZR17 (55W)",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "110/80ZR19 (59W)",
+    "front",
+    "TubeLess"
+   ]
+  ]
+ },
+ "scorcher-11": {
+  "name": "SCORCHER 11",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-scorcher-11",
+  "usages": [
+   "Ban khusus"
+  ],
+  "sizes": [
+   [
+    "180/55R17 (73W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "140/75R15 65H",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "160/60R18 70V",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "100/80-17 52H",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "130/60B21 63H",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "150/60ZR17 (66W)",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "140/75R17 67V",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "240/40R18 79V",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "120/70ZR19 60W",
+    "front",
+    "Tubeless/Tubetype"
+   ]
+  ]
+ },
+ "scorcher-31": {
+  "name": "SCORCHER 31",
+  "href": "https://www.michelin.co.id/motorbike/tyres/michelin-scorcher-31",
+  "usages": [
+   "Ban khusus"
+  ],
+  "sizes": [
+   [
+    "150/80B16 77H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "130/90B16 73H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "130/70B18 63H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "110/90B19 62H",
+    "front",
+    "TubeLess"
+   ],
+   [
+    "130/60B19 61H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "130/80B17 65H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "80/90-21 54H",
+    "front",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "180/70B16 77H",
+    "rear",
+    "TubeLess"
+   ],
+   [
+    "180/65B16 81H",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "160/70B17 73V",
+    "rear",
+    "Tubeless/Tubetype"
+   ],
+   [
+    "100/90B19 57H",
+    "front",
+    "Tubeless/Tubetype"
+   ]
+  ]
+ },
+ "xcd-2": {
+  "name": "XCD 2",
+  "href": "https://www.michelin.co.id/auto/tyres/michelin-xcd-2",
+  "usages": [
+   "Daya tahan"
+  ],
+  "sizes": [
+   [
+    "175/80R13 97/95Q",
+    "both",
+    ""
+   ],
+   [
+    "195/75R14 106/104Q",
+    "both",
+    ""
+   ],
+   [
+    "205/75R14 109/107P",
+    "both",
+    ""
+   ],
+   [
+    "225/75R15 116/114Q",
+    "both",
+    ""
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1197 @@
+{
+ "tire-management": {
+  "do": [
+   {
+    "en": "We measure the tread depth of every tire with a digital gauge",
+    "id": "Kami mengukur kedalaman tapak setiap ban dengan gauge digital",
+    "zh": "用数显深度尺测量每条轮胎的花纹深度"
+   },
+   {
+    "en": "We check the pressure with a calibrated gauge, inner duals included",
+    "id": "Kami cek tekanan angin dengan gauge terkalibrasi, termasuk ban dual dalam",
+    "zh": "用校准过的胎压表检查胎压，包括内侧双胎"
+   },
+   {
+    "en": "We photograph cuts, chipping, missing valve caps and bent rims",
+    "id": "Kami memotret sobekan, chipping, tutup pentil yang hilang dan pelek bengkok",
+    "zh": "拍下割伤、崩块、缺失的气门帽和变形的轮辋"
+   },
+   {
+    "en": "We drive the haul road to see what is damaging the tires",
+    "id": "Kami menyusuri jalan hauling untuk melihat apa yang merusak ban",
+    "zh": "实地走一遍运输道路，找出损伤轮胎的原因"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Inspection report with photos",
+     "id": "Laporan inspeksi dengan foto",
+     "zh": "带照片的检查报告"
+    },
+    {
+     "en": "Every tire with its tread depth, pressure and damage",
+     "id": "Setiap ban beserta kedalaman tapak, tekanan dan kerusakannya",
+     "zh": "每条轮胎的花纹深度、胎压和损伤情况"
+    }
+   ],
+   [
+    {
+     "en": "Tire register",
+     "id": "Register ban",
+     "zh": "轮胎档案"
+    },
+    {
+     "en": "A spreadsheet of serial number, position, fitting date and km for each tire",
+     "id": "Spreadsheet nomor seri, posisi, tanggal pasang dan km setiap ban",
+     "zh": "记录每条轮胎序列号、轮位、装胎日期和里程的电子表格"
+    }
+   ],
+   [
+    {
+     "en": "Action list",
+     "id": "Daftar tindakan",
+     "zh": "整改清单"
+    },
+    {
+     "en": "Pressure settings, repairs and checks, most urgent first",
+     "id": "Setelan tekanan, perbaikan dan pengecekan, dari yang paling mendesak",
+     "zh": "胎压设定、维修和检查事项，按紧急程度排序"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "field",
+   "h": {
+    "en": "What one inspection found on 3 dump trucks",
+    "id": "Hasil satu kali inspeksi pada 3 dump truck",
+    "zh": "一次检查在3台自卸车上的发现"
+   },
+   "cmp": {
+    "l": {
+     "en": "Tread depth, new tire vs after 7 days",
+     "id": "Kedalaman tapak, ban baru vs setelah 7 hari",
+     "zh": "花纹深度：新胎与使用7天后"
+    },
+    "u": {
+     "en": "mm",
+     "id": "mm",
+     "zh": "毫米"
+    },
+    "dec": 1,
+    "a": {
+     "v": 23.4,
+     "l": {
+      "en": "New",
+      "id": "Baru",
+      "zh": "新胎"
+     }
+    },
+    "b": {
+     "v": 16.6,
+     "l": {
+      "en": "After 7 days",
+      "id": "Setelah 7 hari",
+      "zh": "使用7天后"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 6.8,
+     "dec": 1,
+     "u": {
+      "en": "mm",
+      "id": "mm",
+      "zh": "毫米"
+     },
+     "l": {
+      "en": "tread lost in 7 days on one truck",
+      "id": "tapak hilang dalam 7 hari pada satu truk",
+      "zh": "一台车7天磨掉的花纹"
+     }
+    },
+    {
+     "n": 22,
+     "pre": "",
+     "u": {
+      "en": "%",
+      "id": "%",
+      "zh": "%"
+     },
+     "l": {
+      "en": "under standard pressure, worst case, in another fleet",
+      "id": "di bawah tekanan standar, kasus terburuk, di armada lain",
+      "zh": "另一车队低于标准胎压的最大幅度"
+     }
+    },
+    {
+     "n": 4,
+     "u": {
+      "en": "",
+      "id": "",
+      "zh": ""
+     },
+     "l": {
+      "en": "defects found: chipping, bent rim, missing valve cap and wheel nut",
+      "id": "temuan: chipping, pelek bengkok, tutup pentil dan mur roda hilang",
+      "zh": "项缺陷：崩块、轮辋变形、气门帽和轮毂螺母缺失"
+     }
+    }
+   ],
+   "src": {
+    "en": "From our tire inspection, North Konawe, November 2026, and a tire site survey by the tire division of PT Lam Seng Hang Resin and Rubber Indonesia, October 2026. Customer names withheld.",
+    "id": "Dari inspeksi ban kami, Konawe Utara, November 2026, dan survei lapangan ban oleh tire division PT Lam Seng Hang Resin and Rubber Indonesia, Oktober 2026. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们2026年11月在北科纳威的轮胎检查，以及 PT Lam Seng Hang Resin and Rubber Indonesia 轮胎部门2026年10月的现场考察。客户名称已隐去。"
+   }
+  }
+ },
+ "cost-analysis": {
+  "do": [
+   {
+    "en": "We add up what each tire really cost: price, fitting and repairs",
+    "id": "Kami jumlahkan biaya nyata setiap ban: harga, pemasangan dan perbaikan",
+    "zh": "汇总每条轮胎的真实成本：价格、安装和维修"
+   },
+   {
+    "en": "We take the km or hours each tire actually ran from your records",
+    "id": "Kami ambil km atau jam pakai setiap ban dari catatan Anda",
+    "zh": "从您的记录中取得每条轮胎的实际里程或工时"
+   },
+   {
+    "en": "We divide cost by distance to get the cost per km of each tire type",
+    "id": "Kami bagi biaya dengan jarak untuk mendapat biaya per km tiap tipe ban",
+    "zh": "用成本除以里程，得出每种轮胎的每公里成本"
+   },
+   {
+    "en": "When two brands are compared, we measure and weigh the new tires",
+    "id": "Saat dua merek dibandingkan, kami ukur dan timbang ban barunya",
+    "zh": "比较两个品牌时，我们测量并称重新胎"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Cost per km table",
+     "id": "Tabel biaya per km",
+     "zh": "每公里成本表"
+    },
+    {
+     "en": "Each tire type and route side by side, with the data period stated",
+     "id": "Setiap tipe ban dan rute berdampingan, dengan periode datanya",
+     "zh": "各胎型和路线并列对比，并注明数据期间"
+    }
+   ],
+   [
+    {
+     "en": "Two-option comparison",
+     "id": "Perbandingan dua pilihan",
+     "zh": "两种方案对比"
+    },
+    {
+     "en": "Which tire is cheaper per km, and by how much",
+     "id": "Ban mana yang lebih murah per km, dan selisihnya berapa",
+     "zh": "哪款轮胎每公里更便宜，便宜多少"
+    }
+   ],
+   [
+    {
+     "en": "Units that cost the most",
+     "id": "Unit dengan biaya tertinggi",
+     "zh": "成本最高的车辆"
+    },
+    {
+     "en": "The trucks or positions where cost per km stands out",
+     "id": "Truk atau posisi yang biaya per km-nya paling menonjol",
+     "zh": "每公里成本明显偏高的车辆或轮位"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "field",
+   "h": {
+    "en": "Measured before comparing two 12.00R20 tires",
+    "id": "Diukur sebelum membandingkan dua ban 12.00R20",
+    "zh": "比较两款 12.00R20 轮胎前的实测"
+   },
+   "cmp": {
+    "l": {
+     "en": "New tread depth",
+     "id": "Kedalaman tapak baru",
+     "zh": "新胎花纹深度"
+    },
+    "u": {
+     "en": "mm",
+     "id": "mm",
+     "zh": "毫米"
+    },
+    "dec": 2,
+    "a": {
+     "v": 23.41,
+     "l": {
+      "en": "Tire in use",
+      "id": "Ban terpasang",
+      "zh": "在用轮胎"
+     }
+    },
+    "b": {
+     "v": 24.27,
+     "l": {
+      "en": "Westlake CB332",
+      "id": "Westlake CB332",
+      "zh": "Westlake CB332"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 3.7,
+     "dec": 1,
+     "u": {
+      "en": "%",
+      "id": "%",
+      "zh": "%"
+     },
+     "l": {
+      "en": "more tread to wear on the Westlake CB332",
+      "id": "tapak lebih tebal pada Westlake CB332",
+      "zh": "Westlake CB332 多出的可磨花纹"
+     }
+    },
+    {
+     "n": 94.5,
+     "dec": 1,
+     "u": {
+      "en": "kg",
+      "id": "kg",
+      "zh": "公斤"
+     },
+     "l": {
+      "en": "weight of the CB332, against 91.8 kg",
+      "id": "berat CB332, dibanding 91,8 kg",
+      "zh": "CB332 重量（对比91.8公斤）"
+     }
+    },
+    {
+     "n": 6.8,
+     "dec": 1,
+     "u": {
+      "en": "mm",
+      "id": "mm",
+      "zh": "毫米"
+     },
+     "l": {
+      "en": "worn in 7 days on this road: why life per km matters",
+      "id": "aus dalam 7 hari di jalan ini: alasan umur per km penting",
+      "zh": "此路况下7天的磨损量：每公里寿命至关重要"
+     }
+    }
+   ],
+   "src": {
+    "en": "Weighed and measured during our tire inspection, North Konawe, November 2026. Customer name withheld.",
+    "id": "Ditimbang dan diukur saat inspeksi ban kami, Konawe Utara, November 2026. Nama pelanggan tidak dicantumkan.",
+    "zh": "2026年11月于北科纳威轮胎检查时称重和测量。客户名称已隐去。"
+   }
+  }
+ },
+ "lubricant-selection": {
+  "do": [
+   {
+    "en": "We list every lubrication point on each machine: engine, hydraulics, gears and grease points",
+    "id": "Kami data setiap titik pelumasan di tiap unit: mesin, hidrolik, gear dan titik grease",
+    "zh": "列出每台设备的所有润滑点：发动机、液压、齿轮和注脂点"
+   },
+   {
+    "en": "We check the grade the manufacturer's manual asks for",
+    "id": "Kami cek spesifikasi yang diminta manual pabrikan",
+    "zh": "核对设备制造商手册要求的油品规格"
+   },
+   {
+    "en": "We see how much grease or oil goes in, and how often",
+    "id": "Kami lihat berapa banyak grease atau oli yang diisi, dan seberapa sering",
+    "zh": "查看加注的润滑脂或油量及频率"
+   },
+   {
+    "en": "We propose one product per point and a trial to prove it",
+    "id": "Kami usulkan satu produk per titik dan uji coba untuk membuktikannya",
+    "zh": "为每个润滑点推荐一种产品，并通过试用验证"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Written recommendation per machine",
+     "id": "Rekomendasi tertulis per unit",
+     "zh": "每台设备的书面建议"
+    },
+    {
+     "en": "Product, amount and interval for each point",
+     "id": "Produk, jumlah dan interval untuk setiap titik",
+     "zh": "每个润滑点的产品、用量和周期"
+    }
+   ],
+   [
+    {
+     "en": "Data sheets and safety sheets",
+     "id": "Data sheet dan lembar keselamatan",
+     "zh": "技术资料和安全数据表"
+    },
+    {
+     "en": "For every product we recommend",
+     "id": "Untuk setiap produk yang kami rekomendasikan",
+     "zh": "涵盖所有推荐产品"
+    }
+   ],
+   [
+    {
+     "en": "Trial plan with a saving estimate",
+     "id": "Rencana uji coba dengan estimasi penghematan",
+     "zh": "附节省预估的试用计划"
+    },
+    {
+     "en": "What will be measured, and what it could save per year",
+     "id": "Apa yang akan diukur, dan potensi hematnya per tahun",
+     "zh": "测量内容及每年可能节省的金额"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "ebp",
+   "h": {
+    "en": "Switching grease on 5 excavators",
+    "id": "Ganti grease pada 5 excavator",
+    "zh": "5台挖掘机更换润滑脂"
+   },
+   "money": 42.24,
+   "cmp": {
+    "l": {
+     "en": "Re-greasing jobs per excavator a year",
+     "id": "Pekerjaan re-greasing per excavator per tahun",
+     "zh": "每台挖掘机每年补脂次数"
+    },
+    "u": {
+     "en": "",
+     "id": "",
+     "zh": ""
+    },
+    "dec": 0,
+    "a": {
+     "v": 120,
+     "l": {
+      "en": "Now",
+      "id": "Sekarang",
+      "zh": "现在"
+     }
+    },
+    "b": {
+     "v": 72,
+     "l": {
+      "en": "With Mobilgrease XHP 222",
+      "id": "Dengan Mobilgrease XHP 222",
+      "zh": "使用美孚力富 XHP 222"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 480,
+     "u": {
+      "en": "kg",
+      "id": "kg",
+      "zh": "公斤"
+     },
+     "l": {
+      "en": "less grease used a year",
+      "id": "grease lebih sedikit per tahun",
+      "zh": "每年少用的润滑脂"
+     }
+    },
+    {
+     "n": 120,
+     "u": {
+      "en": "hours",
+      "id": "jam",
+      "zh": "小时"
+     },
+     "l": {
+      "en": "less time spent greasing",
+      "id": "waktu greasing berkurang",
+      "zh": "减少的补脂工时"
+     }
+    }
+   ],
+   "src": {
+    "en": "Estimate from our Engineering Benefit Proposal, North Konawe, June 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld.",
+    "id": "Estimasi dari Engineering Benefit Proposal kami, Konawe Utara, Juni 2026, disusun bersama ExxonMobil Lubricants Indonesia. Angka ini proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们与埃克森美孚润滑油印尼公司共同编写的工程效益方案（EBP），北科纳威，2026年6月。此为试用前的预估，并非实测结果。客户名称已隐去。"
+   }
+  }
+ },
+ "lubricant-analysis": {
+  "do": [
+   {
+    "en": "We take an oil sample from the running machine, the clean way",
+    "id": "Kami ambil sampel oli dari unit yang beroperasi, dengan cara yang bersih",
+    "zh": "按清洁规范从运转中的设备采集油样"
+   },
+   {
+    "en": "We send it to the Mobil Lubricant Analysis (MLA) laboratory",
+    "id": "Kami kirim ke laboratorium Mobil Lubricant Analysis (MLA)",
+    "zh": "送至 Mobil 油液分析（MLA）实验室"
+   },
+   {
+    "en": "We read the result: wear metals, dust, water, fuel in the oil, and oil life left",
+    "id": "Kami baca hasilnya: logam aus, debu, air, solar dalam oli, dan sisa umur oli",
+    "zh": "解读结果：磨损金属、粉尘、水分、燃油稀释及剩余油品寿命"
+   },
+   {
+    "en": "We tell you what to fix and when the oil really needs changing",
+    "id": "Kami sampaikan apa yang harus diperbaiki dan kapan oli benar-benar perlu diganti",
+    "zh": "告诉您需要修什么，以及何时真正需要换油"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Lab report for every sample",
+     "id": "Laporan lab setiap sampel",
+     "zh": "每个油样的实验室报告"
+    },
+    {
+     "en": "With the limits marked, so problems stand out",
+     "id": "Dengan batas yang ditandai, sehingga masalah mudah terlihat",
+     "zh": "标出限值，问题一目了然"
+    }
+   ],
+   [
+    {
+     "en": "Trend per machine",
+     "id": "Tren per unit",
+     "zh": "每台设备的趋势"
+    },
+    {
+     "en": "Wear and contamination over time, so failures show early",
+     "id": "Keausan dan kontaminasi dari waktu ke waktu, sehingga kerusakan terlihat lebih awal",
+     "zh": "随时间变化的磨损和污染，及早发现故障"
+    }
+   ],
+   [
+    {
+     "en": "Oil change interval",
+     "id": "Interval ganti oli",
+     "zh": "换油周期"
+    },
+    {
+     "en": "Set by the oil's real condition, not a fixed number",
+     "id": "Ditentukan dari kondisi oli sebenarnya, bukan angka tetap",
+     "zh": "依据油品实际状况，而非固定数字"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "ebp",
+   "h": {
+    "en": "Doubling the oil change interval on 24 dump trucks",
+    "id": "Interval ganti oli dua kali lebih panjang pada 24 dump truck",
+    "zh": "24台自卸车换油周期延长一倍"
+   },
+   "money": 184.68,
+   "cmp": {
+    "l": {
+     "en": "Engine oil change interval",
+     "id": "Interval ganti oli mesin",
+     "zh": "发动机油换油周期"
+    },
+    "u": {
+     "en": "hours",
+     "id": "jam",
+     "zh": "小时"
+    },
+    "dec": 0,
+    "a": {
+     "v": 250,
+     "l": {
+      "en": "Now",
+      "id": "Sekarang",
+      "zh": "现在"
+     }
+    },
+    "b": {
+     "v": 500,
+     "l": {
+      "en": "Target, checked by oil analysis",
+      "id": "Target, dipantau dengan analisis oli",
+      "zh": "目标，经油液分析验证"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 3600,
+     "u": {
+      "en": "litres",
+      "id": "liter",
+      "zh": "升"
+     },
+     "l": {
+      "en": "less used oil to dispose of a year",
+      "id": "oli bekas berkurang per tahun",
+      "zh": "每年减少的废油"
+     }
+    },
+    {
+     "n": 144,
+     "u": {
+      "en": "hours",
+      "id": "jam",
+      "zh": "小时"
+     },
+     "l": {
+      "en": "less maintenance time a year",
+      "id": "waktu perawatan berkurang per tahun",
+      "zh": "每年减少的保养工时"
+     }
+    }
+   ],
+   "src": {
+    "en": "Estimate from our Engineering Benefit Proposal, Morowali, January 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld.",
+    "id": "Estimasi dari Engineering Benefit Proposal kami, Morowali, Januari 2026, disusun bersama ExxonMobil Lubricants Indonesia. Angka ini proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们与埃克森美孚润滑油印尼公司共同编写的工程效益方案（EBP），莫罗瓦利，2026年1月。此为试用前的预估，并非实测结果。客户名称已隐去。"
+   }
+  }
+ },
+ "lubrication-management": {
+  "do": [
+   {
+    "en": "We check how oil is stored: drums, covers, breathers and labels",
+    "id": "Kami cek cara oli disimpan: drum, penutup, breather dan label",
+    "zh": "检查油品存放：油桶、遮盖、呼吸器和标签"
+   },
+   {
+    "en": "We follow the oil from drum to machine and find where dirt gets in",
+    "id": "Kami telusuri oli dari drum ke unit dan cari titik masuk kotoran",
+    "zh": "跟踪油品从油桶到设备的过程，找出污染进入点"
+   },
+   {
+    "en": "We score five areas from 1 to 5, from product choice to training",
+    "id": "Kami beri nilai 1 sampai 5 untuk lima area, dari pemilihan produk sampai pelatihan",
+    "zh": "从选型到培训，五个方面按1至5分评分"
+   },
+   {
+    "en": "We agree the fixes with your team, most important first",
+    "id": "Kami sepakati perbaikannya bersama tim Anda, dari yang terpenting",
+    "zh": "与您的团队商定整改，先做最重要的"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Site assessment with scores",
+     "id": "Penilaian site dengan skor",
+     "zh": "带评分的现场评估"
+    },
+    {
+     "en": "Where you stand in each of the five areas",
+     "id": "Posisi Anda di setiap area dari lima area",
+     "zh": "您在五个方面各自的水平"
+    }
+   ],
+   [
+    {
+     "en": "Priority action list",
+     "id": "Daftar tindakan prioritas",
+     "zh": "优先整改清单"
+    },
+    {
+     "en": "What to fix first, and why",
+     "id": "Apa yang diperbaiki dulu, dan alasannya",
+     "zh": "先修什么，为什么"
+    }
+   ],
+   [
+    {
+     "en": "Lubrication chart per area",
+     "id": "Lubrication chart per area",
+     "zh": "各区域润滑图表"
+    },
+    {
+     "en": "Product, point and interval in one sheet",
+     "id": "Produk, titik dan interval dalam satu lembar",
+     "zh": "产品、润滑点和周期汇于一页"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "ebp",
+   "h": {
+    "en": "Longer hydraulic oil life on 10 excavators",
+    "id": "Umur oli hidrolik lebih panjang pada 10 excavator",
+    "zh": "10台挖掘机延长液压油寿命"
+   },
+   "money": 85.35,
+   "cmp": {
+    "l": {
+     "en": "Hydraulic oil change interval",
+     "id": "Interval ganti oli hidrolik",
+     "zh": "液压油换油周期"
+    },
+    "u": {
+     "en": "hours",
+     "id": "jam",
+     "zh": "小时"
+    },
+    "dec": 0,
+    "a": {
+     "v": 2000,
+     "l": {
+      "en": "Now",
+      "id": "Sekarang",
+      "zh": "现在"
+     }
+    },
+    "b": {
+     "v": 5000,
+     "l": {
+      "en": "Target with Mobil DTE 25 Ultra",
+      "id": "Target dengan Mobil DTE 25 Ultra",
+      "zh": "使用美孚 DTE 25 Ultra 的目标"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 6000,
+     "u": {
+      "en": "litres",
+      "id": "liter",
+      "zh": "升"
+     },
+     "l": {
+      "en": "less used hydraulic oil a year",
+      "id": "oli hidrolik bekas berkurang per tahun",
+      "zh": "每年减少的废液压油"
+     }
+    },
+    {
+     "n": 40,
+     "u": {
+      "en": "hours",
+      "id": "jam",
+      "zh": "小时"
+     },
+     "l": {
+      "en": "less maintenance time a year",
+      "id": "waktu perawatan berkurang per tahun",
+      "zh": "每年减少的保养工时"
+     }
+    }
+   ],
+   "src": {
+    "en": "Estimate from our Engineering Benefit Proposal, North Konawe, June 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld.",
+    "id": "Estimasi dari Engineering Benefit Proposal kami, Konawe Utara, Juni 2026, disusun bersama ExxonMobil Lubricants Indonesia. Angka ini proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们与埃克森美孚润滑油印尼公司共同编写的工程效益方案（EBP），北科纳威，2026年6月。此为试用前的预估，并非实测结果。客户名称已隐去。"
+   }
+  }
+ },
+ "plant-study": {
+  "do": [
+   {
+    "en": "We walk the plant with your maintenance team",
+    "id": "Kami menyusuri plant bersama tim maintenance Anda",
+    "zh": "与您的维修团队一起巡查工厂"
+   },
+   {
+    "en": "We sample the oil and check its cleanliness and water content",
+    "id": "Kami ambil sampel oli dan cek kebersihan serta kadar airnya",
+    "zh": "采集油样，检查清洁度和含水量"
+   },
+   {
+    "en": "We trace a breakdown back to its cause",
+    "id": "Kami telusuri kerusakan sampai ke penyebabnya",
+    "zh": "追溯故障的根本原因"
+   },
+   {
+    "en": "We put a number on each improvement, with how it will be measured",
+    "id": "Kami beri angka untuk setiap perbaikan, beserta cara mengukurnya",
+    "zh": "为每项改进给出数字及衡量方法"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Study report",
+     "id": "Laporan studi",
+     "zh": "研究报告"
+    },
+    {
+     "en": "Photos, lab results and the root cause, written plainly",
+     "id": "Foto, hasil lab dan akar masalah, ditulis dengan jelas",
+     "zh": "照片、化验结果和根本原因，表述清晰"
+    }
+   ],
+   [
+    {
+     "en": "Cost and benefit per year",
+     "id": "Biaya dan manfaat per tahun",
+     "zh": "每年的成本与效益"
+    },
+    {
+     "en": "Safety hours, waste litres and Rupiah, with the working shown",
+     "id": "Jam keselamatan, liter limbah dan Rupiah, dengan perhitungannya",
+     "zh": "安全工时、废油升数和印尼盾金额，并附计算过程"
+    }
+   ],
+   [
+    {
+     "en": "Measurement plan",
+     "id": "Rencana pengukuran",
+     "zh": "测量计划"
+    },
+    {
+     "en": "The baseline and how the result will be checked",
+     "id": "Baseline dan cara hasilnya dicek",
+     "zh": "基线及结果核验方法"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "ebp",
+   "h": {
+    "en": "Hydraulic study on 8 electric arc furnaces",
+    "id": "Studi hidrolik pada 8 electric arc furnace",
+    "zh": "8台电弧炉液压系统研究"
+   },
+   "money": 3848,
+   "cmp": {
+    "l": {
+     "en": "Servo valve problems per furnace a year",
+     "id": "Masalah servo valve per furnace per tahun",
+     "zh": "每台电炉每年伺服阀故障次数"
+    },
+    "u": {
+     "en": "",
+     "id": "",
+     "zh": ""
+    },
+    "dec": 0,
+    "a": {
+     "v": 12,
+     "l": {
+      "en": "Now",
+      "id": "Sekarang",
+      "zh": "现在"
+     }
+    },
+    "b": {
+     "v": 6,
+     "l": {
+      "en": "Target with cleaner oil",
+      "id": "Target dengan oli lebih bersih",
+      "zh": "油液更清洁后的目标"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 60000,
+     "u": {
+      "en": "litres",
+      "id": "liter",
+      "zh": "升"
+     },
+     "l": {
+      "en": "less used fluid a year",
+      "id": "fluida bekas berkurang per tahun",
+      "zh": "每年减少的废液"
+     }
+    },
+    {
+     "n": 160,
+     "u": {
+      "en": "hours",
+      "id": "jam",
+      "zh": "小时"
+     },
+     "l": {
+      "en": "less maintenance time a year",
+      "id": "waktu perawatan berkurang per tahun",
+      "zh": "每年减少的保养工时"
+     }
+    }
+   ],
+   "note": {
+    "en": "Most of this figure is production no longer lost to furnace stops.",
+    "id": "Sebagian besar angka ini berasal dari produksi yang tidak lagi hilang karena furnace berhenti.",
+    "zh": "该金额主要来自避免电炉停机造成的产量损失。"
+   },
+   "src": {
+    "en": "Estimate from our Engineering Benefit Proposal, North Morowali, 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld.",
+    "id": "Estimasi dari Engineering Benefit Proposal kami, Morowali Utara, 2026, disusun bersama ExxonMobil Lubricants Indonesia. Angka ini proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们与埃克森美孚润滑油印尼公司共同编写的工程效益方案（EBP），北莫罗瓦利，2026年。此为试用前的预估，并非实测结果。客户名称已隐去。"
+   }
+  }
+ },
+ "engineering-services": {
+  "do": [
+   {
+    "en": "We agree which machines to check, and how often",
+    "id": "Kami sepakati unit mana yang dicek, dan seberapa sering",
+    "zh": "商定检查哪些设备以及频率"
+   },
+   {
+    "en": "We inspect them on schedule and record every finding",
+    "id": "Kami inspeksi sesuai jadwal dan mencatat setiap temuan",
+    "zh": "按计划检查并记录每项发现"
+   },
+   {
+    "en": "We give each finding an owner and a due date",
+    "id": "Kami beri setiap temuan penanggung jawab dan tenggat",
+    "zh": "为每项发现指定负责人和期限"
+   },
+   {
+    "en": "We review the list with you until each item is closed",
+    "id": "Kami review daftarnya bersama Anda sampai setiap item selesai",
+    "zh": "与您一起复查，直到每项关闭"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Inspection report each visit",
+     "id": "Laporan inspeksi setiap kunjungan",
+     "zh": "每次巡检的报告"
+    },
+    {
+     "en": "Photos, readings and findings",
+     "id": "Foto, hasil ukur dan temuan",
+     "zh": "照片、读数和发现"
+    }
+   ],
+   [
+    {
+     "en": "Action register",
+     "id": "Action register",
+     "zh": "整改登记表"
+    },
+    {
+     "en": "Who does what, by when, and the status",
+     "id": "Siapa mengerjakan apa, kapan, dan statusnya",
+     "zh": "谁、做什么、何时完成及状态"
+    }
+   ],
+   [
+    {
+     "en": "Review notes",
+     "id": "Catatan review",
+     "zh": "复查记录"
+    },
+    {
+     "en": "What has been closed and what is still open",
+     "id": "Apa yang sudah selesai dan apa yang masih terbuka",
+     "zh": "已关闭和仍未关闭的事项"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "ebp",
+   "h": {
+    "en": "Heat transfer oil at an asphalt mixing plant",
+    "id": "Oli heat transfer di asphalt mixing plant",
+    "zh": "沥青搅拌站导热油"
+   },
+   "money": 35.84,
+   "cmp": {
+    "l": {
+     "en": "Heat transfer oil change interval",
+     "id": "Interval ganti oli heat transfer",
+     "zh": "导热油更换周期"
+    },
+    "u": {
+     "en": "months",
+     "id": "bulan",
+     "zh": "个月"
+    },
+    "dec": 0,
+    "a": {
+     "v": 12,
+     "l": {
+      "en": "Now",
+      "id": "Sekarang",
+      "zh": "现在"
+     }
+    },
+    "b": {
+     "v": 18,
+     "l": {
+      "en": "Target with Mobiltherm 605",
+      "id": "Target dengan Mobiltherm 605",
+      "zh": "使用美孚导热油605的目标"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 1030,
+     "u": {
+      "en": "litres",
+      "id": "liter",
+      "zh": "升"
+     },
+     "l": {
+      "en": "less used oil a year",
+      "id": "oli bekas berkurang per tahun",
+      "zh": "每年减少的废油"
+     }
+    },
+    {
+     "n": 24,
+     "u": {
+      "en": "hours",
+      "id": "jam",
+      "zh": "小时"
+     },
+     "l": {
+      "en": "less maintenance time a year",
+      "id": "waktu perawatan berkurang per tahun",
+      "zh": "每年减少的保养工时"
+     }
+    }
+   ],
+   "src": {
+    "en": "Estimate from our Engineering Benefit Proposal, Palu, November 2024, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld.",
+    "id": "Estimasi dari Engineering Benefit Proposal kami, Palu, November 2024, disusun bersama ExxonMobil Lubricants Indonesia. Angka ini proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们与埃克森美孚润滑油印尼公司共同编写的工程效益方案（EBP），帕卢，2024年11月。此为试用前的预估，并非实测结果。客户名称已隐去。"
+   }
+  }
+ },
+ "training": {
+  "do": [
+   {
+    "en": "We visit first and see how your team lubricates today",
+    "id": "Kami berkunjung dulu dan melihat cara tim Anda melumasi saat ini",
+    "zh": "先到现场了解团队目前的润滑做法"
+   },
+   {
+    "en": "We build the session around your machines and products",
+    "id": "Kami susun materi dari unit dan produk Anda",
+    "zh": "围绕您的设备和产品设计课程"
+   },
+   {
+    "en": "We teach on site, hands on, in the language you choose",
+    "id": "Kami mengajar di lokasi, langsung praktik, dalam bahasa pilihan Anda",
+    "zh": "在现场以您选择的语言进行实操培训"
+   },
+   {
+    "en": "We leave handouts the team can keep at the workshop",
+    "id": "Kami tinggalkan materi yang bisa disimpan tim di workshop",
+    "zh": "留下可放在车间的讲义"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Session plan",
+     "id": "Rencana sesi",
+     "zh": "课程计划"
+    },
+    {
+     "en": "Topics, duration and who should attend",
+     "id": "Topik, durasi dan siapa yang perlu ikut",
+     "zh": "主题、时长和参加人员"
+    }
+   ],
+   [
+    {
+     "en": "Handouts",
+     "id": "Materi pegangan",
+     "zh": "讲义"
+    },
+    {
+     "en": "Short, with photos from your own site",
+     "id": "Singkat, dengan foto dari site Anda sendiri",
+     "zh": "简明扼要，配有您现场的照片"
+    }
+   ],
+   [
+    {
+     "en": "Hands-on practice",
+     "id": "Praktik langsung",
+     "zh": "实操练习"
+    },
+    {
+     "en": "Sampling, greasing and storage done on real equipment",
+     "id": "Sampling, greasing dan penyimpanan dipraktikkan di unit nyata",
+     "zh": "在真实设备上练习取样、注脂和存放"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "finding",
+   "h": {
+    "en": "Lessons taken from what we found on site",
+    "id": "Materi diambil dari temuan kami di lapangan",
+    "zh": "课程内容来自我们的现场发现"
+   },
+   "items": [
+    {
+     "en": "Diesel was used to clean grease points, which washes the grease out",
+     "id": "Solar dipakai membersihkan titik grease, sehingga grease ikut luntur",
+     "zh": "用柴油清洗注脂点，会把润滑脂冲掉"
+    },
+    {
+     "en": "One pump was used for every oil type, mixing them in the machine",
+     "id": "Satu pompa dipakai untuk semua jenis oli, sehingga oli tercampur di unit",
+     "zh": "所有油品共用一台泵，导致设备内混油"
+    },
+    {
+     "en": "Inner dual tires were rarely checked because the valve could not be reached",
+     "id": "Ban dual dalam jarang dicek karena valve tidak terjangkau",
+     "zh": "内侧双胎因气门嘴够不着而很少检查"
+    },
+    {
+     "en": "Excess grease pushed out of joints, mixed with dust",
+     "id": "Grease berlebih keluar dari sambungan dan bercampur debu",
+     "zh": "多余的润滑脂从关节挤出并混入粉尘"
+    }
+   ],
+   "src": {
+    "en": "From our 2026 field reports and benefit proposals, and a tire site survey by PT Lam Seng Hang Resin and Rubber Indonesia. Customer names withheld.",
+    "id": "Dari laporan lapangan dan benefit proposal kami tahun 2026, serta survei lapangan ban oleh PT Lam Seng Hang Resin and Rubber Indonesia. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们2026年的现场报告和效益方案，以及 PT Lam Seng Hang Resin and Rubber Indonesia 的轮胎现场考察。客户名称已隐去。"
+   }
+  }
+ },
+ "field-support": {
+  "do": [
+   {
+    "en": "Send us a WhatsApp message with photos of the problem",
+    "id": "Kirim pesan WhatsApp dengan foto masalahnya",
+    "zh": "通过 WhatsApp 发送问题照片"
+   },
+   {
+    "en": "An engineer comes to site and looks at it with your team",
+    "id": "Engineer kami datang ke site dan memeriksanya bersama tim Anda",
+    "zh": "工程师到现场与您的团队一起查看"
+   },
+   {
+    "en": "We measure, take samples or run a short trial if needed",
+    "id": "Bila perlu, kami ukur, ambil sampel atau lakukan uji coba singkat",
+    "zh": "如有需要，进行测量、取样或短期试用"
+   },
+   {
+    "en": "You get written notes and the next steps",
+    "id": "Anda menerima catatan tertulis dan langkah selanjutnya",
+    "zh": "您会收到书面记录和下一步建议"
+   }
+  ],
+  "get": [
+   [
+    {
+     "en": "Visit notes",
+     "id": "Catatan kunjungan",
+     "zh": "现场记录"
+    },
+    {
+     "en": "What we saw, with photos",
+     "id": "Apa yang kami lihat, dengan foto",
+     "zh": "我们看到的情况，附照片"
+    }
+   ],
+   [
+    {
+     "en": "Next steps",
+     "id": "Langkah selanjutnya",
+     "zh": "下一步"
+    },
+    {
+     "en": "What to change, and who does it",
+     "id": "Apa yang diubah, dan siapa yang mengerjakan",
+     "zh": "需要改变什么，由谁执行"
+    }
+   ],
+   [
+    {
+     "en": "Trial results when a trial is run",
+     "id": "Hasil uji coba bila ada",
+     "zh": "如有试用，附试用结果"
+    },
+    {
+     "en": "Before and after, side by side",
+     "id": "Sebelum dan sesudah, berdampingan",
+     "zh": "前后对比"
+    }
+   ]
+  ],
+  "proof": {
+   "type": "ebp",
+   "h": {
+    "en": "Wheel bearing grease on 18 tank trucks",
+    "id": "Grease wheel bearing pada 18 truk tangki",
+    "zh": "18台油罐车轮毂轴承润滑脂"
+   },
+   "money": 7.92,
+   "cmp": {
+    "l": {
+     "en": "Wheel bearing re-greasing per truck a year",
+     "id": "Re-greasing wheel bearing per truk per tahun",
+     "zh": "每台车每年轮毂轴承补脂次数"
+    },
+    "u": {
+     "en": "",
+     "id": "",
+     "zh": ""
+    },
+    "dec": 0,
+    "a": {
+     "v": 6,
+     "l": {
+      "en": "Now",
+      "id": "Sekarang",
+      "zh": "现在"
+     }
+    },
+    "b": {
+     "v": 4,
+     "l": {
+      "en": "With Mobilgrease XHP 223",
+      "id": "Dengan Mobilgrease XHP 223",
+      "zh": "使用美孚力富 XHP 223"
+     }
+    }
+   },
+   "stats": [
+    {
+     "n": 36,
+     "u": {
+      "en": "hours",
+      "id": "jam",
+      "zh": "小时"
+     },
+     "l": {
+      "en": "less workshop time a year",
+      "id": "waktu workshop berkurang per tahun",
+      "zh": "每年减少的车间工时"
+     }
+    },
+    {
+     "n": 18,
+     "u": {
+      "en": "trucks",
+      "id": "truk",
+      "zh": "台"
+     },
+     "l": {
+      "en": "in the trial fleet",
+      "id": "di armada uji coba",
+      "zh": "试用车队规模"
+     }
+    }
+   ],
+   "src": {
+    "en": "Estimate from our Engineering Benefit Proposal, Southeast Sulawesi, January 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld.",
+    "id": "Estimasi dari Engineering Benefit Proposal kami, Sulawesi Tenggara, Januari 2026, disusun bersama ExxonMobil Lubricants Indonesia. Angka ini proyeksi sebelum uji coba, bukan hasil terukur. Nama pelanggan tidak dicantumkan.",
+    "zh": "摘自我们与埃克森美孚润滑油印尼公司共同编写的工程效益方案（EBP），东南苏拉威西，2026年1月。此为试用前的预估，并非实测结果。客户名称已隐去。"
+   }
+  }
+ }
+}

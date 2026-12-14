@@ -1,0 +1,2 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","title":"Equipment to product compatibility mapping","type":"object","required":["equipment","requirement","product","status","reason"],
+ "properties":{"equipment":{"type":"string"},"requirement":{"enum":["tire","engineOil","hydraulicOil","transmissionOil","gearOil","grease","battery"]},"product":{"type":["string","null"]},"status":{"enum":["verified","potential","insufficient"]},"reason":{"type":"string"}}}

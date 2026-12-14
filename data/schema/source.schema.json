@@ -1,0 +1,2 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","title":"Source register entry","type":"object","required":["id","title","manufacturer","type","covers","accessed","status","public"],
+ "properties":{"id":{"type":"string","pattern":"^src-[a-z0-9-]+$"},"url":{"type":["string","null"]},"accessed":{"type":"string"},"public":{"type":"boolean"}}}

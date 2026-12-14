@@ -2,3 +2,5 @@ node_modules/
 dist/
 .impeccable/
 .taste-skill/
+test-results/
+playwright-report/

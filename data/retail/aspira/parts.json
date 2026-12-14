@@ -1,0 +1,4413 @@
+[
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "AVANZA, RUSH, VELOZ, AGYA, CALYA, ALL NEW AVANZA VELOZ 2016 1.3 & 1.5, RUSH (ALL)",
+"o": "15601-BZ010",
+"s": "TO-15601-AVZ-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "BU 15 DYNA RINO, HIACE, KIJANG DIESEL, LANDCRUISER (LAMA)",
+"o": "15600-41010 / 90915-TD004",
+"s": "TO-15600-HIA-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "COROLLA DX, GL, KIJANG GRAND, KIJANG EFI 1.8, DYNA (LAMA)",
+"o": "15600-06010 / 15600- 13051",
+"s": "TO-15600-K7K-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "KIJANG 3K, COROLLA KE 20/30, HIACE BENSIN 12 R",
+"o": "15601-33020",
+"s": "TO-15601-K3K-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "DYNA 125 PS, 115 PS, 110ST, 130HT/ HINO DUETRO 125",
+"o": "15613-89106 / 15607-2250",
+"s": "TO-15607-D12-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "STARLET '89~, COROLLA '89~, SOLUNA, VIOS < 2014 /LIMO, YARIS < 2014, SIENTA 1.5",
+"o": "90915-03001 / 90915-10001",
+"s": "TO-90915-EP7-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "INNOVA BENSIN & DIESEL ('04-'15) , KIJANG BENSIN 2000 CC , HARRIER, FORTUNER BENSIN & DIESEL, HI-LUX, ALPHARD",
+"o": "90915-YZZB7 / 90915-03002 / 90915-20001",
+"s": "TO-90915-INV-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "SOLUNA, STARLET, COROLLA ('99-00), ALTIS",
+"o": "90915-YZZC4 / 90915-YZZC5",
+"s": "TO-90915-SOL-1800"
+},
+{
+"c": "oil-filter",
+"k": "Toyota",
+"m": "VIOS, YARIS, ALTIS, CAMRY, SIENTA 1.5",
+"o": "90915-03001 / 90915-10001",
+"s": "TO-90915-VIO-1800"
+},
+{
+"c": "oil-filter",
+"k": "Daihatsu",
+"m": "FEROZA, ZEBRA (BARU), ESPASS, HIJET 55, CHARADE, CHARMANT '83",
+"o": "15601-87702-000",
+"s": "DA-15601-F61-1800"
+},
+{
+"c": "oil-filter",
+"k": "Daihatsu",
+"m": "HIJET 1000, ZEBRA, S75",
+"o": "15601-87103-000",
+"s": "DA-15601-S88-1800"
+},
+{
+"c": "oil-filter",
+"k": "Daihatsu",
+"m": "CHARADE, CLASSY, TARUNA, SIRION",
+"o": "15601-87703/87204/ 87705",
+"s": "DA-15601-TAR-1800"
+},
+{
+"c": "oil-filter",
+"k": "Daihatsu",
+"m": "TAFT F50, F70, TAFT GT / DELTA V 22 H / DV 26 NEW",
+"o": "15601-87305-000 / 15601-87309",
+"s": "DA-15601-V83-1800"
+},
+{
+"c": "oil-filter",
+"k": "Daihatsu",
+"m": "XENIA, ALL NEW XENIA, TERIOS, GRAND MAX, LUXIO, AYLA, SIRION, SIGRA 1.2",
+"o": "15601-BZ010",
+"s": "DA-15601-XEN-1800"
+},
+{
+"c": "oil-filter",
+"k": "Suzuki",
+"m": "CARRY ST100, JIMNY, KATANA",
+"o": "16510-73001/73002",
+"s": "S4-16510-CRY-1800"
+},
+{
+"c": "oil-filter",
+"k": "Suzuki",
+"m": "ESCUDO 2.0, AERIO, GRAND VITARA, BALENO NEXT G, SX4",
+"o": "16510-61A01/61A00",
+"s": "S4-16510-ESC-1800"
+},
+{
+"c": "oil-filter",
+"k": "Suzuki",
+"m": "FORSA SA 410 '85 UP, KARIMUN, APV, ERTIGA, FUTURA INJECTION, BALENO, ESTEEM, ESTILLO, ALL NEW SWIFT, IGNIS 1.2CC 2017, BALENO 2017",
+"o": "16510-82700 / 61J00",
+"s": "S4-16510-FOR-1800"
+},
+{
+"c": "oil-filter",
+"k": "Suzuki",
+"m": "CARRY EXTRA, FUTURA 1.6",
+"o": "16510-73060",
+"s": "S4-16510-FUT-1800"
+},
+{
+"c": "oil-filter",
+"k": "Suzuki",
+"m": "SIDEKICK, ESCUDO, VITARA, SJ410 SUPER JIMNY SIERRA V3 '84 UP",
+"o": "16510-83000",
+"s": "S4-16510-VIT-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "COLT T100/120, LANCER EX / BENSIN, L100",
+"o": "MD 001445",
+"s": "MI-01445-T12-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL PS 135, PS110/125/136 TURBO 2007, RAGASA INTERCOOLER, STRADA",
+"o": "MD 013307",
+"s": "MI-13307-135-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL 4D31 / PS 100/120 FE '83-'92",
+"o": "ME 014833 / ME 004099",
+"s": "MI-14833-D31-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL BY PASS 4D31 '83 - '92/ KOBELCO MARK III,V",
+"o": "ME 014838",
+"s": "MI-14838-D31-1810"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "T120SS, MINICAB",
+"o": "MD 017440",
+"s": "MI-17440-12S-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE 111 4D30, MAVEN, YAN MAR A4 TNT",
+"o": "31440-12030",
+"s": "MI-31440-111-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "L300 BENSIN, LANCER, GALLANT L300 '73-86",
+"o": "MD 031805",
+"s": "MI-31805-LAN-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "LANCER 4G13, ETERNA 4G67 ('88-'92), KUDA BENSIN, GRANDIS, OUTLANDER, MIRAGE, DELICA 2.0, XPANDER 1500cc",
+"o": "MD 135737/735/ MD 341081",
+"s": "MI-35737-ETE-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "COLT L300 DIESEL, 4D56 '87 UP, KUDA DIESEL, PAJERO SPORT <2016, CARNIVAL (DIESEL), L300 EURO II, L200 STRADA TRITON : GLS EXCEED, TRITON 2.8 CC 2015 (DIESEL)",
+"o": "MD 069782",
+"s": "MI-69782-L3D-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "FIGHTER FK (FK515,FK516, FK5545, FK425, FK435, FK415, FK416, FK445, FK316), FM (FM515), MIGNON (FK315, FK325), FUSO (MM515, MK515, MK516, MK115, MK116, MK126) , FUSO TRACTOR (FK515). (ENGINE: 6D14, 6D14-T, 6D15)",
+"o": "ME034611/ ME034605",
+"s": "MI-34611-516-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mitsubishi",
+"m": "FUSO (MM116, MM516) ENGINE 6D15",
+"o": "ME034481",
+"s": "MI-ME034-NMK-1800"
+},
+{
+"c": "oil-filter",
+"k": "Hino",
+"m": "RANGER W04D/W06D, DUETRO PS-125",
+"o": "15607-1330 / 15607-1480",
+"s": "HI-15607-P12-1800"
+},
+{
+"c": "oil-filter",
+"k": "Hino",
+"m": "DUETRO PS-140, DYNA PS-140",
+"o": "15607-2210 / 15613-89105",
+"s": "HI-15607-P14-1800"
+},
+{
+"c": "oil-filter",
+"k": "Hino",
+"m": "HINO: FM 260 EURO I, RANGER H07D, H07CT, LOHAN, DUTRO XZU413M FORD: F350SD ISUZU: JOURNEY J05D-T RXJFBJ NISSAN: CONDOR J05D-T MK35# TOYOTA: COASTER R KC-RX4JFAT, DYNA XZU413, XZU423, XZU433",
+"o": "15607-1731",
+"s": "HI-15607-FM2-1800"
+},
+{
+"c": "oil-filter",
+"k": "Hino",
+"m": "HINO: TRUCK PK 215, 260 '07, FG 235 TI EURO 2, LOHAN TURBO ISUZU: GALA 2016 RU1ASC, RU8JHA, RU8JHB NISSAN: ATLAS PK37A, CONDOR LK37, LK 36, CONDOR MK37, MK36 TOYOTA: COASTER RX4JFET",
+"o": "15607-2190",
+"s": "HI-15607-FMT-1800"
+},
+{
+"c": "oil-filter",
+"k": "Hino",
+"m": "HINO: RANGER ENGINE W06E, J05C, H07C, W04C- T, W04C-TI KOMATSU: ENGINE D505T",
+"o": "15607-1431/ 15607-1430",
+"s": "HI-15607-EM1-1800"
+},
+{
+"c": "oil-filter",
+"k": "Hino",
+"m": "HINO: TRUCK FU 6D22, 6D40-T, 8DC9, 8DC11, 8M21, 10DC HYUNDAI: HD250, HD270, HD370",
+"o": "ME064356/ 31240-53015",
+"s": "MI-06435-8DC-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "PANTHER 2.3, CHEV LUV KBD 26, CJ7 DIESEL, KAD, TBR 52",
+"o": "5-13211018-0",
+"s": "IS-13211-P23-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "ELF KAD 40, CHEV LUV KBD 25, C 190, ELF MYPACK KV 620",
+"o": "13240-036 / 9-88513107-0",
+"s": "IS-13240-LUV-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "4 JAI, TBR 54, PANTHER 2.5, ELF 77PS, NKR 55",
+"o": "8-94430983-1",
+"s": "IS-94430-P25-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "D - MAX < '05, PANTHER NEW 165P '07",
+"o": "8-97309927",
+"s": "IS-97309-MAX-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "ELF NHR 55 '07 , NKR 77 , NKR 71",
+"o": "8-97329911-0",
+"s": "IS-89732-NH5-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "ATAS ELF PS 120/NKR 58, TLD56",
+"o": "8-94114584-0",
+"s": "IS-89411-12A-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "BYPASS ELF PS120/NKR 58, TLD56",
+"o": "8-94114585-0 / 8259-23-802",
+"s": "IS-89411-12B-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "BIGHORN, ELF PS 150",
+"o": "RFYO-14-302 / 8-94360427-0",
+"s": "IS-RFYO1-150-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "ELF PS-135, NKR66/71, GIGA",
+"o": "8-97096777-0 / 8-97309927-A",
+"s": "IS-89709-135-1800"
+},
+{
+"c": "oil-filter",
+"k": "Isuzu",
+"m": "ISUZU GIGA F-SERIES FVZ (2011-up), FVR (2011-up), FVM (2011-up)",
+"o": "8-97096777-0 / 8-97309927-A",
+"s": "IS-94396-GIG-1800"
+},
+{
+"c": "oil-filter",
+"k": "Honda",
+"m": "CIVIC / GRAND CIVIC, CITY SX-8",
+"o": "15400-PR3-004 / 15400-PH9-004",
+"s": "H4-15400-CIV-1800"
+},
+{
+"c": "oil-filter",
+"k": "Honda",
+"m": "JAZZ, ALL NEW HONDA CITY, NEW CIVIC, CRV, CRV 2.0 '13, FREED, BRIO, MOBILIO, HRV 1.5CC & 1.8CC, HRV 1.5CC & 1.8CC >'15, BRV 1.5CC >'15, ODDYSSEY/ACCORD 2.4CC '14",
+"o": "15400-PLC-0030",
+"s": "H4-15400-JAZ-1800"
+},
+{
+"c": "oil-filter",
+"k": "Nissan",
+"m": "GRAND LIVINA, X-TRAIL, SERENA, TEANA/LIVINA, JUKE , EVALIA, ALMERA, DATSUN GO/GO+ 1.2CC BENSIN, MARCH 1.5CC, DATSUN CROSS 1.2CC",
+"o": "15208-65F00",
+"s": "NI-15208-LIV-1800"
+},
+{
+"c": "oil-filter",
+"k": "Nissan",
+"m": "NISSAN: TRUCK CK 20-30 (BODY KERTAS) / RD10, CWB 45A , CWB 520, TFA21, UD CRANE AU630, AL630, KG530/0/3, KG520, TRACTER CK CV CW, TRUK CD CK CV CW CX CZ CG CF LG - LW, DUMP TRUCK WD153/154/300/301.",
+"o": "15274-99227/ 15274-90227/ 15274-99289",
+"s": "NI-15274-BUS-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mazda",
+"m": "FORD LASER, MAZDA 2, MAZDA 3, FORD FIESTA",
+"o": "B6Y1-14-302 / OB631-14-302",
+"s": "MA-BGYI1-INT-1800"
+},
+{
+"c": "oil-filter",
+"k": "Mazda",
+"m": "TITAN DIESEL DOUBLE CABIN",
+"o": "TFY0-14-302 / SL02-23-802",
+"s": "MA-SL022-TIT-1800"
+},
+{
+"c": "oil-filter",
+"k": "Ford & Hyundai & Chevrolet & Kia",
+"m": "RANGER 3000 CC",
+"o": "WE01-14-302",
+"s": "FO-WE011-RAN-1800"
+},
+{
+"c": "oil-filter",
+"k": "Ford & Hyundai & Chevrolet & Kia",
+"m": "TIMOR S515 / SEPHIA / CARENS / VISTO / RIO",
+"o": "OB631-14-302 / MD 134953",
+"s": "KI-OB631-TIS-1800"
+},
+{
+"c": "oil-filter",
+"k": "Ford & Hyundai & Chevrolet & Kia",
+"m": "PREGIO, SEDONA, TRAVELLO BIG UP, HYUNDAI H-1 (DIESEL)",
+"o": "26300-42040",
+"s": "KI-26300-PRE-1800"
+},
+{
+"c": "oil-filter",
+"k": "Ford & Hyundai & Chevrolet & Kia",
+"m": "LOVA / AVEO / OPTRA, DAEWOO ESPERO / NEXIAN",
+"o": "94797406",
+"s": "CH-94797-LOV-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "AVANZA, XENIA ('04-'06), COROLLA ('89-'93)",
+"o": "17801-16020",
+"s": "TO-17801-AVZ-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "ALL NEW AVANZA DUAL VVT-I (E/G) 1.300cc & 1.500cc & ALL NEW VELOZ 1.500cc DUAL VVT-I (Q) 2021-2022, RAIZE/ROCKY (TURBO) 1.000cc & 1.200cc 2021-2023",
+"o": "17801-BZ110",
+"s": "TO-17801-AV3-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "RUSH,TERIOS ('06-'17), XENIA, AVANZA VVTi ('06- '16)",
+"o": "17801-BZ050",
+"s": "TO-17801-AVZ-1810"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "AVANZA & XENIA ≥'16 ALL NEW DUAL VVTI 1.3 & 1.5 , RUSH, TERIOS, VIOS & YARIS 2014, SIENTA, MITSUBISHI MIRAGE",
+"o": "17801-0Y040",
+"s": "TO-17801-AV2-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "AGYA, AYLA (1.0) ('13-on)",
+"o": "17801-BZ100/YZ100",
+"s": "TO-17801-AGY-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "CALYA, SIGRA ('16-on) AGYA, AYLA (1.2) ('17-on)",
+"o": "17801-BZ130",
+"s": "TO-17801-CLY-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "VIOS, LIMO < '08",
+"o": "17801-21030",
+"s": "TO-17801-VIO-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "NEW VIOS / LIMO ('08-'13), YARIS ('00-'18) 1.5CC, ALTIS 1.8CC ('08-'18), NAV 1 ('12), COROLLA ALTIS 1.8 ('08-'13), VOXY ('05-'07)",
+"o": "17801-0M020",
+"s": "TO-17801-YAR-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "INNOVA BENSIN & DIESEL ('04-'15), FORTUNER, HILUX <'16",
+"o": "17801-0C010",
+"s": "TO-17801-INV-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "INNOVA REBORN (16-on) HILUX, FORTUNER (15-on)",
+"o": "23390-0L050",
+"s": "TO-17801-ING-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "DYNA 3B, BU 2.3, RINO, PS 115 (BARU)",
+"o": "17801-56020/44070",
+"s": "TO-17801-B32-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "DUETRO/DYNA 110ST, 115PS, 125PS, 130HT, 140PS, (E/T PLATE) <'10",
+"o": "17801-61030/ 17801-1130 / BHL10-01130",
+"s": "TO-17801-D10-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "DYNA'83, RINO",
+"o": "17801-68020 / 60040",
+"s": "TO-17801-DNA-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "KIJANG DIESEL '98 UP, KIJANG BENSIN 2000 CC, KF70",
+"o": "17801-35030",
+"s": "TO-17801-K2L-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "KIJANG BENSIN '96 UP, KIJANG KAPSUL 7K 1.8 '97-99",
+"o": "17801-06010",
+"s": "TO-17801-K7K-1800"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "KIJANG K5K GRAND 1.5 (MODEL RENDAH), K7K 1.5",
+"o": "17801-13010/1",
+"s": "TO-17801-K7K-1810"
+},
+{
+"c": "air-filter",
+"k": "Toyota",
+"m": "SOLUNA, PAJERO ('92-'95), TERCEL ('91-'95) / ESPASS 1500",
+"o": "17801-11080",
+"s": "TO-17801-SOL-1800"
+},
+{
+"c": "air-filter",
+"k": "Daihatsu",
+"m": "TAFT GT, DV 26 NEW (+ KIPAS)",
+"o": "17801-87304 K",
+"s": "DA-17801-FGT-1810"
+},
+{
+"c": "air-filter",
+"k": "Daihatsu",
+"m": "TAFT GT, DV 26 NEW",
+"o": "17801-87303",
+"s": "DA-17801-GT0-1800"
+},
+{
+"c": "air-filter",
+"k": "Daihatsu",
+"m": "HIJET 1000 ZEBRA / S89 / S88",
+"o": "17801-87506",
+"s": "DA-17801-S89-1800"
+},
+{
+"c": "air-filter",
+"k": "Daihatsu",
+"m": "ESPASS / S91",
+"o": "17801-87Z04",
+"s": "DA-17801-S90-1800"
+},
+{
+"c": "air-filter",
+"k": "Daihatsu",
+"m": "CLASSY, TARUNA 2000, FEROZA",
+"o": "17801-87717",
+"s": "DA-17801-TAR-1800"
+},
+{
+"c": "air-filter",
+"k": "Daihatsu",
+"m": "GRAN MAX ('07-on), LUXIO",
+"o": "17801-BZ080",
+"s": "DA-17801-MAX-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "CARRY ST100 '84 UP",
+"o": "13780-77300",
+"s": "S4-13780-CRY-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "FUTURA",
+"o": "13780-77500",
+"s": "S4-13780-FUT-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "APV",
+"o": "13780-61J00",
+"s": "S4-13780-APV-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "ERTIGA",
+"o": "13780-74L00",
+"s": "S4-13780-ER3-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "FUTURA EURO 2, BALENO NEXT G",
+"o": "13780-54G10",
+"s": "S4-13780-FUI-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "BALENO",
+"o": "13780-60G00",
+"s": "S4-13780-BLN-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "SWIFT",
+"o": "13780-63J00",
+"s": "S4-13780-SWF-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "KARIMUN ESTILO",
+"o": "13780-75F00",
+"s": "S4-13780-ETL-1800"
+},
+{
+"c": "air-filter",
+"k": "Suzuki",
+"m": "SZK SX4 / NEO BALENO",
+"o": "13780-79J00",
+"s": "S4-13780-SX4-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "XPANDER",
+"o": "1500A687",
+"s": "MI-1500A-XPD-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "PAJERO SPORT 4D56 ('09-'15), STRADA TRITON 4D56 ('08-'15)",
+"o": "1500A098",
+"s": "MI-1500A-PJR-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "Pajero Sport 2.500cc Diesel 16-23(GLX/EXCEED), Pajero Sport Dakkar 2.400cc Diesel 16-23, Triton 2.400cc Diesel (GLX/GLS/EXCEED) 19-23",
+"o": "1500A608",
+"s": "MI-1500A-PJR-1810"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "COLT L300 DIESEL, L300 EURO II, FORKLIFT 2,5 TON",
+"o": "MD 603446",
+"s": "MI-03446-L3D-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "COLT T120SS / JET STAR G23B N-U12V",
+"o": "MD603816",
+"s": "MI-03816-T12-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE 447 / PS 135",
+"o": "MB 120476",
+"s": "MI-20476-P13-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE PS100/120/FE/T210/FE 71",
+"o": "MT 421158 / A 7484",
+"s": "MI-21158-12P-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "KUDA DIESEL 2.5",
+"o": "MR 497118",
+"s": "MI-97118-KUD-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "CANTER OLD / PS 100 TURBO ENGKEL",
+"o": "ME 017242",
+"s": "MI-01724-CTR-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL PS 136/110/125 TURBO '07 (CANTER INTERCOOLER)",
+"o": "ME 017246",
+"s": "MI-01724-CTR-1810"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "FUSO TRUCK PS 220 (OUTER), FM527, FUSO GANJO INTERCOOLER, FK516 FK416, FM516, FUSO MK616/626/628/25F/26F/619F, MM812/816/822/826/85F/86F/319J/719J",
+"o": "ME073252",
+"s": "MI-ME073-6D1-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "FUSO TRUCK FM/FM 215/6D15 FUSO FM MM116/516/517J/117, FM MJ117/527, FM MK117/517/527 (ENGINE 6D15, 6D16 & 6D16-T)",
+"o": "ME060219/ P11-8159",
+"s": "MI-06021-BM1-1800"
+},
+{
+"c": "air-filter",
+"k": "Mitsubishi",
+"m": "FUSO PS 190, FK315, 316, 516, PS 115 CANTER FE439/449, FIGHTER FK, FIGHTER FL, FM515/516/517/618, FUSO MK116/516/126 (ENGINE 6D14, 6D15, 6D16, 6D17, 4D34-T, 6M61)",
+"o": "ME033717/ P81-2013",
+"s": "MI-33717-19P-1800"
+},
+{
+"c": "air-filter",
+"k": "Isuzu",
+"m": "CHEV LUV KBD 25 / 26 / PANTHER TBR 52 2.3CC",
+"o": "5-14215003-0 / 94206-007",
+"s": "IS-14215-P23-1800"
+},
+{
+"c": "air-filter",
+"k": "Isuzu",
+"m": "PANTHER TBR 54 / 4 JAI 2.5CC",
+"o": "8-94334906-0",
+"s": "IS-94334-P25-1800"
+},
+{
+"c": "air-filter",
+"k": "Isuzu",
+"m": "ELF PS 120 / 135 UERO 1&3, TLD59, NKR67",
+"o": "8-94156052-0",
+"s": "IS-89415-120-1800"
+},
+{
+"c": "air-filter",
+"k": "Isuzu",
+"m": "GIGA 240PS \"OUTER\"",
+"o": "I8-98071 421-A",
+"s": "IS-98071-GIG-1800"
+},
+{
+"c": "air-filter",
+"k": "Isuzu",
+"m": "GIGA 285PS \"OUTER\"",
+"o": "I8-98071 423-A",
+"s": "IS-98071-GIG-1810"
+},
+{
+"c": "air-filter",
+"k": "Isuzu",
+"m": "TRAGA (EURO2), NEW TRAGA (EURO4) , ELF NMR71/NQR81",
+"o": "I8-98321 413-A",
+"s": "IS-I8983-NTG-1100"
+},
+{
+"c": "air-filter",
+"k": "Honda",
+"m": "CRV ('01-'06) , STREAM 2.0 CC",
+"o": "17220-PNA-003",
+"s": "H4-17220-CRV-1800"
+},
+{
+"c": "air-filter",
+"k": "Honda",
+"m": "JAZZ ('04-'06), CITY ('03-'06)",
+"o": "17220-REA-Z00",
+"s": "H4-17220-JAZ-1800"
+},
+{
+"c": "air-filter",
+"k": "Honda",
+"m": "ALL NEW JAZZ ('08-'13) , FREED ('08-'09), ALL NEW CITY ('08-'09),MOBILIO 2014, BRIO 1.3 CC 2012",
+"o": "17220-RB6-Z00",
+"s": "H4-17220-FRD-1800"
+},
+{
+"c": "air-filter",
+"k": "Honda",
+"m": "ALL NEW JAZZ >'14, ALL NEW CITY '15, BR-V '15, HR-V '15",
+"o": "17220-55A-Z01",
+"s": "H4-17220-55A-1800"
+},
+{
+"c": "air-filter",
+"k": "Honda",
+"m": "ALL NEW CR-V 2.0 '13- , 2.4 '15 -",
+"o": "17220-R6A-J00",
+"s": "H4-17220-R6A-1800"
+},
+{
+"c": "air-filter",
+"k": "Nissan",
+"m": "NISSAN MARCH, DATSUN GO",
+"o": "16546-1HC2A",
+"s": "NI-16546-MRC-1800"
+},
+{
+"c": "air-filter",
+"k": "Nissan",
+"m": "Livina 1.5&1.8 cc 07-19, Latio 1.8 cc 04-11, Evalia 1.5 cc 12- 18, Almera 1.5 cc 11-19, March 1.5 cc 14-20 (L/XS)",
+"o": "16546-ED000",
+"s": "NI-16546-LIV-1800"
+},
+{
+"c": "air-filter",
+"k": "Kia",
+"m": "SEPHIA / TIMOR S515 SOHC",
+"o": "OK209-13-Z00",
+"s": "KI-OK209-TIS-1800"
+},
+{
+"c": "air-filter",
+"k": "Kia",
+"m": "TRAVELLO BIG UP / PREGIO",
+"o": "OK6BO-23603",
+"s": "KI-OK6BO-TRA-1800"
+},
+{
+"c": "air-filter",
+"k": "Hino",
+"m": "RANGER 500 FG260 2007 (OUTER), FG 235 TI Euro 2, SG, 500 FM 560 TI, 500 (OUTER)",
+"o": "17801-JAA10 17801-3380",
+"s": "HI-17801-RGR-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "KIJANG DOYOK (LAMA)",
+"o": "23300-25020",
+"s": "TO-23300-K4K-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "KIJANG SUPER / KAPSUL",
+"o": "23300-26060",
+"s": "TO-23300-K7K-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "DYNA RINO, PS 115 (BAWAH)",
+"o": "04234-68010",
+"s": "TO-04234-B32-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "HIACE DIESEL 2200 L ENGINE, KIJANG DIESEL 7K",
+"o": "23303-54011",
+"s": "TO-23303-K2L-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "HIACE DIESEL'83, RINO NEW '89 UP, RINO PS115 (ATAS), FORD RANGER '12 UP",
+"o": "23303-64010",
+"s": "TO-23303-HCE-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "INNOVA DIESEL ('04-'15), FORTUNER < '17, HILUX '17, ISUZU MU-X '13, ISUZU D-MAX, HIACE < '13 (DIESEL)",
+"o": "< 23390-OL020/10/ 23390-YZZA1",
+"s": "TO-23390-INV-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "INNOVA BENSIN ('04-'15), HILUX < '16, FORTUNER < '16 (BENSIN)",
+"o": "23300-75140 / 23300-75160",
+"s": "TO-23390-INB-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "INNOVA REBORN DIESEL '16, FORTUNER '16, HILUX '16 (DIESEL)",
+"o": "23390-OL070",
+"s": "TO-23390-IND-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "DYNA 110,125,130,140 <2010, HINO DUTRO",
+"o": "23304-78110",
+"s": "TO-23304-DYN-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Toyota",
+"m": "DYNASAURUS PS115 '04, HINO TRUCK FM321",
+"o": "23304-78180",
+"s": "TO-23304-115-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Daihatsu",
+"m": "TAFT 2.5 F50, 2.7 F60, DELTA",
+"o": "23303-87307",
+"s": "DA-23303-F50-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Daihatsu",
+"m": "TAFT GT / DELTA / ROCKY V83 / HILINE",
+"o": "23303-87308 / 23303-87309",
+"s": "DA-23303-V83-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Suzuki",
+"m": "CARRY ST100",
+"o": "15410-79100",
+"s": "S4-15410-ST1-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Suzuki",
+"m": "CARRY EXTRA, KATANA",
+"o": "15410-85500",
+"s": "S4-15410-EXT-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Suzuki",
+"m": "FUTURA / T12SS",
+"o": "15410-77500",
+"s": "S4-15410-FUT-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE 83 UP / PS 100 ATAS / PS 135",
+"o": "ME 006066",
+"s": "MI-06066-10P-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL L 300 '84, KUDA DIESEL, L300 EURO II, L200, TRAVELLO PREGIO, L200 STRADA TRITON",
+"o": "MB 220900",
+"s": "MI-20900-L3D-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE 100 / ATAS, FE '79, FE '81 BAWAH",
+"o": "ME 023835 / 16444-Z9000",
+"s": "MI-23835-449-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "FM / FUSO TRUCK '83 UP 6D14 FIGHTER/ PS 190 ATAS / KOBELCO MARK III/V",
+"o": "ME 035829 / ME 035393",
+"s": "MI-35829-D14-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "FM / FUSO TRUCK '83 UP 6D14 FIGHTER/ PS 190 ATAS / KOBELCO MARK III/V (O-RING KOTAK)",
+"o": "ME 035829 / ME 035393",
+"s": "MI-35829-D14-1810"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "FM 215 / COLT DIESEL / FUSO / PS 100/ BAWAH / PS 135 / PS 120",
+"o": "ME 046010",
+"s": "MI-46010-10P-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "PS 100/125/136 TURBO 2007 CANTER",
+"o": "ME 016823",
+"s": "MI-01682-CTR-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "FUSO FM 215 / FR '82 ATAS",
+"o": "ME036478",
+"s": "MI-36478-516-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "MITSUBISHI: FE NEW / FE 517 / FM 418 / FIGHTER / PS190 BAWAH ISUZU: GIGA EXD21, CVR 14",
+"o": "ME971553/ ME971550",
+"s": "MI-71553-19P-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Mitsubishi",
+"m": "MITSUBISHI: FUSO TRUCK 8DC9, 6D22 '82 - '91 FM612/619/622/62H HYUNDAI: HD160, HD250",
+"o": "ME056280/ ME056670",
+"s": "MI-ME056-6D2-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Isuzu & Nissan",
+"m": "PANTHER ALL (TBR 52 & TBR 54), KIJANG DIESEL, CHEV LUV KBD 25/C190/KA/TL/TLD58, D-MAX < '05, NKR 66",
+"o": "5-13240009-0/023 / 8-94151744-0",
+"s": "IS-13240-P23-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Isuzu & Nissan",
+"m": "ELF TRUCK PS 120 EURO 2 / NKR 71",
+"o": "8-97172549-0",
+"s": "IS-89717-120-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Isuzu & Nissan",
+"m": "NISSAN: BUS SERIES K-RA60, CRANE KG52 KG 53, TRAKTOR CK51BT CK60BT, CW52GT CW60, TRUK CW60",
+"o": "16444-99026",
+"s": "NI-16444-BKR-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Isuzu & Nissan",
+"m": "CK12,SPZ, XWZ, BTX NISSAN TRUCK TFA21G TFA21K (ENGINE PD6)",
+"o": "16444-97001/ 1-87810367-1",
+"s": "NI-16444-CK1-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Isuzu & Nissan",
+"m": "UD BUS'86-92 NISSAN: CONDOR CK CL CM CP LF LK MF MK PK PW CW520 NISSAN UD: TRAKTOR CK CV CW, TRUK CD CK CV CW CX CZ LG - LW, DUMP TRUCK WD153/154/300/301",
+"o": "16403-99002",
+"s": "NI-16403-BUD-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Isuzu & Nissan",
+"m": "ELF TRUCK PS 120 EURO 2 / NKR 71",
+"o": "",
+"s": "IS-98319-ELF-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Hino",
+"m": "HINO: TRUCK EF NEW / HINO AK, RANGER BAWAH 89, TRACTER SH SS, TRUK CG FH FN FP FQ FR FS FU FW FZ GN",
+"o": "23401-1150/ 23401-1090/ 23401-1151",
+"s": "HI-23401-EFN-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Hino",
+"m": "HINO: LOHAN TURBO (EURO 2); RACOR 500 SERIES: WCF122",
+"o": "23401-1440",
+"s": "HI-23401-TRB-1800"
+},
+{
+"c": "fuel-filter",
+"k": "Hino",
+"m": "HINO: TRUCK FM 261, FM321, FG236, FL261, SG261 HONDA: HORIZON UBS73 ISUZU: MU UES73FW, UES73EW TOYOTA: COASTER RX4JFAT, RX4JFET",
+"o": "23401-1332/31 23401-1330/ 23414-LAA10",
+"s": "HI-23401-FM2-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Toyota",
+"m": "AVANZA TYPE G ('09-'12), AVANZA TYPE S, RUSH, TERIOS ('07-'17) NEW XENIA (<'12)",
+"o": "88510-BZ130",
+"s": "TO-88510-AVZ-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Toyota",
+"m": "INNOVA ('04-'15), VIOS ('03-'09), YARIS, FORTUNER, HILUX, VELLFIRE, NEW ALPHARD, ALTIS ('08), CAMRY ('08), ALL NEW SIENTA",
+"o": "87139-06080",
+"s": "TO-87139-INV-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Toyota",
+"m": "VVTI: ALL NEW AVANZA ('12-'14), GRAND NEW AVANZA, VELOZ ('12 UP),GRAND NEW VELOZ, RUSH DVVTi(>'16), TERIOS DVVTi (>'16)",
+"o": "88568-BZ050",
+"s": "TO-88568-AVN-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Toyota",
+"m": "AGYA , AYLA ('13-on), CALYA, SIGRA, GRAN MAX, LUXIO, NEW SIRION 1.3,",
+"o": "88568-BZ060",
+"s": "TO-88568-AGY-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Toyota",
+"m": "ALPHARD, HARRIER",
+"o": "87139-33010",
+"s": "TO-87139-ALP-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Toyota",
+"m": "TOYOTA ALL NEW INNOVA, SUZUKI SX4, CROSS OVER",
+"o": "87139-0K030",
+"s": "TO-87139-INR-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Mitsubishi",
+"m": "MITSUBISHI OUTLANDER, NISSAN TEANA, ISUZU DMAX",
+"o": "3A004/ 27891-BM4",
+"s": "MI-7803A-OUT-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Mitsubishi",
+"m": "MITSUBISHI MIRAGE, XPANDER, ALL NEW LIVINA",
+"o": "7803A012",
+"s": "MI-7803A-XPD-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Honda",
+"m": "NEW JAZZ (>'08), NEW CITY ('09), CITY 1,5 (>'15), FREED, BRIO 1.3, HR-V",
+"o": "80292-TGO-T01",
+"s": "H4-80292-JAZ-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Honda",
+"m": "NISSAN MARCH",
+"o": "27277-1HD0A",
+"s": "NI-27277-MRC-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Honda",
+"m": "HONDA CR-V > 2007, CIVIC 2005-2010, ODYSSEY, 2003-2008, ELYSON 2006, ACCORD > 2008",
+"o": "80292-SNL-T01",
+"s": "H4-80292-CRV-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Chevrolet",
+"m": "CHEVROLET SPIN",
+"o": "13271190",
+"s": "CH-13271-SPN-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Nissan",
+"m": "NISSAN X-TRAIL 2015",
+"o": "27277-4BA0A",
+"s": "NI-27277-XTR-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Nissan",
+"m": "NISSAN JUKE",
+"o": "27891-1FA0A",
+"s": "NI-27891-JUK-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Nissan",
+"m": "Nissan Grand Livina 1.5cc 07-19 Evalia 1.5cc Thn 18",
+"o": "12- 27891-ED025",
+"s": "NI-27891-LIV-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Datsun",
+"m": "DATSUN GO",
+"o": "27277-4BU0A",
+"s": "NI-27277-DAG-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Suzuki",
+"m": "ERTIGA, SWIFT, APV / APV ARENA",
+"o": "95860-62J00",
+"s": "S4-95860-ER3-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Suzuki",
+"m": "SUZUKI WAGON-R",
+"o": "95861-58M00",
+"s": "S4-95861-WGR-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Suzuki",
+"m": "SUZUKI IGNIS",
+"o": "95860-74P00",
+"s": "S4-95860-IGN-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Wuling",
+"m": "CONFERO S 1.5 (2017-ON), CORTEZ 1.8 (2018- ON), CORTEZ CT 1.5 (2019-ON), ALMAZ 1.5 (2019- ON)",
+"o": "",
+"s": "WU-23548-CON-1800"
+},
+{
+"c": "cabin-filter",
+"k": "Wuling",
+"m": "AIR EV 22-On",
+"o": "",
+"s": "WU-24350-AIE-1800"
+},
+{
+"c": "cabin-filter",
+"k": "BYD",
+"m": "BYD M6 (EV)",
+"o": "13033897-00",
+"s": "BY-13033-BM6-1100"
+},
+{
+"c": "cabin-filter",
+"k": "Hyundai",
+"m": "STARGAZER / CRETA",
+"o": "97133-I7000",
+"s": "HY-97133-STG-1100"
+},
+{
+"c": "brake-pad",
+"k": "Toyota",
+"m": "AVANZA 03-ON, XENIA 03-ON, TARUNA, RUSH, TERIOS 06-17",
+"o": "04465-BZ010",
+"s": "TO-04465-AVZ-1700"
+},
+{
+"c": "brake-pad",
+"k": "Toyota",
+"m": "INNOVA 05-15",
+"o": "04465-0K100",
+"s": "TO-04465-INV-1700"
+},
+{
+"c": "brake-pad",
+"k": "Toyota",
+"m": "KIJANG KF 40/50",
+"o": "04465-0B020",
+"s": "TO-04465-K5K-1700"
+},
+{
+"c": "brake-pad",
+"k": "Toyota",
+"m": "KIJANG KRISTA / DIESEL / EFI (W/SENSOR KLIP)",
+"o": "04465-0B030",
+"s": "TO-04465-K7K-1700"
+},
+{
+"c": "brake-pad",
+"k": "Toyota",
+"m": "VIOS/LIMO, ALTIS",
+"o": "04465-12592",
+"s": "TO-04465-VIO-1700"
+},
+{
+"c": "brake-pad",
+"k": "Daihatsu",
+"m": "GRAN MAX, LUXIO",
+"o": "04465-BZ130",
+"s": "DA-04465-GMX-1700"
+},
+{
+"c": "brake-pad",
+"k": "Daihatsu",
+"m": "AGYA/AYLA (MANUAL), MITSUBISHI MIRAGE",
+"o": "04491-BZ010",
+"s": "TO-04465-AGM-1700"
+},
+{
+"c": "brake-pad",
+"k": "Daihatsu",
+"m": "AGYA/AYLA (AUTOMATIC)",
+"o": "04491-BZ020",
+"s": "TO-04465-AGA-1700"
+},
+{
+"c": "brake-pad",
+"k": "Suzuki",
+"m": "CARRY 1.0",
+"o": "55200B77302N000",
+"s": "S4-55200-CRY-1700"
+},
+{
+"c": "brake-pad",
+"k": "Suzuki",
+"m": "FUTURA 1.3",
+"o": "55200B77502N000",
+"s": "S4-55200-FUT-1700"
+},
+{
+"c": "brake-pad",
+"k": "Suzuki",
+"m": "ERTIGA",
+"o": "55810-B58M50N",
+"s": "S4-55810-ER3-1700"
+},
+{
+"c": "brake-pad",
+"k": "Suzuki",
+"m": "APV",
+"o": "55200-61J00",
+"s": "S4-55200-APV-1700"
+},
+{
+"c": "brake-pad",
+"k": "Isuzu & Ford",
+"m": "PANTHER 2.3 & 2.5",
+"o": "I8-97033 999-B/ I8-97956-925-A",
+"s": "IS-97033-P23-1700"
+},
+{
+"c": "brake-pad",
+"k": "Mitsubishi",
+"m": "L300 DIESEL",
+"o": "MB193297B1",
+"s": "MI-19329-L3D-1700"
+},
+{
+"c": "brake-pad",
+"k": "Mitsubishi",
+"m": "L300 DIESEL (NEW)",
+"o": "4605A-905A1",
+"s": "MI-4605A-L3D-1700"
+},
+{
+"c": "brake-pad",
+"k": "Mitsubishi",
+"m": "XPANDER, ALL NEW LIVINA, ALL NEW RUSH/TERIOS",
+"o": "460A259",
+"s": "MI-4605A-XPD-1700"
+},
+{
+"c": "brake-pad",
+"k": "Nissan & Kia & Mazda",
+"m": "GRAND LIVINA OLD 06-11",
+"o": "D1060-1FAXA",
+"s": "NI-04465-LVO-1700"
+},
+{
+"c": "brake-pad",
+"k": "Nissan & Kia & Mazda",
+"m": "GRAND LIVINA NEW",
+"o": "D1M60-EE52A",
+"s": "NI-04465-LVN-1700"
+},
+{
+"c": "brake-pad",
+"k": "Honda",
+"m": "FREED, JAZZ NEW",
+"o": "45622-S04-V10",
+"s": "H4-45022-FRD-1700"
+},
+{
+"c": "brake-pad",
+"k": "Honda",
+"m": "JAZZ 03-08, BRIO, BRIO SATYA 11-ON",
+"o": "45022-SEL-T01",
+"s": "H4-45022-BRO-1700"
+},
+{
+"c": "brake-pad",
+"k": "Honda",
+"m": "MOBILIO",
+"o": "45022-TE7-T00",
+"s": "H4-45022-MBO-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Toyota",
+"m": "AVANZA / XENIA 03-ON",
+"o": "04495-BZ010",
+"s": "TO-04495-AVZ-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Toyota",
+"m": "KIJANG KF40/50 (FR)",
+"o": "",
+"s": "TO-04494-K5K-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Toyota",
+"m": "KIJANG KF40/50 (RR)",
+"o": "04495-0B020",
+"s": "TO-04495-K5K-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Toyota",
+"m": "INNOVA 05-15",
+"o": "04495-0K010",
+"s": "TO-04495-INV-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Toyota",
+"m": "RUSH 06-17, TERIOS 06-17, TARUNA, TAFT, FEROZA",
+"o": "04495-B2090",
+"s": "TO-04495-RUS-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Daihatsu",
+"m": "GRAN MAX",
+"o": "04495-0BZ100",
+"s": "DA-04495-GMX-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Suzuki",
+"m": "APV",
+"o": "53200-61J00-000",
+"s": "S4-53200-APV-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Suzuki",
+"m": "CARRY ST-130, FUTURA 1.3/1.5, T120SS",
+"o": "53200-B77501 N000",
+"s": "S4-53200-FUT-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Suzuki",
+"m": "ERTIGA",
+"o": "53200-M55K10",
+"s": "S4-53200-ER3-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Isuzu",
+"m": "PANTHER 2.3L, 2.5 L",
+"o": "I8-94479709-B",
+"s": "IS-94479-P23-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Mitsubishi",
+"m": "L300 DIESEL",
+"o": "ML587659",
+"s": "MI-58765-L3D-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Mitsubishi",
+"m": "COLT DIESEL PS100 (ENGKEL) FR",
+"o": "MB-060237",
+"s": "MI-60237-10P-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Mitsubishi",
+"m": "COLT DIESEL PS100 (ENGKEL) RR",
+"o": "MB-060238",
+"s": "MI-60238-10P-1700"
+},
+{
+"c": "brake-shoe",
+"k": "Honda",
+"m": "BRIO",
+"o": "43153-TG1-T01",
+"s": "H4-43153-BRO-1700"
+},
+{
+"c": "brake-lining",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE 111/FE 114/PS 100",
+"o": "ML162523",
+"s": "MI-16252-10P-1700"
+},
+{
+"c": "brake-lining",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE 119/PS 120",
+"o": "ML832909",
+"s": "MI-83290-12P-1700"
+},
+{
+"c": "brake-lining",
+"k": "Mitsubishi",
+"m": "COLT DIESEL FE 447/PS 135",
+"o": "ML321244",
+"s": "MI-32124-13P-1700"
+},
+{
+"c": "brake-lining",
+"k": "Mitsubishi",
+"m": "FUSO FM FIGHTER/NISSAN CK 12/PS 190/(HINO EH 700 RANGER/AK/FM 226 MB TRONTON)",
+"o": "ML811670",
+"s": "MI-8116F-19P-1700"
+},
+{
+"c": "brake-lining",
+"k": "Mitsubishi",
+"m": "FUSO FM FIGHTER/NISSAN CK 12/PS 190/(HINO EH 700 RANGER/AK/FM 226 MB TRONTON)",
+"o": "ML811672",
+"s": "MI-8116R-19P-1700"
+},
+{
+"c": "brake-lining",
+"k": "Mitsubishi",
+"m": "",
+"o": "MC 824934",
+"s": "MI-8249F-FM7-1700"
+},
+{
+"c": "brake-lining",
+"k": "Mitsubishi",
+"m": "MITSUBISHI LONG LIFE FM 527 / BM117",
+"o": "MC 824938",
+"s": "MI-8249R-FM7-1700"
+},
+{
+"c": "brake-lining",
+"k": "Hino",
+"m": "HINO RK, HINO FS TRONTON, TRACTOR HEAD (SG 260 PS & FM 320 PS)",
+"o": "47441-5310-L",
+"s": "HI-4744F-RK1-1700"
+},
+{
+"c": "brake-lining",
+"k": "Hino",
+"m": "HINO RK, HINO RG, HINO FS TRONTON, TRACTOR HEAD (SG 260 PS & FM 320 PS), HINO RG 1 JS (240 PS), HINO RK 2 HR (200 PS)",
+"o": "47441-5350-L",
+"s": "HI-4744R-RKG-1700"
+},
+{
+"c": "brake-lining",
+"k": "Hino",
+"m": "MITSUBISHI 355 HP, FV-418, HINO FL 210 PS",
+"o": "47441-9640",
+"s": "HI-4744F-FML-1700"
+},
+{
+"c": "brake-lining",
+"k": "Hino",
+"m": "/FG/FM/FL 078 FR 260 PS/ JUMBO RANGER E1-2",
+"o": "47441-9650",
+"s": "HI-4744R-FML-1700"
+},
+{
+"c": "brake-fluid",
+"k": "",
+"m": "SEMUA MOBIL DOT 3 300 ml (MERAH)",
+"o": "MINYAK REM DOT 3",
+"s": "12-DOT3-300"
+},
+{
+"c": "brake-fluid",
+"k": "",
+"m": "SEMUA MOBIL DOT 3 300 ml (BENING)",
+"o": "MINYAK REM DOT 3",
+"s": "12-DOT3-301"
+},
+{
+"c": "brake-fluid",
+"k": "",
+"m": "SEMUA MOBIL DOT 3 1000 ml (MERAH)",
+"o": "MINYAK REM DOT 3",
+"s": "12-DOT3-1000"
+},
+{
+"c": "brake-fluid",
+"k": "",
+"m": "SEMUA MOBIL DOT 3 1000 ml (BENING)",
+"o": "MINYAK REM DOT 3",
+"s": "12-DOT3-1001"
+},
+{
+"c": "gasket-graphite",
+"k": "Toyota",
+"m": "KIJANG KF 10/20 ( 4K )",
+"o": "11115-13031",
+"s": "TO-11115-K4K-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Toyota",
+"m": "KIJANG KF 40/50 ( 5K )",
+"o": "11115-13040",
+"s": "TO-11115-K5K-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Toyota",
+"m": "KIJANG KF 42/52 ( 7K )",
+"o": "11115-06010",
+"s": "TO-11115-K7K-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Toyota",
+"m": "AVANZA 1.300 CC 04-11",
+"o": "90430-14009",
+"s": "TO-11115-AVZ-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Toyota",
+"m": "TOYOTA VIOS, YARIS, SIENTA, CALYA, AVANZA (2012-NOW), RUSH, DAIHATSU XENIA (2012 UP, 1300 CC) SIGRA, TERIOS (ALL NR ENGINE)",
+"o": "11115-0Y030",
+"s": "TO-11115-AVN-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Daihatsu",
+"m": "CLASSY, FEROZA, ESPASS 1.6 (S92), TARUNA",
+"o": "11115-87108",
+"s": "DA-11115-F61-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Daihatsu",
+"m": "HIJET 1000 ( S 88 )",
+"o": "11115-87714",
+"s": "DA-11115-S88-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Daihatsu",
+"m": "ESPASS 1.3 ( S 91 ), ZEBRA ( S 89 )",
+"o": "11115-87109",
+"s": "DA-11115-S89-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Daihatsu",
+"m": "TAFT F-75, DELTA",
+"o": "11115-87314",
+"s": "DA-11115-V83-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Daihatsu",
+"m": "XENIA 1.000 CC",
+"o": "D11115-B0010-000",
+"s": "DA-11115-XEN-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Daihatsu",
+"m": "GRAN MAX 1.300 & 1.500 CC",
+"o": "11115-B0020",
+"s": "DA-11115-GMX-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Honda",
+"m": "CIVIC",
+"o": "",
+"s": "H4-12251-CIV-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Isuzu",
+"m": "PANTHER",
+"o": "",
+"s": "IS-11141-P23-1100"
+},
+{
+"c": "gasket-graphite",
+"k": "Mitsubishi",
+"m": "KUDA DIESEL, L 300 D",
+"o": "MD302890",
+"s": "MI-02890-KUD-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Mitsubishi",
+"m": "JET STAR",
+"o": "11115-87714",
+"s": "MI-11115-JET-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Mitsubishi",
+"m": "KUDA BENSIN",
+"o": "MD010362",
+"s": "MI-42394-KUB-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Suzuki",
+"m": "BALENO",
+"o": "11141-71C00",
+"s": "S4-11141-BAL-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Suzuki",
+"m": "FUTURA, VITARA",
+"o": "11141-60A00",
+"s": "S4-11141-FUT-1101"
+},
+{
+"c": "gasket-graphite",
+"k": "Suzuki",
+"m": "JIMNY, CARRY EXTRA, ST 100",
+"o": "11141-75102",
+"s": "S4-11141-JIM-1101"
+},
+{
+"c": "gasket-na",
+"k": "Toyota",
+"m": "HIACE/ 12 R",
+"o": "11115-31023",
+"s": "TO-11115-HIA-1120"
+},
+{
+"c": "gasket-na",
+"k": "Toyota",
+"m": "KIJANG 3 K",
+"o": "11115-24013",
+"s": "TO-11115-K3K-1120"
+},
+{
+"c": "gasket-na",
+"k": "Toyota",
+"m": "KIJANG 4 K",
+"o": "11115-13031",
+"s": "TO-11115-K4K-1120"
+},
+{
+"c": "gasket-na",
+"k": "Toyota",
+"m": "KIJANG 5 K",
+"o": "11115-13040",
+"s": "TO-11115-K5K-1120"
+},
+{
+"c": "gasket-na",
+"k": "Toyota",
+"m": "AVANZA 1.300 CC",
+"o": "90430-14009",
+"s": "TO-11115-AVZ-1120"
+},
+{
+"c": "gasket-na",
+"k": "Toyota",
+"m": "AGYA, AYLA (1000 CC), XENIA 1000 CC (KR ENGINE - NA)",
+"o": "11115-BZ050",
+"s": "TO-11115-AGY-1101"
+},
+{
+"c": "gasket-na",
+"k": "Daihatsu",
+"m": "HIJET 1000 / S 88 / CB14",
+"o": "11115-87714",
+"s": "DA-11115-S88-1120"
+},
+{
+"c": "gasket-na",
+"k": "Daihatsu",
+"m": "ESPASS1.3 (S91), ZEBRA (S89)",
+"o": "11115-87109",
+"s": "DA-11115-S89-1120"
+},
+{
+"c": "gasket-na",
+"k": "Daihatsu",
+"m": "HIJET 1000 / S 75 / CB10",
+"o": "11115-87710",
+"s": "DA-11115-S75-1120"
+},
+{
+"c": "gasket-na",
+"k": "Daihatsu",
+"m": "CLASSY, FEROZA, ESPASS 1.6 (S92), TARUNA",
+"o": "11115-87108",
+"s": "DA-11115-F61-1120"
+},
+{
+"c": "gasket-na",
+"k": "Daihatsu",
+"m": "DELTA , TAFT , DL",
+"o": "11115-87308",
+"s": "DA-11115-V83-1120"
+},
+{
+"c": "gasket-na",
+"k": "Daihatsu",
+"m": "XENIA 1.000 CC",
+"o": "D111115-B0010-000",
+"s": "DA-11115-XEN-1120"
+},
+{
+"c": "gasket-na",
+"k": "Daihatsu",
+"m": "GRAND MAX 1.300 & 1.500 CC",
+"o": "11115-B0020",
+"s": "DA-11115-GMX-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "PS 120 (4D34T)",
+"o": "ME013300",
+"s": "MI-01330-P12-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "KUDA DIESEL, L 300 D",
+"o": "MD302890",
+"s": "MI-02890-KUD-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "COLT T 120 ( OLD )",
+"o": "MD010446",
+"s": "MI-10446-T12-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "CANTER ( ASBES )",
+"o": "ME011017",
+"s": "MI-11017-10P-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "COLT FE 111",
+"o": "ME011021",
+"s": "MI-11021-111-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "COLT L 300 1.6",
+"o": "MD012886",
+"s": "MI-12886-L3B-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "COLT L 300 1.4",
+"o": "MD034093",
+"s": "MI-34093-L3B-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "KUDA BENSIN",
+"o": "MD342394",
+"s": "MI-42394-KUB-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "COLT L 300 DIESEL 2.5",
+"o": "MD088581",
+"s": "MI-88581-L3D-1120"
+},
+{
+"c": "gasket-na",
+"k": "Mitsubishi",
+"m": "T120 SS",
+"o": "MD198003",
+"s": "MI-98003-T12-1120"
+},
+{
+"c": "gasket-na",
+"k": "Suzuki",
+"m": "FUTURA / VITARA",
+"o": "11141-60A00",
+"s": "S4-11141-FUT-1120"
+},
+{
+"c": "gasket-na",
+"k": "Suzuki",
+"m": "JIMNY, CARRY EXTRA, ST 100",
+"o": "11141-75102 SG",
+"s": "S4-11141-JIM-1120"
+},
+{
+"c": "gasket-na",
+"k": "Suzuki",
+"m": "JIMNY, CARRY EXTRA, ST 100 G",
+"o": "11141-75102 S",
+"s": "S4-11141-JIM-1121"
+},
+{
+"c": "gasket-na",
+"k": "Suzuki",
+"m": "ST 20",
+"o": "11140-72710",
+"s": "S4-11141-ST2-1120"
+},
+{
+"c": "engine-mount",
+"k": "Toyota",
+"m": "KIJANG 5K, 7K (RH)",
+"o": "12301-13130",
+"s": "TO-12301-K5K-1100"
+},
+{
+"c": "engine-mount",
+"k": "Toyota",
+"m": "KIJANG 5K, 7K (LH)",
+"o": "12302-13012",
+"s": "TO-12302-K5K-1100"
+},
+{
+"c": "engine-mount",
+"k": "Toyota",
+"m": "DYNA BY 43 / DELTA / HARDTOP (RH/LH)",
+"o": "12361-59026",
+"s": "TO-12361-B43-1100"
+},
+{
+"c": "engine-mount",
+"k": "Toyota",
+"m": "AVANZA, XENIA 1.3 (RH) 04-16",
+"o": "12361-BZ030",
+"s": "TO-12361-AVZ-1100"
+},
+{
+"c": "engine-mount",
+"k": "Toyota",
+"m": "AVANZA, XENIA 1.3 (LH) 04-16",
+"o": "12362-BZ020",
+"s": "TO-12362-AVZ-1100"
+},
+{
+"c": "engine-mount",
+"k": "Toyota",
+"m": "RUSH, TERIOS AT/MT 06-17",
+"o": "12361-BZ152",
+"s": "TO-12361-RUS-1100"
+},
+{
+"c": "engine-mount",
+"k": "Toyota",
+"m": "RUSH, TERIOS AT/MT 06-17",
+"o": "12362-BZ141",
+"s": "TO-12362-RUS-1100"
+},
+{
+"c": "engine-mount",
+"k": "Daihatsu",
+"m": "ZEBRA ( S89), ESPASS (91) (RH)",
+"o": "12361-87510",
+"s": "DA-12361-S89-1100"
+},
+{
+"c": "engine-mount",
+"k": "Daihatsu",
+"m": "ZEBRA ( S89), ESPASS (91) (LH)",
+"o": "12362-87510",
+"s": "DA-12362-S89-1100"
+},
+{
+"c": "engine-mount",
+"k": "Mitsubishi",
+"m": "COLT T 120 (RH/LH)",
+"o": "MT007027",
+"s": "MI-00702-T12-1100"
+},
+{
+"c": "engine-mount",
+"k": "Mitsubishi",
+"m": "L 300 DIESEL (RH/LH)",
+"o": "MB007023",
+"s": "MI-07023-L3D-1100"
+},
+{
+"c": "engine-mount",
+"k": "Mitsubishi",
+"m": "COLT DIESEL 100 PS & 120 PS (RH/LH)",
+"o": "ME011832",
+"s": "MI-11832-12P-1100"
+},
+{
+"c": "engine-mount",
+"k": "Mitsubishi",
+"m": "FUSO FM517 (RH/LH)",
+"o": "ME031962",
+"s": "MI-31962-517-1100"
+},
+{
+"c": "engine-mount",
+"k": "Mitsubishi",
+"m": "MITSUBISHI CANTER 135 PS 2007-ON",
+"o": "",
+"s": "MI-01899-135-1100"
+},
+{
+"c": "engine-mount",
+"k": "Isuzu",
+"m": "PANTHER 2.3 L (RH)",
+"o": "8-97029-580-0",
+"s": "IS-97029-P23-1110"
+},
+{
+"c": "engine-mount",
+"k": "Isuzu",
+"m": "PANTHER 2.3 L (LH)",
+"o": "8-97029-579-0",
+"s": "IS-97029-P23-1100"
+},
+{
+"c": "engine-mount",
+"k": "Suzuki",
+"m": "CARRY ( ST 100 ) (RH/LH)",
+"o": "11610-79100",
+"s": "S4-11610-CRY-1100"
+},
+{
+"c": "engine-mount",
+"k": "Suzuki",
+"m": "FUTURA ( 1,3 & 1,6) / T 120 SS (RH/LH)",
+"o": "1161060C01",
+"s": "S4-11610-FUT-1100"
+},
+{
+"c": "engine-mount",
+"k": "Suzuki",
+"m": "KATANA ( SJ 410-6 ) (RH/LH)",
+"o": "1161082C00",
+"s": "S4-11610-KAT-1110"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "AVANZA 04-11",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-4PK1890"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "AVANZA 12-16",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-4PK1735"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "GRAND NEW AVANZA/XENIA 15-19 TRANSMOVER 15~21",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-6PK1520"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "RUSH 07-09",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-6PK1920"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "RUSH 10-17, AVANZA VELOZ 12-16",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-6PK1640"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "KIJANG INNOVA 04-16 DIESEL",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-7PK1515"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "KIJANG INNOVA 04-ON BENSIN",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-7PK2300"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "VIOS 02-06",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-4PK1240"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "VIOS 02-06",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-3PK850"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "VIOS 06-13",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-4PK1220"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "AGYA 1.0 12-ON, AYLA 1.0 12-ON",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-6PK1155"
+},
+{
+"c": "fan-belt",
+"k": "Toyota",
+"m": "CALYA 1.2 16-ON, AGYA 1.2 12-ON, SIGRA 1.2 16- ON, AYLA 1.2 12-ON",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-6PK1165"
+},
+{
+"c": "fan-belt",
+"k": "Daihatsu",
+"m": "GRANDMAX (1.3 CC & 1.5 CC) 07 - ON",
+"o": "ALTERNATOR/AC",
+"s": "11-4PK750"
+},
+{
+"c": "fan-belt",
+"k": "Daihatsu",
+"m": "GRANDMAX NON POWER STEERING (1.3 CC & 1.5 CC) 07 - ON",
+"o": "POWER STEERING ",
+"s": "11-6PK1460"
+},
+{
+"c": "fan-belt",
+"k": "Daihatsu",
+"m": "GRANDMAX POWER STEERING (1.3 CC)",
+"o": "POWER STEERING (",
+"s": "11-6PK1570"
+},
+{
+"c": "fan-belt",
+"k": "Daihatsu",
+"m": "GRANDMAX POWER STEERING (1.5 CC)",
+"o": "POWER STEERING (",
+"s": "11-6PK1810"
+},
+{
+"c": "fan-belt",
+"k": "Honda",
+"m": "JAZZ 04-07",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-5PK1145"
+},
+{
+"c": "fan-belt",
+"k": "Honda",
+"m": "JAZZ 08-13",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-5PK1135"
+},
+{
+"c": "fan-belt",
+"k": "Honda",
+"m": "BRIO",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-5PK1120"
+},
+{
+"c": "fan-belt",
+"k": "Nissan",
+"m": "GRAND LIVINA (2008 - 2013)",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-7PK1140"
+},
+{
+"c": "fan-belt",
+"k": "Datsun",
+"m": "GO PANCA",
+"o": "ALTERNATOR/AC/PS",
+"s": "11-7PK1165"
+},
+{
+"c": "fan-belt",
+"k": "Suzuki",
+"m": "APV ARENA",
+"o": "ALTERNATOR/AC",
+"s": "11-4PK1060"
+},
+{
+"c": "fan-belt",
+"k": "Suzuki",
+"m": "APV P/S",
+"o": "",
+"s": "11-4PK1050"
+},
+{
+"c": "fan-belt",
+"k": "Suzuki",
+"m": "APV (POWER STEERING) AC",
+"o": "POWER STEERING)",
+"s": "11-4PK850"
+},
+{
+"c": "fan-belt",
+"k": "Suzuki",
+"m": "APV GE (NON POWER STEERING)",
+"o": "POWER STEERING)",
+"s": "11-4PK815"
+},
+{
+"c": "fan-belt",
+"k": "Suzuki",
+"m": "ERTIGA",
+"o": "ALTERNATOR/AC",
+"s": "11-4PK765"
+},
+{
+"c": "fan-belt",
+"k": "Suzuki",
+"m": "ERTIGA",
+"o": "ALTERNATOR/PS",
+"s": "11-5PK895"
+},
+{
+"c": "cross-joint",
+"k": "Toyota",
+"m": "KIJANG 4K, 5K, 7K",
+"o": "04371-22010 / GUT13",
+"s": "11-AUT13"
+},
+{
+"c": "cross-joint",
+"k": "Toyota",
+"m": "AVANZA 04-16, INNOVA 04-15, APV, XENIA 04-16",
+"o": "04371-BZ010 / GUT21 / 23",
+"s": "11-AUT21"
+},
+{
+"c": "cross-joint",
+"k": "Toyota",
+"m": "HIACE (DSL), CORONA 73-81",
+"o": "04371-25010",
+"s": "11-AUT12"
+},
+{
+"c": "cross-joint",
+"k": "Toyota",
+"m": "DYNA RINO PS 115, LAND CRUISER FJ55, FJ40",
+"o": "04371-36030",
+"s": "11-AUT20"
+},
+{
+"c": "cross-joint",
+"k": "Suzuki",
+"m": "FUTURA, T120SS, L300, KUDA",
+"o": "27200-83812 / GUMZ1",
+"s": "11-AUMZ1"
+},
+{
+"c": "cross-joint",
+"k": "Suzuki",
+"m": "CARRY, JIMNY, KATANA",
+"o": "27200-73813",
+"s": "11-AUS1"
+},
+{
+"c": "cross-joint",
+"k": "Mitsubishi",
+"m": "MITSUBISHI PS100",
+"o": "MC994292 / GUM93",
+"s": "11-AUM93"
+},
+{
+"c": "cross-joint",
+"k": "Daihatsu",
+"m": "DELTA, TAFT, FEROZA, TARUNA",
+"o": "04371-87303",
+"s": "11-AUD84"
+},
+{
+"c": "cross-joint",
+"k": "Daihatsu",
+"m": "ZEBRA, ESPASS",
+"o": "04371-87503",
+"s": "11-AUD88"
+},
+{
+"c": "cross-joint",
+"k": "Isuzu",
+"m": "NKR66 ELF",
+"o": "8-97080505",
+"s": "11-AUIS66"
+},
+{
+"c": "cross-joint",
+"k": "Isuzu",
+"m": "PANTHER 2.3L (TBR52)",
+"o": "8-97029527",
+"s": "11-AU500"
+},
+{
+"c": "cross-joint",
+"k": "Isuzu",
+"m": "PANTHER 2.5L (TBR54)",
+"o": "8-97080897",
+"s": "11-AUIS52"
+},
+{
+"c": "trans-mount",
+"k": "Toyota",
+"m": "DYNA BY 43",
+"o": "12371-56010",
+"s": "TO-12371-B43-1100"
+},
+{
+"c": "trans-mount",
+"k": "Toyota",
+"m": "KIJANG 5 K",
+"o": "12371-31040",
+"s": "TO-12371-K5K-1100"
+},
+{
+"c": "trans-mount",
+"k": "Toyota",
+"m": "AVANZA, XENIA 1.3 04-16",
+"o": "12371-BZ010",
+"s": "TO-12371-AVZ-1100"
+},
+{
+"c": "trans-mount",
+"k": "Daihatsu",
+"m": "ZEBRA ( S89)",
+"o": "12371-87504",
+"s": "DA-12371-S89-1100"
+},
+{
+"c": "trans-mount",
+"k": "Mitsubishi",
+"m": "L 300 DIESEL",
+"o": "MD260848",
+"s": "MI-26084-L3D-1100"
+},
+{
+"c": "trans-mount",
+"k": "Mitsubishi",
+"m": "FUSO FM517",
+"o": "ME031964",
+"s": "MI-31964-517-1100"
+},
+{
+"c": "trans-mount",
+"k": "Mitsubishi",
+"m": "COLT DIESEL 100 PS & 120 PS",
+"o": "MB-387590",
+"s": "MI-38759-12P-1100"
+},
+{
+"c": "trans-mount",
+"k": "Isuzu",
+"m": "PANTHER 2.3",
+"o": "8-94135-985-0",
+"s": "IS-94434-P23-1100"
+},
+{
+"c": "trans-mount",
+"k": "Suzuki",
+"m": "CARRY ( ST 100 )",
+"o": "11710-77100",
+"s": "S4-11710-CRY-1100"
+},
+{
+"c": "hanger",
+"k": "Mitsubishi",
+"m": "COLT DIESEL 100 PS / FE 111",
+"o": "MB000076",
+"s": "MI-00076-F11-1100"
+},
+{
+"c": "hanger",
+"k": "Mitsubishi",
+"m": "COLT DIESEL 120 PS",
+"o": "MB563204",
+"s": "MI-63204-10P-1100"
+},
+{
+"c": "center-bearing",
+"k": "Toyota",
+"m": "AVANZA/XENIA 04-16, RUSH/TERIOS 06-17 (ASSY)",
+"o": "37230 - BZ010",
+"s": "TO-37230-AVZ-1100"
+},
+{
+"c": "center-bearing",
+"k": "Toyota",
+"m": "INNOVA BENSIN/DIESEL 04-15 (ASSY)",
+"o": "37230 - OK020",
+"s": "TO-37230-INV-1100"
+},
+{
+"c": "center-bearing",
+"k": "Toyota",
+"m": "KIJANG 5 K (ASSY)",
+"o": "37230 - 38010",
+"s": "TO-37230-K5K-1100"
+},
+{
+"c": "center-bearing",
+"k": "Toyota",
+"m": "KIJANG 7 K (ASSY)",
+"o": "37230 - 26020",
+"s": "TO-37230-K7K-1100"
+},
+{
+"c": "center-bearing",
+"k": "Toyota",
+"m": "RINO NEW (ASSY)",
+"o": "37230 - 36H00 N",
+"s": "TO-37230-RNN-1100"
+},
+{
+"c": "center-bearing",
+"k": "Toyota",
+"m": "RINO SAURUS PS-125 HT (ASSY)",
+"o": "37230 - 37030",
+"s": "TO-37230-RNS-1100"
+},
+{
+"c": "center-bearing",
+"k": "Daihatsu",
+"m": "TARUNA (ASSY)",
+"o": "37100 - 87Z01",
+"s": "DA-37100-TRN-1100"
+},
+{
+"c": "center-bearing",
+"k": "Daihatsu",
+"m": "TARUNA EFI (ASSY)",
+"o": "37100 - 87Z05",
+"s": "DA-37100-TRE-1100"
+},
+{
+"c": "center-bearing",
+"k": "Mitsubishi",
+"m": "PAJERO SPORT 09-15 / TRITON (ASSY)",
+"o": "3450A017",
+"s": "MI-3450A-PJR-1100"
+},
+{
+"c": "center-bearing",
+"k": "Mitsubishi",
+"m": "L-200/KUDA (ASSY)",
+"o": "MR - 223119",
+"s": "MI-22311-L20-1100"
+},
+{
+"c": "center-bearing",
+"k": "Mitsubishi",
+"m": "L-200 STRADA K64",
+"o": "MR - 580647",
+"s": "MI-58064-L2S-1100"
+},
+{
+"c": "center-bearing",
+"k": "Mitsubishi",
+"m": "PS-100 / FE-111",
+"o": "MB - 000083",
+"s": "MI-00008-P10-1100"
+},
+{
+"c": "center-bearing",
+"k": "Mitsubishi",
+"m": "PS-120",
+"o": "MB - 563236",
+"s": "MI-56323-P12-1100"
+},
+{
+"c": "center-bearing",
+"k": "Mitsubishi",
+"m": "PS-135",
+"o": "MB - 830702",
+"s": "MI-83070-P13-1100"
+},
+{
+"c": "center-bearing",
+"k": "Mitsubishi",
+"m": "PS-100 / PS-120 / PS-135 (BRACKET)",
+"o": "ME - 000079",
+"s": "MI-00079-FE1-1100"
+},
+{
+"c": "clutch",
+"k": "Toyota",
+"m": "Clutch Disc Avanza/Xenia 1.3cc 2011-2021 Granmax 1.3cc 2007-On",
+"o": "31250-BZ130",
+"s": "TO-31250-AVZ-1300"
+},
+{
+"c": "clutch",
+"k": "Toyota",
+"m": "Clutch Cover Avanza/Xenia 1.3cc 2011-2021 Granmax 1.3cc 2007-On",
+"o": "31210-BZ020",
+"s": "TO-31210-AVZ-1300"
+},
+{
+"c": "clutch",
+"k": "Toyota",
+"m": "Clutch Disc Avanza/Xenia 1.5cc 2011-2021 Rush/Terios 1.5cc 2006-On",
+"o": "31250-BZ080",
+"s": "TO-31250-AV2-1300"
+},
+{
+"c": "clutch",
+"k": "Toyota",
+"m": "Clutch Cover Avanza/Xenia 1.5cc 2011-2021 Rush/Terios 1.5cc 2006-On Granmax 1.5cc 2007-On",
+"o": "31210-BZ080",
+"s": "TO-31210-AV2-1300"
+},
+{
+"c": "clutch",
+"k": "Toyota",
+"m": "Clutch Disc Granmax 1.5cc 2007-On",
+"o": "31250-BZ171",
+"s": "DA-31250-GMX-1300"
+},
+{
+"c": "clutch",
+"k": "Toyota",
+"m": "Clutch Disc Innova Diesel 2.4cc 2004-2014 Hilux Wigo 2.4cc 4x2 2KD",
+"o": "31250-0K210",
+"s": "TO-31250-IND-1300"
+},
+{
+"c": "clutch",
+"k": "Toyota",
+"m": "Clutch Cover Innova Diesel 2.4cc 2004-2014 Hilux Wigo 2.4cc 4x2 2KD",
+"o": "31210-0K023",
+"s": "TO-31210-IND-1300"
+},
+{
+"c": "torque-rod",
+"k": "",
+"m": "ALL TRUCK DOUBLE GARDAN (HINO,ISUZU, MITSUBISHI, NISSAN)",
+"o": "49305-1110L, N5542- Z2005D",
+"s": "11-BTR1"
+},
+{
+"c": "tie-rod",
+"k": "Toyota",
+"m": "KIJANG KF 42 (OUTER/PENDEK)",
+"o": "45046-29075",
+"s": "TO-45091-K5K-1900"
+},
+{
+"c": "tie-rod",
+"k": "Toyota",
+"m": "KIJANG KF 42 (OUTER/PANJANG)",
+"o": "45406-29155",
+"s": "TO-45490-K5K-1900"
+},
+{
+"c": "tie-rod",
+"k": "Toyota",
+"m": "KIJANG KF52/60/70/80",
+"o": "45406-29185",
+"s": "TO-45491-K7K-1900"
+},
+{
+"c": "tie-rod",
+"k": "Toyota",
+"m": "INNOVA BENSIN/DIESEL 04-15",
+"o": "45046/7-09260",
+"s": "TO-45046-INV-1900"
+},
+{
+"c": "tie-rod",
+"k": "Toyota",
+"m": "RINO PS-115",
+"o": "45046/7-39225",
+"s": "TO-45046-P11-1900"
+},
+{
+"c": "tie-rod",
+"k": "Toyota",
+"m": "RINO PS-125 HT",
+"o": "EFJ10-06110/00",
+"s": "TO-45046-P12-1900"
+},
+{
+"c": "tie-rod",
+"k": "Toyota",
+"m": "VIOS",
+"o": "45046/7-09120",
+"s": "TO-45046-VIO-1900"
+},
+{
+"c": "tie-rod",
+"k": "Daihatsu",
+"m": "HIJET 1000, ZEBRA 1.0 & 1.3",
+"o": "45046-87580-000",
+"s": "DA-45091-S88-1900"
+},
+{
+"c": "tie-rod",
+"k": "Daihatsu",
+"m": "XENIA 1.000CC",
+"o": "45406/7-BO010",
+"s": "DA-45406-XEN-1900"
+},
+{
+"c": "tie-rod",
+"k": "Daihatsu",
+"m": "ESPASS S-91",
+"o": "45406/7-87784",
+"s": "DA-45046-S91-1900"
+},
+{
+"c": "tie-rod",
+"k": "Mitsubishi",
+"m": "COLT DIESEL, DAIHATSU DELTA",
+"o": "MW033301",
+"s": "MI-33391-10P-1900"
+},
+{
+"c": "tie-rod",
+"k": "Mitsubishi",
+"m": "COLT T-120, L300 DIESEL/BENSIN (OUT)",
+"o": "MB166426/ MB912888",
+"s": "MI-14218-T12-1900"
+},
+{
+"c": "tie-rod",
+"k": "Mitsubishi",
+"m": "PS-100 NEW INTERCOOLER",
+"o": "MK-526773/2, MB-166426",
+"s": "MI-52677-10P-1910"
+},
+{
+"c": "tie-rod",
+"k": "Mitsubishi",
+"m": "PS-125 INTERCOOLER",
+"o": "MK-997509/ MK-997508",
+"s": "MI-99750-P12-1900"
+},
+{
+"c": "tie-rod",
+"k": "Isuzu",
+"m": "PANTHER 2.3 & 2.5",
+"o": "8-97031-993-0",
+"s": "IS-97091-P23-1900"
+},
+{
+"c": "tie-rod",
+"k": "Isuzu",
+"m": "PANTHER 2.500 cc TOURING",
+"o": "8-94459-480/ 8-94459-481-1",
+"s": "IS-94459-P2T-1900"
+},
+{
+"c": "tie-rod",
+"k": "Isuzu",
+"m": "NHR 56",
+"o": "8-97107-348/ 8-97107-349",
+"s": "IS-89710-ELF-1900"
+},
+{
+"c": "tie-rod",
+"k": "Suzuki",
+"m": "CARRY 1.0, EXTRA, FUTURA",
+"o": "48810-79000",
+"s": "S4-48891-CRY-1900"
+},
+{
+"c": "tie-rod",
+"k": "Suzuki",
+"m": "APV",
+"o": "48810-61J00",
+"s": "S4-48810-APV-1900"
+},
+{
+"c": "tie-rod",
+"k": "Nissan",
+"m": "GRAND LIVINA 07-15",
+"o": "D8520-EW00A/ D8640-EW00A",
+"s": "NI-85200-LIV-1900"
+},
+{
+"c": "rack-end",
+"k": "Toyota",
+"m": "KIJANG KF50/52",
+"o": "45503-59035",
+"s": "TO-45503-K5K-1910"
+},
+{
+"c": "rack-end",
+"k": "Toyota",
+"m": "KIJANG KF60/70/80",
+"o": "45503-09090",
+"s": "TO-45503-K7K-1910"
+},
+{
+"c": "rack-end",
+"k": "Toyota",
+"m": "INNOVA BENSIN/DIESEL 04-15",
+"o": "45503-09330/ 45503-09321",
+"s": "TO-45503-INV-1900"
+},
+{
+"c": "rack-end",
+"k": "Toyota",
+"m": "VIOS 03-07",
+"o": "45503-09290/ 45503-09260",
+"s": "TO-45503-VIO-1900"
+},
+{
+"c": "rack-end",
+"k": "Toyota",
+"m": "CALYA/SIGRA",
+"o": "45503-BZ180",
+"s": "TO-45503-CLY-1910"
+},
+{
+"c": "rack-end",
+"k": "Daihatsu",
+"m": "XENIA 1.000 CC",
+"o": "45503-BZ030",
+"s": "DA-45503-XEN-1900"
+},
+{
+"c": "rack-end",
+"k": "Daihatsu",
+"m": "ESPASS S-91",
+"o": "45503-87501",
+"s": "DA-45503-S91-1900"
+},
+{
+"c": "rack-end",
+"k": "Daihatsu",
+"m": "GRAN MAX 07-ON",
+"o": "45503-BZ080",
+"s": "DA-45503-GMX-1900"
+},
+{
+"c": "rack-end",
+"k": "Isuzu",
+"m": "PANTHER",
+"o": "8-94366606-0",
+"s": "IS-94366-P25-1910"
+},
+{
+"c": "rack-end",
+"k": "Suzuki",
+"m": "APV",
+"o": "48830-61J00",
+"s": "S4-48830-APV-1900"
+},
+{
+"c": "drag-link",
+"k": "Toyota",
+"m": "RINO SAURUS PS-125 LT",
+"o": "45440 - 39315",
+"s": "TO-45440-12L-1900"
+},
+{
+"c": "drag-link",
+"k": "Toyota",
+"m": "RINO PS-115 14B",
+"o": "45440 - 29105",
+"s": "TO-45440-11B-1900"
+},
+{
+"c": "drag-link",
+"k": "Toyota",
+"m": "RINO PS-115 LT[6.5T]",
+"o": "45440 - 39295",
+"s": "TO-45440-11L-1900"
+},
+{
+"c": "drag-link",
+"k": "Isuzu",
+"m": "ELF PS-77 NHR55",
+"o": "8 - 97107 - 332",
+"s": "IS-89710-N55-1900"
+},
+{
+"c": "drag-link",
+"k": "Mitsubishi",
+"m": "PS-125 NEW INTERCOOLER",
+"o": "MK - 471750",
+"s": "MI-MK471-12P-1900"
+},
+{
+"c": "drag-link",
+"k": "Mitsubishi",
+"m": "COLT L-300",
+"o": "MB - 166420",
+"s": "MI-MB166-L30-1900"
+},
+{
+"c": "drag-link",
+"k": "Suzuki",
+"m": "CARRY ST-100",
+"o": "48900 - 77300",
+"s": "S4-48900-ST1-1900"
+},
+{
+"c": "drag-link",
+"k": "Suzuki",
+"m": "FUTURA (DRAG ROD)",
+"o": "48900 - 77500",
+"s": "S4-48900-FUT-1900"
+},
+{
+"c": "ball-joint",
+"k": "Toyota",
+"m": "KIJANG BENSIN 1.5 & 1.8 DIESEL 2.5 (5K, 7K, 2L) - LOWER",
+"o": "43330-29175",
+"s": "TO-43330-K7K-1900"
+},
+{
+"c": "ball-joint",
+"k": "Toyota",
+"m": "KIJANG BENSIN 1.5 & 1.8 DIESEL 2.5 (5K, 7K, 2L) - UPPER",
+"o": "43350-29085",
+"s": "TO-43350-K7K-1900"
+},
+{
+"c": "ball-joint",
+"k": "Toyota",
+"m": "INNOVA '04-'15 - UPPER",
+"o": "43310-09015",
+"s": "TO-43310-INV-1900"
+},
+{
+"c": "ball-joint",
+"k": "Toyota",
+"m": "INNOVA '04-'15- LOWER",
+"o": "43330-09510/ 43330-09295",
+"s": "TO-43330-INV-1900"
+},
+{
+"c": "ball-joint",
+"k": "Toyota",
+"m": "AVANZA '04-'11- LOWER",
+"o": "43330-BZ010",
+"s": "TO-43330-AVZ-1900"
+},
+{
+"c": "ball-joint",
+"k": "Toyota",
+"m": "VIOS '03-'07 - LOWER",
+"o": "43308-09010",
+"s": "TO-43308-VIO-1900"
+},
+{
+"c": "ball-joint",
+"k": "Toyota",
+"m": "CALYA/SIGRA",
+"o": "43330-BZ220",
+"s": "TO-43330-CLY-1900"
+},
+{
+"c": "ball-joint",
+"k": "Mitsubishi",
+"m": "L300 - LOWER",
+"o": "MB241818",
+"s": "MI-41818-L3B-1900"
+},
+{
+"c": "ball-joint",
+"k": "Mitsubishi",
+"m": "L300 - UPPER",
+"o": "MB176309",
+"s": "MI-76309-L3B-1900"
+},
+{
+"c": "ball-joint",
+"k": "Isuzu",
+"m": "PANTHER 2.3L, 2.5 L - LOWER RIGHT",
+"o": "8-94365-164-0",
+"s": "IS-94365-P25-1910"
+},
+{
+"c": "ball-joint",
+"k": "Isuzu",
+"m": "PANTHER 2.3L, 2.5 L - LOWER LEFT",
+"o": "8-94365-165-0",
+"s": "IS-94365-P25-1920"
+},
+{
+"c": "ball-joint",
+"k": "Isuzu",
+"m": "PANTHER 2.3L, 2.5 L - UPPER",
+"o": "8-94459-453-3",
+"s": "IS-94459-P23-1900"
+},
+{
+"c": "ball-joint",
+"k": "Nissan",
+"m": "GRAND LIVINA '06-'13 - LOWER",
+"o": "54501-EE530",
+"s": "NI-54501-LIV-1900"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "KIJANG 5K (LOWER ARM KANAN)",
+"o": "48068-28020",
+"s": "TO-48068-K5K-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "KIJANG 5K (LOWER ARM KIRI)",
+"o": "48069-28020",
+"s": "TO-48069-K5K-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "KIJANG 7K (LOWER ARM KANAN)",
+"o": "48068-28040",
+"s": "TO-48068-K7K-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "KIJANG 7K (LOWER ARM KIRI)",
+"o": "48069-28040",
+"s": "TO-48069-K7K-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "INNOVA '04-'15 (LOWER ARM KANAN)",
+"o": "48068-OK010",
+"s": "TO-48068-INV-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "INNOVA '04-'15 (LOWER ARM KIRI)",
+"o": "48069-OK010",
+"s": "TO-48069-INV-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "AVANZA '04-'10 (LOWER ARM KANAN)",
+"o": "48068-BZ010",
+"s": "TO-48068-AVZ-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "AVANZA '04-'10 (LOWER ARM KIRI)",
+"o": "48069-BZ010",
+"s": "TO-48069-AVZ-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "AVANZA NEW '11-'16, AVANZA VELOZ, XENIA NEW '11-'16 (LOWER ARM KANAN)",
+"o": "48068-BZ160",
+"s": "TO-48068-AVN-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "AVANZA NEW '11-'16, AVANZA VELOZ, XENIA NEW '11-'16 (LOWER ARM KIRI)",
+"o": "48069-BZ160",
+"s": "TO-48069-AVN-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "HILUX '2008 S-CB (LOWER ARM KANAN)",
+"o": "48068-OK050",
+"s": "TO-48068-HLX-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "HILUX '2008 S-CB (LOWER ARM KIRI)",
+"o": "48069-OK050",
+"s": "TO-48069-HLX-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "VIOS '03-'07 (LOWER ARM KANAN)",
+"o": "48068-59035",
+"s": "TO-48068-VIO-1800"
+},
+{
+"c": "lower-arm",
+"k": "Toyota",
+"m": "VIOS '03-'07 (LOWER ARM KIRI)",
+"o": "48069-59035",
+"s": "TO-48069-VIO-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "S88 (LOWER ARM KANAN)",
+"o": "48068-87507",
+"s": "DA-48068-S88-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "S88 (LOWER ARM KIRI)",
+"o": "48069-87507",
+"s": "DA-48069-S88-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "S91 (LOWER ARM KANAN)",
+"o": "48068-87515",
+"s": "DA-48068-S91-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "S91 (LOWER ARM KIRI)",
+"o": "48069-87515",
+"s": "DA-48069-S91-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "TARUNA (LOWER ARM KANAN)",
+"o": "48068-87401",
+"s": "DA-48068-TAR-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "TARUNA (LOWER ARM KIRI)",
+"o": "48069-87401",
+"s": "DA-48069-TAR-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "TARUNA EFI (LOWER ARM KANAN)",
+"o": "48068-87405",
+"s": "DA-48068-TAE-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "TARUNA EFI (LOWER ARM KIRI)",
+"o": "48069-87405",
+"s": "DA-48069-TAE-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "GRAN MAX 07- ON (LOWER ARM KANAN)",
+"o": "48068-BZ080",
+"s": "DA-48068-GMX-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "GRAN MAX 07- ON (LOWER ARM KIRI)",
+"o": "48069-BZ080",
+"s": "DA-48069-GMX-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "S75 (LOWER ARM KANAN)",
+"o": "48068-87501",
+"s": "DA-48068-S75-1800"
+},
+{
+"c": "lower-arm",
+"k": "Daihatsu",
+"m": "S75 (LOWER ARM KIRI)",
+"o": "48069-87501",
+"s": "DA-48069-S75-1800"
+},
+{
+"c": "lower-arm",
+"k": "Honda",
+"m": "JAZZ '04-'07 (LOWER ARM KANAN)",
+"o": "51350-SAE-TOI",
+"s": "H4-51350-JAZ-1800"
+},
+{
+"c": "lower-arm",
+"k": "Honda",
+"m": "JAZZ '04-'07 (LOWER ARM KIRI)",
+"o": "51360-SAE-TOI",
+"s": "H4-51360-JAZ-1800"
+},
+{
+"c": "lower-arm",
+"k": "Isuzu",
+"m": "PANTHER 2.3 & 2.5 (LOWER ARM KANAN)",
+"o": "8-94223-221-2",
+"s": "IS-89421-P25-1800"
+},
+{
+"c": "lower-arm",
+"k": "Isuzu",
+"m": "PANTHER 2.3 & 2.5 (LOWER ARM KIRI)",
+"o": "8-94223-222-2",
+"s": "IS-89422-P25-1800"
+},
+{
+"c": "lower-arm",
+"k": "Isuzu",
+"m": "PANTHER 2.5 TOURING (LOWER ARM KANAN)",
+"o": "8-94459-460",
+"s": "IS-89440-P25-1810"
+},
+{
+"c": "lower-arm",
+"k": "Isuzu",
+"m": "PANTHER 2.5 TOURING (LOWER ARM KIRI)",
+"o": "8-94459-461",
+"s": "IS-89441-P25-1810"
+},
+{
+"c": "lower-arm",
+"k": "Mitsubishi",
+"m": "L300 BENSIN (LOWER ARM KANAN/KIRI)",
+"o": "MB-303856",
+"s": "MI-30385-L3B-1800"
+},
+{
+"c": "lower-arm",
+"k": "Mitsubishi",
+"m": "KUDA (LOWER ARM KANAN)",
+"o": "MR-210431",
+"s": "MI-21041-KUD-1800"
+},
+{
+"c": "lower-arm",
+"k": "Mitsubishi",
+"m": "KUDA (LOWER ARM KIRI)",
+"o": "MR-210430",
+"s": "MI-21040-KUD-1800"
+},
+{
+"c": "lower-arm",
+"k": "Mitsubishi",
+"m": "L300 DIESEL (LOWER ARM KANAN)",
+"o": "MB-349944",
+"s": "MI-34994-L3D-1800"
+},
+{
+"c": "lower-arm",
+"k": "Mitsubishi",
+"m": "L300 DIESEL (LOWER ARM KIRI)",
+"o": "MB-349943",
+"s": "MI-34993-L3D-1800"
+},
+{
+"c": "lower-arm",
+"k": "Suzuki",
+"m": "CARRY ST 100 (LOWER ARM KANAN/KIRI)",
+"o": "45200-79001",
+"s": "S4-45200-EXT-1810"
+},
+{
+"c": "lower-arm",
+"k": "Suzuki",
+"m": "FUTURA, MITSUBISHI T 120 SS (LOWER ARM KANAN/KIRI)",
+"o": "45200-77500",
+"s": "S4-45200-FUT-1800"
+},
+{
+"c": "lower-arm",
+"k": "Suzuki",
+"m": "APV (LOWER ARM KANAN/KIRI)",
+"o": "45200-61J00",
+"s": "S4-45200-FUT-1810"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "KIJANG KF40 / 50 (UPPER ARM KANAN)",
+"o": "48610-28012",
+"s": "TO-48610-K5K-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "KIJANG KF40 / 50 (UPPER ARM KIRI)",
+"o": "48630-28012",
+"s": "TO-48630-K5K-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "KIJANG KF 10/20 (UPPER ARM KANAN)",
+"o": "48066-27011-A",
+"s": "TO-48066-K3K-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "KIJANG KF 10/20 (UPPER ARM KIRI)",
+"o": "48067-27011-A",
+"s": "TO-48067-K3K-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "INNOVA '04-15 (UPPER ARM KANAN)",
+"o": "48610-OK020",
+"s": "TO-48610-INV-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "INNOVA '04-15 (UPPER ARM KIRI)",
+"o": "48630-OK020",
+"s": "TO-48630-INV-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "HILUX 2008 S-CB (UPPER ARM KANAN)",
+"o": "48610-OK050",
+"s": "TO-48610-HLX-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "HILUX 2008 S-CB (UPPER ARM KIRI)",
+"o": "48630-OK050",
+"s": "TO-48630-HLX-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "FORTUNER '05-15 (UPPER ARM KANAN)",
+"o": "48610-OK040",
+"s": "TO-48610-FTN-1800"
+},
+{
+"c": "upper-arm",
+"k": "Toyota",
+"m": "FORTUNER '05-15 (UPPER ARM KIRI)",
+"o": "48630-OK040",
+"s": "TO-48630-FTN-1800"
+},
+{
+"c": "upper-arm",
+"k": "Mitsubishi & Isuzu",
+"m": "L300 (UPPER ARM KANAN/KIRI)",
+"o": "MB-109893",
+"s": "MI-10989-L3D-1800"
+},
+{
+"c": "upper-arm",
+"k": "Mitsubishi & Isuzu",
+"m": "PANTHER (UPPER ARM KANAN/KIRI)",
+"o": "8-94226-936-1",
+"s": "IS-89420-P25-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "KIJANG KF 4K, 5K, 7K (ALL), 2L (LOWER LH/RH)",
+"o": "48061-27011",
+"s": "TO-48061-K7K-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "KIJANG 4K, 5K, KIJANG 7K (S) (UPPER FR)",
+"o": "48632-27010",
+"s": "TO-48632-K5K-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "KIJANG 4K, 5K, KIJANG 7K (L) (UPPER RR)",
+"o": "48635-28010",
+"s": "TO-48635-K5K-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "AVANZA '04-'12, DAIHATSU XENIA (LOWER ARM BESAR)",
+"o": "48065-BZ010",
+"s": "TO-48065-AVZ-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "AVANZA '04-'12, DAIHATSU XENIA (LOWER ARM KECIL)",
+"o": "48062-BZ010",
+"s": "TO-48062-AVZ-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "AVANZA '04-'16 (REAR LOWER CONTROL ARM)",
+"o": "48704-BZ010",
+"s": "TO-48704-AVZ-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "AVANZA '04-'16 (REAR UPPER CONTROL)",
+"o": "48705-BZ010",
+"s": "TO-48705-AVZ-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "INNOVA '04-'15 (LOWER ARM BESAR)",
+"o": "48655-OK010",
+"s": "TO-48655-INV-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "INNOVA '04-'15 (LOWER ARM KECIL)",
+"o": "48654-OK010",
+"s": "TO-48654-INV-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "INNOVA (UPPER ARM)",
+"o": "48632-OK020",
+"s": "TO-48632-INV-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "HILUX 2008 (S-CB) (LOWER ARM BESAR)",
+"o": "48655-OK050",
+"s": "TO-48655-HLX-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "HILUX 2008 (S-CB) (LOWER ARM KECIL)",
+"o": "48654-OK050",
+"s": "TO-48654-HLX-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "RUSH '06-'17 (LOWER ARM BESAR)",
+"o": "48065-BZ060",
+"s": "TO-48065-RUS-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "RUSH '06-'17 (LOWER ARM KECIL)",
+"o": "48062-BZ060",
+"s": "TO-48062-RUS-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "VIOS '03-'07 (LOWER ARM BESAR)",
+"o": "48655-0D060",
+"s": "TO-48655-VIO-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "VIOS '03-'07 (LOWER ARM KECIL)",
+"o": "48654-0D040",
+"s": "TO-48654-VIO-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "HILUX (UPPER ARM)",
+"o": "48632-OK050",
+"s": "TO-48632-HLX-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "AVANZA NEW '12-'16, AVANZA VELOZ '12-'16, XENIA NEW (BUSH LOWER ARM BESAR)",
+"o": "48065-BZ160",
+"s": "TO-48065-AVN-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "AVANZA NEW '12-'16, AVANZA VELOZ '12-'16, XENIA NEW (BUSH LOWER ARM KECIL)",
+"o": "48062-BZ160",
+"s": "TO-48062-AVN-1800"
+},
+{
+"c": "bush-arm",
+"k": "Toyota",
+"m": "FORTUNER '05-'15 (BUSH UPPER ARM)",
+"o": "48062-BZ160",
+"s": "TO-48062-FTN-1800"
+},
+{
+"c": "bush-arm",
+"k": "Daihatsu",
+"m": "ZEBRA S88, S89, FUTURA (CENTER ARM)",
+"o": "45425-87506",
+"s": "DA-45425-S88-1800"
+},
+{
+"c": "bush-arm",
+"k": "Daihatsu",
+"m": "ZEBRA S88, S89 (LOWER ARM)",
+"o": "48654-87507",
+"s": "DA-48060-S88-1800"
+},
+{
+"c": "bush-arm",
+"k": "Daihatsu",
+"m": "ESPASS S91, S92 (LOWER ARM)",
+"o": "48654-87515",
+"s": "DA-48060-S92-1800"
+},
+{
+"c": "bush-arm",
+"k": "Daihatsu",
+"m": "TARUNA (LOWER ARM BESAR)",
+"o": "48655-87401",
+"s": "DA-48655-TAR-1800"
+},
+{
+"c": "bush-arm",
+"k": "Daihatsu",
+"m": "TARUNA (LOWER ARM KECIL)",
+"o": "48654-87401",
+"s": "DA-48654-TAR-1800"
+},
+{
+"c": "bush-arm",
+"k": "Daihatsu",
+"m": "GRANDMAX 07- ON (LOWER ARM BESAR)",
+"o": "48065-BZ080-N",
+"s": "DA-48065-GMX-1800"
+},
+{
+"c": "bush-arm",
+"k": "Daihatsu",
+"m": "GRANDMAX 07- ON (LOWER ARM KECIL)",
+"o": "48062-BZ080-N",
+"s": "DA-48062-GMX-1800"
+},
+{
+"c": "bush-arm",
+"k": "Mitsubishi",
+"m": "L-300 (LOWER ARM +PLAT WASHER)",
+"o": "MB-109936",
+"s": "MI-10993-L30-1800"
+},
+{
+"c": "bush-arm",
+"k": "Mitsubishi",
+"m": "KUDA (LOWER ARM)",
+"o": "MR-N8001",
+"s": "MI-N8001-KUD-1800"
+},
+{
+"c": "bush-arm",
+"k": "Isuzu",
+"m": "PANTHER TBR 53 (LOWER ARM)",
+"o": "8-94223-366-0",
+"s": "IS-94223-P23-1800"
+},
+{
+"c": "bush-arm",
+"k": "Isuzu",
+"m": "PANTHER TBR 52 (UPPER ARM)",
+"o": "8-94408-840-3",
+"s": "IS-94408-P23-1800"
+},
+{
+"c": "bush-arm",
+"k": "Suzuki",
+"m": "FUTURA (LOWER ARM)",
+"o": "09319-12045-000",
+"s": "S4-09319-FUT-1800"
+},
+{
+"c": "bush-arm",
+"k": "Suzuki",
+"m": "CARRY ST 100, EXTRA (LOWER ARM)",
+"o": "09319-10030-000",
+"s": "S4-09319-ST1-1800"
+},
+{
+"c": "bush-arm",
+"k": "Suzuki",
+"m": "CARRY EXTRA (CENTER ARM)",
+"o": "48750-79030",
+"s": "S4-48750-EXT-1800"
+},
+{
+"c": "bush-arm",
+"k": "Honda",
+"m": "JAZZ (LOWER ARM BESAR)",
+"o": "51391-SEL-701",
+"s": "H4-51391-JAZ-1800"
+},
+{
+"c": "bush-arm",
+"k": "Honda",
+"m": "JAZZ (LOWER ARM KECIL)",
+"o": "51392-SEL-701",
+"s": "H4-51392-JAZ-1800"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "ALL NEW XENIA/AVANZA, XENIA/AVANZA, VELOZ (R/L) 04-16",
+"o": "48820-BZ010",
+"s": "TO-48820-AVZ-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "AYLA / AGYA (R/L) 13-16",
+"o": "48820-BZ040",
+"s": "TO-48820-AGY-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "FORTUNER '05-'15 ( LH )",
+"o": "48810-0K010",
+"s": "TO-48810-FTN-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "FORTUNER '05-'15 (RH)",
+"o": "48820-0K030",
+"s": "TO-48820-FTN-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "TERIOS / RUSH (R/L) '06-'17",
+"o": "48820-B0020",
+"s": "TO-48820-RUS-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "VIOS '03-'07 (R/L)",
+"o": "48819-52010",
+"s": "TO-48820-VIO-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "YARIS / NEW VIOS '07-'12 FR (R/L)",
+"o": "48820-0D020",
+"s": "TO-48820-YAR-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Toyota",
+"m": "CALYA/SIGRA",
+"o": "48820-BZ060",
+"s": "TO-48820-CLY-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Mitsubishi",
+"m": "L200 / TRITON / PAJERO SPORT '09-'15 (RH)",
+"o": "MR992310",
+"s": "MI-99231-L20-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Mitsubishi",
+"m": "L200 / TRITON / PAJERO SPORT '09-'15 (LH)",
+"o": "MR992309",
+"s": "MI-99230-L20-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Daihatsu",
+"m": "GRANMAX / LUXIO (R/L) 07- ON",
+"o": "48820-97503",
+"s": "DA-48820-GMX-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Suzuki",
+"m": "APV (R/L)",
+"o": "42420 - 61J00",
+"s": "S4-42420-APV-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Honda",
+"m": "FREED (R/L)",
+"o": "51320-SYY-003",
+"s": "H4-51320-FRD-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Honda",
+"m": "JAZZ '04-'07 / CITY V-TEC '06-'07 (RH)",
+"o": "51320-SAE-T01",
+"s": "H4-51320-JAZ-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Honda",
+"m": "JAZZ '04-'07 / CITY V-TEC '06-'07 (LH)",
+"o": "51321-SAE-T01",
+"s": "H4-51321-JAZ-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Honda",
+"m": "JAZZ RS '08-'12 (R/L)",
+"o": "51320-TFO-T01",
+"s": "H4-51320-JRS-1900"
+},
+{
+"c": "stabilizer-link",
+"k": "Nissan",
+"m": "LIVINA '06-'13 (R/L)",
+"o": "54618-ED000",
+"s": "NI-54618-LIV-1900"
+},
+{
+"c": "shock-support",
+"k": "Toyota",
+"m": "XENIA/AVANZA 04-11 (ASSY) R=L",
+"o": "48609-BZ010",
+"s": "TO-48609-AVZ-1800"
+},
+{
+"c": "shock-support",
+"k": "Toyota",
+"m": "VIOS '02-'06 R/L",
+"o": "48609-OD080",
+"s": "TO-48609-VIO-1800"
+},
+{
+"c": "shock-support",
+"k": "Toyota",
+"m": "AVANZA-XENIA NEW '12-'16, VELOZ R/L, CALYA, SIGRA",
+"o": "48609-BZ070",
+"s": "TO-48609-AVN-1800"
+},
+{
+"c": "shock-support",
+"k": "Daihatsu",
+"m": "ZEBRA S-88 R/L",
+"o": "48609-87507",
+"s": "DA-48609-S88-1800"
+},
+{
+"c": "shock-support",
+"k": "Daihatsu",
+"m": "TARUNA R/L",
+"o": "48609-87707",
+"s": "DA-48609-TAR-1800"
+},
+{
+"c": "shock-support",
+"k": "Daihatsu",
+"m": "GRAN MAX R/L '07- ON",
+"o": "48609-BZ050",
+"s": "DA-48609-GMX-1800"
+},
+{
+"c": "shock-support",
+"k": "Suzuki",
+"m": "CARRY ST-100 RH",
+"o": "41710-79010",
+"s": "S4-41710-ST1-1800"
+},
+{
+"c": "shock-support",
+"k": "Suzuki",
+"m": "CARRY ST-100 LH",
+"o": "41750-79010",
+"s": "S4-41750-ST1-1800"
+},
+{
+"c": "shock-support",
+"k": "Suzuki",
+"m": "FUTURA R/L",
+"o": "41710-85000",
+"s": "S4-41710-FUT-1800"
+},
+{
+"c": "shock-support",
+"k": "Suzuki",
+"m": "FUTURA/APV (KARET) R=L",
+"o": "41721-77500",
+"s": "S4-41721-FUT-1800"
+},
+{
+"c": "shock-support",
+"k": "Honda",
+"m": "JAZZ '04-'07 (KARET) R=L",
+"o": "51920-SAA-015",
+"s": "H4-51920-JAZ-1800"
+},
+{
+"c": "shock-support",
+"k": "Nissan",
+"m": "LIVINA GRAND '07-'14 RH",
+"o": "54320- ED001",
+"s": "NI-5432R-LIV-1800"
+},
+{
+"c": "shock-support",
+"k": "Nissan",
+"m": "LIVINA GRAND '07-'14 LH",
+"o": "54321-ED001",
+"s": "NI-5432L-LIV-1800"
+},
+{
+"c": "cartridge",
+"k": "Daihatsu",
+"m": "DAIHATSU ESPASS (TABUNG BAWAAN KYB)",
+"o": "SC7611A",
+"s": "DA-7611A-S91-1700"
+},
+{
+"c": "cartridge",
+"k": "Daihatsu",
+"m": "DAIHATSU ESPASS (TABUNG BAWAAN SHOWA)",
+"o": "SC7611S",
+"s": "DA-7611S-S91-1700"
+},
+{
+"c": "cartridge",
+"k": "Daihatsu",
+"m": "DAIHATSU ZEBRA S88",
+"o": "SC7614",
+"s": "DA-7614A-S88-1700"
+},
+{
+"c": "cartridge",
+"k": "Suzuki",
+"m": "SUZUKI CARRY EXTRA",
+"o": "SC7615",
+"s": "S4-7615A-CRY-1700"
+},
+{
+"c": "cartridge",
+"k": "Suzuki",
+"m": "SUZUKI FUTURA / T120SS",
+"o": "SC7616",
+"s": "S4-7616A-FUT-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "KIJANG GEN 4th - FRONT",
+"o": "",
+"s": "TO-48510-K7K-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "KIJANG GEN 4th - REAR",
+"o": "",
+"s": "TO-48530-K7K-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "NEW RUSH/TERIOS - FRONT (17-ON)",
+"o": "",
+"s": "TO-48510-RUN-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "NEW RUSH/TERIOS - REAR (17-ON)",
+"o": "",
+"s": "TO-48530-RUN-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "NEW VIOS/YARIS - FRONT ('06-'12)",
+"o": "48510-09N51/ 48520-09G01",
+"s": "TO-48510-VIN-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "NEW VIOS/YARIS - REAR ('06-'12)",
+"o": "48530-09L01",
+"s": "TO-48530-VIN-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "AGYA/AYLA - FRONT ('13-on)",
+"o": "48510-BZ860/48520- BZ860",
+"s": "TO-48510-AGY-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "AGYA/AYLA - REAR ('13-on)",
+"o": "48531-BZ540-001",
+"s": "TO-48530-AGY-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "XENIA / AVANZA - FRONT ('04-'11)",
+"o": "48510-BZ070/ 48520-BZ070",
+"s": "TO-48510-AVZ-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "ALL NEW XENIA / AVANZA VELOZ - FRONT ('11- '15)",
+"o": "48510-BZ750/ 48520- BZ750",
+"s": "TO-48510-AVN-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "TERIOS / RUSH - FRONT ('07 - '17)",
+"o": "48510-BZ450/ 48520- BZ450",
+"s": "TO-48510-RUS-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "XENIA / AVANZA, ALL NEW XENIA / AVANZA VELOZ ('04-on), GRAND MAX (MINIBUS) ('08-on), TERIOS, RUSH ('07-'17) REAR",
+"o": "48531-BZ090",
+"s": "TO-48530-AVZ-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "GREAT / COROLLA (FRONT)",
+"o": "48510-19425/48520- 19145",
+"s": "TO-48510-GRE-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "GREAT / COROLLA (REAR)",
+"o": "48530-12550/48540- 12490",
+"s": "TO-48530-GRE-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "SOLUNA - FRONT ('00-'03)",
+"o": "48510-0A010/48520- 0A010",
+"s": "TO-48510-SOL-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "STARLET EP 80 ('90 -ON) (FRONT)",
+"o": "333067/333068",
+"s": "TO-48510-STA-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "SOLUNA/STARLET EP 80 (REAR)",
+"o": "48530-0A020",
+"s": "TO-48530-SOL-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "CALYA / SIGRA FRONT",
+"o": "48510-BZB50/48520- BZ660",
+"s": "TO-48510-CLY-1700"
+},
+{
+"c": "shock",
+"k": "Toyota",
+"m": "CALYA/SIGRA REAR",
+"o": "48530-BZ160",
+"s": "TO-48530-CLY-1700"
+},
+{
+"c": "shock",
+"k": "Daihatsu",
+"m": "GRAN MAX (FRONT)",
+"o": "48510-BZ421",
+"s": "DA-48510-GMX-1700"
+},
+{
+"c": "shock",
+"k": "Daihatsu",
+"m": "GRAN MAX PICK UP (REAR)",
+"o": "48530-BZ051",
+"s": "DA-48530-GMX-1700"
+},
+{
+"c": "shock",
+"k": "Daihatsu",
+"m": "SIRION (FRONT)",
+"o": "48510-BZ050",
+"s": "DA-48510-SIR-1700"
+},
+{
+"c": "shock",
+"k": "Daihatsu",
+"m": "SIRION (REAR)",
+"o": "48531-BZ040",
+"s": "DA-48530-SIR-1700"
+},
+{
+"c": "shock",
+"k": "Suzuki",
+"m": "FUTURA (REAR)",
+"o": "41700-77560",
+"s": "S4-41800-FUT-1700"
+},
+{
+"c": "shock",
+"k": "Suzuki",
+"m": "ERTIGA - FRONT ('13-on)",
+"o": "41601M60M00 / 41602M60M00",
+"s": "S4-41601-ER3-1700"
+},
+{
+"c": "shock",
+"k": "Suzuki",
+"m": "ERTIGA - REAR ('13 -on)",
+"o": "41800-M60M00",
+"s": "S4-41800-ER3-1700"
+},
+{
+"c": "shock",
+"k": "Suzuki",
+"m": "APV TYPE L,X (FRONT)",
+"o": "41601-61J20/41602- 61J20 APV SD X",
+"s": "S4-41601-APV-1700"
+},
+{
+"c": "shock",
+"k": "Suzuki",
+"m": "APV ARENA - FRONT (2004-ON)",
+"o": "41601-60K10/ 41602- 60K10 APVII SGX GL GX",
+"s": "S4-41601-ARN-1700"
+},
+{
+"c": "shock",
+"k": "Suzuki",
+"m": "SUZUKI NEW CARRY PICK UP FRONT (2019 - ON)",
+"o": "",
+"s": "S4-41601-CRY-1700"
+},
+{
+"c": "shock",
+"k": "Honda",
+"m": "MOBILIO - REAR ('14-on)",
+"o": "52610-TE7-K02",
+"s": "H4-52610-MOB-1700"
+},
+{
+"c": "shock",
+"k": "Honda",
+"m": "JAZZ GD3 / CITY NEW'03 - FRONT ('04-'08)",
+"o": "333410-51605-SAE- T02 / 333411-51606- SAE-T02",
+"s": "H4-51605-JAZ-1700"
+},
+{
+"c": "shock",
+"k": "Honda",
+"m": "JAZZ (GD3) / CITY NEW'03 - REAR ('04-'08)",
+"o": "343381-52610-SAE- T040",
+"s": "H4-52610-JAZ-1700"
+},
+{
+"c": "shock",
+"k": "Nissan",
+"m": "MARCH - FRONT ('10-on)",
+"o": "E4302-IHJ1A/E4303- IHJ1A",
+"s": "NI-E4320-MAR-1700"
+},
+{
+"c": "shock",
+"k": "Nissan",
+"m": "MARCH - REAR ('10-on)",
+"o": "E6210-IHH25",
+"s": "NI-E6210-MAR-1700"
+},
+{
+"c": "shock",
+"k": "Mitsubishi",
+"m": "Mitsubishi L-300 REAR",
+"o": "",
+"s": "MI-11077-L3D-1700"
+},
+{
+"c": "shock",
+"k": "Mitsubishi",
+"m": "FR BIG S/A CANTER, DUTRO, DYNA (FRONT)",
+"o": "",
+"s": "11-FRBSA-55"
+},
+{
+"c": "shock",
+"k": "Mitsubishi",
+"m": "RR BIG S/A CANTER, DUTRO, DYNA (REAR)",
+"o": "",
+"s": "11-RRBSA-55"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (12\")",
+"o": "WIPER BLADE 12\"/300 mm (HOOK TYPE)",
+"s": "12-WBC12H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (13\")",
+"o": "WIPER BLADE 13\"/325 mm (HOOK TYPE)",
+"s": "12-WBC13H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (14\")",
+"o": "WIPER BLADE 14\"/350 mm (HOOK TYPE)",
+"s": "12-WBC14H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (15\")",
+"o": "WIPER BLADE 15\"/375 mm (HOOK TYPE)",
+"s": "12-WBC15H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (16\")",
+"o": "WIPER BLADE 16\"/400 mm (HOOK TYPE)",
+"s": "12-WBC16H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (17\")",
+"o": "WIPER BLADE 17\"/425 mm (HOOK TYPE)",
+"s": "12-WBC17H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (18\")",
+"o": "WIPER BLADE 18\"/450 mm (HOOK TYPE)",
+"s": "12-WBC18H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (19\")",
+"o": "WIPER BLADE 19\"/475 mm (HOOK TYPE)",
+"s": "12-WBC19H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (20\")",
+"o": "WIPER BLADE 20\"/500 mm (HOOK TYPE)",
+"s": "12-WBC20H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (21\")",
+"o": "WIPER BLADE 21\"/525 mm (HOOK TYPE)",
+"s": "12-WBC21H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (22\")",
+"o": "WIPER BLADE 22\"/550 mm (HOOK TYPE)",
+"s": "12-WBC22H"
+},
+{
+"c": "wiper",
+"k": "",
+"m": "SEMUA MOBIL (24\")",
+"o": "WIPER BLADE 24\"/600 mm (HOOK TYPE)",
+"s": "12-WBC24H"
+},
+{
+"c": "stay-damper",
+"k": "",
+"m": "ESPASS RH/LH",
+"o": "6850/60-87Z04- 001",
+"s": "DA-6895S-ESP-1700"
+},
+{
+"c": "wheel-bearing",
+"k": "",
+"m": "Calya/Sigra 16-On ABS, All New Avanza/Xenia 22- On ABS, All New Veloz 22-On ABS, All New Rush/Terios 18-On ABS, Raize/Rocky 21-On ABS, GranMax Juli 22-On ABS",
+"o": "43560-BZ050-V0",
+"s": "TO-43560-AV3-1100"
+},
+{
+"c": "wheel-bearing",
+"k": "",
+"m": "Brio 16-On ABS, Mobilio 14-On ABS, Jazz Gen 2 GE8 10-13 ABS, Jazz Gen 3 GK5 14-21 ABS",
+"o": "44300-T5G-H510- M1",
+"s": "H4-44300-BRO-1100"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 12V 21W LAMPU SEIN / MUNDUR 12V 21 WATT BA15S-S25-P21W",
+"o": "",
+"s": "11-12S2521BA15S"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 12V 21/5W LAMPU REM 12V 21/5 WATT BAY15D-S25- P21/5W",
+"o": "",
+"s": "11-12S25215BAY15"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 12V 10W LAMPU AKSESORIS 12V 10 WATT BA15S-G18-R10W",
+"o": "",
+"s": "11-12G1810BA15S"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 12V 5W LAMPU AKSESORIS 12V 5 WATT BA15S-G18-R5W",
+"o": "",
+"s": "11-12G185BA15S"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 12V 5W- LAMPU SENJA / PLAT NOMOR 12V 5 WATT T10 -W5W",
+"o": "",
+"s": "11-12T105"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 12V 21W LAMPU SEIN WARNA KUNING 12V 21 WATT BAU15S-S25 Amber -PY21W",
+"o": "",
+"s": "11-12S2521BAU15SY"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 24V 21W LAMPU SEIN / MUNDUR 24V 21 WATT BA15S-S25-P21W",
+"o": "",
+"s": "11-24S2521BA15S"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 24V 21/5W LAMPU REM 24V 21/5 WATT BAY15D-S25- P21/5W",
+"o": "",
+"s": "11-24S25215BAY15"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 24V 10W LAMPU AKSESORIS 24V 10 WATT BA15S-G18-R10W",
+"o": "",
+"s": "11-24G1810BA15S"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 24V 5W LAMPU AKSESORIS 24V 5 WATT BA15S-G18-R5W",
+"o": "",
+"s": "11-24G185BA15S"
+},
+{
+"c": "bulb",
+"k": "",
+"m": "BULB AM 24V 5W- LAMPU SENJA / PLAT NOMOR 24V 5 WATT T10 -W5W",
+"o": "",
+"s": "11-24T105"
+},
+{
+"c": "bulb-halogen",
+"k": "",
+"m": "BULB AM H4 12 V LAMPU DEPAN H4 12V 60/55 WATT 60/55W P43T CLEAR",
+"o": "",
+"s": "11-12H46055P43TC"
+},
+{
+"c": "bulb-halogen",
+"k": "",
+"m": "BULB AM H4 12 V LAMPU DEPAN H4 12V 100/90 WATT 100/90W P43T CLEAR",
+"o": "",
+"s": "11-12H410090P43TC"
+},
+{
+"c": "bulb-halogen",
+"k": "",
+"m": "BULB AM H4 24 V LAMPU DEPAN H4 24V 75/70 WATT 75/70W P43T CLEAR",
+"o": "",
+"s": "11-24H47570P43TC"
+},
+{
+"c": "bulb-halogen",
+"k": "",
+"m": "BULB AM H4 24 V LAMPU DEPAN H4 24V 100/90 WATT 100/90W P43T CLEAR",
+"o": "",
+"s": "11-24H410090P43TC"
+},
+{
+"c": "horn",
+"k": "",
+"m": "SEMUA MOBIL (HORN 12V DISC STANDARD) 11-12VHDS-75HL",
+"o": "",
+"s": "11-12VHDS-75HL"
+},
+{
+"c": "horn",
+"k": "",
+"m": "SEMUA MOBIL (HORN 12 V SNAIL / KEONG) 11-12VHSK-80HL",
+"o": "",
+"s": "11-12VHSK-80HL"
+},
+{
+"c": "tire",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (HEAVY DUTY) (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-P75016-14PRTB11",
+"g": "PAKET BAN LUAR, BAN DALAM & BAN PERUT (TIRE, TUBE, & FLAP PACKAGE)"
+},
+{
+"c": "tire",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (HEAVY DUTY) (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-P75016-14PRTB12",
+"g": "PAKET BAN LUAR, BAN DALAM & BAN PERUT (TIRE, TUBE, & FLAP PACKAGE)"
+},
+{
+"c": "tire",
+"k": "",
+"m": "TRUK ENGKEL 4 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-P75015-12PRTB11",
+"g": "PAKET BAN LUAR, BAN DALAM & BAN PERUT (TIRE, TUBE, & FLAP PACKAGE)"
+},
+{
+"c": "tire",
+"k": "",
+"m": "GRAN MAX PICK UP, SUZUKI FUTURA, MITSUBISHI COLT T120SS, DAIHATSU ZEBRA, ESPASS",
+"o": "",
+"s": "16-60013-8PRTB10",
+"g": "BAN LUAR (TIRE)"
+},
+{
+"c": "tire",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (HEAVY DUTY) (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-75016-14PRTB11",
+"g": "BAN LUAR (TIRE)"
+},
+{
+"c": "tire",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (HEAVY DUTY) (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-75016-14PRTB12",
+"g": "BAN LUAR (TIRE)"
+},
+{
+"c": "tire",
+"k": "",
+"m": "TRUK ENGKEL 4 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-75015-12PRTB11",
+"g": "BAN LUAR (TIRE)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "SUZUKI CARRY 1000, ST 100",
+"o": "",
+"s": "12-50012-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "GRAN MAX PICK UP, SUZUKI FUTURA, MITSUBISHI COLT T120SS, DAIHATSU ZEBRA, ESPASS",
+"o": "",
+"s": "12-55013-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "MITSUBISHI L 300",
+"o": "",
+"s": "12-60014-0000X",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK ENGKEL 4 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-70015-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK ENGKEL 4 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-70015R-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-70016-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-70016L-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-75016-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-75016L-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK TRONTON 10 BAN",
+"o": "",
+"s": "12-90020-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK TRONTON 10 BAN",
+"o": "",
+"s": "12-100020-00000",
+"g": "BAN DALAM (TUBE - BUTYL)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK ENGKEL 4 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-75015-FLAP",
+"g": "BAN PERUT (FLAP)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK DOUBLE 6 BAN (MITSUBISHI CANTER, HINO DUTRO, TOYOTA DYNA, ISUZU ELF)",
+"o": "",
+"s": "12-75016-FLAP",
+"g": "BAN PERUT (FLAP)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK TRONTON 10 BAN",
+"o": "",
+"s": "12-82520-FLAP",
+"g": "BAN PERUT (FLAP)"
+},
+{
+"c": "tube",
+"k": "",
+"m": "TRUK TRONTON 10 BAN",
+"o": "",
+"s": "12-100020-FLAP",
+"g": "BAN PERUT (FLAP)"
+}
+]

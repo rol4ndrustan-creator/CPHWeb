@@ -1,0 +1,352 @@
+{
+ "ind-smelters": {
+  "src": "stock/ind-smelters",
+  "alt": "Molten metal poured from a ladle at a metallurgical furnace",
+  "title": "Metallurgical Furnace in Guwahati, Assam.jpg",
+  "author": "Donvikro",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metallurgical_Furnace_in_Guwahati,_Assam.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "svc-cost-analysis": {
+  "src": "stock/svc-cost-analysis",
+  "alt": "Truck tractor in a fleet maintenance workshop",
+  "title": "Truck Repair - panoramio.jpg",
+  "author": "BEAR RV",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Truck_Repair_-_panoramio.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-construction": {
+  "src": "stock/ind-construction",
+  "alt": "Excavator loading a mobile crusher at a stone quarry",
+  "title": "Excavator, Callow Rock Quarry - geograph.org.uk - 5964712.jpg",
+  "author": "Derek Harper",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Excavator,_Callow_Rock_Quarry_-_geograph.org.uk_-_5964712.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-plantation": {
+  "src": "stock/ind-plantation",
+  "alt": "Oil palm plantation on hillsides with an estate road",
+  "title": "Kunak-District Sabah Oil-palm-plantation-01.jpg",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kunak-District_Sabah_Oil-palm-plantation-01.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "ind-ports": {
+  "src": "stock/ind-ports",
+  "alt": "Ship-to-shore container cranes at a port terminal",
+  "title": "Red Hook Container Terminal New York September 2016 002.jpg",
+  "author": "King of Hearts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Hook_Container_Terminal_New_York_September_2016_002.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "svc-tire-management": {
+  "src": "stock/svc-tire-management",
+  "alt": "Technicians mounting a heavy truck tire on a tire changer",
+  "title": "Fire truck, MHE shop drives Spangdahlem's heavy equipment forward (6207372).jpg",
+  "author": "U.S. Air Force photo by Airman 1st Class Branden Rae",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Fire_truck,_MHE_shop_drives_Spangdahlem%27s_heavy_equipment_forward_(6207372).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-pc200": {
+  "src": "vehicles/pc200",
+  "alt": "",
+  "title": "Komatsu PC200-8 Hydraulic Excavator -Rakhu Bhagawati,Myagdi-0462.jpg (background removed)",
+  "author": "Bijay Chaurasia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Komatsu_PC200-8_Hydraulic_Excavator_-Rakhu_Bhagawati,Myagdi-0462.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-pc2000": {
+  "src": "vehicles/pc2000",
+  "alt": "",
+  "title": "Komatsu PC8000, Super Pit, 2016.jpg (background removed)",
+  "author": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Komatsu_PC8000,_Super_Pit,_2016.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-avanza": {
+  "src": "vehicles/avanza",
+  "alt": "",
+  "title": "Toyota Avanza 1.5 G 2022.jpg (background removed)",
+  "author": "Ethan Llamas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Toyota_Avanza_1.5_G_2022.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-axor": {
+  "src": "vehicles/axor",
+  "alt": "",
+  "title": "Mercedes-Benz Axor 2528 CH Tanker Truck (Mining Indonesia 2026).jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Axor_2528_CH_Tanker_Truck_(Mining_Indonesia_2026).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-beat": {
+  "src": "vehicles/beat",
+  "alt": "",
+  "title": "2019 Honda BeAT eSP CBS 110 (20211007).jpg (background removed)",
+  "author": "オーバードライブ83",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2019_Honda_BeAT_eSP_CBS_110_(20211007).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-canter": {
+  "src": "vehicles/canter",
+  "alt": "",
+  "title": "Mitsubishi Fuso Canter FE84G Euro4 (GIIAS 2026).jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Fuso_Canter_FE84G_Euro4_(GIIAS_2026).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-carry": {
+  "src": "vehicles/carry",
+  "alt": "",
+  "title": "2026 Suzuki Super Carry X Limited.jpg (background removed)",
+  "author": "TTTNIS",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2026_Suzuki_Super_Carry_X_Limited.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-cat320": {
+  "src": "vehicles/cat320",
+  "alt": "",
+  "title": "Caterpillar 320.jpg (background removed)",
+  "author": "Bene Riobó",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caterpillar_320.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-d85": {
+  "src": "vehicles/d85",
+  "alt": "",
+  "title": "Komatsu D85PX R04.jpg (background removed)",
+  "author": "Marc Ryckaert",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Komatsu_D85PX_R04.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-dutro": {
+  "src": "vehicles/dutro",
+  "alt": "",
+  "title": "Hino 300 Dutro (New from Hino Motors Manufacturing Indonesia).jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hino_300_Dutro_(New_from_Hino_Motors_Manufacturing_Indonesia).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-elf": {
+  "src": "vehicles/elf",
+  "alt": "",
+  "title": "Алматы, Isuzu Elf на Сейфуллина-Крамского.jpg (background removed)",
+  "author": "Nikolai Bulykin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_Isuzu_Elf_%D0%BD%D0%B0_%D0%A1%D0%B5%D0%B9%D1%84%D1%83%D0%BB%D0%BB%D0%B8%D0%BD%D0%B0-%D0%9A%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-fighter": {
+  "src": "vehicles/fighter",
+  "alt": "",
+  "title": "Mitsubishi Fuso Fighter FM (B 9529 SYK).jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Fuso_Fighter_FM_(B_9529_SYK).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-fortuner": {
+  "src": "vehicles/fortuner",
+  "alt": "",
+  "title": "Toyota Fortuner 4x2 G 2021.jpg (background removed)",
+  "author": "Captainmorlypogi1959",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Toyota_Fortuner_4x2_G_2021.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-gd": {
+  "src": "vehicles/gd",
+  "alt": "",
+  "title": "JASDF Motor Grader(Komatsu GD-505A, 44-1638) left front view at Aibano Sub Base November 28, 2015.jpg (background removed)",
+  "author": "Hunini",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JASDF_Motor_Grader(Komatsu_GD-505A,_44-1638)_left_front_view_at_Aibano_Sub_Base_November_28,_2015.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-giga": {
+  "src": "vehicles/giga",
+  "alt": "",
+  "title": "ISUZU GIGA, Dump Truck.jpg (background removed)",
+  "author": "Mj-bird",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ISUZU_GIGA,_Dump_Truck.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-granmax": {
+  "src": "vehicles/granmax",
+  "alt": "",
+  "title": "Daihatsu Gran Max Pick Up (Front), Jakarta, Indonesia.jpg (background removed)",
+  "author": "RichardSummersault",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Daihatsu_Gran_Max_Pick_Up_(Front),_Jakarta,_Indonesia.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-hilux": {
+  "src": "vehicles/hilux",
+  "alt": "",
+  "title": "2021 Toyota Hilux Revo Prerunner Double-Cab 2.4 Entry.jpg (background removed)",
+  "author": "Chanokchon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Hilux_Revo_Prerunner_Double-Cab_2.4_Entry.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-hinobus": {
+  "src": "vehicles/hinobus",
+  "alt": "",
+  "title": "Bus Hino RK8 (RS Celcius).jpg (background removed)",
+  "author": "brsyauqi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bus_Hino_RK8_(RS_Celcius).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-howo": {
+  "src": "vehicles/howo",
+  "alt": "",
+  "title": "Howo Sinotruk TX Dump Truck (Mining Indonesia 2026).jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Howo_Sinotruk_TX_Dump_Truck_(Mining_Indonesia_2026).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-innova": {
+  "src": "vehicles/innova",
+  "alt": "",
+  "title": "2023 Kijang Innova Zenix G HV.jpg (background removed)",
+  "author": "Kompas.com",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Kijang_Innova_Zenix_G_HV.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-l300": {
+  "src": "vehicles/l300",
+  "alt": "",
+  "title": "2021 Mitsubishi Colt L300 Pick Up Standard 2.5 L039P (20211007) 01.jpg (background removed)",
+  "author": "オーバードライブ83",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Mitsubishi_Colt_L300_Pick_Up_Standard_2.5_L039P_(20211007)_01.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-quester": {
+  "src": "vehicles/quester",
+  "alt": "",
+  "title": "UD Trucks Quester in Indonesia.jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:UD_Trucks_Quester_in_Indonesia.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-ranger": {
+  "src": "vehicles/ranger",
+  "alt": "",
+  "title": "Hino 500 Ranger (New from Hino Motors Manufacturing Indonesia).jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hino_500_Ranger_(New_from_Hino_Motors_Manufacturing_Indonesia).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-sany": {
+  "src": "vehicles/sany",
+  "alt": "",
+  "title": "Villeurbanne - Pelle mécanique Sany SY 210C (mars 2019).jpg (background removed)",
+  "author": "Sebleouf",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Villeurbanne_-_Pelle_m%C3%A9canique_Sany_SY_210C_(mars_2019).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-traga": {
+  "src": "vehicles/traga",
+  "alt": "",
+  "title": "Isuzu Traga (White) GIICOMVEC 2026.jpg (background removed)",
+  "author": "Sulthan Naufal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Isuzu_Traga_(White)_GIICOMVEC_2026.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-triton": {
+  "src": "vehicles/triton",
+  "alt": "",
+  "title": "2019 Mitsubishi Triton Exceed 4x4 2.4 KL1TJ (20190722).jpg (background removed)",
+  "author": "オーバードライブ83",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2019_Mitsubishi_Triton_Exceed_4x4_2.4_KL1TJ_(20190722).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-wa": {
+  "src": "vehicles/wa",
+  "alt": "",
+  "title": "Komatsu WA500 wheel loader for gravel mining.jpg (background removed)",
+  "author": "Syced",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Komatsu_WA500_wheel_loader_for_gravel_mining.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-xpander": {
+  "src": "vehicles/xpander",
+  "alt": "",
+  "title": "Mitsubishi Xpander 1.5 GLS (Expander) 2023 (Cropped).jpg (background removed)",
+  "author": "Captainmorlypogi1959",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Xpander_1.5_GLS_(Expander)_2023_(Cropped).jpg",
+  "source": "Wikimedia Commons"
+ },
+ "veh-zx200": {
+  "src": "vehicles/zx200",
+  "alt": "",
+  "title": "Singapore Hitachi-ZAXIS-200-excavator-01.jpg (background removed)",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Singapore_Hitachi-ZAXIS-200-excavator-01.jpg",
+  "source": "Wikimedia Commons"
+ }
+}
