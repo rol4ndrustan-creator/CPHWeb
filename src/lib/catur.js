@@ -1,34 +1,69 @@
-// Line illustrations for the five C.A.T.U.R. values (About page). Decorative: the meaning is in the text.
-// The drawing below is the final frame; site.js adds .cv-js to the row and .cv-on per item to play
-// a one-off entrance (CSS in site.css, "C.A.T.U.R. illustrations"). No JS or reduced motion = this frame.
-const { raw } = require('./html');
+// "Cara kami bekerja di lapangan": the five C.A.T.U.R. values as one panel of real CPH work photos.
+// Each scene is a photo (U has two) on a fixed 4:3 stage with a thin red SVG overlay placed on a detail
+// of the photo (coordinates in a 400 x 300 box; the 4:3 stage keeps the crop identical at every width).
+// The markup is the final frame. site.js arms the panel (.cw-js), switches scenes and adds .play to
+// run a scene's motion once; without JS or with reduced motion the final frame stays.
+const { h, raw } = require('./html');
+const ctx = require('./ctx');
+const { L, s } = require('./i18n');
+const C = require('./components');
+const company = require('../../data/company.json');
+const TAGS = require('../../data/i18n/site.json').about.cwTags;
 
-const ART = {
-  // Two tread patterns: the lower one slides into line, a red line marks where the grooves differ.
-  C: `<rect x="12" y="18" width="136" height="24" rx="5"/>
-<polyline points="20,30 32,22 44,38 56,22 68,38 80,22 92,38 104,22 116,38 128,22 140,30"/>
-<g class="cv-c-b"><rect x="12" y="58" width="136" height="24" rx="5"/>
-<path d="M28 60v20M44 60v20M60 60v20M76 60v20M92 60v20M108 60v20M124 60v20M140 60v20"/></g>
-<path class="cv-red cv-draw" pathLength="1" d="M68 14v72M62 14h12M62 86h12"/>`,
-  // A wheel rolls from flat road onto a bump and settles on the crest.
-  A: `<path d="M6 86H64C76 86 82 74 94 74S108 86 120 86H154"/>
-<g class="cv-a-w"><circle r="13"/><g class="cv-red"><circle r="3.5"/><path d="M0-12V-4M0 4V12M-12 0H-4M4 0H12"/></g></g>`,
-  // A checklist: three rows appear in turn, the last check is drawn in red.
-  T: `<rect x="44" y="8" width="72" height="86" rx="5"/>
-<g class="cv-t-r cv-t-1"><rect x="54" y="22" width="10" height="10" rx="2"/><path d="M72 27H106"/><path d="M56 27l3 3 4-6"/></g>
-<g class="cv-t-r cv-t-2"><rect x="54" y="44" width="10" height="10" rx="2"/><path d="M72 49H100"/><path d="M56 49l3 3 4-6"/></g>
-<g class="cv-t-r cv-t-3"><rect x="54" y="66" width="10" height="10" rx="2"/><path d="M72 71H104"/></g>
-<path class="cv-red cv-draw" pathLength="1" d="M55 71l4 4 7-9"/>`,
-  // Warehouse on the left, a unit on site on the right, joined by a red line.
-  U: `<path d="M8 86V48L32 32L56 48V86Z"/><path d="M24 86V66H40V86"/><path d="M4 86H156"/>
-<path d="M102 76V58H124L130 48H148V76Z"/><path d="M124 58H148"/><circle cx="112" cy="80" r="6"/><circle cx="140" cy="80" r="6"/>
-<path class="cv-red cv-draw" pathLength="1" d="M56 58C72 40 88 40 102 56"/><circle class="cv-red cv-dot" cx="102" cy="56" r="3"/>`,
-  // Two comparison bars rise to different heights; the label appears. Illustrative only, no figures.
-  R: `<path d="M28 88H132"/>
-<rect class="cv-r-bar cv-r-1" x="46" y="50" width="26" height="38" rx="3"/>
-<rect class="cv-r-bar cv-r-2 cv-red-fill" x="88" y="28" width="26" height="60" rx="3"/>
-<text class="cv-r-lbl" x="80" y="16" text-anchor="middle">Rp/km</text>`,
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const tw = (t) => [...t].reduce((n, ch) => n + (ch.charCodeAt(0) > 0x2e80 ? 12.5 : 6.9), 0);
+// A label chip: dark pill with white text, anchored at its left (or right) edge.
+const chip = (x, y, key, cls = '', right = false) => {
+  const t = L(TAGS[key]); const w = Math.round(tw(t) + 16); const x0 = right ? x - w : x;
+  return `<g class="cw-chip ${cls}"><rect x="${x0}" y="${y - 12}" width="${w}" height="22" rx="11"/><text x="${x0 + 8}" y="${y + 4}">${esc(t)}</text></g>`;
 };
 
-const art = (letter) => raw(`<svg class="cv-art cv-${letter}" viewBox="0 0 160 100" aria-hidden="true" focusable="false"><g class="cv-ln">${ART[letter]}</g></svg>`);
-module.exports = { art };
+const SCENES = {
+  C: {
+    photos: [['field/tyre-tread-depth', { en: 'Checking tread depth on a worn tyre during an inspection', id: 'Pengecekan kedalaman tapak pada ban yang aus saat inspeksi', zh: '巡检时测量磨损轮胎的花纹深度' }]],
+    art: () => `<ellipse class="cw-red cw-draw cw-d0" pathLength="1" cx="306" cy="168" rx="52" ry="40"/>
+<path class="cw-red cw-draw cw-d1" pathLength="1" d="M336 134L356 82"/>
+<circle class="cw-red-fill cw-pop cw-d1" cx="356" cy="82" r="3"/>${chip(388, 66, 'wear', 'cw-pop cw-d2', true)}`,
+  },
+  A: {
+    photos: [['field/tyre-haul-road', { en: 'Loaded dump truck on a dusty mining haul road', id: 'Dump truck bermuatan di jalan hauling tambang yang berdebu', zh: '满载自卸车行驶在扬尘的矿区运输道路上' }]],
+    art: () => `<path class="cw-red cw-draw cw-d0" pathLength="1" d="M150 282C200 270 260 268 330 274"/>${chip(250, 252, 'haul', 'cw-pop cw-d0')}
+<g class="cw-move"><circle class="cw-red" cx="0" cy="0" r="24"/><circle class="cw-red-fill" cx="0" cy="0" r="3"/></g>${chip(62, 172, 'wheel', 'cw-pop cw-d4')}`,
+  },
+  T: {
+    photos: [['kendari-tire-racks', { en: 'Truck tyres racked in the CPH Kendari warehouse', id: 'Ban truk di rak gudang CPH Kendari', zh: 'CPH 肯达里仓库货架上的卡车轮胎' }]],
+    art: () => `<g class="cw-seek"><circle class="cw-red" cx="0" cy="0" r="15"/><circle class="cw-red-fill" cx="0" cy="0" r="3"/></g>
+<path class="cw-red cw-draw cw-d2" pathLength="1" d="M70 150H112V100"/>${chip(120, 96, 'stock', 'cw-pop cw-d2')}${chip(120, 122, 'origin', 'cw-pop cw-d3')}${chip(120, 148, 'eta', 'cw-pop cw-d4')}`,
+  },
+  U: {
+    photos: [['field/dual-valve', { en: 'Inspecting the inner valve of a dual truck tyre', id: 'Inspeksi valve ban dual dalam pada truk', zh: '检查卡车内侧双胎气门嘴' }], ['palu-tire-handling', { en: 'Truck tyres prepared on a pallet at the CPH Palu warehouse', id: 'Ban truk disiapkan di atas palet di gudang CPH Palu', zh: 'CPH 帕卢仓库中托盘上备好的卡车轮胎' }]],
+    art: () => `<g class="cw-u1"><circle class="cw-red" cx="196" cy="128" r="18"/><path class="cw-red cw-draw cw-d0" pathLength="1" d="M214 132C280 150 340 150 400 146"/>${chip(150, 92, 'finding')}</g>
+<g class="cw-u2"><path class="cw-red cw-draw cw-d2" pathLength="1" d="M0 146C40 146 70 150 96 158"/><circle class="cw-red-fill" cx="96" cy="158" r="3"/>${chip(108, 196, 'prep', 'cw-pop cw-d3')}</g>`,
+  },
+  R: {
+    photos: [['field/dual-pressure', { en: 'Checking tyre pressure with a gauge', id: 'Mengecek tekanan angin ban dengan pressure gauge', zh: '用胎压表检查胎压' }]],
+    art: () => `<circle class="cw-red cw-draw cw-d0" pathLength="1" cx="164" cy="168" r="44"/><path class="cw-red cw-draw cw-d1" pathLength="1" d="M196 138L222 104"/>${chip(224, 96, 'cond', 'cw-pop cw-d1')}
+${chip(388, 40, 'cpk', 'cw-pop cw-d3', true)}`,
+  },
+};
+
+const values = company.values;
+const id = (v) => `cw-${v.letter.toLowerCase()}`;
+
+function block() {
+  return h`<div class="cw" data-cw>
+  <h3 class="cw-h">${s('about.cwH')}</h3>
+  <div class="cw-nav" role="tablist" aria-label="${s('about.cwNav')}">${values.map((v, i) => h`<button type="button" class="cw-tab" role="tab" id="${id(v)}-tab" aria-controls="${id(v)}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-cw-tab="${v.letter}"><b>${v.letter}</b><span>${L(v.name)}</span></button>`)}</div>
+  <div class="cw-stage" aria-hidden="true">${values.map((v, i) => {
+    const sc = SCENES[v.letter];
+    return h`<div class="cw-scene cw-${v.letter}${i ? '' : ' on'}" data-cw-scene="${v.letter}">${sc.photos.map(([src], n) => h`<span class="cw-ph cw-ph${n + 1}">${C.img(src, '', { sizes: '(max-width: 960px) 100vw, 56vw' })}</span>`)}<svg class="cw-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" focusable="false">${raw(sc.art())}</svg></div>`;
+  })}</div>
+  <div class="cw-panels">${values.map((v, i) => h`<div class="cw-panel" role="tabpanel" id="${id(v)}" aria-labelledby="${id(v)}-tab" data-cw-panel="${v.letter}"${i ? raw(' data-cw-rest') : ''}>
+    <h4><b>${v.letter}</b> · ${L(v.name)}</h4>
+    <p>${L(v.field)}</p>
+    <p class="cw-cap">${SCENES[v.letter].photos.map(([, alt]) => L(alt)).join(' → ')}</p>
+  </div>`)}</div>
+</div>`;
+}
+
+module.exports = { block };

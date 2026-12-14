@@ -735,6 +735,68 @@
    "id": "Sumber tonggak: profil perusahaan CPH 2025 v3 ({a}) dan profil perusahaan CPH 2026 ({b}).",
    "en": "Milestone sources: CPH company profile 2025 v3 ({a}) and CPH company profile 2026 ({b}).",
    "zh": "里程碑来源：CPH 公司简介 2025 v3（{a}）及 CPH 公司简介 2026（{b}）。"
+  },
+  "cwH": {
+   "id": "Cara kami bekerja di lapangan",
+   "en": "How we work in the field",
+   "zh": "我们在现场的工作方式"
+  },
+  "cwNav": {
+   "id": "Pilih nilai C.A.T.U.R.",
+   "en": "Choose a C.A.T.U.R. value",
+   "zh": "选择 C.A.T.U.R. 价值"
+  },
+  "cwTags": {
+   "wear": {
+    "id": "Pola aus · posisi ban",
+    "en": "Wear pattern · tyre position",
+    "zh": "磨损形态 · 轮胎位置"
+   },
+   "haul": {
+    "id": "Jalur hauling",
+    "en": "Haul road",
+    "zh": "运输道路"
+   },
+   "wheel": {
+    "id": "Roda",
+    "en": "Wheel",
+    "zh": "车轮"
+   },
+   "stock": {
+    "id": "Stok",
+    "en": "Stock",
+    "zh": "库存"
+   },
+   "origin": {
+    "id": "Gudang asal",
+    "en": "Ships from",
+    "zh": "发货仓库"
+   },
+   "eta": {
+    "id": "Estimasi kirim",
+    "en": "Delivery estimate",
+    "zh": "预计送达"
+   },
+   "finding": {
+    "id": "Temuan teknis",
+    "en": "Technical finding",
+    "zh": "技术结论"
+   },
+   "prep": {
+    "id": "Penyiapan barang",
+    "en": "Preparing the goods",
+    "zh": "备货"
+   },
+   "cond": {
+    "id": "Kondisi ban",
+    "en": "Tyre condition",
+    "zh": "轮胎状况"
+   },
+   "cpk": {
+    "id": "Biaya per km",
+    "en": "Cost per km",
+    "zh": "每公里成本"
+   }
   }
  },
  "common": {

@@ -59,9 +59,7 @@ ${subnav(path)}
     <div class="rv"><dt>${s('about.vision')}</dt><dd>${L(company.vision)}</dd></div>
     <div class="rv rv-d1"><dt>${s('about.mission')}</dt><dd>${L(company.mission)}</dd></div>
   </dl>
-  <div class="ab-rule" data-cv-rule aria-hidden="true"></div>
-  <h3 class="ab-how">${s('about.howH')}</h3>
-  <ul class="catur" data-cv>${company.values.map((v) => h`<li class="cv-item">${require('../lib/catur').art(v.letter)}<div><h4><b>${v.letter}</b> · ${L(v.name)}</h4><p>${L(v.line)}</p></div></li>`)}</ul>
+  ${require('../lib/catur').block()}
 </div></section>
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '03')}

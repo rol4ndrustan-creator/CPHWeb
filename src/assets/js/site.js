@@ -113,17 +113,38 @@ window.CPHpub = function (href) {
       if (cap) cap.textContent = figs[i].getAttribute('data-cap');
     }, 6000);
   }
-  /* C.A.T.U.R. illustrations (About): play once when in view; items entering together are staggered.
-     Without JS or with reduced motion the SVGs keep their final frame. */
-  var cvRow = $('[data-cv]'), cvRule = $('[data-cv-rule]');
-  if (cvRow && !reduce && 'IntersectionObserver' in w) {
-    cvRow.classList.add('cv-js'); if (cvRule) cvRule.parentNode.classList.add('cv-js');
-    var cvIo = new IntersectionObserver(function (es) {
-      var n = 0;
-      es.forEach(function (e) { if (!e.isIntersecting) return; e.target.style.setProperty('--d', (n++ * 140) + 'ms'); e.target.classList.add('cv-on'); cvIo.unobserve(e.target); });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.35 });
-    $$('.cv-item', cvRow).forEach(function (el) { cvIo.observe(el); });
-    if (cvRule) cvIo.observe(cvRule);
+  /* "Cara kami bekerja di lapangan" (About): tabs switch the scene; a scene's motion runs once per selection.
+     Tabs work with or without motion; with reduced motion the overlays show their final frame. */
+  var cw = $('[data-cw]');
+  if (cw) {
+    var cwTabs = $$('[data-cw-tab]', cw), cwScenes = $$('[data-cw-scene]', cw), cwPanels = $$('[data-cw-panel]', cw), cwT;
+    var cwPlay = function (sc) { sc.classList.remove('play'); void sc.getBoundingClientRect(); sc.classList.add('play'); };
+    var cwShow = function (k) {
+      cwTabs.forEach(function (t) { var on = t.getAttribute('data-cw-tab') === k; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+      cwPanels.forEach(function (p) { p.hidden = p.getAttribute('data-cw-panel') !== k; });
+      var next;
+      cwScenes.forEach(function (sc) { var on = sc.getAttribute('data-cw-scene') === k; sc.classList.toggle('on', on); sc.classList.remove('play'); if (on) next = sc; });
+      clearTimeout(cwT);
+      if (!reduce && next) cwT = setTimeout(function () { cwPlay(next); }, 200);
+    };
+    cwPanels.forEach(function (p, i) { p.hidden = i > 0; }); cw.classList.add('cw-ready');
+    if (!reduce && 'IntersectionObserver' in w) {
+      cw.classList.add('cw-js');
+      var cwIo = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; cwIo.disconnect();
+        var cur = cwScenes.filter(function (sc) { return sc.classList.contains('on'); })[0];
+        if (cur && !cur.classList.contains('play')) cwPlay(cur);
+      }, { threshold: 0.45 });
+      cwIo.observe($('.cw-stage', cw));
+    }
+    cwTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { cwShow(t.getAttribute('data-cw-tab')); });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: cwTabs.length - 1 }[e.key];
+        if (n === undefined) return; e.preventDefault();
+        var nt = cwTabs[(n + cwTabs.length) % cwTabs.length]; nt.focus(); cwShow(nt.getAttribute('data-cw-tab'));
+      });
+    });
   }
   /* History chapters: the red chronology line fills once and the year marker turns red as each chapter enters. */
   var hxs = $$('[data-hx]');

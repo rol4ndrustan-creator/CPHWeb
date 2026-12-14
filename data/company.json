@@ -52,6 +52,11 @@
     "id": "Mencari pilihan saat spesifikasi standar kurang sesuai dengan kebutuhan unit.",
     "en": "Finding options when a standard specification does not fit the unit.",
     "zh": "当标准规格不适合设备时，寻找其他可选方案。"
+   },
+   "field": {
+    "id": "Kalau ban cepat aus, kami mulai dari cara unit bekerja. Kami lihat pola aus, tekanan angin, dan posisi ban sebelum mengusulkan apa yang perlu dicoba.",
+    "en": "When tyres wear fast, we start from how the unit works. We look at the wear pattern, inflation pressure and tyre position before proposing what to try.",
+    "zh": "轮胎磨损过快时，我们从设备的工作方式入手。先查看磨损形态、胎压和轮胎位置，再提出可以尝试的方案。"
    }
   },
   {
@@ -65,6 +70,11 @@
     "id": "Menyesuaikan rekomendasi dengan medan, beban, dan pola pemakaian.",
     "en": "Adapting recommendations to terrain, load and operating pattern.",
     "zh": "根据路况、负荷和使用方式调整建议。"
+   },
+   "field": {
+    "id": "Satu armada bisa punya rute aspal dan jalur hauling. Saat rute atau muatan berubah, kami meninjau kembali pilihan ban dan jadwal pemeriksaannya.",
+    "en": "One fleet can run both paved routes and haul roads. When the route or the load changes, we review the tyre choice and its inspection schedule.",
+    "zh": "同一车队可能既跑铺装道路也跑矿区运输道路。路线或载重变化时，我们会重新评估轮胎选择及其检查计划。"
    }
   },
   {
@@ -78,6 +88,11 @@
     "id": "Memberi informasi yang jelas tentang spesifikasi, stok, dan estimasi pengiriman.",
     "en": "Giving clear information on specifications, stock and delivery estimates.",
     "zh": "就规格、库存和预计交货时间提供清晰信息。"
+   },
+   "field": {
+    "id": "Sebelum pelanggan mengatur jadwal penggantian, kami cek barangnya, gudang asalnya, dan perkiraan waktu kirim. Informasi itu kami sampaikan sejak penawaran.",
+    "en": "Before a customer schedules a replacement, we check the item, the warehouse it ships from and the expected delivery time. We share that with the quotation.",
+    "zh": "在客户安排更换之前，我们会核实货品、发货仓库和预计送达时间，并在报价时一并告知。"
    }
   },
   {
@@ -91,6 +106,11 @@
     "id": "Menyelaraskan kerja tim sales, gudang, dan teknis dengan kebutuhan tim site.",
     "en": "Aligning our sales, warehouse and technical teams with what your site team needs.",
     "zh": "让销售、仓储和技术团队与现场团队的需求保持一致。"
+   },
+   "field": {
+    "id": "Saat tim site menemukan masalah pada unit, temuan teknis menjadi acuan bersama bagi tim sales dan gudang untuk menyiapkan tindak lanjut.",
+    "en": "When the site team finds a problem on a unit, the technical finding becomes the shared reference for our sales and warehouse teams to prepare the follow-up.",
+    "zh": "现场团队发现设备问题时，技术结论将成为销售和仓储团队准备后续行动的共同依据。"
    }
   },
   {
@@ -104,6 +124,11 @@
     "id": "Membandingkan pilihan ban dengan data pemakaian dan biaya per kilometer.",
     "en": "Comparing tyre options with usage data and cost per kilometre.",
     "zh": "以使用数据和每公里成本比较轮胎方案。"
+   },
+   "field": {
+    "id": "Setelah ban jalan, kami lihat lagi pola aus dan biaya per kilometernya. Hasilnya jadi dasar untuk menentukan pilihan pada penggantian berikutnya.",
+    "en": "Once the tyres are running, we look again at the wear pattern and the cost per kilometre. The result guides the choice at the next replacement.",
+    "zh": "轮胎投入使用后，我们会再次查看磨损形态和每公里成本，并以此作为下次更换时选择的依据。"
    }
   }
  ],
