@@ -29,7 +29,7 @@ const awardStats = () => h`<div class="award-stats rv">
 </div>`;
 const awardsShort = () => h`${awardStats()}<p class="rv" style="margin-top:28px"><a class="link" href="${u('about/')}#awards">${s('about.awAll')}${C.icon('arrow')}</a></p>`;
 function awards() {
-  return h`<div id="awards">${awardStats()}<div class="awards">${rec.items.map((r) => h`<div class="rv aw-card" style="--aw:${r.color};--aw-ink:${r.ink}"><h3>${r.logo ? h`<span class="aw-logo">${C.img(r.logo, '', { sizes: '120px' })}</span>` : h`<span class="aw-logo aw-ic">${C.icon('trophy')}</span>`}<span class="aw-by">${r.by}</span><small>${r.awards.length}</small></h3><ul>${[...r.awards].sort((a, b) => b.y - a.y).map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul></div>`)}</div></div>`;
+  return h`<div id="awards">${awardStats()}<div class="awards">${rec.items.map((r) => h`<div class="rv aw-card" style="--aw:${r.color};--aw-ink:${r.ink}"><h3>${r.logo ? h`<span class="aw-logo">${C.img(r.logo, '', { sizes: '120px' })}</span>` : h`<span class="aw-logo aw-ic">${C.icon('trophy')}</span>`}<span class="aw-by">${r.by}</span><small>${r.awards.length}</small></h3><ul>${[...r.awards].sort((a, b) => b.y - a.y).map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul></div>`)}</div>${require('../lib/trophies').gallery()}</div>`;
 }
 
 function overview() {

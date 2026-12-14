@@ -144,7 +144,7 @@ module.exports = () => [{
   path: '',
   html: page({
     title: s('home.title'), description: s('home.desc'), path: '', section: 'home', hero: true,
-    body: h`${hero()}${story()}${chapters()}${industriesSwitch()}${support()}${brandWall()}${network()}${clientWall()}`,
+    body: h`${hero()}${story()}${chapters()}${industriesSwitch()}${support()}${require('../lib/trophies').strip()}${brandWall()}${network()}${clientWall()}`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

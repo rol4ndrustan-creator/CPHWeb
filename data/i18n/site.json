@@ -323,14 +323,14 @@
    "zh": "销售团队可用印尼语、英语和中文在 WhatsApp 上回复。报价会写明库存、发货仓库和交货日期。"
   },
   "awH": {
-   "en": "Recognised by the brands we carry",
-   "id": "Diakui merek-merek yang kami pasarkan",
-   "zh": "获合作品牌认可"
+   "id": "Penghargaan dari Merek yang Kami Jual",
+   "en": "Awards from the Brands We Sell",
+   "zh": "所售品牌授予的奖项"
   },
   "awLead": {
-   "en": "Hankook, Dunlop, ExxonMobil, Michelin and Astra Otoparts have each awarded CPH for sales growth, market share or distributor performance.",
-   "id": "Hankook, Dunlop, ExxonMobil, Michelin dan Astra Otoparts masing-masing pernah memberi CPH penghargaan atas pertumbuhan penjualan, pangsa pasar atau kinerja distributor.",
-   "zh": "韩泰、邓禄普、埃克森美孚、米其林和 Astra Otoparts 均曾因销售增长、市场份额或经销表现向 CPH 颁奖。"
+   "id": "ExxonMobil, Dunlop, Hankook, Astra Otoparts dan MRF memberi CPH penghargaan atas penjualan, pertumbuhan dan kinerja distributor, dari {a} sampai {b}.",
+   "en": "ExxonMobil, Dunlop, Hankook, Astra Otoparts and MRF have recognised CPH for sales, growth and distributor performance, from {a} to {b}.",
+   "zh": "埃克森美孚、邓禄普、韩泰、Astra Otoparts 和 MRF 自 {a} 年至 {b} 年多次表彰 CPH 的销售、增长与经销商表现。"
   },
   "awLink": {
    "en": "All awards",
@@ -346,6 +346,11 @@
    "en": "awards from {n} companies and institutions",
    "id": "penghargaan dari {n} perusahaan dan lembaga",
    "zh": "项奖项，来自{n}家企业及机构"
+  },
+  "awK": {
+   "id": "Diakui mitra merek",
+   "en": "Recognised by our brand partners",
+   "zh": "品牌合作伙伴认可"
   }
  },
  "about": {
@@ -575,6 +580,16 @@
    "en": "See the full list of awards",
    "id": "Lihat daftar lengkap penghargaan",
    "zh": "查看完整获奖名单"
+  },
+  "trophyH": {
+   "id": "Trofi dan Sertifikat",
+   "en": "Trophies and Certificates",
+   "zh": "奖杯与证书"
+  },
+  "trophyLead": {
+   "id": "Foto penghargaan yang kami terima dari ExxonMobil, Dunlop, Hankook, Astra Otoparts dan mitra lain. Ketuk foto untuk melihat lebih jelas.",
+   "en": "Photos of the awards we have received from ExxonMobil, Dunlop, Hankook, Astra Otoparts and other partners. Tap a photo to see it larger.",
+   "zh": "我们获得的埃克森美孚、邓禄普、韩泰、Astra Otoparts 等合作伙伴颁发的奖项照片。点击照片可放大查看。"
   }
  },
  "common": {
