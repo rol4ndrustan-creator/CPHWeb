@@ -3534,34 +3534,18 @@ html { font-size: 93.75%; } /* 15px base */
 }
 @media (prefers-reduced-motion: reduce) { .fk-in, .fk-in .fd-ty, .fk-p.fk-in .fd-pick { animation: none; } .fk-bar, .fk-tabs [role="tab"] { transition: none; } }
 
-/* Packaging band (lubricants, grease) */
-.pack-sec{border-top:1px solid var(--line-l)}
-.pack{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
-.pack-copy .h-m{margin:6px 0 10px}
-.pack-copy .lede{margin-bottom:20px;max-width:52ch}
-.pack-row{list-style:none;margin:0;padding:0;display:flex;gap:clamp(16px,3vw,40px);justify-content:center;align-items:flex-end}
-.pack-row li{display:flex;flex-direction:column;align-items:center;color:var(--ink);--pk-fill:#fff;--pk-label:var(--red)}
-.pack-row svg{display:block;height:auto}
-.pack-pail svg{width:118px}
-.pack-drum svg{width:112px}
-.pack-v{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.5rem;margin-top:10px;line-height:1}
-.pack-k{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-top:4px}
-@media (max-width:760px){.pack{grid-template-columns:1fr}.pack-row{justify-content:flex-start}}
 
 /* Product images share one canvas (scripts/normalize-images.py); field photos fill the frame */
 .pc-media { padding: 10px; }
 .pd-stage { padding: 5%; }
 .pc-media img.is-photo, .pd-stage img.is-photo { object-fit: cover; mix-blend-mode: normal; border-radius: 10px; }
 .pc-media:has(img.is-photo) { padding: 0; }
-.pv-pack { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; }
-.pv-pack svg { width: 72%; height: auto; max-height: 86%; }
 .pv-note { font: 400 10px/1.2 var(--f-mono); color: var(--mute); margin-top: 4px; letter-spacing: .04em; }
 /* Detail pages: no double gap after data tables; short tables sit side by side */
 .pd-data { padding-bottom: clamp(32px, 4vw, 56px); }
 .pd-data + .pd-data, .pd-data + .sec { padding-top: 0; }
 @media (min-width: 1100px) { .pd-data .wrap:has(> .dtab + .dtab) { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); align-items: start; } }
 .pd-data .dtab-fit, .pd-data .cs { grid-column: 1 / -1; }
-.pv-pack svg { width: 80%; }
 /* Hero film (Remotion, video/): fades in over the photo once it plays */
 .hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease-io); }
 .has-film .hero-film { opacity: 1; }
@@ -3608,3 +3592,22 @@ html { font-size: 93.75%; } /* 15px base */
 .fs-note { color: rgba(255,255,255,.42); margin-top: 18px; max-width: 80ch; }
 @media (prefers-reduced-motion: reduce) { .fs-row { animation: none; } .fs-track { overflow-x: auto; } }
 .fl-none { display: grid; place-items: center; height: 100%; font: 600 .8rem/1.2 var(--f-display); color: rgba(255,255,255,.5); }
+
+/* Packaging line in the category head (lubricants, grease) */
+.cat-pack { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 18px 0 26px; max-width: 60ch; padding: 14px 18px; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; background: rgba(255,255,255,.04); }
+.cat-pack .idx { color: rgba(255,255,255,.6); }
+.cat-pack strong { font: 700 1.05rem/1.2 var(--f-display); color: #fff; }
+.cat-pack span:last-child { flex-basis: 100%; font-size: var(--t-s); color: rgba(255,255,255,.7); line-height: 1.5; }
+
+/* Logo plate for products without a pack shot */
+.pv-logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 10% 8%; text-align: center; }
+.pv-logo .pv-logo-img { width: 62%; height: auto; max-height: 22%; object-fit: contain; mix-blend-mode: normal; }
+.pc-media .pv-logo img, .pd-stage .pv-logo img { width: 62%; height: auto; transform: none !important; }
+.pv-logo-name { font: 700 clamp(.9rem, .7rem + .6vw, 1.25rem)/1.2 var(--f-display); color: var(--ink); letter-spacing: -.01em; max-width: 16ch; }
+.kn-chs-img img { max-width: 88%; max-height: 84px; }
+.pv-logo-wm { font: 800 1.1rem/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--mid); }
+.rt-card-img .pv-logo, .pc-media .pv-logo { background: transparent; }
+.rt-card-img .pv-logo img { width: 58%; height: auto; max-height: 22%; object-fit: contain; }
+/* Data sheet list: two compact columns */
+.doc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); column-gap: 32px; }
+.doc-list li { padding-block: 10px; }

@@ -58,7 +58,7 @@ const card = (line, p) => h`<li data-pf-item data-use="${p.use}" data-brand="${p
 // One catalogue card per pattern (overview and "other patterns").
 const item = (line, D, p, path) => ({
   href: ctx.url(lineUrl(line, `${p.slug}/`)),
-  vis: p.img ? C.img(p.img, `${p.brand} ${p.name}`, { sizes: '240px' }) : h`<span class="pv-plate" role="img" aria-label="${p.brand} ${p.name}">${p.brand}</span>`,
+  vis: p.img ? C.img(p.img, `${p.brand} ${p.name}`, { sizes: '240px' }) : C.noPhoto(p.brand, p.name),
   kicker: `${p.brand} · ${L(D.USE[p.use])}${p.ev ? ' · EV' : ''}`,
   title: p.name,
   sub: p.codes.length ? p.codes.join(' · ') : (p.tag ? L(p.tag) : ''),

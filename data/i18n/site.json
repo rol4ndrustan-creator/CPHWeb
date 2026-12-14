@@ -649,9 +649,9 @@
    "zh": "图片来源"
   },
   "packIllu": {
-   "id": "Ilustrasi kemasan, foto menyusul",
-   "en": "Pack illustration, photo to follow",
-   "zh": "包装示意图，实物照片待补"
+   "id": "Foto kemasan menyusul",
+   "en": "Pack photo to follow",
+   "zh": "包装照片待补"
   },
   "photoRef": {
    "id": "Foto acuan",

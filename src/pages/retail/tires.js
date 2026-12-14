@@ -140,7 +140,7 @@ module.exports = function tires(line, R) {
   const lineAsk = (path) => shopMsg(path, X.askLine, [`${L(X.sizeLine)}: `]);
   const plink = (p, cls = '') => h`<a href="${url(p.slug + '/')}"${cls ? raw(` class="${cls}"`) : ''}>${pn(p)}</a>`;
   const allSources = [...new Set(['src-cph-retail-stock', ...Object.values(R.SOURCE_IDS)])];
-  const tireVis = (p, eager = false) => (p.tire ? C.img(p.tire, `${p.brand} ${p.name}`, eager ? { eager: true } : {}) : h`<span class="rt-plate" aria-hidden="true">${p.brand}</span>`);
+  const tireVis = (p, eager = false) => (p.tire ? C.img(p.tire, `${p.brand} ${p.name}`, eager ? { eager: true } : {}) : C.noPhoto(p.brand, p.name));
   const card = (p) => h`<li><a class="rt-card" href="${url(p.slug + '/')}">
     <span class="rt-card-img">${tireVis(p)}</span>
     <span class="rt-card-body"><small>${L(p.group)}</small><strong>${pn(p)}</strong><span class="rt-card-meta mono">${rims(p)} · ${f(X.sizesN, { n: p.sizes.length })}</span>${p.oem ? oemTag(p) : ''}</span>

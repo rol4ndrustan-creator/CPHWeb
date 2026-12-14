@@ -17,7 +17,9 @@ const ART_PHOTO = { tires: 'makassar-tire-stacks', lubricants: 'kendari-drum-sto
 
 function resources() {
   const path = 'resources/';
-  const docs = sources.filter((x) => x.public && x.type === 'tds' && x.url);
+  // One data sheet per product: the ones product pages link to (no older regional duplicates), A to Z.
+  const linked = new Set(require('../../data/products.json').filter((p) => p.publish === 'live' && p.tds).map((p) => p.tds));
+  const docs = sources.filter((x) => x.public && x.type === 'tds' && x.url && linked.has(x.id)).sort((a, b) => a.title.localeCompare(b.title));
   const catMsg = wa.link([t('msg.hello'), L(T.catalogDoc), '', t('msg.company')]);
   const body = h`${require('./knowledge').hubBlock()}
 <section class="sec"><div class="wrap">
@@ -42,7 +44,7 @@ function resources() {
 </div></section>
 ${docs.length ? h`<section class="sec"><div class="wrap">
   ${C.sectionHead(L(T.docsH), L(T.docsNote), null, '02')}
-  <ul class="addr doc-list">${docs.map((d) => h`<li class="rv"><a class="doc-row" href="${d.url}" target="_blank" rel="noopener">${C.icon('doc')}<span><strong>${d.title}</strong><span class="muted small">${d.manufacturer}</span></span>${C.icon('ext')}</a></li>`)}</ul>
+  <ul class="addr doc-list">${docs.map((d) => h`<li class="rv"><a class="doc-row" href="${d.url}" target="_blank" rel="noopener">${C.icon('doc')}<span><strong>${d.title.replace(/, product data sheet$/, '')}</strong><span class="muted small">${d.manufacturer}</span></span>${C.icon('ext')}</a></li>`)}</ul>
 </div></section>` : ''}
 `;
   return { path, html: page({ title: s('res.h1'), description: s('res.lead'), path, section: 'resources', body }) };

@@ -96,7 +96,7 @@ const CH = [
     cat: 'oil', tab: 'oil',
   },
   {
-    slug: 'battery', icon: 'battery', img: 'retail/gs-astra/mf', fit: 'cover', name: T('Batteries', 'Aki', '蓄电池'),
+    slug: 'battery', icon: 'battery', img: 'retail/gs-astra/mf', name: T('Batteries', 'Aki', '蓄电池'),
     lead: T('The battery starts the engine and feeds the electrics. Its type code tells you size, strength and which side the posts are on.', 'Aki menyalakan mesin dan memberi listrik ke kelistrikan. Kode tipenya menunjukkan ukuran, kekuatan dan sisi terminalnya.', '蓄电池启动发动机并为电器供电。型号代码说明尺寸、强度和端子位置。'),
     fn: [
       ['bolt', T('Starts the engine', 'Menyalakan mesin', '启动发动机'), T('Gives current and voltage to the starter motor.', 'Memberi arus dan tegangan ke motor starter.', '为起动机提供电流和电压。')],
@@ -123,7 +123,7 @@ const CH = [
     cat: 'battery', tab: 'battery',
   },
   {
-    slug: 'parts', icon: 'wrench', img: 'retail/aspira/oil-filter', fit: 'cover', name: T('Spare parts', 'Suku cadang', '配件'),
+    slug: 'parts', icon: 'wrench', img: 'retail/aspira/oil-filter', name: T('Spare parts', 'Suku cadang', '配件'),
     lead: T('Filters, brakes, belts and suspension wear out with use. The part number on the old part is the safest way to order the new one.', 'Filter, rem, belt dan suspensi aus seiring pemakaian. Nomor part di part lama adalah cara paling aman untuk memesan yang baru.', '滤清器、刹车、皮带和悬挂会随使用磨损。旧件上的零件号是订购新件最可靠的依据。'),
     fn: [
       ['drop', T('Filters', 'Filter', '滤清器'), T('Catch dirt in the oil, air, fuel and cabin air.', 'Menyaring kotoran di oli, udara, bahan bakar dan udara kabin.', '过滤机油、空气、燃油和车厢空气中的杂质。')],

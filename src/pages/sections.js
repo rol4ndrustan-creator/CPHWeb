@@ -69,7 +69,7 @@ function indPanel(i, n) {
     </div>
   </div>
   ${offer(i, items)}
-  ${i.slug === 'mining' ? C.fold(s('lm.h'), s('svc.pubH'), h`${require('../lib/lubemap').lubeMap('lm-' + i.slug)}${require('../lib/cases').caseStudies()}`) : ''}
+  ${i.slug === 'mining' ? require('../lib/cases').caseStudies() : ''}
 </div>`;
 }
 
