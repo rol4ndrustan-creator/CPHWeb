@@ -8,9 +8,9 @@
    "cost-analysis"
   ],
   "name": {
-   "id": "Ban: manajemen dan biaya per km",
-   "en": "Tires: management and cost per km",
-   "zh": "轮胎：管理与每公里成本"
+   "id": "Manajemen ban dan biaya per km",
+   "en": "Tyre management and cost per km",
+   "zh": "轮胎管理与每公里成本"
   },
   "short": {
    "id": "Ban",
@@ -43,9 +43,9 @@
    "lubrication-management"
   ],
   "name": {
-   "id": "Pelumasan: pilih, pantau, kelola",
-   "en": "Lubrication: select, monitor, manage",
-   "zh": "润滑：选型、监测、管理"
+   "id": "Program pelumasan terpadu",
+   "en": "Integrated lubrication programme",
+   "zh": "一体化润滑管理"
   },
   "short": {
    "id": "Pelumasan",
@@ -79,9 +79,9 @@
    "field-support"
   ],
   "name": {
-   "id": "Dukungan di site: inspeksi, studi, pelatihan",
-   "en": "On-site support: inspections, studies, training",
-   "zh": "现场支持：巡检、调研、培训"
+   "id": "Inspeksi, studi pabrik dan pelatihan",
+   "en": "Inspections, plant studies and training",
+   "zh": "巡检、工厂调研与培训"
   },
   "short": {
    "id": "Dukungan di site",

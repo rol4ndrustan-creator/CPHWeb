@@ -178,19 +178,19 @@
    "zh": "为苏拉威西及印尼东部的矿山、冶炼厂和车队供应轮胎、润滑油、润滑脂和蓄电池。从望加锡到莫罗瓦利共五座仓库，提供现场技术支持。"
   },
   "h1a": {
-   "en": "Keep the trucks",
-   "id": "Unit tetap jalan,",
-   "zh": "车不停，"
+   "id": "Armada dan Alat Berat",
+   "en": "Fleets and Heavy Equipment,",
+   "zh": "车队与重型设备"
   },
   "h1b": {
-   "en": "on the haul road.",
-   "id": "hauling tak berhenti.",
-   "zh": "运输不断。"
+   "id": "Tetap Beroperasi.",
+   "en": "Kept Running.",
+   "zh": "持续运转。"
   },
   "lead": {
-   "en": "Tires, lubricants, grease and batteries for mines, smelters and fleets across Sulawesi and Eastern Indonesia. Stocked in five warehouses, backed by a specialist technical team.",
-   "id": "Ban, pelumas, gemuk dan aki untuk tambang, smelter dan armada di Sulawesi dan Indonesia Timur. Stok di lima gudang, didukung tim teknis spesialis.",
-   "zh": "为苏拉威西及印尼东部的矿山、冶炼厂和车队供应轮胎、润滑油、润滑脂和蓄电池。五座仓库备货，专业技术团队支持。"
+   "id": "Kami memasok ban, pelumas, gemuk industri, dan aki untuk tambang, smelter, serta armada angkutan di Sulawesi dan Indonesia Timur. Layanan kami didukung lima gudang dan tim teknis yang membantu pelanggan memilih produk sesuai kebutuhan unit.",
+   "en": "We supply tyres, lubricants, industrial grease and batteries to mines, smelters and haulage fleets across Sulawesi and Eastern Indonesia. Five warehouses and a technical team help every customer choose the right product for each unit.",
+   "zh": "我们为苏拉威西及印尼东部的矿山、冶炼厂和运输车队供应轮胎、润滑油、工业润滑脂和蓄电池。五座仓库与专业技术团队协助客户为每台设备选择合适的产品。"
   },
   "explore": {
    "en": "Explore products",
@@ -268,14 +268,14 @@
    "zh": "行业不同，轮胎和油品的损耗方式也不同。选择您的行业，查看我们供货的设备类型，以及询价时需要提供的信息。"
   },
   "supportH": {
-   "en": "Technical support for tires and lubricants",
-   "id": "Dukungan teknis untuk ban dan pelumas",
-   "zh": "轮胎与润滑油技术支持"
+   "id": "Tim Teknis yang Turun ke Lokasi Anda",
+   "en": "Technical Support at Your Site",
+   "zh": "技术团队到现场支持"
   },
   "supportLead": {
-   "en": "Our technical team works with your maintenance and purchasing staff on site. Scope is agreed per site, in writing, with the quotation.",
-   "id": "Tim teknis kami turun ke site bersama tim maintenance dan purchasing Anda. Lingkup kerjanya disepakati per site secara tertulis, bersamaan dengan penawaran.",
-   "zh": "我们的技术团队会到现场，与贵司的维修和采购人员一起工作。服务范围按现场书面约定，随报价一并确认。"
+   "id": "Tim teknis kami bekerja langsung bersama tim maintenance dan purchasing Anda: memantau kondisi ban dan pelumas, menghitung biaya per unit, dan memberi rekomendasi berbasis data. Lingkup kerja disepakati secara tertulis untuk setiap site, bersama penawaran.",
+   "en": "Our technical team works alongside your maintenance and purchasing staff: monitoring tyre and lubricant condition, calculating cost per unit and recommending changes backed by data. The scope for each site is agreed in writing with the quotation.",
+   "zh": "我们的技术团队与贵司维修和采购人员并肩工作：监测轮胎和润滑油状况、核算单台设备成本，并提供基于数据的建议。每个现场的服务范围均以书面形式随报价确认。"
   },
   "brandsH": {
    "en": "Brands on our shelves",
@@ -1231,14 +1231,14 @@
    "zh": "用您的数据试试"
   },
   "toolBtn": {
-   "id": "Coba kalkulator",
-   "en": "Try the calculator",
-   "zh": "试用计算器"
+   "id": "Hitung biayanya",
+   "en": "Calculate your cost",
+   "zh": "计算成本"
   },
   "reqBtn": {
-   "id": "Susun permintaan",
-   "en": "Build a request",
-   "zh": "填写需求"
+   "id": "Ajukan kunjungan teknis",
+   "en": "Request a site visit",
+   "zh": "预约现场服务"
   },
   "limitsH": {
    "id": "Batasan",

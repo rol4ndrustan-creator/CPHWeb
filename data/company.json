@@ -193,7 +193,7 @@
  "recognition": {
   "status": "confirmed",
   "source": "src-cph-profile",
-  "note": "Awards as listed in the CPH company profile (award pages) and the 2025 profile deck. Award names kept as printed by each awarding company; spelling errors on the plaques corrected.",
+  "note": "Awards as listed in the CPH company profile (award pages) and the 2025 profile deck. Award names kept as printed by each awarding company; spelling errors on the plaques corrected. Added 2026-12-14 from photos of the plaques and certificates (CPH award archive).",
   "muri": {
    "en": "Museum Rekor Indonesia (MURI) record: largest workshop company by floor area",
    "id": "Rekor Museum Rekor Indonesia (MURI): perusahaan bengkel terluas",
@@ -234,6 +234,18 @@
      {
       "t": "The Best Sell Out, 1st Winner",
       "y": 2015
+     },
+     {
+      "t": "TBR Best Growth, 1st Winner",
+      "y": 2016
+     },
+     {
+      "t": "PCR Best Target Achievement, 2nd Winner",
+      "y": 2016
+     },
+     {
+      "t": "TBR Best Target Achievement, 3rd Winner",
+      "y": 2016
      }
     ],
     "logo": "brands/hankook.webp",
@@ -326,6 +338,22 @@
      {
       "t": "Best Sales Group Distributor I, II and III",
       "y": 2006
+     },
+     {
+      "t": "3rd Best Growth Sell Out MC Big",
+      "y": 2024
+     },
+     {
+      "t": "3rd Best Growth Sell In MC Big",
+      "y": 2024
+     },
+     {
+      "t": "2nd Best Administration Report 2W",
+      "y": 2023
+     },
+     {
+      "t": "1st Best Report Administration",
+      "y": 2020
      }
     ],
     "logo": "brands/dunlop.webp",
@@ -366,6 +394,18 @@
      {
       "t": "Circle of Excellence Award",
       "y": 2006
+     },
+     {
+      "t": "2023 B2B Distributor Excellence Award, Gold Winner",
+      "y": 2023
+     },
+     {
+      "t": "2023 B2C Distributor Excellence Award, Best of Sales Excellence",
+      "y": 2023
+     },
+     {
+      "t": "Asia-Pacific Distributor Circle of Excellence: Business Excellence, Outstanding Achievement in Volume & Growth, Best in Class Practices",
+      "y": 2005
      }
     ],
     "logo": "brands/exxonmobil.webp",
@@ -414,11 +454,35 @@
      {
       "t": "The Best Selling Growth Product GS Hybrid",
       "y": 2003
+     },
+     {
+      "t": "Certificate of Appreciation: Outstanding Performance as Main Dealer",
+      "y": 2024
+     },
+     {
+      "t": "Aspira Salesforce Championship, 3rd Winner (Aspira Parts & Industrial 4W)",
+      "y": 2023
+     },
+     {
+      "t": "Brand Leader Salesbration GS Astra, 2nd Winner",
+      "y": 2022
      }
     ],
     "logo": "brands/gs-astra.webp",
     "color": "#0057A8",
     "ink": "#0057A8"
+   },
+   {
+    "by": "PT GS Battery",
+    "logo": null,
+    "color": "#0057A8",
+    "awards": [
+     {
+      "t": "Appreciation for Contribution and Support (35th anniversary)",
+      "y": 2009
+     }
+    ],
+    "ink": "#00427F"
    },
    {
     "by": "Eptyres.com",
