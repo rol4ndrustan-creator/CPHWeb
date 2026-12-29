@@ -1,0 +1,26 @@
+# CPH live company profile: design
+
+Approved by the owner on 29 Dec 2026 (live-meeting version first; self-reading version later).
+
+**Intent.** Replace the 18-page PDF when CPH's team presents to mining, smelter, transport and fleet buyers. The presenter controls it with the arrow keys; it must also run offline from one HTML file.
+
+**Goals.** Show real machines coming apart and the CPH product that suits each part. Explain nylon and radial tires, oil and synthetic oil, lithium complex and calcium grease, and batteries. Hold the whole catalogue.
+
+**Not in scope.** The current website pages do not change. No public deployment. No Indonesian or Chinese version yet.
+
+**Would make it a failure.** Unverified claims, invented specifications, a deck that stutters on an office laptop, or decoration that hides the product.
+
+**Constraints.** Facts come from `src/data/` (owner decision record of 5 Dec 2026 overrides the PDF). Pending facts (customers, awards, timeline years) carry a "To confirm" marker. 3D models are unbranded and labelled as illustrations. This deck is an exception to the feedback-only motion rule in DESIGN.md.
+
+## Approaches
+1. **Real-time 3D in the browser (chosen).** Every part can be separated, selected and turned while presenting. Needs a laptop with working graphics; quality adapts automatically.
+2. Pre-rendered video. More photographic, but fixed: no selecting parts, and a very large file.
+3. 2D line drawings. Lightest, but does not meet "super real".
+
+## Plan
+1. `profile/src/engine.js`, `kit.js`: renderer, studio lighting, scan transition, part separation, modelling helpers.
+2. `profile/src/machines/`: dump truck, excavator, wheel loader, highway truck, coach, six-wheel minibus, passenger car, nickel smelter line.
+3. `profile/src/scenes/`: tire anatomy, oil, grease, battery, network map.
+4. `profile/src/deck.js`, `content.js`: 1920x1080 stage, chapters, steps, catalogue.
+5. `profile/build.mjs`: reads `src/data/`, bundles to one HTML file.
+6. Check every step in a browser: overflow, console errors, controls, reduced motion, frame rate.
