@@ -272,3 +272,4 @@ html, body, .deck-viewport, .deck-stage, .slide, .sheet, .card { overflow: clip;
 .also { max-width: 1728px; line-height: 1.35; }
 @media (prefers-reduced-motion: reduce) { .hero0 *, .hc, .req { animation: none !important; } }
 .fr .cards.few { grid-template-columns: repeat(3, 1fr); }
+.hero0 path { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff); }
