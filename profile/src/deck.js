@@ -99,6 +99,9 @@ stage.insertAdjacentHTML('beforeend', `<div id="labels"></div><div class="foot">
 <nav id="menu" aria-label="Contents"><h2>Contents</h2><div class="mc">${['Company', 'Machines', 'Products', 'After-Sales', 'References', 'Appendix'].map((g) => `<section><h3>${g}</h3><ol>${slides.filter((s) => s.group === g).map((s) => `<li><button data-go="${s.id}:0"><span class="mono">${String(s.i + 1).padStart(2, '0')}</span>${s.title}</button></li>`).join('')}</ol></section>`).join('')}</div><p class="keys">← → move · Page Up / Page Down skip a slide · 1–8 choose a machine · X take apart · T tire sizes · C catalogue · M contents · F full screen · E edit text · Ctrl+S save a copy</p></nav>
 <div class="sheet" id="sheet" aria-live="polite"></div><div class="toast" role="status"></div><div id="load"><div><img src="${logo}" alt="CPH"><i></i></div></div>`);
 
+document.body.insertAdjacentHTML('beforeend', '<div id="touch"><button data-t="-1" aria-label="Previous">←</button><button data-t="0">Contents</button><button data-t="1" aria-label="Next">→</button></div>');
+$('#touch').addEventListener('click', (e) => { const t = e.target.dataset.t; if (t === '0') menu(); else if (t) { menu(false); move(+t); } });
+
 /* === TEXT EDITING === */
 const KEY = 'cph-profile-edits'; let edits = JSON.parse($('#edits').textContent || '{}'); try { edits = { ...edits, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
 const applyEdits = () => { for (const k in edits) { const x = $(`[data-k="${CSS.escape(k)}"]`); if (x) x.textContent = edits[k]; } }; applyEdits();
@@ -108,7 +111,7 @@ stage.addEventListener('input', (e) => { const k = e.target.dataset?.k; if (k) {
 function save() { const j = JSON.stringify(edits).replace(/</g, '\\u003c'), html = '<!DOCTYPE html>\n' + SOURCE.replace(/(<script type="application\/json" id="edits">)[\s\S]*?(<\/script>)/, (_, a, b) => a + j + b), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'cph-company-profile.html'; a.click(); toast('Copy saved with your text changes'); }
 
 /* === ENGINE === */
-const E = new Engine(canvas); if (calm) E.sway = 0; let scale = 1;
+const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700, E = new Engine(canvas); if (PHONE) E.level = Math.min(E.level, 1); if (calm) E.sway = 0; let scale = 1;
 function fit() { scale = Math.min(innerWidth / 1920, innerHeight / 1080); const x = (innerWidth - 1920 * scale) / 2, y = (innerHeight - 1080 * scale) / 2; stage.style.transform = `translate(${x}px,${y}px) scale(${scale})`; Object.assign(canvas.style, { left: x + 'px', top: y + 'px', width: 1920 * scale + 'px', height: 1080 * scale + 'px' }); E.resize(Math.round(1920 * scale), Math.round(1080 * scale)); }
 addEventListener('resize', fit); fit();
 let active = null, cur = 0, step = 0, T = 0, trans = null, ex = null, floor = 1;
@@ -151,7 +154,8 @@ function go(i, s = 0) { if (i < 0 || i >= slides.length) return; const S0 = slid
   if (st.iss != null) { const L = C.awards.filter(ISS[st.iss][1]); $('#tro').className = 'tro n' + (L.length > 9 ? 28 : L.length); $('#tro').innerHTML = L.map((a, k) => `<figure style="--n:${k}">${im(a.img, a.t)}<figcaption><span>${a.y}</span><b>${a.t}</b>${st.iss === 4 ? `<small>${a.by}</small>` : ''}</figcaption></figure>`).join(''); }
   if (S0.id === 'network') { const c = $('#site'), b = st.site; c.classList.toggle('in', !!b); if (b) c.innerHTML = `<div class="ph">${im(PHOTO[b.slug], b.city + ' warehouse')}</div><div class="tx"><h3>${b.city}</h3><p>${b.role}</p><div class="ar">${fmt(b.area)} m²</div><p style="margin-top:14px">${b.address.join('<br>')}</p></div>`; }
   $('#fT').textContent = S0.id === 'cover' ? '' : S0.title; $('#mn').textContent = `${i + 1} / ${slides.length}`; $('.bar').style.transform = `scaleX(${(i + (s + 1) / S0.steps.length) / slides.length})`; $('#ill').style.visibility = st.scene && st.scene !== 'map' ? 'visible' : 'hidden'; $$('#menu li button').forEach((b) => b.classList.toggle('sel', b.dataset.go === S0.id + ':0'));
-  setScene(st.scene, st); drawLabels(); if (!same) history.replaceState(null, '', '#' + S0.id); }
+  if (st.scene && !S[st.scene]) { setScene(null, st); const at = [i, s]; load(st.scene).then(() => { if (cur === at[0] && step === at[1]) { setScene(st.scene, st); drawLabels(); } }); } else setScene(st.scene, st); drawLabels(); if (!same) try { history.replaceState(null, '', '#' + S0.id); } catch {} }
+const jobs = {}, load = (k) => (jobs[k] ||= Promise.resolve(BUILD[k]()).then((m) => (S[k] = m))); // phones build each model on first use to save memory
 const slideAt = (id) => slides.findIndex((s) => s.id === id);
 function move(d, whole) { const n = slides[cur].steps.length; if (!whole && step + d >= 0 && step + d < n) return go(cur, step + d); const i = cur + d; if (slides[i]) go(i, d < 0 && !whole ? slides[i].steps.length - 1 : 0); }
 const menu = (on = !$('#menu').classList.contains('in')) => { $('#menu').classList.toggle('in', on); if (on) $('#menu .sel')?.focus(); };
@@ -179,7 +183,7 @@ cat('all', null);
 /* === LOOP === */
 function frame(dt) { T += dt; advance(dt); E.render(dt); placeLabels(dt); }
 let last = 0; function loop(t) { const ms = t - last; last = t; const blank = !active && !trans; if (!blank || !canvas.blank) { frame(Math.min(.05, ms / 1000)); canvas.blank = blank; if (active && !trans) E.govern(ms); } requestAnimationFrame(loop); }
-(async () => { const ks = Object.keys(BUILD), bar = $('#load i'); await document.fonts.ready; for (let i = 0; i < ks.length; i++) { const m = (S[ks[i]] = await BUILD[ks[i]]()); if (!SHOT) { E.scene.add(m.group); E.setSpan(m.span); E.look({ ...m.view }, true); E.r.render(E.scene, E.cam); E.scene.remove(m.group); } bar.style.transform = `scaleX(${(i + 1) / ks.length})`; await new Promise((r) => setTimeout(r)); }
+(async () => { const ks = PHONE ? ['dump'] : Object.keys(BUILD), bar = $('#load i'); await document.fonts.ready; for (let i = 0; i < ks.length; i++) { const m = (await load(ks[i])); if (!SHOT) { E.scene.add(m.group); E.setSpan(m.span); E.look({ ...m.view }, true); E.r.render(E.scene, E.cam); E.scene.remove(m.group); } bar.style.transform = `scaleX(${(i + 1) / ks.length})`; await new Promise((r) => setTimeout(r)); }
   const px = new Uint8Array(4); E.r.render(E.scene, E.cam); const i0 = Math.max(0, slides.findIndex((s) => '#' + s.id === location.hash)); $('#load').classList.add('off'); go(i0);
   if (SHOT) window.deck = { slides, go, select, showProd, C, E, S, get active() { return active; }, settle(sec = 8, draw = true) { const r = E.composer.render, rr = E.r.render; const n = Math.round(sec * 30); for (let i = 0; i < n; i++) { T += 1 / 30; advance(1 / 30); G.time.value += 1 / 30; E.place(1 / 30); if (active) active.group.updateMatrixWorld(true); E.cam.updateMatrixWorld(); placeLabels(1 / 30); } if (draw) frame(1 / 60); return { labels: labels.length }; }, frame };
   else requestAnimationFrame((t) => { last = t; loop(t); }); })();

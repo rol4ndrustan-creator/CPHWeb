@@ -12,7 +12,7 @@ const RULES = [ // node pattern, system, explode offset, delay
   [/BodyHood/, 'body', [.55, 1.1, 0]], [/BodyRoof|Windshield|BodyPillars|BodyRear|RearHatch|RearPanels|WindowsRear|Taillights|Turnsignals/, 'body', [-.2, 1.75, 0]],
   [/BodyPanelsColor2/, 'body', [0, .0, 0]], [/Interior/, 'chassis', [0, .62, 0]], [/.*/, 'chassis', [0, 0, 0]] ];
 export default async function car() {
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await (await fetch(data)).arrayBuffer(), '');
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(atob(data.slice(data.indexOf(',') + 1)), (c) => c.charCodeAt(0)).buffer, '');
   const M = new Machine(), R = .38, map = new Map(); gltf.scene.updateMatrixWorld(true);
   const turn = new THREE.Matrix4().makeRotationY(Math.PI / 2), nameOf = (o) => { let n = o, s = ''; while (n) { s += ' ' + n.name; n = n.parent; } return s; };
   gltf.scene.traverse((o) => { if (!o.isMesh) return; const own = o.name + ' ' + (o.parent?.name || ''), full = nameOf(o);
