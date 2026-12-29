@@ -55,7 +55,7 @@ Figures were read from search extracts, not the full pages. Check them against t
 
 ### Lubricants per machine
 
-From the company's "Product Knowledge Lube" guide, which calls itself a general recommendation. The guide has no page for cranes. The equipment manual decides the final grade.
+From the company's "Product Knowledge Lube" guide, which calls itself a general recommendation. The guide has no page for cranes or mining drills; those two use the general heavy equipment products. The equipment manual decides the final grade.
 
 ### Factory tire sizes
 
@@ -69,3 +69,10 @@ Read from search extracts of maker brochures and dealer listings, not from the f
 
 - Indonesia outline: Natural Earth, public domain.
 - Vehicle photos, cut out from the background, and two industry photos: Wikimedia Commons, listed on the last slide. The licences require that slide to stay.
+
+## Photos still to add
+
+Machines with no photo show their products across the full width. Put a cut-out in `assets/vehicles/`, add it to `credits.json`, set the photo id in `src/fleet.js` and place its labels in `HOT`.
+
+- No machine photo: mining dump truck, articulated dump truck, vibratory roller, mobile crane, mining drill.
+- Products marked "Photo on request": MAXAM MS305 and MS968A, Hankook DM06 and AH31, Mobil Delvac Modern 15W-40 Super Fleet, Mobil Delvac Modern Coolant.

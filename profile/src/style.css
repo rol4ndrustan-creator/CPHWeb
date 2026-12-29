@@ -276,3 +276,5 @@ html, body, .deck-viewport, .deck-stage, .slide, .sheet, .card { overflow: clip;
 /* a machine without a usable photo shows its products across the full width */
 .np .hp { left: 96px; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; height: 530px; } .np .hc { grid-template-columns: 170px 1fr; padding: 20px 26px; } .np .hc > img { width: 170px; height: 185px; } .np .hc em { font-size: 21px; } .np .hc b { font-size: 27px; } .np .hc small { font-size: 20px; } .np .hc .bl { height: 32px; } .np .hc .bl img { max-height: 32px; max-width: 150px; }
 #menu section button { padding-top: 5px; padding-bottom: 5px; line-height: 1.2; }
+/* eleven site machines: six to a row */
+.fleet > div { grid-template-columns: repeat(6, 1fr); } .fleet b { font-size: 21px; } .fleet button > span { padding: 9px 14px 12px; gap: 9px; }
