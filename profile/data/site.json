@@ -4098,11 +4098,6 @@
    "img": "v-howo"
   },
   {
-   "id": "axor",
-   "name": "Mercedes-Benz Axor",
-   "img": "v-axor"
-  },
-  {
    "id": "quester",
    "name": "UD Trucks Quester",
    "img": "v-quester"
@@ -4136,11 +4131,6 @@
    "id": "ranger",
    "name": "Hino 500 Ranger",
    "img": "v-ranger"
-  },
-  {
-   "id": "traga",
-   "name": "Isuzu Traga",
-   "img": "v-traga"
   },
   {
    "id": "l300",
@@ -4186,11 +4176,6 @@
    "id": "fortuner",
    "name": "Toyota Fortuner",
    "img": "v-fortuner"
-  },
-  {
-   "id": "beat",
-   "name": "Honda BeAT",
-   "img": "v-beat"
   }
  ],
  "branches": [
@@ -5078,18 +5063,6 @@
    "u": "https://commons.wikimedia.org/wiki/File:Toyota_Avanza_1.5_G_2022.jpg"
   },
   {
-   "t": "Mercedes-Benz Axor 2528 CH Tanker Truck (Mining Indonesia 2026).jpg",
-   "a": "Sulthan Naufal",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Axor_2528_CH_Tanker_Truck_(Mining_Indonesia_2026).jpg"
-  },
-  {
-   "t": "2019 Honda BeAT eSP CBS 110 (20211007).jpg",
-   "a": "オーバードライブ83",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:2019_Honda_BeAT_eSP_CBS_110_(20211007).jpg"
-  },
-  {
    "t": "Mitsubishi Fuso Canter FE84G Euro4 (GIIAS 2026).jpg",
    "a": "Sulthan Naufal",
    "l": "CC BY-SA 4.0",
@@ -5202,12 +5175,6 @@
    "a": "Sebleouf",
    "l": "CC BY-SA 4.0",
    "u": "https://commons.wikimedia.org/wiki/File:Villeurbanne_-_Pelle_m%C3%A9canique_Sany_SY_210C_(mars_2019).jpg"
-  },
-  {
-   "t": "Isuzu Traga (White) GIICOMVEC 2026.jpg",
-   "a": "Sulthan Naufal",
-   "l": "CC BY-SA 4.0",
-   "u": "https://commons.wikimedia.org/wiki/File:Isuzu_Traga_(White)_GIICOMVEC_2026.jpg"
   },
   {
    "t": "2019 Mitsubishi Triton Exceed 4x4 2.4 KL1TJ (20190722).jpg",

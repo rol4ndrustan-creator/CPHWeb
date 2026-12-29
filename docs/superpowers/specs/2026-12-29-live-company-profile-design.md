@@ -28,3 +28,9 @@ Approved by the owner on 29 Dec 2026 (live-meeting version first; self-reading v
 ## Revision 2 (2026-12-29)
 
 Feedback: the deck should show what CPH can supply for each machine, not teach components. Changes: each machine now runs assembled, taken apart with product labels, tires (photo, brand, pattern, size), then oils, grease and battery by lubrication point. Added a picture contents page, machine picker, brand wall, tire size finder, photo catalogue, after-sales samples from real field reports, customer logos, trophy photos and a new history. The component lessons moved to an appendix. Client view was removed because the site data now marks the history and awards as confirmed.
+
+## Revision 3 (2026-12-29)
+
+Feedback: match lubricants to the company's own guide, cover the vehicles that run in Makassar and the machines on mine sites, give exact type, brand and size, shorten the history, and make the machines look real. Decisions by the owner: real photos lead and the 3D models are rebuilt; mining tire sizes outside the catalogue show "Available on request" without a brand.
+
+Changes: 15 machine types in two groups. Each opens on a real photo with products pointed at the part they serve, then the 3D take-apart where a model exists, tires per vehicle model matched by factory size, and one product per lubrication point. The history is two pages. The concept car model and its credit were removed. Mining drills have no slide because the lubricant guide does not cover them.

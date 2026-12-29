@@ -1,12 +1,12 @@
 // Rigid mining haul truck, about 100 t class. x forward, metres.
-import { Machine, box, cylX, cylY, cylZ, ext, at, mirrorZ, rail, bar, tube, ring, sphere, diesel, radiator, fan, batteryBox, lathe } from '../kit.js';
+import { Machine, box, cylX, cylY, cylZ, ext, at, mirrorZ, rail, bar, tube, ring, sphere, diesel, radiator, fan, batteryBox, lathe, cabin, chevron } from '../kit.js';
 export default function dump() {
-  const M = new Machine(), R = 1.35, rim = .66, w = .82, fx = 3.05, bx = -1.95;
+  const M = new Machine(), R = 1.35, rim = .66, w = .82, fx = 3.05, bx = -1.95; M.pal = { paint: { color: 0xe39a00, roughness: .46, clearcoat: .3, clearcoatRoughness: .35, wear: .08 }, paint2: { color: 0x2c2e31 } }; M.dirt = { value: .8 }; M.dustH = 3.2;
   // frame
   const f = M.piece('chassis', { ex: [0, 0, 0] });
   mirrorZ((s) => { f.add('paint2', ext([[-4.0, 1.75], [-3.7, 1.42], [-1.2, 1.36], [1.2, 1.28], [4.3, 1.28], [4.3, 1.68], [1.4, 1.72], [-.6, 1.98], [-3.6, 2.06], [-4, 2]], .2, .025, .1), [0, 0, s * .62]); });
   for (const x of [-3.7, -2.6, -.4, 1.2, 4.1]) f.add('paint2', cylZ(.13, 1.2), [x, 1.62, 0]);
-  f.add('paint2', box(.35, .55, 5.0, .06), [4.35, 1.35, 0]); // bumper
+  f.add('paint', box(.35, .55, 5.0, .06), [4.35, 1.35, 0]); // bumper
   mirrorZ((s) => { f.add('dark', box(.1, .3, .8, .03), [4.55, 1.35, s * 1.6]); f.add('paint2', at(box(.5, 1.1, .3, .05), fx, 1.7, s * .85)); });
   M.anchor('chassis', f, [-3.4, 1.9, .7]);
   // engine
@@ -47,10 +47,9 @@ export default function dump() {
   dk.add('paint', box(1.0, .55, .9, .06), [.2, .33, -1.4]); dk.add('dark', cylY(.24, .5), [.2, .75, -1.4]); // air cleaner
   mirrorZ((s) => { dk.add('paint', ext([[-1.4, 0], [1.25, 0], [1.25, .12], [-1.4, .12]], .9, .03), [0, -.28, s * 2.02]); dk.add('lamp', cylX(.13, .06), [1.42, -1.1, s * 1.55]); dk.add('lamp', cylX(.13, .06), [1.42, -1.1, s * 1.95]); dk.add('dark', box(.12, .36, .95, .05), [1.34, -1.1, s * 1.75]); });
   const cb = M.piece('body', { at: [3.35, 3.32, 1.45], ex: [.8, 4.5, .5], d: .05 });
-  cb.add('paint', ext([[-.85, 0], [.8, 0], [.92, .7], [.68, 1.62], [-.85, 1.66]], 1.5, .05, .08)); cb.add('paint', box(1.95, .1, 1.75, .04), [-.02, 1.72, 0]);
-  mirrorZ((s) => cb.add('glass', ext([[-.68, .72], [.7, .72], [.55, 1.5], [-.68, 1.53]], .02, .005, .06), [0, 0, s * .76]));
-  cb.add('glass', at(box(.02, .86, 1.3, .01), 0, 0, 0, 0, 0, .25).translate(.82, 1.14, 0)); cb.add('dark', bar([-.02, .7, .775], [-.02, 1.54, .775], .025));
-  cb.add('dark', box(.06, .4, .2, .03), [.95, 1.2, 1.05]); cb.add('dark', bar([.8, 1.4, .7], [.95, 1.35, 1.05], .015));
+  cabin(cb, { r: [-.85, -.85, -.85], f: [.8, .92, .7], y: [0, .72, 1.62], w: 1.5, over: .22 });
+  cb.add('dark', box(.06, .46, .24, .03), [1.02, 1.2, 1.12]); cb.add('dark', bar([.8, 1.5, .7], [1.02, 1.42, 1.12], .015)); cb.add('amber', cylY(.07, .13), [-.4, 1.83, 0]); mirrorZ((s) => cb.add('lamp', box(.06, .1, .2, .02), [.86, 1.68, s * .5]));
+  cb.decal('HT 07', .8, .26, [-.1, .36, .763]); dk.decal('07', .62, .42, [1.262, -.72, -1.75], [0, Math.PI / 2, 0]); f.decal(chevron(), 4.6, .3, [4.533, 1.35, 0], [0, Math.PI / 2, 0], 1024);
   const ld = M.piece('body', { at: [4.6, 1.2, -.2], ex: [1.5, 0, 0] }); mirrorZ((s) => ld.add('dark', bar([0, .1, s * .28 - 1.2], [-.12, 2.1, s * .28 + .9], .025))); for (let i = 0; i < 8; i++) ld.add('dark', box(.12, .03, .56, .01), [-.015 * i, .2 + i * .25, -1.2 + .26 * i + .02]);
   // electrics
   const bt = M.piece('battery', { at: [4.45, 1.85, 1.75], ex: [1.5, 0, 2.0] }); batteryBox(bt, 0, 0, 0, 4, 1.05); bt.add('dark', box(.75, .05, 1.4, .02), [0, -.13, 0]); M.anchor('battery', bt, [0, .2, .3]);
@@ -59,8 +58,8 @@ export default function dump() {
     const q = M.piece('grease', { at: [-3.3, 1.75, s * .85], ex: [-1.1, .2, s * .8] }); q.add('steel', cylY(.14, .8)); q.add('chrome', cylY(.1, .5), [0, -.45, 0]); q.add('iron', cylZ(.16, .3), [0, .4, 0]); });
   // wheels
   const W = { R, rim, w, type: 'otr' };
-  mirrorZ((s) => { const p = M.wheel('tire', fx, R, s * 1.98, { ...W, style: 'otr', side: s, ex: [0, 0, s * 2.3] }); if (s > 0) M.anchor('tire', p, [0, 0, .5]);
-    M.wheel('tire', bx, R, s * 2.12, { ...W, style: 'otr', side: s, ex: [-.3, 0, s * 3.4] }); M.wheel('tire', bx, R, s * 1.2, { ...W, style: 'truck', side: s, ex: [-.3, 0, s * 1.75] }); });
+  mirrorZ((s) => { const p = M.wheel('tire', fx, R, s * 1.98, { ...W, style: 'otr', side: s, mat: 'paint', ex: [0, 0, s * 2.3] }); if (s > 0) M.anchor('tire', p, [0, 0, .5]);
+    M.wheel('tire', bx, R, s * 2.12, { ...W, style: 'otr', side: s, mat: 'paint', ex: [-.3, 0, s * 3.4] }); M.wheel('tire', bx, R, s * 1.2, { ...W, style: 'truck', side: s, ex: [-.3, 0, s * 1.75] }); });
   M.span = 10; M.view = { az: .72, el: .2, dist: 26, ty: 2.1 }; M.viewX = { az: .74, el: .3, dist: 37, ty: 3.5 };
   return M.finish();
 }

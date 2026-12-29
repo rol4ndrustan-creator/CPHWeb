@@ -17,6 +17,7 @@ export const MATS = {
   black:   { color: 0x1b1d20, roughness: 0.5, metalness: 0.0, wear: 0.1 },
   rubber:  { color: 0x26272a, roughness: 0.74, metalness: 0.0, wear: 0.12, scale: 26 },
   glass:   { color: 0x161c22, roughness: 0.04, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.02, wear: 0.0 },
+  pane:    { color: 0x24323a, roughness: 0.03, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.38, depthWrite: false, side: 2, wear: 0, grime: .5 },
   lamp:    { color: 0xffffff, roughness: 0.08, metalness: 0.1, clearcoat: 1, emissive: 0xffffff, emissiveIntensity: 0.55, wear: 0 },
   tail:    { color: 0x9c0a1c, roughness: 0.12, metalness: 0.0, clearcoat: 1, emissive: 0xbd1026, emissiveIntensity: 0.5, wear: 0 },
   amber:   { color: 0xc06a08, roughness: 0.12, metalness: 0.0, clearcoat: 1, emissive: 0x8a4300, emissiveIntensity: 0.35, wear: 0 },
@@ -45,9 +46,9 @@ export const MATS = {
   clear:   { color: 0xffffff, roughness: 0.05, metalness: 0.0, clearcoat: 1, transparent: true, opacity: 0.2, depthWrite: false, wear: 0 },
   graph:   { color: 0x4a4b4f, roughness: 0.5, metalness: 0.5, wear: 0.2 },
 };
-export function makeMat(name) {
-  const { wear, scale, ...o } = MATS[name];
-  const m = patch(new THREE.MeshPhysicalMaterial(o), { wear, scale });
+export function makeMat(name, over = {}, dirt) {
+  const { wear, scale, grime = /lamp|tail|amber|glass|chrome/.test(name) ? .45 : 1, ...o } = { ...MATS[name], ...over };
+  const m = patch(new THREE.MeshPhysicalMaterial(o), { wear, scale, dirt, grime });
   m.name = name; return m;
 }
 
@@ -98,6 +99,30 @@ export function rail(pts, r = 0.02) { // hand-rail through straight points
 export function bar(a, b, r = 0.03, n = 10) {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), g = new THREE.CylinderGeometry(r, r, d.length(), n);
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); const c = A.add(B).multiplyScalar(0.5); return g.translate(c.x, c.y, c.z);
+}
+// Square-section member between two points; flat glass from four corners.
+export function beam(a, b, t = .06, d = t) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), v = B.clone().sub(A), g = box(t, v.length() + t * .6, d, .012);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize())); const c = A.add(B).multiplyScalar(.5); return g.translate(c.x, c.y, c.z);
+}
+export function quad(...p) {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p.flat(), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals(); return g;
+}
+export function seat(p, x, y, z, s = 1) {
+  p.add('fabric', at(ext([[-.24, 0], [.26, .04], [.26, .15], [-.1, .16], [-.25, .82, .06], [-.38, .8, .06], [-.28, .1]].map(([a, b, r]) => [a * s, b * s, (r || .03) * s]), .5 * s, .04 * s), x, y + .28 * s, z)); p.add('fabric', box(.09 * s, .2 * s, .28 * s, .04), [x - .33 * s, y + 1.18 * s, z]); p.add('dark', cylY(.09 * s, .3 * s), [x, y + .14 * s, z]);
+}
+// Glazed operator cab with a real interior. Corner x values: rear/front at the floor, sill and roof.
+export function cabin(p, { r = [-.8, -.8, -.75], f = [.8, .85, .6], y = [0, .7, 1.65], w = 1.4, low = 'paint', post = 'black', roof = 'paint', b = .1, over = .08, at: [ax, ay, az] = [0, 0, 0], drive = true, t = .07 } = {}) {
+  const h = w / 2, P3 = (x, yy, z) => [x + ax, yy + ay, z + az], S = [1, -1];
+  p.add(low, ext([[r[0], y[0]], [f[0], y[0]], [f[1], y[1]], [r[1], y[1]]].map(([a, c]) => [a + ax, c + ay]), .07, .02, .05).translate(0, 0, h - .035 + az)); p.add(low, ext([[r[0], y[0]], [f[0], y[0]], [f[1], y[1]], [r[1], y[1]]].map(([a, c]) => [a + ax, c + ay]), .07, .02, .05).translate(0, 0, -h + .035 + az));
+  p.add(low, beam(P3(f[0] - .03, y[0], 0), P3(f[1] - .03, y[1] - .04, 0), .06, w - .06)); p.add(low, beam(P3(r[0] + .03, y[0], 0), P3(r[1] + .03, y[1] - .04, 0), .06, w - .06)); p.add('dark', box(f[0] - r[0], .07, w - .04, .02), P3((f[0] + r[0]) / 2, y[0] + .02, 0));
+  const bx = r[1] + (f[1] - r[1]) * b * 4, bt = r[2] + (f[2] - r[2]) * b * 4;
+  for (const s of S) { const z = s * (h - .04); p.add(post, beam(P3(f[1] - .04, y[1], z), P3(f[2] - .04, y[2], z), t)); p.add(post, beam(P3(r[1] + .04, y[1], z), P3(r[2] + .04, y[2], z), t)); p.add(post, beam(P3(bx, y[1], z), P3(bt, y[2], z), t * .8)); p.add(post, beam(P3(r[2], y[2] - .02, z), P3(f[2], y[2] - .02, z), t)); p.add(post, beam(P3(r[1], y[1], z), P3(f[1], y[1], z), t * .7));
+    p.add('pane', quad(P3(bx, y[1], s * h * .985), P3(f[1] - .05, y[1], s * h * .985), P3(f[2] - .05, y[2], s * h * .985), P3(bt, y[2], s * h * .985))); p.add('pane', quad(P3(r[1] + .05, y[1], s * h * .985), P3(bx, y[1], s * h * .985), P3(bt, y[2], s * h * .985), P3(r[2] + .05, y[2], s * h * .985))); p.add('dark', box(.12, .03, .03, .01), P3(bx + .14, y[1] - .1, s * (h + .012))); p.add('black', box(.012, y[1] - y[0] - .06, .012, .003), P3(bx - .02, (y[0] + y[1]) / 2, s * (h + .001))); }
+  p.add('pane', quad(P3(f[1] - .02, y[1], h - .06), P3(f[1] - .02, y[1], -h + .06), P3(f[2] - .02, y[2], -h + .06), P3(f[2] - .02, y[2], h - .06))); p.add('pane', quad(P3(r[1] + .02, y[1], h - .06), P3(r[1] + .02, y[1], -h + .06), P3(r[2] + .02, y[2], -h + .06), P3(r[2] + .02, y[2], h - .06)));
+  p.add(post, beam(P3(f[2] - .04, y[2] - .02, -h + .05), P3(f[2] - .04, y[2] - .02, h - .05), t)); p.add(roof, ext([[r[2] - over, y[2]], [f[2] + over, y[2]], [f[2] + over * .6, y[2] + .1], [r[2] - over * .5, y[2] + .13]].map(([a, c]) => [a + ax, c + ay]), w + over, .03, .05).translate(0, 0, az)); p.add('dark', box(f[2] - r[2] - .1, .02, w - .16, .008), P3((f[2] + r[2]) / 2, y[2] - .015, 0));
+  p.add('black', bar(P3(f[1] + .005, y[1] + .02, h * .1), P3(f[2] + (f[1] - f[2]) * .45 + .01, y[1] + (y[2] - y[1]) * .55, h * .5), .011));
+  if (drive) { const sx = (f[1] + r[1]) / 2 - .1; seat(p, sx, y[0], 0, Math.min(1, y[2] / 1.6)); p.add('dark', box(.24, y[1] - y[0], w * .5, .05), P3(f[1] - .24, (y[0] + y[1]) / 2 + .05, 0)); p.add('black', at(torus(.19, .017, 28, 8), 0, 0, 0, 0, P / 2, .5), P3(f[1] - .44, y[1] + .16, 0)); p.add('black', bar(P3(f[1] - .44, y[1] + .16, 0), P3(f[1] - .28, y[1] - .1, 0), .022)); for (const s of S) p.add('dark', box(.4, .1, .13, .03), P3(sx + .1, y[0] + .66, s * .32)); }
 }
 const flat = (a) => (Array.isArray(a) ? a.flat(Infinity) : [a]);
 export function merge(list) {
@@ -241,15 +266,23 @@ export function axle(p, track, x, y, r = .1, diff = .24) { p.add('iron', cylZ(r,
 export function leaf(p, x, y, z, L = 1.2, n = 5) { for (let i = 0; i < n; i++) p.add('dark', tube([[x - L / 2 * (1 - i * .15), y + .09 - i * .022, z], [x, y - i * .022, z], [x + L / 2 * (1 - i * .15), y + .09 - i * .022, z]], .012, 12, 4)); }
 
 /* ---------- Machine ---------- */
+export const plate = (t) => (x, w, h) => { x.fillStyle = '#f4f4f0'; x.fillRect(0, 0, w, h); x.strokeStyle = '#111'; x.lineWidth = h * .05; x.strokeRect(h * .05, h * .05, w - h * .1, h * .9); x.fillStyle = '#111'; x.font = `700 ${h * .62}px Archivo, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w / 2, h * .54, w * .9); };
+export const chevron = (a = '#c81420', b = '#f2f2ee') => (x, w, h) => { x.fillStyle = b; x.fillRect(0, 0, w, h); x.fillStyle = a; for (let i = -2; i < w / h + 2; i++) { x.beginPath(); x.moveTo(i * h * 1.2, h); x.lineTo(i * h * 1.2 + h * .6, h); x.lineTo(i * h * 1.2 + h * 1.6, 0); x.lineTo(i * h * 1.2 + h, 0); x.fill(); } };
 const M4 = new THREE.Matrix4(), va = new THREE.Vector3(), vb = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 export class Machine {
   constructor() { this.group = new THREE.Group(); this.pieces = []; this.mats = new Map(); this.anchors = {}; this.anims = []; this.links = []; this.e = 0; this.sel = null; }
-  mat(sys, name) { const k = sys + '|' + name; if (!this.mats.has(k)) { const m = makeMat(name); m.userData.sys = sys; this.mats.set(k, m); } return this.mats.get(k); }
+  mat(sys, name) { const k = sys + '|' + name; if (!this.mats.has(k)) { const m = makeMat(name, this.pal?.[name], (this.dirt ||= { value: 0 })); m.userData.sys = sys; this.mats.set(k, m); } return this.mats.get(k); }
   piece(sys, { at: a = [0, 0, 0], ex = [0, 0, 0], d = 0, parent = null, rot = null } = {}) {
     const o = new THREE.Group(); o.position.set(...a); if (rot) o.rotation.set(...rot); (parent ? parent.o : this.group).add(o);
     const p = { sys, o, home: o.position.clone(), ex: new THREE.Vector3(...ex), d, g: {} };
     p.add = (mat, geo, pos, r) => { flat(geo).forEach((x) => { if (r) at(x, 0, 0, 0, ...r); if (pos) x.translate(...pos); (p.g[mat] ||= []).push(x); }); return p; };
     p.use = (mat, geo) => { const m = new THREE.Mesh(geo, this.mat(sys, mat)); m.castShadow = m.receiveShadow = true; o.add(m); return m; };
+    // Painted lettering, number plates and warning stripes. rot faces the decal: 0 = +z side.
+    p.decal = (draw, w, h, pos, rot = [0, 0, 0], px = 512) => {
+      const c = document.createElement('canvas'); c.width = px; c.height = Math.round((px * h) / w); const x = c.getContext('2d'); if (typeof draw === 'string') { x.fillStyle = '#16181a'; x.font = `800 ${c.height * .86}px Archivo, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(draw, px / 2, c.height * .54, px * .98); } else draw(x, px, c.height);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = patch(new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2, side: THREE.FrontSide }), { wear: 0, dirt: (this.dirt ||= { value: 0 }) }); m.userData.sys = sys; this.mats.set('decal' + this.mats.size, m);
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(...pos); q.rotation.set(...rot); q.receiveShadow = true; o.add(q); return p;
+    };
     this.pieces.push(p); return p;
   }
   // Full wheel as its own piece. side: +1 outward toward +z
@@ -272,7 +305,9 @@ export class Machine {
   }
   finish() {
     for (const p of this.pieces) for (const m in p.g) p.use(m, merge(p.g[m])).name = m;
-    this.group.updateMatrixWorld(true); this.updateLinks(true); this.pieces.forEach((p) => delete p.g);
+    this.group.updateMatrixWorld(true); const v = new THREE.Vector3(), H = this.dustH || 1.6; // height above ground drives the dust
+    this.group.traverse((m) => { const g = m.geometry; if (!g || g.attributes.aLow) return; const a = g.attributes.position, f = new Float32Array(a.count); for (let i = 0; i < a.count; i++) f[i] = m.isInstancedMesh ? .8 : Math.max(0, 1 - v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld).y / H); g.setAttribute('aLow', new THREE.BufferAttribute(f, 1)); });
+    this.updateLinks(true); this.pieces.forEach((p) => delete p.g);
     this.systems = [...new Set([...this.mats.values()].map((m) => m.userData.sys))]; return this;
   }
   updateLinks() {

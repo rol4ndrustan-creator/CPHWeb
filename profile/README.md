@@ -24,8 +24,8 @@ The sync reads the branch the public site is built from, keeps only published pr
 |---|---|
 | ← → or Space | Previous or next step |
 | Page Up, Page Down | Skip a whole slide |
-| 1 to 8 | Go to a machine |
-| X | Take the model apart or put it together |
+| 1 to 9 | Go to a machine (the rest are in the picker and the tabs) |
+| X | Switch between the photo and the 3D model |
 | M | Contents |
 | F | Full screen |
 | T, C | Tire size finder, catalogue |
@@ -35,10 +35,11 @@ Drag to turn a model, scroll to zoom, click a label or a product card to see pho
 
 ## Where things are
 
-- `src/content.js`: words, product matching and technical figures. `MACHINES` holds the tires, oils, grease and battery shown for each machine. The deck stops with an error if a matched product is no longer in the data.
+- `src/fleet.js`: the machines: models, factory tire sizes, lubricants per point, and where each label sits on the photo. Tires are matched from the catalogue by size, so a size with no pattern shows "Available on request".
+- `src/content.js`: words and technical figures. The deck stops with an error if a matched product is no longer in the data.
+- `assets/vehicles/`: photos added for this deck, cut out from the background, with author and licence in `credits.json`.
 - `data/site.json`, `assets/img/`: snapshot of the live website data and photos. Do not edit by hand; run the sync below.
 - `assets/profile-pdf/`: four brand logos and one photo taken from the printed company profile, sharper than the website copies.
-- `assets/render/`: machine tiles made by `render-tiles.mjs`.
 - `src/deck.js`: slides, steps, transitions, labels.
 - `src/engine.js`, `src/kit.js`: renderer, materials, modelling parts.
 - `src/machines/`, `src/scenes/`: 3D models. All are illustrations, unbranded and not to scale.
@@ -52,8 +53,19 @@ Drag to turn a model, scroll to zoom, click a label or a product card to see pho
 
 Figures were read from search extracts, not the full pages. Check them against the current data sheets.
 
+### Lubricants per machine
+
+From the company's "Product Knowledge Lube" guide, which calls itself a general recommendation. The guide has no page for cranes. The equipment manual decides the final grade.
+
+### Factory tire sizes
+
+Read from search extracts of maker brochures and dealer listings, not from the full documents. The technical team should confirm them against the vehicle before quoting. Known weak points:
+
+- From a specification database or dealer, not the maker: HOWO 6x4, Axor 2528, Fighter FN 61, XCMG XDR80, Dutro 130, Elf microbus, Gran Max 1.3, Innova Zenix G, O 500 RSD, OH 1626 and Scania K410IB by market.
+- Sources disagree: Triton, Hilux V, Hino FM 280 with ABS, Komatsu GD535. The Volvo A30 also comes on 23.5R25.
+- Not found, marked "Usual sizes for this class": Komatsu GD505A, Hino RK8.
+
 ## Credits
 
-- Passenger car body: "Car Concept" by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0. Textures, plates and wipers removed, materials replaced.
 - Indonesia outline: Natural Earth, public domain.
-- Vehicle and two industry photos: Wikimedia Commons, listed on the last slide. The licences require that slide to stay.
+- Vehicle photos, cut out from the background, and two industry photos: Wikimedia Commons, listed on the last slide. The licences require that slide to stay.

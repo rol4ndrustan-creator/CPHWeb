@@ -4,7 +4,7 @@ import { Machine, box, cylX, cylY, cylZ, ext, at, mirrorZ, rail, bar, tube, ring
 const P = Math.PI;
 const motor = (p, x, y, z, s = 1) => { p.add('paint2', cylX(.3 * s, .8 * s), [x, y, z]); for (let i = 0; i < 12; i++) p.add('paint2', at(box(.62 * s, .05 * s, .02 * s, .005), 0, .31 * s, 0).rotateX((i / 12) * P * 2).translate(x, y, z)); p.add('dark', cylX(.29 * s, .14 * s), [x - .46 * s, y, z]); p.add('steel', cylX(.05 * s, .3 * s), [x + .52 * s, y, z]); p.add('dark', box(.26 * s, .16 * s, .22 * s, .02), [x, y + .36 * s, z]); p.add('paint2', box(.66 * s, .08 * s, .62 * s, .01), [x, y - .34 * s, z]); };
 export default function smelter() {
-  const M = new Machine(), K = new THREE.Vector3(-5.2, 3.6, 0), tilt = -.045;
+  const M = new Machine(); M.pal = { paint: { color: 0x8d8378, roughness: .7, metalness: .35, clearcoat: 0, wear: .2 }, paint2: { color: 0x3c5a4a, roughness: .5 }, white: { color: 0xb3aea6, roughness: .9, clearcoat: 0 } }; M.dirt = { value: .75 }; M.dustH = 5; const K = new THREE.Vector3(-5.2, 3.6, 0), tilt = -.045;
   // kiln shell
   const kr = M.piece('body', { at: [K.x, K.y, 0], rot: [0, 0, tilt], ex: [0, 2.0, 0] }), k = M.piece('body', { parent: kr });
   const prof = (r0) => [[r0, -5.2], [r0, 5.2]]; k.add('paint', at(lathe([[1.0, -5.2], [1.08, -5.2], [1.08, 5.2], [1.0, 5.2], [1.0, -5.2]], 72, .6, 0, P * 2), 0, 0, 0, 0, 0, -P / 2)); k.add('brick', at(lathe([[.82, -5.18], [1.0, -5.18], [1.0, 5.18], [.82, 5.18], [.82, -5.18]], 72), 0, 0, 0, 0, 0, -P / 2));

@@ -1,9 +1,9 @@
 // Hydraulic excavator, 30-35 t class.
 import * as THREE from 'three';
-import { Machine, box, cylX, cylY, cylZ, ext, at, mirrorZ, rail, bar, tube, ring, gear, circ, diesel, radiator, fan, batteryBox, lathe, torus, merge } from '../kit.js';
+import { Machine, box, cylX, cylY, cylZ, ext, at, mirrorZ, rail, bar, tube, ring, gear, circ, diesel, radiator, fan, batteryBox, lathe, torus, merge, cabin } from '../kit.js';
 const P = Math.PI;
 export default function excavator() {
-  const M = new Machine();
+  const M = new Machine(); M.pal = { paint: { color: 0xd9480f, roughness: .44, clearcoat: .3, clearcoatRoughness: .35, wear: .08 }, paint2: { color: 0x2b2d30 }, iron: { color: 0x55585c, roughness: .55 } }; M.dirt = { value: .85 }; M.dustH = 2.1;
   // undercarriage
   const u = M.piece('chassis', {}); u.add('paint2', box(2.2, .4, 1.5, .1), [0, .78, 0]); u.add('paint2', cylY(.75, .3), [0, 1.0, 0]);
   mirrorZ((s) => { u.add('paint2', ext([[-1.75, .32], [1.7, .32], [1.75, .72], [.7, .84], [-.7, .84], [-1.75, .72]], .36, .03, .08), [0, 0, s * 1.28]); mirrorZ((k) => u.add('paint2', at(box(1.5, .34, .5, .08), 0, 0, 0, 0, -k * s * .5, 0).translate(k * .75, .72, s * .82))); });
@@ -35,12 +35,12 @@ export default function excavator() {
   mirrorZ((s) => { const d = M.piece('body', { at: [-1.6, 2.02, s * 1.3], ex: [-.6, .5, s * (2.5)] }); d.add('paint', box(1.48, .95, .05, .02)); for (let i = 0; i < 9; i++) d.add('dark', box(.5, .022, .03, .004), [-.3, -.2 + i * .06, s * .022]); d.add('dark', box(.1, .05, .03, .01), [.55, 0, s * .03]); });
   const cw = M.piece('body', { at: [-2.55, 1.5, 0], ex: [-2.2, .4, 0] }); const c = []; for (let i = 0; i <= 14; i++) { const a = -1.0 + (2.0 * i) / 14; c.push([Math.sin(a) * 1.6, -(Math.cos(a) * 1.2 - .55)]); } cw.add('paint', ext([[-1.34, .1, 0], ...c.slice().map(([x, y]) => [x, y, .02]), [1.34, .1, 0]], 1.05, .07).rotateX(-P / 2).rotateY(P / 2).translate(.05, .55, 0)); cw.add('red', box(.02, .1, 1.2, .005), [-.61, .4, 0]);
   const bxs = M.piece('body', { at: [.55, 1.95, -.95], ex: [.6, .6, -1.6] }); bxs.add('paint', ext([[-.55, -.4], [.8, -.4], [.8, 0], [.5, .35], [-.55, .42]], .75, .04, .06)); bxs.add('dark', rail([[.7, .05, -.3], [.7, .75, -.3], [-.4, .95, -.3], [-.4, .4, -.3]], .018));
-  const cb = M.piece('body', { at: [.55, 1.55, .9], ex: [1.0, 2.9, 1.0] }); cb.add('paint', ext([[-.75, 0], [.78, 0], [.86, .6], [.62, 1.62], [.35, 1.78], [-.7, 1.78], [-.78, 1.6]], .92, .05, .08)); mirrorZ((s) => { cb.add('glass', ext([[-.62, .85], [.02, .85], [.02, 1.6], [-.62, 1.6]], .02, .004, .05), [0, 0, s * .465]); cb.add('glass', ext([[.1, .3], [.7, .3], [.74, .65], [.52, 1.56], [.1, 1.6]], .02, .004, .05), [0, 0, s * .465]); });
-  cb.add('glass', at(box(.02, 1.0, .74, .01), 0, 0, 0, 0, 0, .235).translate(.76, 1.12, 0)); cb.add('dark', bar([.12, 1.55, .5], [.12, .9, .52], .012)); cb.add('lamp', box(.05, .07, .16, .02), [.5, 1.8, .25]); cb.add('lamp', box(.05, .07, .16, .02), [.5, 1.8, -.25]);
+  const cb = M.piece('body', { at: [.55, 1.55, .9], ex: [1.0, 2.9, 1.0] }); cabin(cb, { r: [-.75, -.78, -.72], f: [.78, .88, .5], y: [0, .42, 1.72], w: .96, over: .03, b: .11 }); mirrorZ((s) => cb.add('lamp', box(.06, .08, .16, .02), [.52, 1.88, s * .28])); cb.add('dark', bar([.82, .5, .5], [.98, 1.2, .66], .014)); cb.add('dark', box(.05, .34, .18, .03), [.98, 1.3, .68]);
+  cw.decal('EX 12', 1.1, .34, [-.63, .62, 0], [0, -P / 2, 0]);
   const bt = M.piece('battery', { at: [.55, 1.75, -.95], ex: [1.9, .2, -2.6] }); batteryBox(bt, 0, 0, 0, 2, 1); M.anchor('battery', bt, [0, .2, 0]);
   // working arm
   const J = [.75, 1.95, 0];
-  const bm = M.piece('body', { at: J, ex: [1.4, .9, 0] }); bm.add('paint', ext([[-.12, -.12, .1], [.25, -.14, .1], [2.5, 1.5, .5], [5.0, 1.62, .1], [5.08, 1.86, .08], [4.7, 2.0, .1], [2.35, 2.24, .6], [.9, 1.3, .3], [-.15, .16, .1]], .46, .03)); bm.add('iron', cylZ(.14, .62)); bm.add('iron', cylZ(.12, .6), [4.98, 1.75, 0]); bm.add('iron', cylZ(.1, .72), [2.15, 1.45, 0]); bm.add('iron', box(.3, .26, .1, .03), [2.5, 2.28, 0]);
+  const bm = M.piece('body', { at: J, ex: [1.4, .9, 0] }); bm.add('paint', ext([[-.12, -.12, .1], [.25, -.14, .1], [2.5, 1.5, .5], [5.0, 1.62, .1], [5.08, 1.86, .08], [4.7, 2.0, .1], [2.35, 2.24, .6], [.9, 1.3, .3], [-.15, .16, .1]], .46, .03)); bm.add('iron', cylZ(.14, .62)); bm.decal('EX 12', 1.0, .26, [3.7, 1.86, .235]); bm.add('iron', cylZ(.12, .6), [4.98, 1.75, 0]); bm.add('iron', cylZ(.1, .72), [2.15, 1.45, 0]); bm.add('iron', box(.3, .26, .1, .03), [2.5, 2.28, 0]);
   mirrorZ((s) => bm.add('dark', tube([[.2, .3, s * .12], [1.1, 1.45, s * .13], [2.4, 2.3, s * .14], [4.2, 2.14, s * .14]], .022, 24, 6)));
   const st = M.piece('body', { at: [4.98, 1.75, 0], ex: [1.1, .5, 0], parent: bm }); st.add('paint', ext([[-.75, .28, .1], [-.55, .5, .1], [.2, .22, .1], [.22, -.2, .1], [.12, -2.55, .06], [-.14, -2.55, .06], [-.32, -.25, .2]], .36, .025)); st.add('iron', cylZ(.1, .5)); st.add('iron', cylZ(.08, .46), [0, -2.5, 0]); st.add('iron', cylZ(.07, .5), [-.62, .4, 0]);
   const bk = M.piece('grease', { at: [0, -2.5, 0], ex: [.3, -.7, 0], parent: st }); const bs = [[.12, .15, .06], [.3, -.12, .1], [.18, -.75, .3], [-.35, -1.12, .4], [-1.0, -.92, .3], [-1.22, -.55, .03], [-1.14, -.5, .02], [-.94, -.8, .25], [-.38, -.98, .35], [.05, -.68, .25], [.14, -.2, .1], [-.1, .08, .05]];
