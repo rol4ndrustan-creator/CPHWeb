@@ -24,3 +24,7 @@ Approved by the owner on 29 Dec 2026 (live-meeting version first; self-reading v
 4. `profile/src/deck.js`, `content.js`: 1920x1080 stage, chapters, steps, catalogue.
 5. `profile/build.mjs`: reads `src/data/`, bundles to one HTML file.
 6. Check every step in a browser: overflow, console errors, controls, reduced motion, frame rate.
+
+## Revision 2 (2026-12-29)
+
+Feedback: the deck should show what CPH can supply for each machine, not teach components. Changes: each machine now runs assembled, taken apart with product labels, tires (photo, brand, pattern, size), then oils, grease and battery by lubrication point. Added a picture contents page, machine picker, brand wall, tire size finder, photo catalogue, after-sales samples from real field reports, customer logos, trophy photos and a new history. The component lessons moved to an appendix. Client view was removed because the site data now marks the history and awards as confirmed.

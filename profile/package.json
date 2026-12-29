@@ -2,6 +2,6 @@
   "name": "cph-live-profile",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "devDependencies": { "esbuild": "0.28.2", "n8ao": "2.1.2", "postprocessing": "6.39.6", "three": "0.188.0" }
+  "scripts": { "sync": "node sync.mjs", "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "0.28.2", "n8ao": "2.1.2", "postprocessing": "6.39.6", "qrcode-generator": "2.0.4", "three": "0.188.0" }
 }

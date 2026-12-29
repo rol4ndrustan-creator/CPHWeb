@@ -1,0 +1,5237 @@
+{
+ "company": {
+  "name": "PT Catur Putraharmonis",
+  "email": "support@catur-putraharmonis.com",
+  "website": "www.catur-putraharmonis.com",
+  "vision": "To be the preferred partner in driving productivity and value creation for our customers’ operations.",
+  "mission": "Deliver integrated solutions that enhance productivity and output, supported by reliable product availability, flexible commercial options, and continuous innovation to meet evolving customer needs.",
+  "values": [
+   {
+    "letter": "C",
+    "name": "Creativity",
+    "line": "Finding options when a standard specification does not fit the unit.",
+    "field": "When tyres wear fast, we start from how the unit works. We look at the wear pattern, inflation pressure and tyre position before proposing what to try."
+   },
+   {
+    "letter": "A",
+    "name": "Adaptability",
+    "line": "Adapting recommendations to terrain, load and operating pattern.",
+    "field": "One fleet can run both paved routes and haul roads. When the route or the load changes, we review the tyre choice and its inspection schedule."
+   },
+   {
+    "letter": "T",
+    "name": "Trustworthy",
+    "line": "Giving clear information on specifications, stock and delivery estimates.",
+    "field": "Before a customer schedules a replacement, we check the item, the warehouse it ships from and the expected delivery time. We share that with the quotation."
+   },
+   {
+    "letter": "U",
+    "name": "Unity",
+    "line": "Aligning our sales, warehouse and technical teams with what your site team needs.",
+    "field": "When the site team finds a problem on a unit, the technical finding becomes the shared reference for our sales and warehouse teams to prepare the follow-up."
+   },
+   {
+    "letter": "R",
+    "name": "Results-driven",
+    "line": "Comparing tyre options with usage data and cost per kilometre.",
+    "field": "Once the tyres are running, we look again at the wear pattern and the cost per kilometre. The result guides the choice at the next replacement."
+   }
+  ]
+ },
+ "ref": "7ad549c",
+ "products": [
+  {
+   "id": "as868",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "AS868",
+   "group": "tbr-longhaul",
+   "label": "Long haul",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-as868",
+   "photo": false
+  },
+  {
+   "id": "as858",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "AS858",
+   "group": "tbr-longhaul",
+   "label": "Long haul",
+   "sizes": [
+    "11R22.5 16PR TL",
+    "295/80R22.5 18PR TL (AS858 Pro)"
+   ],
+   "features": [
+    "Flagship long-haul tire built on ZC Rubber PSCT design theory",
+    "BTCT belt technology for a rectangular footprint and even wear",
+    "V-shaped grooves reduce groove cracking",
+    "Deep siping for stable driving through the whole tire life"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-as858",
+   "photo": false
+  },
+  {
+   "id": "cm958",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CM958",
+   "group": "tbr-longhaul",
+   "label": "Regional (inter-city)",
+   "sizes": [
+    "7.50R15 14PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-cm958",
+   "photo": false
+  },
+  {
+   "id": "cr926-plus",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CR926 / CR926+",
+   "group": "tbr-mixed",
+   "label": "Mixed service, highway and unpaved",
+   "sizes": [
+    "7.50R16 14PR",
+    "10.00R20 18PR",
+    "11.00R20 16PR",
+    "11.00R20 18PR (CR926+)"
+   ],
+   "features": [
+    "Three circumferential grooves for directional stability, even wear and a smooth ride",
+    "Heavy siping for braking stability and lateral grip on wet and dry roads",
+    "Sidewall ribs protect against impact and scuffing",
+    "CR926+: upgraded casing with ZC Rubber PSCT and BTCT technology"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-cr926-plus",
+   "photo": false
+  },
+  {
+   "id": "cb972",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CB972",
+   "group": "tbr-mixed",
+   "label": "Mixed mining service, on and off road",
+   "sizes": [
+    "7.50R16 14PR",
+    "10.00R20 18PR",
+    "11.00R20 16PR",
+    "11.00R20 18PR",
+    "12.00R20 20PR",
+    "12.00R20 22PR",
+    "12.00R24 20PR (CB972E)",
+    "325/95R24 22PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-cb972",
+   "photo": false
+  },
+  {
+   "id": "az601",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "AZ601",
+   "group": "tbr-other",
+   "label": "Regional",
+   "sizes": [
+    "7.50R16 14PR",
+    "10.00R20 18PR"
+   ],
+   "features": [
+    "Wide tread for a stable drive",
+    "Extra-deep tread for long life",
+    "Zig-zag ribs for traction on regional routes",
+    "Cross-rib sipes for control on wet roads"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-az601",
+   "photo": false
+  },
+  {
+   "id": "cb332",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CB332",
+   "group": "tbr-mixed",
+   "label": "Mixed mining service",
+   "sizes": [
+    "10.00R20 18PR",
+    "11.00R20 18PR (CB332A)",
+    "12.00R20 18PR",
+    "12.00R20 20PR",
+    "12.00R24 20PR"
+   ],
+   "features": [
+    "Aggressive blocks for traction on rough roads",
+    "All-position use on mud and sand, with short highway runs",
+    "Cool-running compound for a tougher casing"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-cb332",
+   "photo": false
+  },
+  {
+   "id": "cm988",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CM988",
+   "group": "tbr-mixed",
+   "label": "Mixed service",
+   "sizes": [
+    "7.50R16 14PR",
+    "10.00R20 18PR"
+   ],
+   "features": [
+    "Wide, deep tread for long tread life",
+    "Zig-zag ribs for even wear and grip on wet and dry roads"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-cm988",
+   "photo": false
+  },
+  {
+   "id": "ez377",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "EZ377",
+   "group": "tbr-mixed",
+   "label": "Mixed service",
+   "sizes": [
+    "7.50R16 14PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-ez377",
+   "photo": false
+  },
+  {
+   "id": "cl891",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CL891",
+   "group": "lt",
+   "label": "Light truck",
+   "sizes": [
+    "7.50-16 14PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-cl891",
+   "photo": false
+  },
+  {
+   "id": "r8037",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "R8037",
+   "group": "lt",
+   "label": "Light truck",
+   "sizes": [
+    "7.50-16 14PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-r8037",
+   "photo": false
+  },
+  {
+   "id": "m8087",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "M8087",
+   "group": "lt",
+   "label": "Light truck",
+   "sizes": [
+    "7.50-16 14PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-m8087",
+   "photo": false
+  },
+  {
+   "id": "m9097",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "M9097",
+   "group": "tbb",
+   "label": "Medium and heavy truck",
+   "sizes": [
+    "10.00-20 18PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-m9097",
+   "photo": false
+  },
+  {
+   "id": "r9037",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "R9037",
+   "group": "tbb",
+   "label": "Medium and heavy truck",
+   "sizes": [
+    "10.00-20 18PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-r9037",
+   "photo": false
+  },
+  {
+   "id": "cr952",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CR952",
+   "group": "tbb",
+   "label": "Medium and heavy truck",
+   "sizes": [
+    "10.00-20 18PR TT",
+    "11.00-20 18PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-cr952",
+   "photo": false
+  },
+  {
+   "id": "cl728",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CL728",
+   "group": "otr",
+   "label": "Loader, earthmover and grader",
+   "sizes": [
+    "23.5-25 20PR",
+    "23.5-25 24PR"
+   ],
+   "features": [
+    "Classic non-directional tread with cut-resistant compound",
+    "Heavy-duty nylon carcass for cut resistance in hard working conditions"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-cl728",
+   "photo": false
+  },
+  {
+   "id": "cb760",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CB760",
+   "group": "otr",
+   "label": "OTR radial for loaders and earthmovers",
+   "sizes": [
+    "23.5R25 TL E3/L3"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-cb760",
+   "photo": false
+  },
+  {
+   "id": "cb771",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CB771",
+   "group": "otr",
+   "label": "OTR radial, 14.00R25",
+   "sizes": [
+    "14.00R25 16PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-cb771",
+   "photo": false
+  },
+  {
+   "id": "cb981",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "CB981",
+   "group": "tbr-mixed",
+   "label": "Mixed service, on and off road",
+   "sizes": [
+    "7.50R16 14PR",
+    "10.00R20 18PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-cb981",
+   "photo": false
+  },
+  {
+   "id": "mr881",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "MR881",
+   "group": "lt",
+   "label": "Light truck, 7.50-16",
+   "sizes": [
+    "7.50-16 14PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-mr881",
+   "photo": true
+  },
+  {
+   "id": "mx882",
+   "cat": "tires",
+   "brand": "westlake",
+   "model": "MX882",
+   "group": "lt",
+   "label": "Light truck, 7.50-16",
+   "sizes": [
+    "7.50-16 14PR TT"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-mx882",
+   "photo": true
+  },
+  {
+   "id": "ms405",
+   "cat": "tires",
+   "brand": "maxam",
+   "model": "MS405",
+   "group": "otr",
+   "label": "Dump truck and loader, DumpXtra E4/L4 radial",
+   "sizes": [
+    "29.5R25 ★★ TL"
+   ],
+   "features": [
+    "Deep E4/L4 lug for traction and resistance to wear and cutting",
+    "Designed to limit vibration at haul speeds",
+    "Deep undertread for puncture resistance",
+    "Casing built for retreading",
+    "Wide, flat footprint for stability and even wear"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ms405",
+   "photo": false
+  },
+  {
+   "id": "ms330",
+   "cat": "tires",
+   "brand": "maxam",
+   "model": "MS330",
+   "group": "otr",
+   "label": "Loader and grader, E3/L3 radial",
+   "sizes": [
+    "17.5R25 ★★ TL"
+   ],
+   "features": [
+    "Heavy-duty E3/L3 lug pattern with extra-deep tread",
+    "2-star casing rating across the 80-series",
+    "Casing built for retreading",
+    "Heat-resistant undertread compound",
+    "Scuff bar protects the sidewall from impact"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ms330",
+   "photo": false
+  },
+  {
+   "id": "ms301",
+   "cat": "tires",
+   "brand": "maxam",
+   "model": "MS301",
+   "group": "otr",
+   "label": "Loader and dozer, E3/L3 radial",
+   "sizes": [
+    "29.5R25 ★★ TL"
+   ],
+   "features": [
+    "Standard E3/L3 rock lug for traction and cut resistance",
+    "Thick undertread for puncture resistance",
+    "Casing built for retreading",
+    "Wide, flat footprint for stability and even wear"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ms301",
+   "photo": false
+  },
+  {
+   "id": "ms905",
+   "cat": "tires",
+   "brand": "maxam",
+   "model": "MS905",
+   "group": "construction",
+   "label": "Grader and telehandler, R4 bias",
+   "sizes": [
+    "13.00-24 12PR TL",
+    "14.00-24 12PR TL"
+   ],
+   "features": [
+    "Tread designed to self-clean mud",
+    "Centre tie bar reduces vibration on paved roads",
+    "Deep undertread for puncture resistance",
+    "Wear- and tear-resistant compound"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ms905",
+   "photo": false
+  },
+  {
+   "id": "ms938",
+   "cat": "tires",
+   "brand": "maxam",
+   "model": "MS938",
+   "group": "construction",
+   "label": "Compactor, R3 bias",
+   "sizes": [
+    "23.1-26 12PR TL"
+   ],
+   "features": [
+    "Thick undertread for puncture resistance",
+    "Low ground pressure to limit soil disturbance",
+    "Wear- and tear-resistant compound"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ms938",
+   "photo": false
+  },
+  {
+   "id": "ms305",
+   "cat": "tires",
+   "brand": "maxam",
+   "model": "MS305",
+   "group": "otr",
+   "label": "Dump truck, E3 radial",
+   "sizes": [
+    "14.00R25"
+   ],
+   "features": [
+    "High-traction E3 pattern for dump trucks",
+    "Deep undertread for puncture resistance",
+    "Reinforced all-steel radial casing for load capacity",
+    "Wear- and cut-resistant tread compound",
+    "Wide, flat footprint for stability and even wear"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": null,
+   "photo": false
+  },
+  {
+   "id": "ms968a",
+   "cat": "tires",
+   "brand": "maxam",
+   "model": "MS968A",
+   "group": "otr",
+   "label": "Off-the-road, 400/60-15.5",
+   "sizes": [
+    "400/60-15.5 16PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": null,
+   "photo": false
+  },
+  {
+   "id": "ah51",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "AH51",
+   "group": "tbr-longhaul",
+   "label": "Long haul, regional and urban",
+   "sizes": [],
+   "features": [
+    "Full-depth 3D sipes keep traction through the life of the tread and lock adjacent blocks together",
+    "Hidden grooves open up as the tread wears, restoring water channels for wet grip",
+    "Tread Wear Equalised Stepper (T.W.E.S.): small stepped blocks even out wear and help prevent stone trapping",
+    "Wide blocks add tread strength"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ah51",
+   "photo": false
+  },
+  {
+   "id": "ah35",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "AH35",
+   "group": "tbr-longhaul",
+   "label": "Long haul, regional and urban",
+   "sizes": [
+    "7.50R16 16PR"
+   ],
+   "features": [
+    "Wide tread footprint for mileage",
+    "Four wavy straight grooves for traction and water drainage on long-haul and regional routes",
+    "3D sipes for traction",
+    "Profile designed with Stiffness Control Contour Theory (SCCT) for handling, braking and durability"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ah35",
+   "photo": false
+  },
+  {
+   "id": "am09",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "AM09",
+   "group": "tbr-mixed",
+   "label": "Mixed service",
+   "sizes": [
+    "7.50R16 14PR"
+   ],
+   "features": [
+    "Closed shoulder blocks with shoulder lugs for driving stability and lower tread temperature",
+    "Polygonal blocks with stepped edge grooves for braking and stability",
+    "Wide tread profile for even contact and tread life",
+    "High-structure carbon black compound",
+    "Stone ejectors keep grooves clear"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-am09",
+   "photo": false
+  },
+  {
+   "id": "dm04",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "DM04",
+   "group": "tbr-mixed",
+   "label": "Mixed service, drive axle",
+   "sizes": [
+    "7.50R16 14PR",
+    "10.00R20 16PR",
+    "11.00R20 16PR",
+    "12.00R20 18PR",
+    "11R22.5 16PR",
+    "12.00R24 18PR"
+   ],
+   "features": [
+    "Aggressive lug pattern with open shoulder blocks for grip and stone ejection",
+    "Four-belt casing construction with a protective layer",
+    "Large tread blocks and compound for resistance to cuts, chipping and abrasion"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-dm04",
+   "photo": false
+  },
+  {
+   "id": "dynapro-mt2-rt05",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Dynapro MT2 (RT05)",
+   "group": "lv",
+   "label": "4x4 and pickup, mud terrain",
+   "sizes": [
+    "215/75R15",
+    "235/75R15",
+    "32X11.50R15",
+    "33X12.50R15",
+    "285/70R17",
+    "33X12.50R20",
+    "LT285/55R20",
+    "245/75R16",
+    "265/75R16",
+    "265/65R17",
+    "265/70R17",
+    "285/65R18"
+   ],
+   "features": [
+    "Sidewall puncture guards protect the sidewall",
+    "Large tread blocks, designed with 3D engineering, for off-road traction with on-road comfort",
+    "Tread and shoulder lugs work together for traction on hard terrain",
+    "Ejects mud and stones and protects the grooves from stone damage",
+    "Large V-shaped shoulder lugs for extra sidewall protection and off-road traction",
+    "ProMileage technology spreads load evenly under acceleration, braking and cornering for mileage"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-dynapro-mt2-rt05",
+   "photo": false
+  },
+  {
+   "id": "dynapro-mt-rt03",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Dynapro MT (RT03)",
+   "group": "lv",
+   "label": "4x4 and pickup, mud terrain",
+   "sizes": [
+    "30X9.50R15",
+    "31X10.50R15",
+    "245/75R16",
+    "265/75R16",
+    "265/65R17",
+    "265/70R17",
+    "265/60R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-dynapro-mt-rt03",
+   "photo": false
+  },
+  {
+   "id": "dynapro-at2-xtreme-rf12",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Dynapro AT2 Xtreme (RF12)",
+   "group": "lv",
+   "label": "4x4 and SUV, all terrain",
+   "sizes": [
+    "245/75R16",
+    "265/65R17",
+    "265/70R17",
+    "265/70R16",
+    "265/60R18",
+    "275/55R20",
+    "285/55R20"
+   ],
+   "features": [
+    "Tread designed for traction in all directions",
+    "Cross-combination scoops on the shoulder for off-road traction",
+    "Deep sidewall blocks protect against cuts and damage off road",
+    "Noise barrier and stabilised tread blocks for a quieter, more comfortable ride on road",
+    "Durable compound and mileage technology for long tread life"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-dynapro-at2-xtreme-rf12",
+   "photo": false
+  },
+  {
+   "id": "vantra-lt-ra18",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Vantra LT (RA18)",
+   "group": "lv",
+   "label": "Van and light commercial",
+   "sizes": [
+    "195R14",
+    "185R14C",
+    "165R13",
+    "175R13",
+    "205/70R15",
+    "215/70R15",
+    "225/75R16"
+   ],
+   "features": [
+    "Wide tread with straight vertical and strong lateral grooves for durability, mileage and wet braking",
+    "Wide square profile and long-wearing compound for tread life",
+    "Slim bead filler reduces stress in the bead area for bead durability",
+    "Folded belt-edge tape for high-speed stability and belt durability",
+    "Groove layout shaped for cornering stability"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-vantra-lt-ra18",
+   "photo": false
+  },
+  {
+   "id": "ah30",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "AH30",
+   "group": "tbr-longhaul",
+   "label": "Regional, steer position",
+   "sizes": [
+    "10.00R20 18PR",
+    "11.00R20 16PR"
+   ],
+   "features": [
+    "Wide tread profile for stability, handling and tread life",
+    "Three aggressive zig-zag main grooves for traction and braking",
+    "Asymmetric groove angles help prevent stone retention",
+    "Shoulder lug design and footprint for long, even wear"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-ah30",
+   "photo": false
+  },
+  {
+   "id": "dm06",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "DM06",
+   "group": "tbr-other",
+   "label": "Truck & bus radial",
+   "sizes": [
+    "7.50R16 14PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": null,
+   "photo": false
+  },
+  {
+   "id": "ah31",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "AH31",
+   "group": "tbr-other",
+   "label": "Truck & bus radial",
+   "sizes": [
+    "11R22.5 16PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": null,
+   "photo": false
+  },
+  {
+   "id": "sp343",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP343",
+   "group": "tbr-other",
+   "label": "Commercial radial",
+   "sizes": [
+    "11R22.5"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp343",
+   "photo": false
+  },
+  {
+   "id": "sp320",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP320",
+   "group": "tbr-other",
+   "label": "Commercial radial",
+   "sizes": [
+    "10.00R20",
+    "11R22.5",
+    "11.00R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp320",
+   "photo": false
+  },
+  {
+   "id": "sp571",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP571",
+   "group": "tbr-other",
+   "label": "Commercial radial",
+   "sizes": [
+    "7.50R16",
+    "10.00R20",
+    "11R22.5",
+    "295/80R22.5"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp571",
+   "photo": false
+  },
+  {
+   "id": "grandtrek-mt2",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Grandtrek MT2",
+   "group": "lv",
+   "label": "4x4 and SUV, mud terrain",
+   "sizes": [
+    "27X8.50R14",
+    "30X9.50R15",
+    "31X10.50R15",
+    "235/75R15",
+    "265/75R16",
+    "265/65R17"
+   ],
+   "features": [
+    "All-terrain and off-road tire for SUVs and 4x4s",
+    "Resists cuts and splinters on rocks and mud"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-grandtrek-mt2",
+   "photo": false
+  },
+  {
+   "id": "grandtrek-at5",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Grandtrek AT5",
+   "group": "lv",
+   "label": "SUV and crossover, all terrain",
+   "sizes": [
+    "205/70R15",
+    "235/70R15",
+    "245/75R16",
+    "265/70R16",
+    "235/60R17",
+    "265/60R18",
+    "235/55R18",
+    "225/65R17",
+    "265/65R17",
+    "225/70R16",
+    "255/70R16",
+    "265/70R15",
+    "265/75R16",
+    "30X9.50R15",
+    "31X10.50R15",
+    "215/70R16",
+    "235/60R16",
+    "265/70R17",
+    "285/60R18"
+   ],
+   "features": [
+    "All-terrain tire for SUVs and crossovers, from asphalt to off-road",
+    "Deep, wide tread pattern for off-road grip and traction on uneven roads"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-grandtrek-at5",
+   "photo": false
+  },
+  {
+   "id": "sp-lt-5",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP LT 5",
+   "group": "lv",
+   "label": "Light commercial vehicle, 8PR",
+   "sizes": [
+    "165R13C 8PR",
+    "175R13C 8PR",
+    "185R14C 8PR",
+    "195R14C 8PR",
+    "155R12 8PR",
+    "195R15 8PR"
+   ],
+   "features": [
+    "Designed for light commercial vehicles",
+    "Sturdy construction for a range of road conditions",
+    "Built for a long service life"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-lt-5",
+   "photo": false
+  },
+  {
+   "id": "dunlop-dr2",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "DR2",
+   "group": "tbb",
+   "label": "Truck & bus bias",
+   "sizes": [
+    "7.50-16 14PR",
+    "7.00-16 14PR",
+    "8.25-16 14PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-dunlop-dr2",
+   "photo": false
+  },
+  {
+   "id": "dunlop-rm9",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "RM9",
+   "group": "tbb",
+   "label": "Truck & bus bias",
+   "sizes": [
+    "10.00-20 16PR",
+    "9.00-20 14PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-dunlop-rm9",
+   "photo": false
+  },
+  {
+   "id": "dunlop-le",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "LE",
+   "group": "tbb",
+   "label": "Truck & bus bias",
+   "sizes": [
+    "11.00-20 16PR",
+    "8.25-20 14PR",
+    "9.00-20 14PR",
+    "10.00-20 14PR",
+    "10.00-20 16PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-dunlop-le",
+   "photo": false
+  },
+  {
+   "id": "mrf-m77",
+   "cat": "tires",
+   "brand": "mrf",
+   "model": "M77",
+   "group": "tbb",
+   "label": "Truck bias, lug pattern",
+   "sizes": [
+    "7.50-16 14PR (M77-R)",
+    "10.00-20 16PR",
+    "11.00-20 16PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-mrf-m77",
+   "photo": false
+  },
+  {
+   "id": "mrf-muscle-miler",
+   "cat": "tires",
+   "brand": "mrf",
+   "model": "Muscle Miler (MMR)",
+   "group": "tbb",
+   "label": "Truck bias, rib pattern",
+   "sizes": [
+    "10.00-20 16PR"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-mrf-muscle-miler",
+   "photo": false
+  },
+  {
+   "id": "apollo-awr-hd",
+   "cat": "tires",
+   "brand": "apollo",
+   "model": "AWR-HD",
+   "group": "tbb",
+   "label": "Bias, rib pattern, all positions",
+   "sizes": [
+    "7.50-16 14PR"
+   ],
+   "features": [
+    "High-denier fabric for a strong casing",
+    "Resists cuts and punctures",
+    "Graded ply stiffness"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-apollo-awr-hd",
+   "photo": false
+  },
+  {
+   "id": "apollo-xpr-hd",
+   "cat": "tires",
+   "brand": "apollo",
+   "model": "XPR HD",
+   "group": "tbb",
+   "label": "Bias, rib pattern, heavy commercial",
+   "sizes": [
+    "10.00-20 16PR"
+   ],
+   "features": [
+    "Thick tread",
+    "Cut- and puncture-resistant compound",
+    "Strong casing that can be retreaded several times"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-apollo-xpr-hd",
+   "photo": false
+  },
+  {
+   "id": "apollo-minelug",
+   "cat": "tires",
+   "brand": "apollo",
+   "model": "Minelug",
+   "group": "tbb",
+   "label": "Bias, off-road mining, all positions",
+   "sizes": [
+    "12.00-24 20PR"
+   ],
+   "features": [
+    "4R compound resists wear, cuts, heat and cracking",
+    "Strong casing for retreading"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-apollo-minelug",
+   "photo": false
+  },
+  {
+   "id": "apollo-endurace-ma326",
+   "cat": "tires",
+   "brand": "apollo",
+   "model": "Endurace MA326",
+   "group": "tbr-mixed",
+   "label": "Radial, mixed service, all positions",
+   "sizes": [
+    "10.00R20 16PR"
+   ],
+   "features": [
+    "Tread with multi-step grooves for mileage, traction and wet grip",
+    "Stronger shoulder to reduce slippage and uneven wear",
+    "Stress-free carcass for durability and retreadability",
+    "Tread compound with special carbon filler for fuel efficiency and mileage"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-apollo-endurace-ma326",
+   "photo": false
+  },
+  {
+   "id": "apollo-endurace-ra",
+   "cat": "tires",
+   "brand": "apollo",
+   "model": "Endurace RA",
+   "group": "tbr-longhaul",
+   "label": "Radial, regional, all positions",
+   "sizes": [
+    "11R22.5 16PR"
+   ],
+   "features": [
+    "Four or five ribs with a zig-zag design for cornering",
+    "Reinforced tread compound for mileage",
+    "Groove base protector against stone drilling",
+    "Belts designed to resist wear from misalignment"
+   ],
+   "apps": [],
+   "specs": {},
+   "img": "p-apollo-endurace-ra",
+   "photo": false
+  },
+  {
+   "id": "mobil-nuto-h",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Nuto H Series",
+   "group": "hydraulic",
+   "label": "General hydraulic systems",
+   "sizes": [],
+   "features": [
+    "Anti-wear performance",
+    "Corrosion protection",
+    "Filterability, including with water present"
+   ],
+   "apps": [
+    "Systems with gear, vane, radial and axial piston pumps",
+    "Systems with gears and bearings needing mild anti-wear properties",
+    "Where contamination or leakage cannot be avoided",
+    "Where small amounts of water cannot be avoided"
+   ],
+   "specs": {},
+   "img": "p-mobil-nuto-h",
+   "photo": false
+  },
+  {
+   "id": "mobil-delvac-modern-15w-40-super-fleet",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Delvac Modern 15W-40 Super Fleet",
+   "group": "engine",
+   "label": "Diesel engines in mining and heavy equipment",
+   "sizes": [],
+   "features": [
+    "API CI-4",
+    "Biodiesel compatibility tested to CEC L-109-14 with palm-oil B100"
+   ],
+   "apps": [
+    "Diesel engines of haul trucks, excavators and other mining equipment (lubrication point B in the Mobil mining map)",
+    "Mixed fleets of on-highway trucks and off-highway equipment"
+   ],
+   "specs": {
+    "viscosity": "SAE 15W-40",
+    "api": "API CI-4"
+   },
+   "img": null,
+   "photo": false
+  },
+  {
+   "id": "mobilube-hd-80w-90",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobilube HD 80W-90",
+   "group": "drivetrain",
+   "label": "Heavy-duty automotive gear oil, API GL-5",
+   "sizes": [],
+   "features": [
+    "Thermal stability and resistance to high-temperature oxidation",
+    "Protection against low-speed/high-torque wear and high-speed scoring",
+    "Rust and corrosion protection",
+    "Effective low-temperature lubrication",
+    "Compatible with common automotive seals and gaskets"
+   ],
+   "apps": [
+    "Heavy-duty axles and final drives needing API GL-5",
+    "Cars, light and heavy-duty trucks and commercial vehicles",
+    "Construction, mining, quarrying and agriculture",
+    "Hypoid gears under high-speed shock loads or low-speed high torque"
+   ],
+   "specs": {
+    "viscosity": "SAE 80W-90",
+    "api": "API GL-5"
+   },
+   "img": "p-mobilube-hd-80w-90",
+   "photo": false
+  },
+  {
+   "id": "mobil-dte-20-ultra",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil DTE 20 Ultra Series",
+   "group": "hydraulic",
+   "label": "Hydraulic systems prone to deposits",
+   "sizes": [],
+   "features": [
+    "Deposit control",
+    "Wear protection",
+    "High load-carrying capacity"
+   ],
+   "apps": [
+    "Hydraulic systems prone to deposits and sludge with conventional oils",
+    "Systems needing high load-carrying capacity",
+    "Systems where small amounts of water cannot be avoided"
+   ],
+   "specs": {},
+   "img": "p-mobil-dte-20-ultra",
+   "photo": false
+  },
+  {
+   "id": "mobilgear-600-xp",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobilgear 600 XP Series",
+   "group": "gear",
+   "label": "Industrial and marine enclosed gears",
+   "sizes": [],
+   "features": [
+    "Micropitting protection for gears",
+    "Bearing wear protection"
+   ],
+   "apps": [
+    "Industrial gears for conveyors, agitators, dryers, extruders, fans, mixers, presses, pulpers, pumps and screens",
+    "Marine gearing including main propulsion, centrifuges, deck machinery such as cranes, turning gears, pumps, elevators and rudder carriers",
+    "Non-gear applications including shaft couplings and slow-speed heavily loaded gearboxes"
+   ],
+   "specs": {
+    "base": "mineral"
+   },
+   "img": "p-mobilgear-600-xp",
+   "photo": false
+  },
+  {
+   "id": "mobilgear-ep",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobilgear EP Series",
+   "group": "gear",
+   "label": "Steel-on-steel gearing",
+   "sizes": [],
+   "features": [
+    "Extreme-pressure wear protection",
+    "Demulsibility",
+    "Oxidation resistance"
+   ],
+   "apps": [
+    "Worm, helical and bevel gears, steel on steel, including drives for conveyors, agitators, dryers, fans, mixers, pulpers, pumps, screens and extruders"
+   ],
+   "specs": {
+    "base": "mineral"
+   },
+   "img": "p-mobilgear-ep",
+   "photo": false
+  },
+  {
+   "id": "mobil-delvac-legend-15w-40",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Delvac Legend 15W-40 Standard Defense",
+   "group": "engine",
+   "label": "Diesel trucks and heavy equipment",
+   "sizes": [],
+   "features": [
+    "Thermal and oxidation stability",
+    "Detergency and dispersancy for soot and deposit control",
+    "Shear stability"
+   ],
+   "apps": [
+    "Diesel heavy equipment from leading engine manufacturers",
+    "Light- and heavy-duty on-highway trucks",
+    "Truck fleets, construction, quarrying and agriculture"
+   ],
+   "specs": {
+    "viscosity": "SAE 15W-40"
+   },
+   "img": "p-mobil-delvac-legend-15w-40",
+   "photo": false
+  },
+  {
+   "id": "mobil-dte-named",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil DTE Named Series",
+   "group": "turbine",
+   "label": "Steam, hydro and gas turbine circulation systems",
+   "sizes": [],
+   "features": [
+    "Chemical and thermal stability",
+    "Water release",
+    "Anti-wear protection"
+   ],
+   "apps": [
+    "Land and marine steam turbines, hydro turbines and some gas turbine circulation systems, including pumps, valves and auxiliaries",
+    "Continuous service on plain and rolling bearings and parallel-shaft gears",
+    "Turbines lubricated by splash, bath, ring-oiling or other mechanical feed",
+    "Moderate-duty hydraulic pumps"
+   ],
+   "specs": {},
+   "img": "p-mobil-dte-named",
+   "photo": false
+  },
+  {
+   "id": "mobil-vacuoline-500",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Vacuoline 500 Series",
+   "group": "specialty",
+   "label": "Circulating systems and rolling mills",
+   "sizes": [],
+   "features": [],
+   "apps": [
+    "Non-twist rod mills",
+    "Moderate-duty spur, bevel, helical and herringbone gear units",
+    "Circulating systems",
+    "Vacuoline 525, 528 and 533 also in hydraulic systems with gear, vane, radial and axial piston pumps needing high-viscosity anti-wear fluid"
+   ],
+   "specs": {},
+   "img": "p-mobil-vacuoline-500",
+   "photo": false
+  },
+  {
+   "id": "mobil-dte-10-excel",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil DTE 10 Excel Series",
+   "group": "hydraulic",
+   "label": "High-pressure, high-temperature hydraulic systems",
+   "sizes": [],
+   "features": [
+    "Hydraulic efficiency",
+    "Zinc-free formulation with low deposit formation"
+   ],
+   "apps": [
+    "Hydraulic systems in industrial and mobile equipment operating at high pressure and temperature",
+    "Systems prone to deposit build-up",
+    "Systems with cold starts and high operating temperatures",
+    "Systems needing high load-carrying capacity and anti-wear protection"
+   ],
+   "specs": {
+    "viscosity": "ISO VG 15, 22, 32, 46, 68, 100, 150",
+    "standard": "ISO L-HM (ISO 11158)"
+   },
+   "img": "p-mobil-dte-10-excel",
+   "photo": false
+  },
+  {
+   "id": "mobil-shc-gear",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil SHC Gear Series",
+   "group": "gear",
+   "label": "Heavily loaded enclosed gearboxes",
+   "sizes": [],
+   "features": [
+    "Micropitting protection",
+    "High viscosity index and low traction coefficient",
+    "Oxidation resistance at high temperature"
+   ],
+   "apps": [
+    "Modern, heavily loaded gearboxes in paper, steel, oil, textile, timber and cement industries",
+    "Plastic extruder gearboxes"
+   ],
+   "specs": {
+    "base": "synthetic"
+   },
+   "img": "p-mobil-shc-gear",
+   "photo": false
+  },
+  {
+   "id": "mobil-shc-600",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil SHC 600 Series",
+   "group": "gear",
+   "label": "High-temperature gears, bearings and compressors",
+   "sizes": [],
+   "features": [
+    "Thermal and oxidation resistance at high temperature",
+    "High viscosity index, wax-free",
+    "Low traction coefficient"
+   ],
+   "apps": [
+    "Gearboxes that must stay filled, especially high-ratio or low-efficiency worm gears",
+    "Roll gearboxes, plastic calender roll-neck gearboxes and centrifuge applications",
+    "Oil-flooded rotary screw compressors handling natural gas, refinery gas, CO2 and other process gases"
+   ],
+   "specs": {
+    "base": "synthetic"
+   },
+   "img": "p-mobil-shc-600",
+   "photo": false
+  },
+  {
+   "id": "mobil-delvac-1-5w-40",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Delvac 1 5W-40",
+   "group": "engine",
+   "label": "High-performance diesel engines, including EGR",
+   "sizes": [],
+   "features": [
+    "Corrosion resistance",
+    "Low-temperature pumpability",
+    "Sludge and varnish control"
+   ],
+   "apps": [
+    "High-performance diesel engines, including modern low-emission designs with exhaust gas recirculation (EGR)",
+    "On-highway vehicles in high-speed, high-load and stop-start conditions",
+    "Most European-built diesel equipment"
+   ],
+   "specs": {
+    "base": "synthetic",
+    "viscosity": "SAE 5W-40",
+    "api": "API CI-4 PLUS, CI-4, CH-4"
+   },
+   "img": "p-mobil-delvac-1-5w-40",
+   "photo": false
+  },
+  {
+   "id": "mobil-delvac-modern-15w-40-super-defense",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Delvac Modern 15W-40 Super Defense",
+   "group": "engine",
+   "label": "Mixed fleets, on- and off-highway",
+   "sizes": [],
+   "features": [
+    "Thermal and oxidation stability",
+    "TBN reserve",
+    "Shear stability",
+    "One oil for mixed fleets"
+   ],
+   "apps": [
+    "Naturally aspirated and turbocharged diesel equipment from Japanese, European and American manufacturers",
+    "Light- and heavy-duty on-highway trucks",
+    "Off-highway industries including construction, mining, quarrying and agriculture"
+   ],
+   "specs": {
+    "viscosity": "SAE 15W-40"
+   },
+   "img": "p-mobil-delvac-modern-15w-40-super-defense",
+   "photo": false
+  },
+  {
+   "id": "mobil-dte-700",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil DTE 700 Series",
+   "group": "turbine",
+   "label": "Power generation turbines",
+   "sizes": [],
+   "features": [
+    "Oxidation, chemical and colour stability",
+    "Water separation",
+    "Rust and corrosion protection"
+   ],
+   "apps": [
+    "High-output base-load utility power generation",
+    "Combined-cycle gas turbine plants in base-load or peaking mode",
+    "Gas turbines in captive power plants",
+    "Hydroelectric turbine prime movers"
+   ],
+   "specs": {},
+   "img": "p-mobil-dte-700",
+   "photo": false
+  },
+  {
+   "id": "mobil-shc-800",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil SHC 800 Series",
+   "group": "turbine",
+   "label": "Synthetic gas turbine oil, ISO VG 32 and 46",
+   "sizes": [],
+   "features": [
+    "Nominal 10,000-hour TOST life (ASTM D943 9,500 h)",
+    "High thermal/oxidative stability and deposit control",
+    "Excellent low-temperature fluidity (pour point below -54 °C for 824)",
+    "Naturally high viscosity index (135 and 145)",
+    "Good air release and foam resistance; anti-wear (FZG fail stage 8 and 10)",
+    "Approvals: Siemens TLV 9013 04 and 05; Mitsubishi Power MS04-MA-CL003 (824)"
+   ],
+   "apps": [
+    "Heavy-duty stationary gas turbines, especially units under 3,000 hp for standby power",
+    "Industrial gas turbines at low ambient temperatures in remote sites",
+    "Total energy and combined-cycle (gas/steam) systems"
+   ],
+   "specs": {
+    "base": "synthetic",
+    "viscosity": "ISO VG 32 (824), 46 (825)",
+    "standard": "Siemens TLV 9013 04/05, Solar ES 9-224 Class I"
+   },
+   "img": "p-mobil-shc-800",
+   "photo": false
+  },
+  {
+   "id": "jenbacher-n-oil-40",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Jenbacher N Oil 40",
+   "group": "gas-engine",
+   "label": "Jenbacher natural gas engines",
+   "sizes": [],
+   "features": [
+    "Valve protection",
+    "Engine cleanliness",
+    "High-temperature control"
+   ],
+   "apps": [
+    "Jenbacher natural gas engines, Types 2, 3, 4, 6 and 9"
+   ],
+   "specs": {},
+   "img": "p-jenbacher-n-oil-40",
+   "photo": false
+  },
+  {
+   "id": "mobil-pegasus-1107",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Pegasus 1107 Series",
+   "group": "gas-engine",
+   "label": "Turbocharged four-stroke gas engines",
+   "sizes": [],
+   "features": [
+    "Detergent and dispersant system",
+    "Oxidation stability",
+    "Anti-wear properties"
+   ],
+   "apps": [
+    "GE Jenbacher, MAN, MTU and other turbocharged or naturally aspirated medium- to high-speed four-stroke gas engines",
+    "Lean-burn and stoichiometric four-stroke gas engines under high load, temperature and pressure",
+    "Pegasus 1107: steel-piston engines with high BMEP (22 bar or more)"
+   ],
+   "specs": {},
+   "img": "p-mobil-pegasus-1107",
+   "photo": false
+  },
+  {
+   "id": "mobil-pegasus-1005",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Pegasus 1005",
+   "group": "gas-engine",
+   "label": "Cogeneration and catalyst-equipped gas engines",
+   "sizes": [],
+   "features": [
+    "Long oil life",
+    "Combustion chamber and piston deposit control",
+    "Low oil consumption"
+   ],
+   "apps": [
+    "Lean-burn and stoichiometric four-stroke engines under high load and temperature",
+    "High-speed four-stroke gas engines in cogeneration",
+    "Natural gas engines fitted with catalytic converters",
+    "Alternative fuels with low sulphur or chlorine content"
+   ],
+   "specs": {},
+   "img": "p-mobil-pegasus-1005",
+   "photo": false
+  },
+  {
+   "id": "mobil-rarus-shc-1020",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Rarus SHC 1020 Series",
+   "group": "specialty",
+   "label": "Rotary screw and vane air compressors",
+   "sizes": [],
+   "features": [
+    "Synthetic base stock",
+    "Water separation",
+    "Rust and corrosion protection"
+   ],
+   "apps": [
+    "Rotary screw and vane air compressors",
+    "Oil-injected rotary screw compressors",
+    "Units in severe service",
+    "Multistage units with a history of oil degradation on mineral oils"
+   ],
+   "specs": {
+    "base": "synthetic"
+   },
+   "img": "p-mobil-rarus-shc-1020",
+   "photo": false
+  },
+  {
+   "id": "mobil-vactra-no-2",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Vactra Oil No. 2 Series",
+   "group": "specialty",
+   "label": "Machine tool slideways",
+   "sizes": [],
+   "features": [
+    "Controlled friction characteristics to help prevent stick-slip",
+    "Compatible with a range of slideway materials",
+    "Separation from water and coolant"
+   ],
+   "apps": [
+    "Vactra No. 1 and 2: horizontal slideways on small to medium machine tools",
+    "Vactra No. 3 and 4: large machines needing high pressure and precision"
+   ],
+   "specs": {},
+   "img": "p-mobil-vactra-no-2",
+   "photo": false
+  },
+  {
+   "id": "mobil-delvac-modern-coolant",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Delvac Modern Coolant Ready Mixed",
+   "group": "coolant",
+   "label": "Ready-mixed coolant for diesel engines",
+   "sizes": [],
+   "features": [
+    "Supplied ready mixed, so no on-site dilution",
+    "Manufacturer test results quoted in the catalog: 650,000 km (8,000 hours) in trucks and 32,000 hours in stationary engines"
+   ],
+   "apps": [
+    "Engine cooling systems of mining trucks and heavy equipment (lubrication point A in the Mobil mining map)",
+    "Two ready-mixed versions: Extreme (35/65) and Extended Life (50/50)"
+   ],
+   "specs": {},
+   "img": null,
+   "photo": false
+  },
+  {
+   "id": "mobilube-hd-85w-140",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobilube HD 85W-140",
+   "group": "drivetrain",
+   "label": "Heavy-duty commercial gear oil, API GL-5 and MT-1",
+   "sizes": [],
+   "features": [
+    "Thermal stability and high-temperature oxidation resistance",
+    "Wear and scoring protection",
+    "Rust, stain and corrosion protection",
+    "Good foam resistance",
+    "Approvals: Mack GO-J, Volvo 97321"
+   ],
+   "apps": [
+    "Heavy-duty manual transmissions, axles and final drives needing API GL-5 and MT-1",
+    "On-highway trucks, buses and vans",
+    "Construction, mining, quarrying and agriculture",
+    "Not for applications that need API GL-4, nor transmissions that call for engine oil or ATF"
+   ],
+   "specs": {
+    "viscosity": "SAE 85W-140",
+    "api": "API GL-5, MT-1",
+    "standard": "Mack GO-J, Volvo 97321, MIL-PRF-2105E"
+   },
+   "img": "p-mobilube-hd-85w-140",
+   "photo": false
+  },
+  {
+   "id": "mobil-delvac-1-atf",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Delvac 1 ATF",
+   "group": "drivetrain",
+   "label": "Automatic transmissions, Allison TES-295",
+   "sizes": [],
+   "features": [
+    "Allison TES-295",
+    "Pour point -54 °C, viscosity index 168"
+   ],
+   "apps": [
+    "Automatic transmissions of haul trucks and heavy vehicles (lubrication point F in the Mobil mining map)"
+   ],
+   "specs": {
+    "viscosity": "SAE 30",
+    "standard": "Allison TES-295"
+   },
+   "img": "p-mobil-delvac-1-atf",
+   "photo": false
+  },
+  {
+   "id": "mobiltrans-hd",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobiltrans HD",
+   "group": "drivetrain",
+   "label": "Powershift transmissions, Caterpillar TO-4",
+   "sizes": [],
+   "features": [
+    "Caterpillar TO-4",
+    "Four grades: SAE 10W, 30, 50 and 60"
+   ],
+   "apps": [
+    "Transmissions of mining and construction equipment (lubrication point F in the Mobil mining map)"
+   ],
+   "specs": {
+    "viscosity": "SAE 10W, 30, 50, 60",
+    "standard": "Caterpillar TO-4"
+   },
+   "img": "p-mobiltrans-hd",
+   "photo": false
+  },
+  {
+   "id": "mobilgrease-xhp",
+   "cat": "grease",
+   "brand": "mobil",
+   "model": "Mobilgrease XHP Series",
+   "group": "mineral",
+   "label": "Wet, heavy-duty equipment and pins",
+   "sizes": [],
+   "features": [
+    "Resistance to water washout and spray",
+    "Adhesive and cohesive structure",
+    "Rust and corrosion protection",
+    "XHP 462 Moly contains 3% molybdenum disulfide for bucket pins and fifth wheels"
+   ],
+   "apps": [
+    "Mobilgrease XHP 461: marine, chassis components and agricultural equipment",
+    "Mobilgrease XHP 462 series: felt roll, wet end and press section bearings, general mill, marine, chassis and agricultural use",
+    "Mobilgrease XHP 462 Moly: bucket pins and fifth wheels"
+   ],
+   "specs": {
+    "thickener": "lithium complex",
+    "nlgi": "2 (XHP 222)",
+    "baseVisc": "ISO VG 220 (XHP 220 series)"
+   },
+   "img": "p-mobilgrease-xhp",
+   "photo": false
+  },
+  {
+   "id": "mobilux-ep",
+   "cat": "grease",
+   "brand": "mobil",
+   "model": "Mobilux EP Series",
+   "group": "mineral",
+   "label": "General-purpose bearings and central lubrication",
+   "sizes": [],
+   "features": [
+    "Rust and corrosion protection",
+    "Wear protection under shock load and vibration"
+   ],
+   "apps": [
+    "Centralised lubrication systems and applications needing low-temperature performance",
+    "General-purpose anti-friction and plain bearings, bushings and pins in normal operation"
+   ],
+   "specs": {},
+   "img": "p-mobilux-ep",
+   "photo": false
+  },
+  {
+   "id": "mobilith-shc",
+   "cat": "grease",
+   "brand": "mobil",
+   "model": "Mobilith SHC Series",
+   "group": "synthetic",
+   "label": "High and low temperature bearings",
+   "sizes": [],
+   "features": [
+    "High- and low-temperature performance",
+    "Wear, rust and corrosion protection",
+    "Thermal and oxidation stability"
+   ],
+   "apps": [
+    "Mobilith SHC 460: steel mills, paper mills and marine applications",
+    "Mobilith SHC 1500: rotary kiln roller bearings and slag transfer car bearings",
+    "Mobilith SHC 100: high-speed applications such as electric motors",
+    "Mobilith SHC 220: heavy-duty automotive and industrial applications"
+   ],
+   "specs": {},
+   "img": "p-mobilith-shc",
+   "photo": false
+  },
+  {
+   "id": "mobil-polyrex-em",
+   "cat": "grease",
+   "brand": "mobil",
+   "model": "Mobil Polyrex EM Series",
+   "group": "synthetic",
+   "label": "Electric motor and high-temperature bearings",
+   "sizes": [],
+   "features": [
+    "Polyurea thickener",
+    "Water and corrosion resistance",
+    "Rust and corrosion protection"
+   ],
+   "apps": [
+    "Electric motor bearings",
+    "Fin fan bearings",
+    "High-temperature pump bearings",
+    "Factory-filled, sealed-for-life ball bearings",
+    "Ball and roller bearings at high temperature needing low oil separation",
+    "Noise-sensitive bearing applications"
+   ],
+   "specs": {
+    "thickener": "polyurea"
+   },
+   "img": "p-mobil-polyrex-em",
+   "photo": false
+  },
+  {
+   "id": "champoil-heavy-loader",
+   "cat": "grease",
+   "brand": "champoil",
+   "model": "Champoil Heavy Loader",
+   "group": "heavy-duty",
+   "label": "Calcium grease for chassis and heavy equipment, NLGI 2 and 3",
+   "sizes": [],
+   "features": [
+    "Excellent water resistance",
+    "Forms a protective layer on exposed parts",
+    "Calcium thickener, mineral base oil",
+    "Operating range −5 °C to +75 °C"
+   ],
+   "apps": [
+    "Chassis lubrication of vehicles, including commercial vehicles, tractors and other heavy-duty equipment",
+    "Plain bearings at low speed, medium load and moderate heat",
+    "Industrial equipment and agricultural machines",
+    "Ball and roller bearings in mild, low-temperature, low-speed, lightly loaded service"
+   ],
+   "specs": {},
+   "img": "p-champoil-heavy-loader",
+   "photo": false
+  },
+  {
+   "id": "champoil-wheel-power-200f",
+   "cat": "grease",
+   "brand": "champoil",
+   "model": "Champoil Wheel Power 200F",
+   "group": "heavy-duty",
+   "label": "Calcium chassis grease",
+   "sizes": [],
+   "features": [
+    "Calcium soap thickener, dropping point at least 90 °C",
+    "Tackiness additives help it stay on rough surfaces",
+    "Protects rubbing parts and prevents rust",
+    "Water resistant",
+    "Operating range −5 °C to 70 °C"
+   ],
+   "apps": [
+    "Truck chassis lubrication"
+   ],
+   "specs": {},
+   "img": "p-champoil-wheel-power-200f",
+   "photo": false
+  },
+  {
+   "id": "gs-astra-premium",
+   "cat": "batteries",
+   "brand": "gs-astra",
+   "model": "GS Astra Premium Series",
+   "group": "premium",
+   "label": "Wet (conventional) batteries for trucks, buses and heavy equipment",
+   "sizes": [],
+   "features": [
+    "Conventional flooded construction; electrolyte level is checked and topped up in service",
+    "Sizes up to 200 Ah (190H52 / N200)"
+   ],
+   "apps": [
+    "Heavy equipment such as dozers, excavators, graders and dump trucks (N100 to N200)",
+    "Trucks and buses (N70 to N150)"
+   ],
+   "specs": {},
+   "img": "p-gs-astra-premium",
+   "photo": false
+  },
+  {
+   "id": "gs-astra-maintenance-free",
+   "cat": "batteries",
+   "brand": "gs-astra",
+   "model": "GS Astra Maintenance Free",
+   "group": "mf",
+   "label": "Dry (maintenance-free) batteries for trucks and buses",
+   "sizes": [],
+   "features": [
+    "Sealed: no water top-up",
+    "Tropical design for Indonesian heat",
+    "Corrosion-free terminals area"
+   ],
+   "apps": [
+    "Trucks, buses and support vehicles up to N70Z size"
+   ],
+   "specs": {},
+   "img": "p-gs-astra-maintenance-free",
+   "photo": false
+  },
+  {
+   "id": "gs-astra-hybrid",
+   "cat": "batteries",
+   "brand": "gs-astra",
+   "model": "GS Astra Hybrid Series",
+   "group": "hybrid",
+   "label": "Hybrid batteries: fewer water top-ups",
+   "sizes": [],
+   "features": [
+    "Water top-up interval 4 to 5 times longer than a conventional battery",
+    "Factory filled and charged",
+    "Electrolyte level indicator"
+   ],
+   "apps": [
+    "Trucks and buses up to N70Z (75 Ah)"
+   ],
+   "specs": {},
+   "img": "p-gs-astra-hybrid",
+   "photo": false
+  },
+  {
+   "id": "incoe-premium",
+   "cat": "batteries",
+   "brand": "incoe",
+   "model": "Incoe Premium Series",
+   "group": "premium",
+   "label": "Premium series",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-incoe-premium",
+   "photo": false
+  },
+  {
+   "id": "incoe-maintenance-free",
+   "cat": "batteries",
+   "brand": "incoe",
+   "model": "Incoe Maintenance Free",
+   "group": "mf",
+   "label": "Maintenance-free",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-incoe-maintenance-free",
+   "photo": false
+  },
+  {
+   "id": "incoe-hybrid",
+   "cat": "batteries",
+   "brand": "incoe",
+   "model": "Incoe Hybrid Series",
+   "group": "hybrid",
+   "label": "Hybrid series",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-incoe-hybrid",
+   "photo": false
+  },
+  {
+   "id": "sp-sport-maxx-050-plus",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Sport Maxx 050+",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "235/50R18",
+    "205/50R17",
+    "215/50R17",
+    "225/40R18",
+    "225/45R18",
+    "215/45R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-sport-maxx-050-plus"
+  },
+  {
+   "id": "sp-sport-maxx-050",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Sport Maxx 050",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "225/60R18",
+    "215/55R17",
+    "235/60R18",
+    "235/55R20",
+    "215/55R18",
+    "225/50R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-sport-maxx-050"
+  },
+  {
+   "id": "sp-sport-maxx-060",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Sport Maxx 060",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "225/50R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-sport-maxx-060"
+  },
+  {
+   "id": "direzza-dz102",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Direzza DZ102",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "235/60R18",
+    "225/55R18",
+    "235/50R18",
+    "225/50R18",
+    "225/45R18",
+    "245/40R18",
+    "235/40R18",
+    "225/40R18",
+    "215/40R18",
+    "215/50R17",
+    "205/50R17",
+    "215/45R17",
+    "205/45R17",
+    "205/40R17",
+    "205/55R16",
+    "195/50R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-direzza-dz102"
+  },
+  {
+   "id": "sp-sport-lm705",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Sport LM705",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "185/70R14",
+    "195/70R14",
+    "205/70R14",
+    "205/70R15",
+    "215/70R15",
+    "185/65R15",
+    "195/65R15",
+    "205/65R15",
+    "205/65R16",
+    "215/65R16",
+    "185/60R15",
+    "195/60R15",
+    "195/60R16",
+    "205/60R16",
+    "215/60R16",
+    "215/60R17",
+    "225/60R18",
+    "185/55R15",
+    "185/55R16",
+    "195/55R15",
+    "195/55R16",
+    "205/55R16",
+    "215/55R17",
+    "225/55R17",
+    "235/55R18",
+    "195/50R16",
+    "215/50R17",
+    "225/50R17",
+    "235/50R18",
+    "195/45R16",
+    "205/45R17",
+    "215/45R17",
+    "225/60R17",
+    "235/55R19"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-sport-lm705"
+  },
+  {
+   "id": "blue-response-tg",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Blue Response TG",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "235/50R18",
+    "235/55R18",
+    "225/60R18",
+    "215/55R17",
+    "225/55R17",
+    "215/60R17",
+    "195/50R16",
+    "185/55R16",
+    "195/55R16",
+    "205/55R16",
+    "195/60R16",
+    "205/60R16",
+    "205/65R16",
+    "215/65R16",
+    "185/55R15",
+    "185/65R15",
+    "195/65R15",
+    "205/65R15",
+    "205/70R15",
+    "215/70R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-blue-response-tg"
+  },
+  {
+   "id": "enasave-ec300-plus",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Enasave EC300+",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "185/70R14",
+    "185/65R15",
+    "205/65R16",
+    "195/60R16",
+    "195/50R16",
+    "185/55R15",
+    "185/55R16",
+    "195/55R16",
+    "185/60R15",
+    "195/65R15",
+    "205/65R15",
+    "205/55R16",
+    "215/65R16",
+    "215/60R17",
+    "205/55R17",
+    "185/60R16",
+    "205/60R17",
+    "215/60R16",
+    "195/65R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-enasave-ec300-plus"
+  },
+  {
+   "id": "enasave-ec300",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Enasave EC300",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "175/65R14"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-enasave-ec300"
+  },
+  {
+   "id": "enasave-ec350-plus",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Enasave EC350+",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "185/65R15",
+    "195/60R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-enasave-ec350-plus"
+  },
+  {
+   "id": "enasave-ec330",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Enasave EC330",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "185/55R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-enasave-ec330"
+  },
+  {
+   "id": "sp-touring-r1",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Touring R1",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "165/80R13",
+    "185/80R14",
+    "175/70R12",
+    "185/70R14",
+    "195/70R14",
+    "175/70R13",
+    "185/70R13",
+    "185/65R15",
+    "175/65R15",
+    "165/65R13",
+    "175/65R14",
+    "195/65R15",
+    "205/65R15",
+    "185/65R14",
+    "165/65R14",
+    "215/65R15",
+    "185/60R14",
+    "195/60R15",
+    "195/65R14",
+    "175/60R15",
+    "185/60R15",
+    "185/60R16",
+    "205/60R15",
+    "205/60R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-touring-r1"
+  },
+  {
+   "id": "sp-sport-300",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Sport 300 (SP300)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "185/65R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-sport-300"
+  },
+  {
+   "id": "sp-31",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP 31",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "195/65R15",
+    "175/65R15",
+    "175/60R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-31"
+  },
+  {
+   "id": "sp-sport-d80v4",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Sport D80V4",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "205/65R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-sport-d80v4"
+  },
+  {
+   "id": "grandtrek-at20",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Grandtrek AT20",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "225/70R16",
+    "255/70R16",
+    "265/70R16",
+    "265/65R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-grandtrek-at20"
+  },
+  {
+   "id": "grandtrek-at22",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Grandtrek AT22",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "235/75R15",
+    "235/60R17",
+    "235/55R18",
+    "275/65R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-grandtrek-at22"
+  },
+  {
+   "id": "grandtrek-at25",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Grandtrek AT25",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "265/65R17",
+    "265/60R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-grandtrek-at25"
+  },
+  {
+   "id": "grandtrek-st30",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Grandtrek ST30",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "225/65R17",
+    "225/60R18",
+    "225/55R19"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-grandtrek-st30"
+  },
+  {
+   "id": "grandtrek-st20",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "Grandtrek ST20",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "215/65R16",
+    "225/60R17",
+    "235/60R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-grandtrek-st20"
+  },
+  {
+   "id": "sp-van-01",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP Van01",
+   "group": "car",
+   "label": "Van and light commercial",
+   "sizes": [
+    "225/75R16",
+    "235/65R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp-van-01"
+  },
+  {
+   "id": "sp10",
+   "cat": "tires",
+   "brand": "dunlop",
+   "model": "SP 10 / SP 10M",
+   "group": "car",
+   "label": "Van and light commercial",
+   "sizes": [
+    "155R12",
+    "165/80R13",
+    "185/70R14",
+    "185/65R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-sp10"
+  },
+  {
+   "id": "falken-sincera-sn832i",
+   "cat": "tires",
+   "brand": "falken",
+   "model": "Sincera SN832i",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "175/70R13",
+    "185/70R14",
+    "195/70R14",
+    "175/65R14",
+    "185/65R14",
+    "185/65R15",
+    "195/65R15",
+    "205/65R15",
+    "215/65R15",
+    "205/70R15",
+    "195/60R15",
+    "185/55R15",
+    "195/55R15",
+    "165/50R15",
+    "175/50R15",
+    "195/50R15",
+    "205/55R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-falken-sincera-sn832i"
+  },
+  {
+   "id": "falken-ziex-ze310r",
+   "cat": "tires",
+   "brand": "falken",
+   "model": "Ziex ZE310R Ecorun",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "225/60R18",
+    "235/50R18",
+    "225/45R18",
+    "235/60R17",
+    "225/60R17",
+    "215/60R17",
+    "225/55R17",
+    "215/55R17",
+    "205/55R17",
+    "185/55R16",
+    "195/45R16",
+    "195/50R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-falken-ziex-ze310r"
+  },
+  {
+   "id": "falken-wildpeak-at3wa",
+   "cat": "tires",
+   "brand": "falken",
+   "model": "Wildpeak A/T3WA",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "265/65R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-falken-wildpeak-at3wa"
+  },
+  {
+   "id": "hankook-ventus-prime4",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Ventus Prime4 (K135)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "185/55R16",
+    "195/55R16",
+    "205/55R16",
+    "215/55R16",
+    "205/45R17",
+    "215/40R17",
+    "215/50R17",
+    "215/55R17",
+    "225/50R17",
+    "225/55R17",
+    "225/60R17",
+    "235/50R17",
+    "225/45R18",
+    "225/50R18",
+    "225/55R18",
+    "235/45R18",
+    "235/50R18",
+    "225/55R19",
+    "235/50R19"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-ventus-prime4"
+  },
+  {
+   "id": "hankook-ventus-prime3",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Ventus Prime3 (K125)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "205/55R17",
+    "225/50R18",
+    "235/50R18",
+    "245/50R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-ventus-prime3"
+  },
+  {
+   "id": "hankook-ventus-s1-evo3",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Ventus S1 evo3 (K127)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "235/35R19",
+    "255/35R19",
+    "245/45R20",
+    "255/45R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-ventus-s1-evo3"
+  },
+  {
+   "id": "hankook-ventus-v2-concept2",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Ventus V2 concept2 (H457)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "195/50R15",
+    "195/55R15",
+    "205/50R15",
+    "185/55R16",
+    "195/45R16",
+    "205/50R16",
+    "205/55R16",
+    "205/45R17",
+    "205/50R17",
+    "215/45R17",
+    "215/50R17",
+    "215/45R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-ventus-v2-concept2"
+  },
+  {
+   "id": "hankook-ventus-r-s4",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Ventus R-S4 (Z232)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "195/50R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-ventus-r-s4"
+  },
+  {
+   "id": "hankook-ventus-td",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Ventus TD (Z221)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "225/45R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-ventus-td"
+  },
+  {
+   "id": "hankook-kinergy-eco2",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Kinergy eco2 (K435)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "165/70R13",
+    "165/80R13",
+    "175/70R13",
+    "165/60R14",
+    "175/65R14",
+    "175/70R14",
+    "185/60R14",
+    "185/65R14",
+    "185/70R14",
+    "195/70R14",
+    "175/50R15",
+    "175/60R15",
+    "175/65R15",
+    "185/55R15",
+    "185/60R15",
+    "185/65R15",
+    "195/60R15",
+    "195/65R15",
+    "205/65R15",
+    "205/70R15",
+    "195/50R16",
+    "195/60R16",
+    "205/65R16",
+    "215/60R16",
+    "215/60R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-kinergy-eco2"
+  },
+  {
+   "id": "hankook-dynapro-hpx",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Dynapro HPX (RA43)",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "205/60R17",
+    "265/65R17",
+    "215/55R18",
+    "225/60R18",
+    "235/60R18",
+    "265/60R18",
+    "235/45R19",
+    "235/55R19",
+    "245/50R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-dynapro-hpx"
+  },
+  {
+   "id": "hankook-dynapro-ht",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Dynapro HT (RH12)",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "215/65R16",
+    "235/60R16",
+    "225/65R17",
+    "265/60R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-dynapro-ht"
+  },
+  {
+   "id": "hankook-dynapro-at2",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Dynapro AT2 (RF11)",
+   "group": "car",
+   "label": "4x4 and pickup",
+   "sizes": [
+    "275/65R18",
+    "285/60R18",
+    "265/50R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-dynapro-at2"
+  },
+  {
+   "id": "hankook-vantra-ra58",
+   "cat": "tires",
+   "brand": "hankook",
+   "model": "Vantra RA58 (RA58C)",
+   "group": "car",
+   "label": "Van and light commercial",
+   "sizes": [
+    "165R13",
+    "175R13",
+    "175R14",
+    "185R14",
+    "185R14C",
+    "195R14",
+    "225/75R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-hankook-vantra-ra58"
+  },
+  {
+   "id": "laufenn-s-fit-as",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "S FIT AS (LH01)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "205/50R17",
+    "205/55R17",
+    "215/45R17",
+    "215/50R17",
+    "215/55R17",
+    "225/50R17",
+    "225/55R17",
+    "235/50R17",
+    "235/55R17",
+    "245/40R17",
+    "245/45R17",
+    "215/45R18",
+    "225/40R18",
+    "225/45R18",
+    "225/50R18",
+    "225/55R18",
+    "225/60R18",
+    "235/40R18",
+    "235/45R18",
+    "235/50R18",
+    "235/55R18",
+    "235/60R18",
+    "245/40R18",
+    "245/45R18",
+    "245/50R18",
+    "255/35R18",
+    "255/40R18",
+    "255/45R18",
+    "265/35R18",
+    "225/45R19",
+    "225/55R19",
+    "235/45R19",
+    "235/50R19",
+    "235/55R19",
+    "245/50R19",
+    "255/50R19",
+    "275/40R19",
+    "265/50R20",
+    "275/40R20",
+    "275/45R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-s-fit-as"
+  },
+  {
+   "id": "laufenn-s-fit-eq-plus",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "S FIT EQ+ (LK01)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "185/55R15",
+    "195/50R15",
+    "185/55R16",
+    "195/45R16",
+    "195/50R16",
+    "195/55R16",
+    "205/45R16",
+    "215/55R16",
+    "225/55R16",
+    "205/45R17",
+    "255/55R18",
+    "225/35R19",
+    "235/35R19",
+    "245/45R19",
+    "245/35R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-s-fit-eq-plus"
+  },
+  {
+   "id": "laufenn-g-fit-as",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "G FIT AS (LH41)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "155/80R13",
+    "165/65R13",
+    "165/70R13",
+    "175/70R13",
+    "185/70R13",
+    "175/65R14",
+    "175/70R14",
+    "185/60R14",
+    "185/65R14",
+    "185/70R14",
+    "195/70R14",
+    "175/65R15",
+    "185/60R15",
+    "185/65R15",
+    "195/55R15",
+    "195/60R15",
+    "195/65R15",
+    "205/65R15",
+    "205/70R15",
+    "215/70R15",
+    "235/75R15",
+    "205/50R16",
+    "205/55R16",
+    "205/60R16",
+    "205/65R16",
+    "215/60R16",
+    "215/65R16",
+    "225/60R16",
+    "235/60R16",
+    "235/65R16",
+    "215/50R17",
+    "215/60R17",
+    "225/60R17",
+    "235/60R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-g-fit-as"
+  },
+  {
+   "id": "laufenn-g-fit-eq-plus",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "G FIT EQ+ (LK41)",
+   "group": "car",
+   "label": "Passenger car",
+   "sizes": [
+    "165/80R13",
+    "165/60R14",
+    "165/65R14",
+    "255/65R17"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-g-fit-eq-plus"
+  },
+  {
+   "id": "laufenn-x-fit-hp",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "X FIT HP (LA41)",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "215/65R16",
+    "235/60R16",
+    "215/60R17",
+    "225/65R17",
+    "215/55R18",
+    "225/50R18",
+    "225/55R18",
+    "225/60R18",
+    "235/55R18",
+    "235/60R18",
+    "245/60R18",
+    "255/55R18",
+    "235/55R19",
+    "245/55R19",
+    "235/55R20",
+    "245/50R20",
+    "255/50R20",
+    "265/45R20",
+    "265/50R20",
+    "275/55R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-x-fit-hp"
+  },
+  {
+   "id": "laufenn-x-fit-ht",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "X FIT HT (LD01)",
+   "group": "car",
+   "label": "SUV and crossover",
+   "sizes": [
+    "215/70R16",
+    "225/70R16",
+    "225/75R16",
+    "235/70R16",
+    "245/70R16",
+    "245/75R16",
+    "265/70R16",
+    "265/75R16",
+    "225/65R17",
+    "265/65R17",
+    "265/70R17",
+    "235/60R18",
+    "265/60R18",
+    "265/65R18",
+    "265/70R18",
+    "275/65R18",
+    "285/50R20"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-x-fit-ht"
+  },
+  {
+   "id": "laufenn-x-fit-at",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "X FIT AT (LC01)",
+   "group": "car",
+   "label": "4x4 and pickup",
+   "sizes": [
+    "235/75R15",
+    "30X9.50R15",
+    "31X10.50R15",
+    "245/75R16",
+    "255/70R16",
+    "265/70R16",
+    "265/75R16",
+    "265/65R17",
+    "265/70R17",
+    "275/65R18"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-x-fit-at"
+  },
+  {
+   "id": "laufenn-x-fit-van",
+   "cat": "tires",
+   "brand": "laufenn",
+   "model": "X FIT VAN (LV01)",
+   "group": "car",
+   "label": "Van and light commercial",
+   "sizes": [
+    "165R13C",
+    "175R13",
+    "185R14",
+    "195R15",
+    "215/70R15",
+    "225/70R15",
+    "215/75R16",
+    "225/75R16",
+    "235/65R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-laufenn-x-fit-van"
+  },
+  {
+   "id": "michelin-agilis-3",
+   "cat": "tires",
+   "brand": "michelin",
+   "model": "Agilis 3",
+   "group": "car",
+   "label": "Van and light commercial",
+   "sizes": [
+    "165/80R13",
+    "185R14",
+    "195/80R14",
+    "195/80R15",
+    "205/70R15",
+    "215/70R16",
+    "235/65R16"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-michelin-agilis-3"
+  },
+  {
+   "id": "michelin-xcd-2",
+   "cat": "tires",
+   "brand": "michelin",
+   "model": "XCD2",
+   "group": "car",
+   "label": "Van and light commercial",
+   "sizes": [
+    "175/80R13",
+    "195/75R14",
+    "205/75R14",
+    "225/75R15"
+   ],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-michelin-xcd-2"
+  },
+  {
+   "id": "car-m1-ultimate",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil 1 Triple Action Power+",
+   "group": "car",
+   "label": "Ultimate Full Synthetic engine oil",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "0W-20, 0W-40"
+   },
+   "img": "p-car-m1-ultimate"
+  },
+  {
+   "id": "car-m1-advanced",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil 1 Triple Action Power",
+   "group": "car",
+   "label": "Advanced Full Synthetic engine oil",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "5W-30, 5W-50"
+   },
+   "img": "p-car-m1-advanced"
+  },
+  {
+   "id": "car-super-aiop",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Super All-In-One Protection",
+   "group": "car",
+   "label": "Full synthetic engine oil",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "0W-20, 5W-30, 5W-40, 10W-40"
+   },
+   "img": "p-car-super-aiop"
+  },
+  {
+   "id": "car-super-eco",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Super All-In-One Protection Eco Car",
+   "group": "car",
+   "label": "Full synthetic engine oil for LCGC cars",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "0W-20, 5W-30"
+   },
+   "img": "p-car-super-eco"
+  },
+  {
+   "id": "car-super-ff",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Super Friction Fighter",
+   "group": "car",
+   "label": "Synthetic technology engine oil",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "10W-30, 15W-40"
+   },
+   "img": "p-car-super-ff"
+  },
+  {
+   "id": "car-special",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Special",
+   "group": "car",
+   "label": "Mineral engine oil",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "20W-50"
+   },
+   "img": "p-car-special"
+  },
+  {
+   "id": "car-delvac-modern",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Delvac Modern",
+   "group": "car",
+   "label": "Synthetic technology diesel oil",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "15W-40"
+   },
+   "img": "p-car-delvac-modern"
+  },
+  {
+   "id": "car-dexron-vi",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil Dexron-VI ATF",
+   "group": "car",
+   "label": "Automatic transmission fluid",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "ATF"
+   },
+   "img": "p-car-dexron-vi"
+  },
+  {
+   "id": "car-cvtf",
+   "cat": "lubricants",
+   "brand": "mobil",
+   "model": "Mobil CVTF Multi-Vehicle",
+   "group": "car",
+   "label": "CVT fluid",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {
+    "viscosity": "CVTF"
+   },
+   "img": "p-car-cvtf"
+  },
+  {
+   "id": "aspira-brake",
+   "cat": "parts",
+   "brand": "aspira",
+   "model": "Aspira Brake Pads",
+   "group": "parts",
+   "label": "Brake pads for cars and light vehicles",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-aspira-brake"
+  },
+  {
+   "id": "aspira-oil-filter",
+   "cat": "parts",
+   "brand": "aspira",
+   "model": "Aspira Oil Filters",
+   "group": "parts",
+   "label": "Engine oil filters",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-aspira-oil-filter"
+  },
+  {
+   "id": "aspira-shock",
+   "cat": "parts",
+   "brand": "aspira",
+   "model": "Aspira Shock Absorbers",
+   "group": "parts",
+   "label": "Shock absorbers",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-aspira-shock"
+  },
+  {
+   "id": "aspira-cross-joint",
+   "cat": "parts",
+   "brand": "aspira",
+   "model": "Aspira Universal Joints",
+   "group": "parts",
+   "label": "Propeller shaft joints",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-aspira-cross-joint"
+  },
+  {
+   "id": "aspira-steering",
+   "cat": "parts",
+   "brand": "aspira",
+   "model": "Aspira Steering Parts",
+   "group": "parts",
+   "label": "Steering and suspension joints",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-aspira-steering"
+  },
+  {
+   "id": "aspira-wiper",
+   "cat": "parts",
+   "brand": "aspira",
+   "model": "Aspira Wiper Blades",
+   "group": "parts",
+   "label": "Wiper blades",
+   "sizes": [],
+   "features": [],
+   "apps": [],
+   "specs": {},
+   "img": "p-aspira-wiper"
+  }
+ ],
+ "clients": [
+  {
+   "name": "Nickel parks and Chinese-invested processing",
+   "items": [
+    {
+     "name": "IMIP",
+     "img": "c-imip"
+    },
+    {
+     "name": "IWIP",
+     "img": "c-iwip"
+    },
+    {
+     "name": "IPIP Pomalaa",
+     "img": "c-ipip"
+    },
+    {
+     "name": "Tsingshan",
+     "img": "c-tsingshan"
+    },
+    {
+     "name": "VDNI",
+     "img": "c-vdni"
+    },
+    {
+     "name": "Obsidian Stainless Steel",
+     "img": "c-oss"
+    },
+    {
+     "name": "Wanxiang Nickel",
+     "img": "c-wanxiang"
+    },
+    {
+     "name": "CNGR",
+     "img": "c-cngr"
+    },
+    {
+     "name": "Huayou Cobalt",
+     "img": "c-huayou"
+    },
+    {
+     "name": "QMB New Energy",
+     "img": "c-qmb"
+    },
+    {
+     "name": "Dexin Steel",
+     "img": "c-dexin"
+    },
+    {
+     "name": "Huabao",
+     "img": "c-huabao"
+    },
+    {
+     "name": "Zhongtsing New Energy",
+     "img": "c-zhongtsing"
+    },
+    {
+     "name": "Lygend Resources",
+     "img": "c-lygend"
+    }
+   ]
+  },
+  {
+   "name": "Indonesian mining and processing",
+   "items": [
+    {
+     "name": "ANTAM",
+     "img": "c-antam"
+    },
+    {
+     "name": "Harita Group",
+     "img": "c-harita"
+    },
+    {
+     "name": "Kolaka Nickel Indonesia",
+     "img": "c-kolaka-nickel"
+    },
+    {
+     "name": "Masmindo Dwi Area",
+     "img": "c-masmindo"
+    },
+    {
+     "name": "Trinusa Resources",
+     "img": "c-trinusa"
+    }
+   ]
+  },
+  {
+   "name": "Transport and logistics",
+   "items": [
+    {
+     "name": "J&T Express",
+     "img": "c-jnt"
+    },
+    {
+     "name": "Grab",
+     "img": "c-grab"
+    },
+    {
+     "name": "Kamadjaja Logistics",
+     "img": "c-kamadjaja"
+    },
+    {
+     "name": "BGR Logistics",
+     "img": "c-bgr"
+    },
+    {
+     "name": "Seino Indomobil Logistics",
+     "img": "c-seino-indomobil"
+    },
+    {
+     "name": "Dipo 88",
+     "img": "c-dipo88"
+    },
+    {
+     "name": "GrahaTrans",
+     "img": "c-grahatrans"
+    },
+    {
+     "name": "Pelindo IV",
+     "img": "c-pelindo4"
+    },
+    {
+     "name": "Indomarco",
+     "img": "c-indomarco"
+    },
+    {
+     "name": "Kalla Group",
+     "img": "c-kalla"
+    }
+   ]
+  },
+  {
+   "name": "Rental and fleets",
+   "items": [
+    {
+     "name": "TRAC",
+     "img": "c-trac"
+    },
+    {
+     "name": "ASSA",
+     "img": "c-assa"
+    },
+    {
+     "name": "Indorent",
+     "img": "c-indorent"
+    },
+    {
+     "name": "CPS Group",
+     "img": "c-cps"
+    }
+   ]
+  },
+  {
+   "name": "Power, cement, agribusiness and others",
+   "items": [
+    {
+     "name": "PLN Nusantara Power",
+     "img": "c-pln-np"
+    },
+    {
+     "name": "Indonesia Power",
+     "img": "c-indonesia-power"
+    },
+    {
+     "name": "Semen Tonasa",
+     "img": "c-semen-tonasa"
+    },
+    {
+     "name": "Japfa",
+     "img": "c-japfa"
+    },
+    {
+     "name": "Astra Agro Lestari",
+     "img": "c-astra-agro"
+    },
+    {
+     "name": "Hillcon",
+     "img": "c-hillcon"
+    },
+    {
+     "name": "Trakindo",
+     "img": "c-trakindo"
+    },
+    {
+     "name": "Bosowa",
+     "img": "c-bosowa"
+    },
+    {
+     "name": "Borlindo",
+     "img": "c-borlindo"
+    },
+    {
+     "name": "SHA Solo",
+     "img": "c-sha-solo"
+    },
+    {
+     "name": "Phinisi Hospitality",
+     "img": "c-phinisi"
+    },
+    {
+     "name": "Hoffmen",
+     "img": "c-hoffmen"
+    }
+   ]
+  }
+ ],
+ "awards": [
+  {
+   "f": "mobil-2",
+   "by": "ExxonMobil",
+   "y": 2023,
+   "t": "B2B Distributor Excellence Award, Gold Winner",
+   "img": "a-mobil-2"
+  },
+  {
+   "f": "mobil-3",
+   "by": "ExxonMobil",
+   "y": 2023,
+   "t": "B2C Distributor Excellence Award, Best of Sales Excellence",
+   "img": "a-mobil-3"
+  },
+  {
+   "f": "dunlop-2",
+   "by": "Dunlop",
+   "y": 2025,
+   "t": "2nd Best Growth MC Big Off Road",
+   "img": "a-dunlop-2"
+  },
+  {
+   "f": "dunlop-3",
+   "by": "Dunlop",
+   "y": 2025,
+   "t": "3rd Best Report 3S & Administration",
+   "img": "a-dunlop-3"
+  },
+  {
+   "f": "hankook-5",
+   "by": "Hankook",
+   "y": 2024,
+   "t": "The Best TBR Hankook",
+   "img": "a-hankook-5"
+  },
+  {
+   "f": "astra-2",
+   "by": "Astra Otoparts",
+   "y": 2024,
+   "t": "Outstanding Performance as Main Dealer",
+   "img": "a-astra-2"
+  },
+  {
+   "f": "dunlop-6",
+   "by": "Dunlop",
+   "y": 2024,
+   "t": "3rd Best Growth Sell Out MC Big",
+   "img": "a-dunlop-6"
+  },
+  {
+   "f": "dunlop-7",
+   "by": "Dunlop",
+   "y": 2024,
+   "t": "3rd Best Growth Sell In MC Big",
+   "img": "a-dunlop-7"
+  },
+  {
+   "f": "hankook-6",
+   "by": "Hankook",
+   "y": 2023,
+   "t": "The Best TBR Hankook",
+   "img": "a-hankook-6"
+  },
+  {
+   "f": "dunlop-8",
+   "by": "Dunlop",
+   "y": 2023,
+   "t": "2nd Best Administration Report 2W",
+   "img": "a-dunlop-8"
+  },
+  {
+   "f": "astra-1",
+   "by": "Astra Otoparts",
+   "y": 2023,
+   "t": "Aspira Salesforce Championship, 3rd Winner",
+   "img": "a-astra-1"
+  },
+  {
+   "f": "astra-4",
+   "by": "Astra Otoparts",
+   "y": 2022,
+   "t": "Brand Leader Salesbration GS Astra, 2nd Winner",
+   "img": "a-astra-4"
+  },
+  {
+   "f": "mobil-4",
+   "by": "ExxonMobil",
+   "y": 2021,
+   "t": "Best 4 Wheel Performance, Distributor Conference B2C",
+   "img": "a-mobil-4"
+  },
+  {
+   "f": "hankook-4",
+   "by": "Hankook",
+   "y": 2021,
+   "t": "Best TBR Amount",
+   "img": "a-hankook-4"
+  },
+  {
+   "f": "mobil-5",
+   "by": "ExxonMobil",
+   "y": 2020,
+   "t": "Best IL Distributor Performance",
+   "img": "a-mobil-5"
+  },
+  {
+   "f": "dunlop-5",
+   "by": "Dunlop",
+   "y": 2020,
+   "t": "1st Best Report Administration",
+   "img": "a-dunlop-5"
+  },
+  {
+   "f": "etc-1",
+   "by": "MRF Tyres",
+   "y": 2018,
+   "t": "Best Achievement, Bias Tyres",
+   "img": "a-etc-1"
+  },
+  {
+   "f": "mobil-7",
+   "by": "ExxonMobil",
+   "y": 2017,
+   "t": "Asia-Pacific Distributor Circle of Excellence 2017–18",
+   "img": "a-mobil-7"
+  },
+  {
+   "f": "etc-2",
+   "by": "ExxonMobil",
+   "y": 2017,
+   "t": "Best B2C Distributor, Mining Sector",
+   "img": "a-etc-2"
+  },
+  {
+   "f": "dunlop-9",
+   "by": "Dunlop",
+   "y": 2017,
+   "t": "The Best 2nd Achievement, Sales Amount Growth",
+   "img": "a-dunlop-9"
+  },
+  {
+   "f": "hankook-1",
+   "by": "Hankook",
+   "y": 2016,
+   "t": "TBR Best Growth, 1st Winner",
+   "img": "a-hankook-1"
+  },
+  {
+   "f": "hankook-3",
+   "by": "Hankook",
+   "y": 2016,
+   "t": "PCR Best Target Achievement, 2nd Winner",
+   "img": "a-hankook-3"
+  },
+  {
+   "f": "hankook-2",
+   "by": "Hankook",
+   "y": 2016,
+   "t": "TBR Best Target Achievement, 3rd Winner",
+   "img": "a-hankook-2"
+  },
+  {
+   "f": "mobil-6",
+   "by": "ExxonMobil",
+   "y": 2014,
+   "t": "Mobil Industrial Event Initiative",
+   "img": "a-mobil-6"
+  },
+  {
+   "f": "dunlop-1",
+   "by": "Dunlop",
+   "y": 2010,
+   "t": "Best Achievement 3",
+   "img": "a-dunlop-1"
+  },
+  {
+   "f": "dunlop-4",
+   "by": "Dunlop",
+   "y": 2010,
+   "t": "Best Sales Unit (Radial) 1",
+   "img": "a-dunlop-4"
+  },
+  {
+   "f": "etc-4",
+   "by": "PT GS Battery",
+   "y": 2009,
+   "t": "Appreciation for Contribution and Support",
+   "img": "a-etc-4"
+  },
+  {
+   "f": "mobil-1",
+   "by": "ExxonMobil",
+   "y": 2005,
+   "t": "Asia-Pacific Distributor Circle of Excellence",
+   "img": "a-mobil-1"
+  }
+ ],
+ "awardList": [
+  {
+   "by": "Hankook",
+   "awards": [
+    {
+     "t": "Best TBR Growth",
+     "y": 2022
+    },
+    {
+     "t": "Best TBR Amount",
+     "y": 2021
+    },
+    {
+     "t": "Best PCR Growth",
+     "y": 2021
+    },
+    {
+     "t": "Best of the Best",
+     "y": 2021
+    },
+    {
+     "t": "The Best TBR Sales, Runner-up",
+     "y": 2018
+    },
+    {
+     "t": "Market Share Leader, 1st Winner",
+     "y": 2015
+    },
+    {
+     "t": "The Best Growth Sell In, 1st Winner",
+     "y": 2015
+    },
+    {
+     "t": "The Best Sell Out, 1st Winner",
+     "y": 2015
+    },
+    {
+     "t": "TBR Best Growth, 1st Winner",
+     "y": 2016
+    },
+    {
+     "t": "PCR Best Target Achievement, 2nd Winner",
+     "y": 2016
+    },
+    {
+     "t": "TBR Best Target Achievement, 3rd Winner",
+     "y": 2016
+    },
+    {
+     "t": "The Best TBR Hankook",
+     "y": 2024
+    },
+    {
+     "t": "The Best TBR Hankook",
+     "y": 2023
+    }
+   ]
+  },
+  {
+   "by": "Dunlop (PT Sumi Rubber Indonesia)",
+   "awards": [
+    {
+     "t": "1st Best Performance Distributor",
+     "y": 2020
+    },
+    {
+     "t": "1st Best Increasing Sell In",
+     "y": 2020
+    },
+    {
+     "t": "1st Best Increasing SP Sport LM704",
+     "y": 2020
+    },
+    {
+     "t": "1st Best Increasing 4WD",
+     "y": 2020
+    },
+    {
+     "t": "2nd Best Increasing Sell In MC Big On Road & Off Road",
+     "y": 2020
+    },
+    {
+     "t": "2nd Best Increasing OEM",
+     "y": 2020
+    },
+    {
+     "t": "2nd Best Increasing Sell In MC Big & MC Small",
+     "y": 2020
+    },
+    {
+     "t": "2nd Best Increasing Buying Shop",
+     "y": 2020
+    },
+    {
+     "t": "3rd Best Increasing Sell Out",
+     "y": 2020
+    },
+    {
+     "t": "3rd Best Increasing PCR 17 Inch Up",
+     "y": 2020
+    },
+    {
+     "t": "3rd Best Sell In DGX-01",
+     "y": 2020
+    },
+    {
+     "t": "3rd Best Sales SP Sport LM704",
+     "y": 2018
+    },
+    {
+     "t": "2nd Best Increasing Sales Out MC Big",
+     "y": 2018
+    },
+    {
+     "t": "The Best 2nd Achievement Sales Amount Growth",
+     "y": 2017
+    },
+    {
+     "t": "Best Sales Achievement",
+     "y": 2017
+    },
+    {
+     "t": "Best Sales Unit of TB-3",
+     "y": 2010
+    },
+    {
+     "t": "Best Achievement 3",
+     "y": 2010
+    },
+    {
+     "t": "Best Sales Amount 2",
+     "y": 2010
+    },
+    {
+     "t": "Best Sales Unit of FM 901-2",
+     "y": 2010
+    },
+    {
+     "t": "Best Sales Unit (Radial) 1",
+     "y": 2010
+    },
+    {
+     "t": "Best Sales Group Distributor I, II and III",
+     "y": 2006
+    },
+    {
+     "t": "3rd Best Growth Sell Out MC Big",
+     "y": 2024
+    },
+    {
+     "t": "3rd Best Growth Sell In MC Big",
+     "y": 2024
+    },
+    {
+     "t": "2nd Best Administration Report 2W",
+     "y": 2023
+    },
+    {
+     "t": "1st Best Report Administration",
+     "y": 2020
+    },
+    {
+     "t": "2nd Best Growth MC Big Off Road",
+     "y": 2025
+    },
+    {
+     "t": "3rd Best Report 3S & Administration",
+     "y": 2025
+    }
+   ]
+  },
+  {
+   "by": "ExxonMobil",
+   "awards": [
+    {
+     "t": "4W Best Distributor in Business Performance",
+     "y": 2021
+    },
+    {
+     "t": "Best IL Distributor Performance",
+     "y": 2020
+    },
+    {
+     "t": "Best CVL Distributor Performance",
+     "y": 2020
+    },
+    {
+     "t": "Industrial Event Initiative, Indonesia Sales Conference",
+     "y": 2019
+    },
+    {
+     "t": "Best IL Distributor, Mining Sector",
+     "y": 2018
+    },
+    {
+     "t": "Asia-Pacific Distributor Circle of Excellence 2017–18, Business Performance Award",
+     "y": 2017
+    },
+    {
+     "t": "Best B2C Distributor, Mining Sector category",
+     "y": 2017
+    },
+    {
+     "t": "Circle of Excellence Award",
+     "y": 2006
+    },
+    {
+     "t": "2023 B2B Distributor Excellence Award, Gold Winner",
+     "y": 2023
+    },
+    {
+     "t": "2023 B2C Distributor Excellence Award, Best of Sales Excellence",
+     "y": 2023
+    },
+    {
+     "t": "Asia-Pacific Distributor Circle of Excellence: Business Excellence, Outstanding Achievement in Volume & Growth, Best in Class Practices",
+     "y": 2005
+    },
+    {
+     "t": "Mobil Industrial Event Initiative, Indonesia Sales Conference",
+     "y": 2014
+    }
+   ]
+  },
+  {
+   "by": "Michelin",
+   "awards": [
+    {
+     "t": "1st Team Challenge",
+     "y": 2019
+    },
+    {
+     "t": "Best Achievement TOMI 3",
+     "y": 2018
+    },
+    {
+     "t": "Passionate Winner for the Best Commitment, TOMI Expert",
+     "y": 2014
+    }
+   ]
+  },
+  {
+   "by": "Astra Otoparts",
+   "awards": [
+    {
+     "t": "Best Performance Product Incoe AMB",
+     "y": 2019
+    },
+    {
+     "t": "Best Performance Product GS AMB (Kendari)",
+     "y": 2019
+    },
+    {
+     "t": "Best Sales in Non-Battery 4W Parts",
+     "y": 2018
+    },
+    {
+     "t": "The Best Dealer Performance, Category A Rank 2",
+     "y": 2009
+    },
+    {
+     "t": "The Best Selling Growth Product GS Hybrid",
+     "y": 2003
+    },
+    {
+     "t": "Certificate of Appreciation: Outstanding Performance as Main Dealer",
+     "y": 2024
+    },
+    {
+     "t": "Aspira Salesforce Championship, 3rd Winner (Aspira Parts & Industrial 4W)",
+     "y": 2023
+    },
+    {
+     "t": "Brand Leader Salesbration GS Astra, 2nd Winner",
+     "y": 2022
+    }
+   ]
+  },
+  {
+   "by": "PT GS Battery",
+   "awards": [
+    {
+     "t": "Appreciation for Contribution and Support (35th anniversary)",
+     "y": 2009
+    }
+   ]
+  },
+  {
+   "by": "Eptyres.com",
+   "awards": [
+    {
+     "t": "The Most Improved UHPT Distributor",
+     "y": 2011
+    },
+    {
+     "t": "2nd The Best Radial Distributor",
+     "y": 2007
+    }
+   ]
+  },
+  {
+   "by": "MRF Tyres",
+   "awards": [
+    {
+     "t": "Best Achievement, Bias Tyres (2018 period)",
+     "y": 2018
+    }
+   ]
+  },
+  {
+   "by": "PT Astra Komponen Indonesia",
+   "awards": [
+    {
+     "t": "2nd Place, Salesman Contest",
+     "y": 2002
+    }
+   ]
+  },
+  {
+   "by": "Kalla Aspal",
+   "awards": [
+    {
+     "t": "Recognition of Good Cooperation & Valuable Support",
+     "y": 2021
+    }
+   ]
+  },
+  {
+   "by": "KPP Madya",
+   "awards": [
+    {
+     "t": "Inspiring Taxpayer",
+     "y": 2012
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": "1972",
+   "text": "Starts as Bengkel Mahaputra, a car workshop in Makassar."
+  },
+  {
+   "year": "1993",
+   "text": "Main branch opens in Kendari, Southeast Sulawesi."
+  },
+  {
+   "year": "1996",
+   "text": "PT Catur Putraharmonis registered as a distributor and workshop company, headquartered in Makassar."
+  },
+  {
+   "year": "2005",
+   "text": "Main branch opens in Palu, Central Sulawesi."
+  },
+  {
+   "year": "2011",
+   "text": "MURI record for the largest workshop company by floor area. Fifth workshop branch opens in Makassar."
+  },
+  {
+   "year": "2012",
+   "text": "Bengkel Mahaputra installs 3D wheel alignment for trucks, the only one in Makassar at the time."
+  },
+  {
+   "year": "2017",
+   "text": "Bengkel Mahaputra appointed Ford RMA Service Partner (FRSP)."
+  },
+  {
+   "year": "2018",
+   "text": "Bengkel Mahaputra becomes a Hyundai Authorized Workshop (AWS)."
+  },
+  {
+   "year": "2020",
+   "text": "Three best-distributor awards from supplier partners in one year."
+  },
+  {
+   "year": "2026",
+   "text": "Branch and warehouse open at Bahomoleo, Morowali, Central Sulawesi, next to the nickel industrial area."
+  }
+ ],
+ "whatsapp": {
+  "number": "+62 811-4150-3957",
+  "wa": "6281141503957",
+  "status": "confirmed"
+ },
+ "vehicles": [
+  {
+   "id": "pc2000",
+   "name": "Komatsu PC8000",
+   "img": "v-pc2000"
+  },
+  {
+   "id": "pc200",
+   "name": "Komatsu PC200-8",
+   "img": "v-pc200"
+  },
+  {
+   "id": "zx200",
+   "name": "Hitachi Zaxis 200",
+   "img": "v-zx200"
+  },
+  {
+   "id": "cat320",
+   "name": "Caterpillar 320",
+   "img": "v-cat320"
+  },
+  {
+   "id": "sany",
+   "name": "SANY SY210C",
+   "img": "v-sany"
+  },
+  {
+   "id": "d85",
+   "name": "Komatsu D85PX",
+   "img": "v-d85"
+  },
+  {
+   "id": "gd",
+   "name": "Komatsu GD505A",
+   "img": "v-gd"
+  },
+  {
+   "id": "wa",
+   "name": "Komatsu WA500",
+   "img": "v-wa"
+  },
+  {
+   "id": "hinobus",
+   "name": "Hino RK8",
+   "img": "v-hinobus"
+  },
+  {
+   "id": "howo",
+   "name": "Sinotruk HOWO TX",
+   "img": "v-howo"
+  },
+  {
+   "id": "axor",
+   "name": "Mercedes-Benz Axor",
+   "img": "v-axor"
+  },
+  {
+   "id": "quester",
+   "name": "UD Trucks Quester",
+   "img": "v-quester"
+  },
+  {
+   "id": "giga",
+   "name": "Isuzu Giga",
+   "img": "v-giga"
+  },
+  {
+   "id": "fighter",
+   "name": "Mitsubishi Fuso Fighter",
+   "img": "v-fighter"
+  },
+  {
+   "id": "canter",
+   "name": "Mitsubishi Fuso Canter",
+   "img": "v-canter"
+  },
+  {
+   "id": "dutro",
+   "name": "Hino 300 Dutro",
+   "img": "v-dutro"
+  },
+  {
+   "id": "elf",
+   "name": "Isuzu Elf",
+   "img": "v-elf"
+  },
+  {
+   "id": "ranger",
+   "name": "Hino 500 Ranger",
+   "img": "v-ranger"
+  },
+  {
+   "id": "traga",
+   "name": "Isuzu Traga",
+   "img": "v-traga"
+  },
+  {
+   "id": "l300",
+   "name": "Mitsubishi L300",
+   "img": "v-l300"
+  },
+  {
+   "id": "triton",
+   "name": "Mitsubishi Triton",
+   "img": "v-triton"
+  },
+  {
+   "id": "hilux",
+   "name": "Toyota Hilux",
+   "img": "v-hilux"
+  },
+  {
+   "id": "granmax",
+   "name": "Daihatsu Gran Max Pick Up",
+   "img": "v-granmax"
+  },
+  {
+   "id": "carry",
+   "name": "Suzuki Carry",
+   "img": "v-carry"
+  },
+  {
+   "id": "innova",
+   "name": "Toyota Kijang Innova Zenix",
+   "img": "v-innova"
+  },
+  {
+   "id": "avanza",
+   "name": "Toyota Avanza",
+   "img": "v-avanza"
+  },
+  {
+   "id": "xpander",
+   "name": "Mitsubishi Xpander",
+   "img": "v-xpander"
+  },
+  {
+   "id": "fortuner",
+   "name": "Toyota Fortuner",
+   "img": "v-fortuner"
+  },
+  {
+   "id": "beat",
+   "name": "Honda BeAT",
+   "img": "v-beat"
+  }
+ ],
+ "branches": [
+  {
+   "slug": "makassar",
+   "city": "Makassar",
+   "role": "Head office and warehouse",
+   "address": [
+    "Jl. Prof. Ir. Sutami No. 12 (Tol)",
+    "Makassar 90212",
+    "South Sulawesi"
+   ],
+   "area": 20000,
+   "lat": -5.14,
+   "lng": 119.42
+  },
+  {
+   "slug": "kendari",
+   "city": "Kendari",
+   "role": "Branch and warehouse",
+   "address": [
+    "Jl. Y Wayong No. 9 (Bypass)",
+    "Kendari 93117",
+    "Southeast Sulawesi"
+   ],
+   "area": 20000,
+   "lat": -3.97,
+   "lng": 122.51
+  },
+  {
+   "slug": "palu",
+   "city": "Palu",
+   "role": "Branch and warehouse",
+   "address": [
+    "Jl. I Gusti Ngurah Rai No. 39C",
+    "Tawanjuka, Palu 94116",
+    "Central Sulawesi"
+   ],
+   "area": 300,
+   "lat": -0.9,
+   "lng": 119.87
+  },
+  {
+   "slug": "morowali",
+   "city": "Morowali",
+   "role": "Office and warehouse",
+   "address": [
+    "Jalan Trans Sulawesi, Desa Bahomoleo",
+    "Bungku Tengah, Morowali",
+    "Central Sulawesi 94973"
+   ],
+   "area": 8000,
+   "lat": -2.55,
+   "lng": 121.97
+  },
+  {
+   "slug": "jakarta",
+   "city": "Jakarta",
+   "role": "Branch and warehouse",
+   "address": [
+    "Jl. Yos Sudarso North No. 14, RT.6/RW.14",
+    "Rawabadak Utara, Koja",
+    "Jakarta Utara 14230"
+   ],
+   "area": 2000,
+   "lat": -6.12,
+   "lng": 106.88
+  }
+ ],
+ "brands": {
+  "mobil": "b-mobil",
+  "westlake": "b-westlake",
+  "maxam": "b-maxam",
+  "maxima": "b-maxima",
+  "champoil": "b-champoil",
+  "gs-astra": "b-gs-astra",
+  "incoe": "b-incoe",
+  "mrf": "b-mrf",
+  "hankook": "b-hankook",
+  "dunlop": "b-dunlop",
+  "laufenn": "b-laufenn",
+  "michelin": "b-michelin"
+ },
+ "services": [
+  {
+   "slug": "tire-management",
+   "name": "Tire management and monitoring",
+   "summary": "Tire records by serial and position, tread-depth and pressure inspections, and cost per kilometre or hour from your own data."
+  },
+  {
+   "slug": "lubricant-analysis",
+   "name": "Mobil Lubricant Analysis (MLA)",
+   "summary": "Oil sampling through the Mobil Lubricant Analysis program, with a review of each report and the follow-up written down."
+  },
+  {
+   "slug": "lubricant-selection",
+   "name": "Product selection and application",
+   "summary": "Matching tires and lubricants to your equipment, starting from the OEM specification and operating conditions."
+  },
+  {
+   "slug": "cost-analysis",
+   "name": "Operating cost analysis",
+   "summary": "Compare tires and lubricants on cost per kilometre or per operating hour, worked out from your own fleet records."
+  },
+  {
+   "slug": "engineering-services",
+   "name": "Planned Engineering Services (PES)",
+   "summary": "An agreed inspection schedule with documented findings, an action register and periodic review."
+  },
+  {
+   "slug": "lubrication-management",
+   "name": "Total Lubrication Management (TLM)",
+   "summary": "A review of lubricant selection, storage, handling, monitoring and training on your site, with actions in priority order."
+  },
+  {
+   "slug": "plant-study",
+   "name": "Plant study and reliability assessment",
+   "summary": "A site and asset review that lists improvement opportunities, each with how it would be measured."
+  },
+  {
+   "slug": "training",
+   "name": "Lubrication clinics and training",
+   "summary": "Sessions for maintenance staff on lubrication practice and the products on your site."
+  },
+  {
+   "slug": "field-support",
+   "name": "Technical field support",
+   "summary": "Support for commissioning, troubleshooting and product application questions, on request."
+  }
+ ],
+ "work": {
+  "tire-management": {
+   "do": [
+    "We measure the tread depth of every tire with a digital gauge",
+    "We check the pressure with a calibrated gauge, inner duals included",
+    "We photograph cuts, chipping, missing valve caps and bent rims",
+    "We drive the haul road to see what is damaging the tires"
+   ],
+   "get": [
+    [
+     "Inspection report with photos",
+     "Every tire with its tread depth, pressure and damage"
+    ],
+    [
+     "Tire register",
+     "A spreadsheet of serial number, position, fitting date and km for each tire"
+    ],
+    [
+     "Action list",
+     "Pressure settings, repairs and checks, most urgent first"
+    ]
+   ],
+   "proof": {
+    "type": "field",
+    "h": "What one inspection found on 3 dump trucks",
+    "cmp": {
+     "l": "Tread depth, new tire vs after 7 days",
+     "u": "mm",
+     "dec": 1,
+     "a": {
+      "v": 23.4,
+      "l": "New"
+     },
+     "b": {
+      "v": 16.6,
+      "l": "After 7 days"
+     }
+    },
+    "stats": [
+     {
+      "n": 6.8,
+      "dec": 1,
+      "u": "mm",
+      "l": "tread lost in 7 days on one truck"
+     },
+     {
+      "n": 22,
+      "pre": "",
+      "u": "%",
+      "l": "under standard pressure, worst case, in another fleet"
+     },
+     {
+      "n": 4,
+      "u": "",
+      "l": "defects found: chipping, bent rim, missing valve cap and wheel nut"
+     }
+    ],
+    "src": "From our tire inspection, North Konawe, November 2026, and a tire site survey by the tire division of PT Lam Seng Hang Resin and Rubber Indonesia, October 2026. Customer names withheld."
+   }
+  },
+  "cost-analysis": {
+   "do": [
+    "We add up what each tire really cost: price, fitting and repairs",
+    "We take the km or hours each tire actually ran from your records",
+    "We divide cost by distance to get the cost per km of each tire type",
+    "When two brands are compared, we measure and weigh the new tires"
+   ],
+   "get": [
+    [
+     "Cost per km table",
+     "Each tire type and route side by side, with the data period stated"
+    ],
+    [
+     "Two-option comparison",
+     "Which tire is cheaper per km, and by how much"
+    ],
+    [
+     "Units that cost the most",
+     "The trucks or positions where cost per km stands out"
+    ]
+   ],
+   "proof": {
+    "type": "field",
+    "h": "Measured before comparing two 12.00R20 tires",
+    "cmp": {
+     "l": "New tread depth",
+     "u": "mm",
+     "dec": 2,
+     "a": {
+      "v": 23.41,
+      "l": "Tire in use"
+     },
+     "b": {
+      "v": 24.27,
+      "l": "Westlake CB332"
+     }
+    },
+    "stats": [
+     {
+      "n": 3.7,
+      "dec": 1,
+      "u": "%",
+      "l": "more tread to wear on the Westlake CB332"
+     },
+     {
+      "n": 94.5,
+      "dec": 1,
+      "u": "kg",
+      "l": "weight of the CB332, against 91.8 kg"
+     },
+     {
+      "n": 6.8,
+      "dec": 1,
+      "u": "mm",
+      "l": "worn in 7 days on this road: why life per km matters"
+     }
+    ],
+    "src": "Weighed and measured during our tire inspection, North Konawe, November 2026. Customer name withheld."
+   }
+  },
+  "lubricant-selection": {
+   "do": [
+    "We list every lubrication point on each machine: engine, hydraulics, gears and grease points",
+    "We check the grade the manufacturer's manual asks for",
+    "We see how much grease or oil goes in, and how often",
+    "We propose one product per point and a trial to prove it"
+   ],
+   "get": [
+    [
+     "Written recommendation per machine",
+     "Product, amount and interval for each point"
+    ],
+    [
+     "Data sheets and safety sheets",
+     "For every product we recommend"
+    ],
+    [
+     "Trial plan with a saving estimate",
+     "What will be measured, and what it could save per year"
+    ]
+   ],
+   "proof": {
+    "type": "ebp",
+    "h": "Switching grease on 5 excavators",
+    "cmp": {
+     "l": "Re-greasing jobs per excavator a year",
+     "u": "",
+     "dec": 0,
+     "a": {
+      "v": 120,
+      "l": "Now"
+     },
+     "b": {
+      "v": 72,
+      "l": "With Mobilgrease XHP 222"
+     }
+    },
+    "stats": [
+     {
+      "n": 480,
+      "u": "kg",
+      "l": "less grease used a year"
+     },
+     {
+      "n": 120,
+      "u": "hours",
+      "l": "less time spent greasing"
+     }
+    ],
+    "src": "Estimate from our Engineering Benefit Proposal, North Konawe, June 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld."
+   }
+  },
+  "lubricant-analysis": {
+   "do": [
+    "We take an oil sample from the running machine, the clean way",
+    "We send it to the Mobil Lubricant Analysis (MLA) laboratory",
+    "We read the result: wear metals, dust, water, fuel in the oil, and oil life left",
+    "We tell you what to fix and when the oil really needs changing"
+   ],
+   "get": [
+    [
+     "Lab report for every sample",
+     "With the limits marked, so problems stand out"
+    ],
+    [
+     "Trend per machine",
+     "Wear and contamination over time, so failures show early"
+    ],
+    [
+     "Oil change interval",
+     "Set by the oil's real condition, not a fixed number"
+    ]
+   ],
+   "proof": {
+    "type": "ebp",
+    "h": "Doubling the oil change interval on 24 dump trucks",
+    "cmp": {
+     "l": "Engine oil change interval",
+     "u": "hours",
+     "dec": 0,
+     "a": {
+      "v": 250,
+      "l": "Now"
+     },
+     "b": {
+      "v": 500,
+      "l": "Target, checked by oil analysis"
+     }
+    },
+    "stats": [
+     {
+      "n": 3600,
+      "u": "litres",
+      "l": "less used oil to dispose of a year"
+     },
+     {
+      "n": 144,
+      "u": "hours",
+      "l": "less maintenance time a year"
+     }
+    ],
+    "src": "Estimate from our Engineering Benefit Proposal, Morowali, January 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld."
+   }
+  },
+  "lubrication-management": {
+   "do": [
+    "We check how oil is stored: drums, covers, breathers and labels",
+    "We follow the oil from drum to machine and find where dirt gets in",
+    "We score five areas from 1 to 5, from product choice to training",
+    "We agree the fixes with your team, most important first"
+   ],
+   "get": [
+    [
+     "Site assessment with scores",
+     "Where you stand in each of the five areas"
+    ],
+    [
+     "Priority action list",
+     "What to fix first, and why"
+    ],
+    [
+     "Lubrication chart per area",
+     "Product, point and interval in one sheet"
+    ]
+   ],
+   "proof": {
+    "type": "ebp",
+    "h": "Longer hydraulic oil life on 10 excavators",
+    "cmp": {
+     "l": "Hydraulic oil change interval",
+     "u": "hours",
+     "dec": 0,
+     "a": {
+      "v": 2000,
+      "l": "Now"
+     },
+     "b": {
+      "v": 5000,
+      "l": "Target with Mobil DTE 25 Ultra"
+     }
+    },
+    "stats": [
+     {
+      "n": 6000,
+      "u": "litres",
+      "l": "less used hydraulic oil a year"
+     },
+     {
+      "n": 40,
+      "u": "hours",
+      "l": "less maintenance time a year"
+     }
+    ],
+    "src": "Estimate from our Engineering Benefit Proposal, North Konawe, June 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld."
+   }
+  },
+  "plant-study": {
+   "do": [
+    "We walk the plant with your maintenance team",
+    "We sample the oil and check its cleanliness and water content",
+    "We trace a breakdown back to its cause",
+    "We put a number on each improvement, with how it will be measured"
+   ],
+   "get": [
+    [
+     "Study report",
+     "Photos, lab results and the root cause, written plainly"
+    ],
+    [
+     "Cost and benefit per year",
+     "Safety hours, waste litres and Rupiah, with the working shown"
+    ],
+    [
+     "Measurement plan",
+     "The baseline and how the result will be checked"
+    ]
+   ],
+   "proof": {
+    "type": "ebp",
+    "h": "Hydraulic study on 8 electric arc furnaces",
+    "cmp": {
+     "l": "Servo valve problems per furnace a year",
+     "u": "",
+     "dec": 0,
+     "a": {
+      "v": 12,
+      "l": "Now"
+     },
+     "b": {
+      "v": 6,
+      "l": "Target with cleaner oil"
+     }
+    },
+    "stats": [
+     {
+      "n": 60000,
+      "u": "litres",
+      "l": "less used fluid a year"
+     },
+     {
+      "n": 160,
+      "u": "hours",
+      "l": "less maintenance time a year"
+     }
+    ],
+    "note": "Most of this figure is production no longer lost to furnace stops.",
+    "src": "Estimate from our Engineering Benefit Proposal, North Morowali, 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld."
+   }
+  },
+  "engineering-services": {
+   "do": [
+    "We agree which machines to check, and how often",
+    "We inspect them on schedule and record every finding",
+    "We give each finding an owner and a due date",
+    "We review the list with you until each item is closed"
+   ],
+   "get": [
+    [
+     "Inspection report each visit",
+     "Photos, readings and findings"
+    ],
+    [
+     "Action register",
+     "Who does what, by when, and the status"
+    ],
+    [
+     "Review notes",
+     "What has been closed and what is still open"
+    ]
+   ],
+   "proof": {
+    "type": "ebp",
+    "h": "Heat transfer oil at an asphalt mixing plant",
+    "cmp": {
+     "l": "Heat transfer oil change interval",
+     "u": "months",
+     "dec": 0,
+     "a": {
+      "v": 12,
+      "l": "Now"
+     },
+     "b": {
+      "v": 18,
+      "l": "Target with Mobiltherm 605"
+     }
+    },
+    "stats": [
+     {
+      "n": 1030,
+      "u": "litres",
+      "l": "less used oil a year"
+     },
+     {
+      "n": 24,
+      "u": "hours",
+      "l": "less maintenance time a year"
+     }
+    ],
+    "src": "Estimate from our Engineering Benefit Proposal, Palu, November 2024, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld."
+   }
+  },
+  "training": {
+   "do": [
+    "We visit first and see how your team lubricates today",
+    "We build the session around your machines and products",
+    "We teach on site, hands on, in the language you choose",
+    "We leave handouts the team can keep at the workshop"
+   ],
+   "get": [
+    [
+     "Session plan",
+     "Topics, duration and who should attend"
+    ],
+    [
+     "Handouts",
+     "Short, with photos from your own site"
+    ],
+    [
+     "Hands-on practice",
+     "Sampling, greasing and storage done on real equipment"
+    ]
+   ],
+   "proof": {
+    "type": "finding",
+    "h": "Lessons taken from what we found on site",
+    "items": [
+     "Diesel was used to clean grease points, which washes the grease out",
+     "One pump was used for every oil type, mixing them in the machine",
+     "Inner dual tires were rarely checked because the valve could not be reached",
+     "Excess grease pushed out of joints, mixed with dust"
+    ],
+    "src": "From our 2026 field reports and benefit proposals, and a tire site survey by PT Lam Seng Hang Resin and Rubber Indonesia. Customer names withheld."
+   }
+  },
+  "field-support": {
+   "do": [
+    "Send us a WhatsApp message with photos of the problem",
+    "An engineer comes to site and looks at it with your team",
+    "We measure, take samples or run a short trial if needed",
+    "You get written notes and the next steps"
+   ],
+   "get": [
+    [
+     "Visit notes",
+     "What we saw, with photos"
+    ],
+    [
+     "Next steps",
+     "What to change, and who does it"
+    ],
+    [
+     "Trial results when a trial is run",
+     "Before and after, side by side"
+    ]
+   ],
+   "proof": {
+    "type": "ebp",
+    "h": "Wheel bearing grease on 18 tank trucks",
+    "cmp": {
+     "l": "Wheel bearing re-greasing per truck a year",
+     "u": "",
+     "dec": 0,
+     "a": {
+      "v": 6,
+      "l": "Now"
+     },
+     "b": {
+      "v": 4,
+      "l": "With Mobilgrease XHP 223"
+     }
+    },
+    "stats": [
+     {
+      "n": 36,
+      "u": "hours",
+      "l": "less workshop time a year"
+     },
+     {
+      "n": 18,
+      "u": "trucks",
+      "l": "in the trial fleet"
+     }
+    ],
+    "src": "Estimate from our Engineering Benefit Proposal, Southeast Sulawesi, January 2026, prepared with ExxonMobil Lubricants Indonesia. It is a projection made before the trial, not a measured result. Customer name withheld."
+   }
+  }
+ },
+ "field": [
+  {
+   "slug": "haul-road-tires",
+   "kind": "Tire inspection",
+   "date": "2026-11",
+   "where": "Mining haul road · North Konawe, Southeast Sulawesi",
+   "title": "Haul road tire inspection: tread wear, pressure and damage on three dump trucks",
+   "facts": [
+    "3 dump trucks carrying 50 t on a 15 km haul road with grades of about 20° and rocky sections near the jetty",
+    "Tread worn 3.8–6.8 mm from a 23.4 mm new depth within 3–8 days (455–1,899 km)",
+    "Westlake CB332 weighed for comparison: 24.27 mm original tread and 94.5 kg, against 23.41 mm and 91.8 kg for the tires in use"
+   ],
+   "finding": "Chipping on the tread from sharp rock on the jetty climb. Spot pressures of 130 and 158 psi against a 140 psi setting, plus a missing valve cap, a missing wheel nut and a locally bent rim.",
+   "action": "Daily and weekly checks of cuts, tread depth, sidewall and bead; pressure at 140 psi on rear duals and 130 psi on the front; tire hours, distance and damage logged in the PM program.",
+   "photos": [
+    "tyre-haul-road",
+    "tyre-tread-depth",
+    "tyre-chipping"
+   ],
+   "products": [
+    "cb332"
+   ]
+  },
+  {
+   "slug": "dual-tire-cuts",
+   "kind": "Site survey",
+   "date": "2026-10",
+   "where": "Mining truck fleet · Southeast Sulawesi",
+   "title": "Sidewall cuts on dual tires: tracing the cause back to pressure and valves",
+   "facts": [
+    "Sample check of 5 trucks in the workshop; the same sidewall cuts on Westlake and other brands",
+    "Pressures measured at 140–160 psi against a 170 psi steer and 180 psi drive standard: 6–22% low",
+    "Inner dual valves out of reach through the small rim vent holes; bent valves and missing valve caps"
+   ],
+   "finding": "Low pressure lets the sidewalls bulge and closes the gap between the dual tires, so stones get trapped and cut the sidewall before the tread is worn out.",
+   "action": "Caps on every valve, bent valves replaced and extensions fitted to inner duals; pressure checked cold every day, with no more than 5 psi between duals; stones cleared from the duals at the pre-start check.",
+   "photos": [
+    "dual-sidewall-cut",
+    "dual-valve",
+    "dual-pressure"
+   ],
+   "products": []
+  },
+  {
+   "slug": "mini-hydro",
+   "kind": "Plant study",
+   "date": "2026-08",
+   "where": "Hydropower plant · North Morowali, Central Sulawesi",
+   "title": "Mini hydro plant: lubrication and temperature check on four turbines",
+   "facts": [
+    "4 turbines, 6.4 MW installed",
+    "Bearing and housing temperatures 28–42.5 °C, below the 70 °C limit",
+    "Clean oil samples from the turbine (ISO VG 46) and governor (ISO VG 68) reservoirs"
+   ],
+   "finding": "Water leaking at the runner shaft seal, next to the bearing oil line.",
+   "action": "Repair the seal first, then regular oil analysis and operator training on early leak signs.",
+   "photos": [
+    "hydro-sampling",
+    "hydro-temp-gun",
+    "hydro-oil-sample"
+   ],
+   "products": [
+    "mobil-dte-700"
+   ]
+  },
+  {
+   "slug": "wheel-bearing-trial",
+   "kind": "Grease trial",
+   "date": "2026-08",
+   "where": "Mining contractor · Konawe, Southeast Sulawesi",
+   "title": "Dump truck front wheel bearings: Mobilgrease XHP 222 trial",
+   "facts": [
+    "Repeated front wheel bearing failures; pitting on removed bearings",
+    "Old grease black, dry and lumpy: overheated and contaminated",
+    "Bearings cleaned and repacked with XHP 222, without diesel"
+   ],
+   "finding": "Earlier greasing practice was not protecting the bearings.",
+   "action": "Month-one check of the bearings (visual and temperature), then greasing training for technicians and operators.",
+   "photos": [
+    "bearing-old-grease",
+    "bearing-repack-xhp222",
+    "bearing-refit"
+   ],
+   "products": [
+    "mobilgrease-xhp"
+   ]
+  },
+  {
+   "slug": "stone-crusher",
+   "kind": "Lubrication audit",
+   "date": "2025-12",
+   "where": "Quarry · Moramo, Southeast Sulawesi",
+   "title": "Stone crusher: six lubrication findings in one visit",
+   "facts": [
+    "Cone crusher rated 750 t/h, running 10 hours a day, 800 L oil reservoir",
+    "Gearbox filled with SAE 140 oil; the equipment label calls for ISO VG 150",
+    "Grease thinned with diesel to fill hand pumps, leaving it dried out",
+    "New oil drums stored in the open, lids covered in dust and stones"
+   ],
+   "finding": "No temperature checks, no measured grease volumes and uncapped grease nipples on the conveyor bearings.",
+   "action": "Mobilgear 600 XP 150 for the gearbox, nipple caps, covered drum storage, no diesel in grease, and used-oil analysis.",
+   "photos": [
+    "crusher-cone",
+    "crusher-drum-dust",
+    "crusher-dry-grease"
+   ],
+   "products": [
+    "mobilgear-600-xp"
+   ]
+  },
+  {
+   "slug": "excavator",
+   "kind": "Inspection",
+   "date": "2026-08",
+   "where": "Coal stockpile at a power plant · South Konawe, Southeast Sulawesi",
+   "title": "Excavators on 20-hour days: dry pins despite greasing every three days",
+   "facts": [
+    "3 excavators loading coal, two shifts, 20 hours a day",
+    "Attachment pins and bushings dry and dusty although greased every 3 days",
+    "Engine clean with no leaks; dust building up around the swing motor"
+   ],
+   "finding": "Grease distribution to the attachment is not reaching the pins.",
+   "action": "A moly EP grease for attachment pins, standard storage and handling, oil analysis on the swing gearbox and operator training.",
+   "photos": [
+    "excavator-dry-pin",
+    "excavator-bushing"
+   ],
+   "products": [
+    "mobilgrease-xhp"
+   ]
+  },
+  {
+   "slug": "heat-transfer-oil",
+   "kind": "Oil analysis (MLA)",
+   "date": "2026-08",
+   "where": "Asphalt terminal · Parepare, South Sulawesi",
+   "title": "Heat transfer oil still normal after 8 years in service",
+   "facts": [
+    "Mobiltherm 605 in an asphalt heating system, 8 years without an oil change",
+    "Viscosity at 40 °C: 30.0 cSt (2024) and 32.2 cSt (2026)",
+    "Wear metals, contaminants and additives all rated normal by the laboratory"
+   ],
+   "finding": "No action needed on the oil.",
+   "action": "Keep the oil in service with monitoring, top up when the level drops and keep the storage area clean.",
+   "photos": [
+    "mla-report-trend"
+   ],
+   "products": []
+  }
+ ],
+ "cases": [
+  {
+   "id": "btr-mobilith-shc1500",
+   "customer": "PT BTR New Energy Materials Indonesia",
+   "where": "IMIP Morowali, Central Sulawesi",
+   "equipment": "Tunnel kiln cart wheel bearings (66 carts, 396 bearings)",
+   "product": "Mobilith SHC 1500",
+   "headline": "No more grease melting in the tunnel kiln",
+   "stats": [
+    {
+     "v": "240 → 80",
+     "l": "re-greasing jobs per year"
+    },
+    {
+     "v": "3,168 kg",
+     "l": "less grease waste per year"
+    },
+    {
+     "v": "US$1,132,014",
+     "l": "potential benefit per year (estimate)"
+    }
+   ]
+  },
+  {
+   "id": "karunia-armada-xhp462moly",
+   "customer": "PT Karunia Armada Indonesia",
+   "where": "Tabang, East Kalimantan",
+   "equipment": "Komatsu PC2000-8 excavators",
+   "product": "Mobilgrease XHP 462 Moly",
+   "headline": "3x longer pin and bushing life",
+   "stats": [
+    {
+     "v": "US$1,178,712",
+     "l": "potential saving per year"
+    },
+    {
+     "v": "3,024",
+     "l": "fewer maintenance hours"
+    },
+    {
+     "v": "228,080 kg",
+     "l": "less lubricant used"
+    }
+   ]
+  },
+  {
+   "id": "ktc-delvac",
+   "customer": "KTC Coal Mining & Energy",
+   "where": "Pendreh, Kalimantan",
+   "equipment": "490 Komatsu units: excavators, dozers, dump trucks",
+   "product": "Mobil Delvac MX 15W-40 *",
+   "headline": "Oil drain interval 250 → 500 hours",
+   "stats": [
+    {
+     "v": "US$583,934",
+     "l": "saving per year"
+    },
+    {
+     "v": "189,096 L",
+     "l": "less waste oil per year"
+    },
+    {
+     "v": "23,520",
+     "l": "fewer hours of people at machines"
+    }
+   ]
+  },
+  {
+   "id": "talenta-bumi-delvac",
+   "customer": "PT Talenta Bumi",
+   "where": "Pengaron, South Kalimantan",
+   "equipment": "35 heavy equipment units",
+   "product": "Mobil Delvac Modern 15W-40 Super Fleet",
+   "headline": "Oil drain interval 400 → 500 hours",
+   "stats": [
+    {
+     "v": "US$17,653",
+     "l": "saving per year"
+    },
+    {
+     "v": "307",
+     "l": "fewer maintenance hours"
+    },
+    {
+     "v": "2,300 L",
+     "l": "less oil used"
+    }
+   ]
+  },
+  {
+   "id": "harmoni-xhp222",
+   "customer": "PT Harmoni Panca Mandiri Utama",
+   "where": "Kendawangan, West Kalimantan",
+   "equipment": "29 side dump telescopic (SDT) trucks",
+   "product": "Mobilgrease XHP 222",
+   "headline": "Wheel bearing life 1,000 → 6,000 hours",
+   "stats": [
+    {
+     "v": "6x",
+     "l": "longer bearing life"
+    },
+    {
+     "v": "US$8,743",
+     "l": "potential saving per year"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  {
+   "t": "Metallurgical Furnace in Guwahati, Assam.jpg",
+   "a": "Donvikro",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Metallurgical_Furnace_in_Guwahati,_Assam.jpg"
+  },
+  {
+   "t": "Excavator, Callow Rock Quarry - geograph.org.uk - 5964712.jpg",
+   "a": "Derek Harper",
+   "l": "CC BY-SA 2.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Excavator,_Callow_Rock_Quarry_-_geograph.org.uk_-_5964712.jpg"
+  },
+  {
+   "t": "Komatsu PC200-8 Hydraulic Excavator -Rakhu Bhagawati,Myagdi-0462.jpg",
+   "a": "Bijay Chaurasia",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Komatsu_PC200-8_Hydraulic_Excavator_-Rakhu_Bhagawati,Myagdi-0462.jpg"
+  },
+  {
+   "t": "Komatsu PC8000, Super Pit, 2016.jpg",
+   "a": "Bahnfrend",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Komatsu_PC8000,_Super_Pit,_2016.jpg"
+  },
+  {
+   "t": "Toyota Avanza 1.5 G 2022.jpg",
+   "a": "Ethan Llamas",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Toyota_Avanza_1.5_G_2022.jpg"
+  },
+  {
+   "t": "Mercedes-Benz Axor 2528 CH Tanker Truck (Mining Indonesia 2026).jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Axor_2528_CH_Tanker_Truck_(Mining_Indonesia_2026).jpg"
+  },
+  {
+   "t": "2019 Honda BeAT eSP CBS 110 (20211007).jpg",
+   "a": "オーバードライブ83",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2019_Honda_BeAT_eSP_CBS_110_(20211007).jpg"
+  },
+  {
+   "t": "Mitsubishi Fuso Canter FE84G Euro4 (GIIAS 2026).jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Fuso_Canter_FE84G_Euro4_(GIIAS_2026).jpg"
+  },
+  {
+   "t": "2026 Suzuki Super Carry X Limited.jpg",
+   "a": "TTTNIS",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:2026_Suzuki_Super_Carry_X_Limited.jpg"
+  },
+  {
+   "t": "Caterpillar 320.jpg",
+   "a": "Bene Riobó",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Caterpillar_320.jpg"
+  },
+  {
+   "t": "Komatsu D85PX R04.jpg",
+   "a": "Marc Ryckaert",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Komatsu_D85PX_R04.jpg"
+  },
+  {
+   "t": "Hino 300 Dutro (New from Hino Motors Manufacturing Indonesia).jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hino_300_Dutro_(New_from_Hino_Motors_Manufacturing_Indonesia).jpg"
+  },
+  {
+   "t": "Алматы, Isuzu Elf на Сейфуллина-Крамского.jpg",
+   "a": "Nikolai Bulykin",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_Isuzu_Elf_%D0%BD%D0%B0_%D0%A1%D0%B5%D0%B9%D1%84%D1%83%D0%BB%D0%BB%D0%B8%D0%BD%D0%B0-%D0%9A%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg"
+  },
+  {
+   "t": "Mitsubishi Fuso Fighter FM (B 9529 SYK).jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Fuso_Fighter_FM_(B_9529_SYK).jpg"
+  },
+  {
+   "t": "Toyota Fortuner 4x2 G 2021.jpg",
+   "a": "Captainmorlypogi1959",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Toyota_Fortuner_4x2_G_2021.jpg"
+  },
+  {
+   "t": "JASDF Motor Grader(Komatsu GD-505A, 44-1638) left front view at Aibano Sub Base November 28, 2015.jpg",
+   "a": "Hunini",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:JASDF_Motor_Grader(Komatsu_GD-505A,_44-1638)_left_front_view_at_Aibano_Sub_Base_November_28,_2015.jpg"
+  },
+  {
+   "t": "ISUZU GIGA, Dump Truck.jpg",
+   "a": "Mj-bird",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:ISUZU_GIGA,_Dump_Truck.jpg"
+  },
+  {
+   "t": "Daihatsu Gran Max Pick Up (Front), Jakarta, Indonesia.jpg",
+   "a": "RichardSummersault",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Daihatsu_Gran_Max_Pick_Up_(Front),_Jakarta,_Indonesia.jpg"
+  },
+  {
+   "t": "2021 Toyota Hilux Revo Prerunner Double-Cab 2.4 Entry.jpg",
+   "a": "Chanokchon",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Hilux_Revo_Prerunner_Double-Cab_2.4_Entry.jpg"
+  },
+  {
+   "t": "Bus Hino RK8 (RS Celcius).jpg",
+   "a": "brsyauqi",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Bus_Hino_RK8_(RS_Celcius).jpg"
+  },
+  {
+   "t": "Howo Sinotruk TX Dump Truck (Mining Indonesia 2026).jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Howo_Sinotruk_TX_Dump_Truck_(Mining_Indonesia_2026).jpg"
+  },
+  {
+   "t": "2023 Kijang Innova Zenix G HV.jpg",
+   "a": "Kompas.com",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2023_Kijang_Innova_Zenix_G_HV.jpg"
+  },
+  {
+   "t": "2021 Mitsubishi Colt L300 Pick Up Standard 2.5 L039P (20211007) 01.jpg",
+   "a": "オーバードライブ83",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2021_Mitsubishi_Colt_L300_Pick_Up_Standard_2.5_L039P_(20211007)_01.jpg"
+  },
+  {
+   "t": "UD Trucks Quester in Indonesia.jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:UD_Trucks_Quester_in_Indonesia.jpg"
+  },
+  {
+   "t": "Hino 500 Ranger (New from Hino Motors Manufacturing Indonesia).jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Hino_500_Ranger_(New_from_Hino_Motors_Manufacturing_Indonesia).jpg"
+  },
+  {
+   "t": "Villeurbanne - Pelle mécanique Sany SY 210C (mars 2019).jpg",
+   "a": "Sebleouf",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Villeurbanne_-_Pelle_m%C3%A9canique_Sany_SY_210C_(mars_2019).jpg"
+  },
+  {
+   "t": "Isuzu Traga (White) GIICOMVEC 2026.jpg",
+   "a": "Sulthan Naufal",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Isuzu_Traga_(White)_GIICOMVEC_2026.jpg"
+  },
+  {
+   "t": "2019 Mitsubishi Triton Exceed 4x4 2.4 KL1TJ (20190722).jpg",
+   "a": "オーバードライブ83",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:2019_Mitsubishi_Triton_Exceed_4x4_2.4_KL1TJ_(20190722).jpg"
+  },
+  {
+   "t": "Komatsu WA500 wheel loader for gravel mining.jpg",
+   "a": "Syced",
+   "l": "CC0",
+   "u": "https://commons.wikimedia.org/wiki/File:Komatsu_WA500_wheel_loader_for_gravel_mining.jpg"
+  },
+  {
+   "t": "Mitsubishi Xpander 1.5 GLS (Expander) 2023 (Cropped).jpg",
+   "a": "Captainmorlypogi1959",
+   "l": "CC BY-SA 4.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Xpander_1.5_GLS_(Expander)_2023_(Cropped).jpg"
+  },
+  {
+   "t": "Singapore Hitachi-ZAXIS-200-excavator-01.jpg",
+   "a": "CEphoto, Uwe Aranas",
+   "l": "CC BY-SA 3.0",
+   "u": "https://commons.wikimedia.org/wiki/File:Singapore_Hitachi-ZAXIS-200-excavator-01.jpg"
+  }
+ ]
+}
