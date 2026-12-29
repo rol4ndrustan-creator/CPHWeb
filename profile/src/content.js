@@ -61,7 +61,7 @@ export const SIZES = [['Mining and Earthmoving', ['29.5R25', '23.5R25', '23.5-25
 
 /* === HISTORY === photos show the sites as they are today */
 const T = Object.fromEntries(D.timeline.map((t) => [t.year, t.text]));
-export const HISTORY = [
+const ERAS = [
   ['1972', 'A Workshop in Makassar', [['1972', T[1972]]], 's-mahaputra-frontage', 'Bengkel Mahaputra, Makassar, today'],
   ['1993', 'First Step Out of Makassar', [['1993', T[1993]]], 's-kendari-tire-yard', 'Kendari branch today'],
   ['1996', 'The Company Is Formed', [['1996', T[1996]]], 's-makassar-branch-frontage', 'Makassar head office today'],
@@ -71,6 +71,8 @@ export const HISTORY = [
   ['2020', 'Three Awards in One Year', [['2020', T[2020]]], 's-makassar-drum-aisle', 'Lubricant hall, Makassar'],
   ['2026', 'Next to the Nickel Industry', [['2026', T[2026]]], 's-morowali-office-exterior', 'Morowali branch, Bahomoleo'],
 ];
+
+export const HISTORY = [['From One Workshop to a Distributor', ERAS.slice(0, 4)], ['From a National Record to the Nickel Industry', ERAS.slice(4)]];
 
 /* === AFTER-SALES === each service is shown beside a real field report */
 const S = (slug, title, report, extra) => ({ slug, title, w: work[slug], f: field.find((x) => x.slug === report), ...extra });
