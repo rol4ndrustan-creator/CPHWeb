@@ -55,7 +55,7 @@
    },
    "field": {
     "id": "Kalau ban cepat aus, kami mulai dari cara unit bekerja. Kami lihat pola aus, tekanan angin, dan posisi ban sebelum mengusulkan apa yang perlu dicoba.",
-    "en": "When tyres wear fast, we start from how the unit works. We look at the wear pattern, inflation pressure and tyre position before proposing what to try.",
+    "en": "When tires wear fast, we start from how the unit works. We look at the wear pattern, inflation pressure and tire position before proposing what to try.",
     "zh": "轮胎磨损过快时，我们从设备的工作方式入手。先查看磨损形态、胎压和轮胎位置，再提出可以尝试的方案。"
    }
   },
@@ -73,7 +73,7 @@
    },
    "field": {
     "id": "Satu armada bisa punya rute aspal dan jalur hauling. Saat rute atau muatan berubah, kami meninjau kembali pilihan ban dan jadwal pemeriksaannya.",
-    "en": "One fleet can run both paved routes and haul roads. When the route or the load changes, we review the tyre choice and its inspection schedule.",
+    "en": "One fleet can run both paved routes and haul roads. When the route or the load changes, we review the tire choice and its inspection schedule.",
     "zh": "同一车队可能既跑铺装道路也跑矿区运输道路。路线或载重变化时，我们会重新评估轮胎选择及其检查计划。"
    }
   },
@@ -122,12 +122,12 @@
    },
    "line": {
     "id": "Membandingkan pilihan ban dengan data pemakaian dan biaya per kilometer.",
-    "en": "Comparing tyre options with usage data and cost per kilometre.",
+    "en": "Comparing tire options with usage data and cost per kilometre.",
     "zh": "以使用数据和每公里成本比较轮胎方案。"
    },
    "field": {
     "id": "Setelah ban jalan, kami lihat lagi pola aus dan biaya per kilometernya. Hasilnya jadi dasar untuk menentukan pilihan pada penggantian berikutnya.",
-    "en": "Once the tyres are running, we look again at the wear pattern and the cost per kilometre. The result guides the choice at the next replacement.",
+    "en": "Once the tires are running, we look again at the wear pattern and the cost per kilometre. The result guides the choice at the next replacement.",
     "zh": "轮胎投入使用后，我们会再次查看磨损形态和每公里成本，并以此作为下次更换时选择的依据。"
    }
   }

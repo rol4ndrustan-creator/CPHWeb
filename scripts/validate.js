@@ -46,7 +46,17 @@ const walk = (o, where) => {
     k.forEach((x) => walk(o[x], `${where}.${x}`));
   }
 };
-['i18n/ui.json', 'content/pages.json', 'content/articles.json', 'industries.json', 'services.json', 'categories.json', 'branches.json', 'company.json'].forEach((f) => walk(D(f), f));
+['i18n/ui.json', 'content/pages.json', 'content/articles.json', 'industries.json', 'services.json', 'categories.json', 'branches.json', 'company.json', 'machines.json', 'i18n/site.json'].forEach((f) => walk(D(f), f));
+// Machines: products are live, sizes are readable, label positions sit on the photo.
+const MC = D('machines.json'); const liveIds = new Set(products.filter((p) => p.publish === 'live').map((p) => p.id));
+if (new Set(MC.machines.map((m) => m.slug)).size !== MC.machines.length) errors.push('machines.json: duplicate slug');
+MC.machines.forEach((m) => {
+  if (new Set(m.models.map((x) => x.key)).size !== m.models.length) errors.push(`machines[${m.id}]: duplicate model key`);
+  m.models.forEach((x) => [...x.sizes, ...(x.alt || [])].forEach((z) => { if (!/^\d[\d./X]*(R|-)\d+(\.\d)?$/.test(z)) errors.push(`machines[${m.id}] ${x.key}: unreadable size ${z}`); }));
+  m.models.forEach((x) => { if (!['maker', 'dealer', 'usual'].includes(x.confidence)) errors.push(`machines[${m.id}] ${x.key}: confidence missing`); if (x.photo && !MC.labels[x.photo]) errors.push(`machines[${m.id}] ${x.key}: no labels for photo ${x.photo}`); });
+  m.points.forEach((p) => { if (p.product ? !liveIds.has(p.product) : !p.href) errors.push(`machines[${m.id}] ${p.point.en}: product ${p.product} is not live`); });
+});
+Object.entries(MC.labels).forEach(([k, v]) => Object.values(v).forEach(([x, y]) => { if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) errors.push(`machines labels ${k}: off the photo`); }));
 // Retail (toko) brand lines: registry, brands, generator, and each live line's own data checks.
 const lines = D('retail/lines.json'); const brandSlugs = new Set(D('brands.json').map((b) => b.slug));
 if (new Set(lines.map((l) => l.slug)).size !== lines.length) errors.push('retail/lines.json: duplicate slug');

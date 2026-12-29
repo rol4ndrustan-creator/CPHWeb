@@ -7,8 +7,10 @@ const ctx = {
   site: 'https://rol4ndrustan-creator.github.io',
   url(path = '', lang = this.lang) { return `${this.base}${LANGS[lang].path}/${path}`; },
   asset(path) { return `${this.base}assets/${path}`; },
-  // Public domain used in WhatsApp messages, so links customers forward point at the company site.
-  pub(path = '', lang = this.lang) { return `https://www.catur-putraharmonis.com/${LANGS[lang].path}/${path}`; },
+  // Address used in WhatsApp messages. It must be a page that opens: set PUB=https://www.example.com/ in the
+  // build once the company domain serves this site. Until then links point at the published address.
+  pubBase() { return process.env.PUB || `${this.site}/CPHWeb/`; },
+  pub(path = '', lang = this.lang) { return `${this.pubBase()}${LANGS[lang].path}/${path}`; },
   abs(path = '', lang = this.lang) { return `${this.site}${this.url(path, lang)}`; },
 };
 module.exports = ctx;

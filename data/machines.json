@@ -1,0 +1,3728 @@
+{
+ "note": "Machines CPH supplies. The website copy is the master; the company profile deck follows it. Factory sizes: maker brochures and dealer listings. confidence is internal: maker = maker source, dealer = dealer or database, usual = usual size for the class. Lubricants per point: Product Knowledge Lube (general recommendation, the equipment manual decides). labels: position in % of the machine itself (crop box). crop: x, y, width, height of the machine in the photo, then the photo size.",
+ "groups": [
+  {
+   "key": "site",
+   "name": {
+    "en": "Mine, Site and Smelter",
+    "id": "Tambang, Site dan Smelter",
+    "zh": "矿山、工地与冶炼厂"
+   }
+  },
+  {
+   "key": "road",
+   "name": {
+    "en": "Road Transport",
+    "id": "Transportasi Jalan",
+    "zh": "道路运输"
+   }
+  }
+ ],
+ "systems": {
+  "tire": {
+   "en": "Tires",
+   "id": "Ban",
+   "zh": "轮胎"
+  },
+  "engine": {
+   "en": "Engine",
+   "id": "Mesin",
+   "zh": "发动机"
+  },
+  "hydraulic": {
+   "en": "Hydraulics",
+   "id": "Hidrolik",
+   "zh": "液压"
+  },
+  "drive": {
+   "en": "Drivetrain",
+   "id": "Drivetrain",
+   "zh": "传动"
+  },
+  "grease": {
+   "en": "Grease points",
+   "id": "Titik gemuk",
+   "zh": "润滑脂点"
+  },
+  "battery": {
+   "en": "Battery",
+   "id": "Aki",
+   "zh": "蓄电池"
+  }
+ },
+ "machines": [
+  {
+   "id": "dump",
+   "slug": "mining-dump-truck",
+   "group": "site",
+   "name": {
+    "en": "Mining Dump Truck",
+    "id": "Dump Truck Tambang",
+    "zh": "矿用自卸车"
+   },
+   "short": {
+    "en": "Haul truck",
+    "id": "Dump truck",
+    "zh": "矿卡"
+   },
+   "lead": {
+    "en": "Rigid and wide-body haul trucks on loaded ramps.",
+    "id": "Truk angkut rigid dan wide-body di tanjakan bermuatan.",
+    "zh": "满载爬坡的刚性及宽体矿用卡车。"
+   },
+   "models": [
+    {
+     "key": "komatsu-hd785-7",
+     "name": "Komatsu HD785-7",
+     "photo": null,
+     "sizes": [
+      "27.00R49"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-777",
+     "name": "Caterpillar 777",
+     "photo": null,
+     "sizes": [
+      "27.00R49"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "komatsu-hd465",
+     "name": "Komatsu HD465",
+     "photo": null,
+     "sizes": [
+      "24.00R35"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-773",
+     "name": "Caterpillar 773",
+     "photo": null,
+     "sizes": [
+      "24.00R35"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "sany-skt90s",
+     "name": "SANY SKT90S",
+     "photo": null,
+     "sizes": [
+      "14.00R25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "sany-skt105s",
+     "name": "SANY SKT105S",
+     "photo": null,
+     "sizes": [
+      "16.00R25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "xcmg-xdr80",
+     "name": "XCMG XDR80",
+     "photo": null,
+     "sizes": [
+      "16.00R25"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Transmission",
+      "id": "Transmisi",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 30",
+      "id": "SAE 30",
+      "zh": "SAE 30"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential and final drive",
+      "id": "Diferensial dan final drive",
+      "zh": "差速器与终传动"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 50 or 60",
+      "id": "SAE 50 atau 60",
+      "zh": "SAE 50 或 60"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings",
+      "id": "Bearing roda",
+      "zh": "轮毂轴承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 223",
+      "id": "XHP 222 atau 223",
+      "zh": "XHP 222 或 223"
+     },
+     "why": {
+      "en": "Holds under shock load and water",
+      "id": "Bertahan di beban kejut dan air",
+      "zh": "耐冲击载荷和水"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis and joints",
+      "id": "Sasis dan joint",
+      "zh": "底盘与接头"
+     },
+     "product": "grease/mobilux-ep",
+     "grade": {
+      "en": "EP 2 or EP 3",
+      "id": "EP 2 atau EP 3",
+      "zh": "EP 2 或 EP 3"
+     },
+     "why": {
+      "en": "General chassis points",
+      "id": "Titik sasis umum",
+      "zh": "一般底盘润滑点"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Mining Dump Trucks",
+    "id": "Dump Truck Tambang",
+    "zh": "矿用自卸车"
+   }
+  },
+  {
+   "id": "adt",
+   "slug": "articulated-dump-truck",
+   "group": "site",
+   "name": {
+    "en": "Articulated Dump Truck",
+    "id": "Articulated Dump Truck",
+    "zh": "铰接式自卸车"
+   },
+   "short": {
+    "en": "Articulated truck",
+    "id": "Articulated",
+    "zh": "铰卡"
+   },
+   "lead": {
+    "en": "Wet, soft and steep haul roads at nickel laterite sites.",
+    "id": "Jalan angkut basah, lunak dan curam di tambang nikel laterit.",
+    "zh": "红土镍矿湿软、陡峭的运输道路。"
+   },
+   "models": [
+    {
+     "key": "volvo-a40",
+     "name": "Volvo A40",
+     "photo": null,
+     "sizes": [
+      "29.5R25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "komatsu-hm400",
+     "name": "Komatsu HM400",
+     "photo": null,
+     "sizes": [
+      "29.5R25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-745",
+     "name": "Caterpillar 745",
+     "photo": null,
+     "sizes": [
+      "29.5R25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "volvo-a30",
+     "name": "Volvo A30",
+     "photo": null,
+     "sizes": [
+      "750/65R25"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Transmission",
+      "id": "Transmisi",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 30",
+      "id": "SAE 30",
+      "zh": "SAE 30"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential and final drive",
+      "id": "Diferensial dan final drive",
+      "zh": "差速器与终传动"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 50 or 60",
+      "id": "SAE 50 atau 60",
+      "zh": "SAE 50 或 60"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings",
+      "id": "Bearing roda",
+      "zh": "轮毂轴承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 223",
+      "id": "XHP 222 atau 223",
+      "zh": "XHP 222 或 223"
+     },
+     "why": {
+      "en": "Holds under shock load and water",
+      "id": "Bertahan di beban kejut dan air",
+      "zh": "耐冲击载荷和水"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis and joints",
+      "id": "Sasis dan joint",
+      "zh": "底盘与接头"
+     },
+     "product": "grease/mobilux-ep",
+     "grade": {
+      "en": "EP 2 or EP 3",
+      "id": "EP 2 atau EP 3",
+      "zh": "EP 2 或 EP 3"
+     },
+     "why": {
+      "en": "General chassis points",
+      "id": "Titik sasis umum",
+      "zh": "一般底盘润滑点"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Articulated Dump Trucks",
+    "id": "Articulated Dump Truck",
+    "zh": "铰接式自卸车"
+   }
+  },
+  {
+   "id": "tipper",
+   "slug": "mining-tipper",
+   "group": "site",
+   "name": {
+    "en": "Mining Tipper",
+    "id": "Tipper Tambang",
+    "zh": "矿区自卸卡车"
+   },
+   "short": {
+    "en": "Tipper",
+    "id": "Tipper",
+    "zh": "自卸卡车"
+   },
+   "lead": {
+    "en": "Highway chassis with a dump body, from the pit to the jetty.",
+    "id": "Sasis jalan raya dengan bak dump, dari pit ke jetty.",
+    "zh": "公路底盘加自卸车厢，从矿坑运到码头。"
+   },
+   "models": [
+    {
+     "key": "sinotruk-howo-6x4",
+     "name": "Sinotruk HOWO 6x4",
+     "photo": "howo",
+     "sizes": [
+      "12.00R20"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "ud-quester-cwe-280",
+     "name": "UD Quester CWE 280",
+     "photo": "quester",
+     "sizes": [
+      "11.00-20"
+     ],
+     "alt": [
+      "11.00R20"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "hino-500-fm-260-jd-mining",
+     "name": "Hino 500 FM 260 JD Mining",
+     "photo": "ranger",
+     "sizes": [
+      "11.00-20"
+     ],
+     "alt": [
+      "11.00R20"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "mercedes-benz-axor-2528",
+     "name": "Mercedes-Benz Axor 2528",
+     "photo": null,
+     "sizes": [
+      "325/95R24"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Gearbox",
+      "id": "Gearbox",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobilube-hd-80w-90",
+     "grade": {
+      "en": "SAE 80W-90",
+      "id": "SAE 80W-90",
+      "zh": "SAE 80W-90"
+     },
+     "why": {
+      "en": "API GL-5",
+      "id": "API GL-5",
+      "zh": "API GL-5"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential",
+      "id": "Diferensial",
+      "zh": "差速器"
+     },
+     "product": "lubricants/mobilube-hd-85w-140",
+     "grade": {
+      "en": "SAE 85W-140",
+      "id": "SAE 85W-140",
+      "zh": "SAE 85W-140"
+     },
+     "why": {
+      "en": "API GL-5 and MT-1",
+      "id": "API GL-5 and MT-1",
+      "zh": "API GL-5 and MT-1"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings",
+      "id": "Bearing roda",
+      "zh": "轮毂轴承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 223",
+      "id": "XHP 222 atau 223",
+      "zh": "XHP 222 或 223"
+     },
+     "why": {
+      "en": "Holds under shock load and water",
+      "id": "Bertahan di beban kejut dan air",
+      "zh": "耐冲击载荷和水"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis points",
+      "id": "Titik sasis",
+      "zh": "底盘润滑点"
+     },
+     "product": "grease/champoil-wheel-power-200f",
+     "grade": {
+      "en": "Calcium grease",
+      "id": "Gemuk kalsium",
+      "zh": "钙基润滑脂"
+     },
+     "why": {
+      "en": "Resists water, up to 70 °C",
+      "id": "Tahan air, sampai 70 °C",
+      "zh": "抗水，最高 70 °C"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N70 to N150",
+      "id": "N70 sampai N150",
+      "zh": "N70 至 N150"
+     },
+     "why": {
+      "en": "Truck and bus sizes",
+      "id": "Ukuran truk dan bus",
+      "zh": "卡车与客车规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Mining Tippers",
+    "id": "Tipper Tambang",
+    "zh": "矿区自卸卡车"
+   }
+  },
+  {
+   "id": "excavator",
+   "slug": "excavator",
+   "group": "site",
+   "name": {
+    "en": "Excavator and Shovel",
+    "id": "Ekskavator dan Shovel",
+    "zh": "挖掘机与矿用电铲"
+   },
+   "short": {
+    "en": "Excavator",
+    "id": "Ekskavator",
+    "zh": "挖掘机"
+   },
+   "lead": {
+    "en": "Oil under pressure does the digging. Pins and bushings work in dust and mud.",
+    "id": "Oli bertekanan yang menggali. Pin dan bushing bekerja di debu dan lumpur.",
+    "zh": "挖掘靠高压液压油，销轴与衬套在粉尘和泥浆中工作。"
+   },
+   "models": [
+    {
+     "key": "komatsu-pc200-8",
+     "name": "Komatsu PC200-8",
+     "photo": "pc200",
+     "sizes": [],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-320",
+     "name": "Caterpillar 320",
+     "photo": "cat320",
+     "sizes": [],
+     "confidence": "maker"
+    },
+    {
+     "key": "hitachi-zaxis-200",
+     "name": "Hitachi Zaxis 200",
+     "photo": "zx200",
+     "sizes": [],
+     "confidence": "maker"
+    },
+    {
+     "key": "sany-sy210c",
+     "name": "SANY SY210C",
+     "photo": "sany",
+     "sizes": [],
+     "confidence": "maker"
+    },
+    {
+     "key": "komatsu-pc8000-shovel",
+     "name": "Komatsu PC8000 shovel",
+     "photo": "pc2000",
+     "sizes": [],
+     "confidence": "maker"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Swing and final drives",
+      "id": "Swing dan final drive",
+      "zh": "回转与终传动"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 30, 50 or 60",
+      "id": "SAE 30, 50 atau 60",
+      "zh": "SAE 30、50 或 60"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Swing bearing",
+      "id": "Bearing swing",
+      "zh": "回转支承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 223",
+      "id": "XHP 223",
+      "zh": "XHP 223"
+     },
+     "why": {
+      "en": "Stays in place in the ring",
+      "id": "Tetap menempel di ring",
+      "zh": "在齿圈内不流失"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Bucket and boom pins",
+      "id": "Pin bucket dan boom",
+      "zh": "铲斗与动臂销轴"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 223 or 462 Moly",
+      "id": "XHP 223 atau 462 Moly",
+      "zh": "XHP 223 或 462 Moly"
+     },
+     "why": {
+      "en": "Moly for the highest loads",
+      "id": "Moly untuk beban tertinggi",
+      "zh": "重载选用含钼型"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Track rollers and idlers",
+      "id": "Track roller dan idler",
+      "zh": "支重轮与引导轮"
+     },
+     "product": "lubricants/mobil-delvac-legend-15w-40",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Engine oil, as the guide sets",
+      "id": "Oli mesin, sesuai panduan",
+      "zh": "按指南使用发动机油"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Excavators and Shovels",
+    "id": "Ekskavator dan Shovel",
+    "zh": "挖掘机与矿用电铲"
+   }
+  },
+  {
+   "id": "dozer",
+   "slug": "bulldozer",
+   "group": "site",
+   "name": {
+    "en": "Bulldozer",
+    "id": "Bulldozer",
+    "zh": "推土机"
+   },
+   "short": {
+    "en": "Bulldozer",
+    "id": "Bulldozer",
+    "zh": "推土机"
+   },
+   "lead": {
+    "en": "Ripping, pushing and bench preparation, with the undercarriage in the dirt.",
+    "id": "Ripping, dorong dan persiapan bench, dengan undercarriage di tanah.",
+    "zh": "松土、推土和台阶整备，底盘长期接触泥土。"
+   },
+   "models": [
+    {
+     "key": "komatsu-d85px",
+     "name": "Komatsu D85PX",
+     "photo": "d85",
+     "sizes": [],
+     "confidence": "maker"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Transmission",
+      "id": "Transmisi",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 30 or 50",
+      "id": "SAE 30 atau 50",
+      "zh": "SAE 30 或 50"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Final drive",
+      "id": "Final drive",
+      "zh": "终传动"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 50 or 60",
+      "id": "SAE 50 atau 60",
+      "zh": "SAE 50 或 60"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Blade and ripper pins",
+      "id": "Pin blade dan ripper",
+      "zh": "铲刀与松土器销轴"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 223 or 462 Moly",
+      "id": "XHP 223 atau 462 Moly",
+      "zh": "XHP 223 或 462 Moly"
+     },
+     "why": {
+      "en": "Moly for the highest loads",
+      "id": "Moly untuk beban tertinggi",
+      "zh": "重载选用含钼型"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Track rollers and idlers",
+      "id": "Track roller dan idler",
+      "zh": "支重轮与引导轮"
+     },
+     "product": "lubricants/mobil-delvac-legend-15w-40",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Engine oil, as the guide sets",
+      "id": "Oli mesin, sesuai panduan",
+      "zh": "按指南使用发动机油"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Bulldozers",
+    "id": "Bulldozer",
+    "zh": "推土机"
+   }
+  },
+  {
+   "id": "loader",
+   "slug": "wheel-loader",
+   "group": "site",
+   "name": {
+    "en": "Wheel Loader",
+    "id": "Wheel Loader",
+    "zh": "轮式装载机"
+   },
+   "short": {
+    "en": "Wheel loader",
+    "id": "Wheel loader",
+    "zh": "装载机"
+   },
+   "lead": {
+    "en": "Stockpile work, crusher feeding and port handling.",
+    "id": "Kerja stockpile, umpan crusher dan bongkar muat pelabuhan.",
+    "zh": "料场作业、破碎机喂料和港口装卸。"
+   },
+   "models": [
+    {
+     "key": "komatsu-wa500",
+     "name": "Komatsu WA500",
+     "photo": "wa",
+     "sizes": [
+      "29.5R25",
+      "29.5-25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "komatsu-wa470",
+     "name": "Komatsu WA470",
+     "photo": null,
+     "sizes": [
+      "26.5R25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-966",
+     "name": "Caterpillar 966",
+     "photo": null,
+     "sizes": [
+      "26.5R25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "komatsu-wa380",
+     "name": "Komatsu WA380",
+     "photo": null,
+     "sizes": [
+      "23.5R25",
+      "23.5-25"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-950",
+     "name": "Caterpillar 950",
+     "photo": null,
+     "sizes": [
+      "23.5R25",
+      "23.5-25"
+     ],
+     "confidence": "maker"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Transmission",
+      "id": "Transmisi",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 30 or 50",
+      "id": "SAE 30 atau 50",
+      "zh": "SAE 30 或 50"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential and final drive",
+      "id": "Diferensial dan final drive",
+      "zh": "差速器与终传动"
+     },
+     "product": "lubricants/mobilube-hd-85w-140",
+     "grade": {
+      "en": "SAE 85W-140",
+      "id": "SAE 85W-140",
+      "zh": "SAE 85W-140"
+     },
+     "why": {
+      "en": "API GL-5 and MT-1",
+      "id": "API GL-5 and MT-1",
+      "zh": "API GL-5 and MT-1"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Bucket and lift arm pins",
+      "id": "Pin bucket dan lift arm",
+      "zh": "铲斗与举升臂销轴"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 223 or 462 Moly",
+      "id": "XHP 223 atau 462 Moly",
+      "zh": "XHP 223 或 462 Moly"
+     },
+     "why": {
+      "en": "Stays in place under shock load",
+      "id": "Tetap menempel saat beban kejut",
+      "zh": "冲击载荷下不流失"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis and joints",
+      "id": "Sasis dan joint",
+      "zh": "底盘与接头"
+     },
+     "product": "grease/mobilux-ep",
+     "grade": {
+      "en": "EP 2 or EP 3",
+      "id": "EP 2 atau EP 3",
+      "zh": "EP 2 或 EP 3"
+     },
+     "why": {
+      "en": "General chassis points",
+      "id": "Titik sasis umum",
+      "zh": "一般底盘润滑点"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Wheel Loaders",
+    "id": "Wheel Loader",
+    "zh": "轮式装载机"
+   }
+  },
+  {
+   "id": "grader",
+   "slug": "motor-grader",
+   "group": "site",
+   "name": {
+    "en": "Motor Grader",
+    "id": "Motor Grader",
+    "zh": "平地机"
+   },
+   "short": {
+    "en": "Motor grader",
+    "id": "Motor grader",
+    "zh": "平地机"
+   },
+   "lead": {
+    "en": "Keeps haul roads level and drained.",
+    "id": "Menjaga jalan angkut rata dan tidak tergenang.",
+    "zh": "保持运输道路平整、排水通畅。"
+   },
+   "models": [
+    {
+     "key": "komatsu-gd505a",
+     "name": "Komatsu GD505A",
+     "photo": "gd",
+     "sizes": [
+      "13.00-24",
+      "14.00-24",
+      "17.5R25"
+     ],
+     "confidence": "usual"
+    },
+    {
+     "key": "komatsu-gd535",
+     "name": "Komatsu GD535",
+     "photo": null,
+     "sizes": [
+      "13.00-24",
+      "14.00-24"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "komatsu-gd705",
+     "name": "Komatsu GD705",
+     "photo": null,
+     "sizes": [
+      "16.00-24"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-140",
+     "name": "Caterpillar 140",
+     "photo": null,
+     "sizes": [
+      "14.00R24",
+      "17.5R25"
+     ],
+     "confidence": "maker"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics and steering",
+      "id": "Hidrolik dan kemudi",
+      "zh": "液压与转向"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Transmission",
+      "id": "Transmisi",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 30 or 50",
+      "id": "SAE 30 atau 50",
+      "zh": "SAE 30 或 50"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential and final drive",
+      "id": "Diferensial dan final drive",
+      "zh": "差速器与终传动"
+     },
+     "product": "lubricants/mobilube-hd-85w-140",
+     "grade": {
+      "en": "SAE 85W-140",
+      "id": "SAE 85W-140",
+      "zh": "SAE 85W-140"
+     },
+     "why": {
+      "en": "API GL-5 and MT-1",
+      "id": "API GL-5 and MT-1",
+      "zh": "API GL-5 and MT-1"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings and pins",
+      "id": "Bearing roda dan pin",
+      "zh": "轮毂轴承与销轴"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 462 Moly",
+      "id": "XHP 222 atau 462 Moly",
+      "zh": "XHP 222 或 462 Moly"
+     },
+     "why": {
+      "en": "Holds under shock load and water",
+      "id": "Bertahan di beban kejut dan air",
+      "zh": "耐冲击载荷和水"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis and joints",
+      "id": "Sasis dan joint",
+      "zh": "底盘与接头"
+     },
+     "product": "grease/mobilux-ep",
+     "grade": {
+      "en": "EP 2 or EP 3",
+      "id": "EP 2 atau EP 3",
+      "zh": "EP 2 或 EP 3"
+     },
+     "why": {
+      "en": "General chassis points",
+      "id": "Titik sasis umum",
+      "zh": "一般底盘润滑点"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Motor Graders",
+    "id": "Motor Grader",
+    "zh": "平地机"
+   }
+  },
+  {
+   "id": "roller",
+   "slug": "vibratory-roller",
+   "group": "site",
+   "name": {
+    "en": "Vibratory Roller",
+    "id": "Vibro Roller",
+    "zh": "振动压路机"
+   },
+   "short": {
+    "en": "Roller",
+    "id": "Vibro roller",
+    "zh": "压路机"
+   },
+   "lead": {
+    "en": "Compacts the haul road base and embankments.",
+    "id": "Memadatkan dasar jalan angkut dan timbunan.",
+    "zh": "压实运输道路基层和路堤。"
+   },
+   "models": [
+    {
+     "key": "bomag-bw-211-d",
+     "name": "Bomag BW 211 D",
+     "photo": null,
+     "sizes": [
+      "23.1-26"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "hamm-3411",
+     "name": "Hamm 3411",
+     "photo": null,
+     "sizes": [
+      "23.1-26"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-cs56",
+     "name": "Caterpillar CS56",
+     "photo": null,
+     "sizes": [
+      "23.1-26"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "dynapac-ca250",
+     "name": "Dynapac CA250",
+     "photo": null,
+     "sizes": [
+      "23.1-26"
+     ],
+     "confidence": "maker"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics and steering",
+      "id": "Hidrolik dan kemudi",
+      "zh": "液压与转向"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Transmission",
+      "id": "Transmisi",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "SAE 30 or 50",
+      "id": "SAE 30 atau 50",
+      "zh": "SAE 30 或 50"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential",
+      "id": "Diferensial",
+      "zh": "差速器"
+     },
+     "product": "lubricants/mobilube-hd-85w-140",
+     "grade": {
+      "en": "SAE 85W-140",
+      "id": "SAE 85W-140",
+      "zh": "SAE 85W-140"
+     },
+     "why": {
+      "en": "API GL-5 and MT-1",
+      "id": "API GL-5 and MT-1",
+      "zh": "API GL-5 and MT-1"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Bearings and pins",
+      "id": "Bearing dan pin",
+      "zh": "轴承与销轴"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222",
+      "id": "XHP 222",
+      "zh": "XHP 222"
+     },
+     "why": {
+      "en": "Holds under vibration and water",
+      "id": "Bertahan di getaran dan air",
+      "zh": "耐振动和水"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis and joints",
+      "id": "Sasis dan joint",
+      "zh": "底盘与接头"
+     },
+     "product": "grease/mobilux-ep",
+     "grade": {
+      "en": "EP 2 or EP 3",
+      "id": "EP 2 atau EP 3",
+      "zh": "EP 2 或 EP 3"
+     },
+     "why": {
+      "en": "General chassis points",
+      "id": "Titik sasis umum",
+      "zh": "一般底盘润滑点"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Vibratory Rollers",
+    "id": "Vibro Roller",
+    "zh": "振动压路机"
+   }
+  },
+  {
+   "id": "crane",
+   "slug": "mobile-crane",
+   "group": "site",
+   "name": {
+    "en": "Mobile Crane",
+    "id": "Mobile Crane",
+    "zh": "流动式起重机"
+   },
+   "short": {
+    "en": "Crane",
+    "id": "Crane",
+    "zh": "起重机"
+   },
+   "lead": {
+    "en": "Maintenance bays, component swaps and laydown yards.",
+    "id": "Area perawatan, penggantian komponen dan laydown yard.",
+    "zh": "检修区、部件更换和堆放场。"
+   },
+   "models": [
+    {
+     "key": "tadano-rough-terrain-crane",
+     "name": "Tadano rough terrain crane",
+     "photo": null,
+     "sizes": [
+      "23.5-25",
+      "29.5-25"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "zoomlion-rt55",
+     "name": "Zoomlion RT55",
+     "photo": null,
+     "sizes": [
+      "26.5-25"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics, option",
+      "id": "Hidrolik, pilihan",
+      "zh": "液压系统，可选"
+     },
+     "product": "lubricants/mobil-dte-20-ultra",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "Keeps valves free of deposits",
+      "id": "Menjaga valve bebas endapan",
+      "zh": "保持阀件无沉积"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Transmission",
+      "id": "Transmisi",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "By manual",
+      "id": "Sesuai buku manual",
+      "zh": "按设备手册"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Bearings and pins",
+      "id": "Bearing dan pin",
+      "zh": "轴承与销轴"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 223",
+      "id": "XHP 222 atau 223",
+      "zh": "XHP 222 或 223"
+     },
+     "why": {
+      "en": "Holds under shock load and water",
+      "id": "Bertahan di beban kejut dan air",
+      "zh": "耐冲击载荷和水"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis and joints",
+      "id": "Sasis dan joint",
+      "zh": "底盘与接头"
+     },
+     "product": "grease/mobilux-ep",
+     "grade": {
+      "en": "EP 2 or EP 3",
+      "id": "EP 2 atau EP 3",
+      "zh": "EP 2 或 EP 3"
+     },
+     "why": {
+      "en": "General chassis points",
+      "id": "Titik sasis umum",
+      "zh": "一般底盘润滑点"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Mobile Cranes",
+    "id": "Mobile Crane",
+    "zh": "流动式起重机"
+   }
+  },
+  {
+   "id": "drill",
+   "slug": "mining-drill",
+   "group": "site",
+   "name": {
+    "en": "Mining Drill",
+    "id": "Alat Bor Tambang",
+    "zh": "矿用钻机"
+   },
+   "short": {
+    "en": "Drill",
+    "id": "Alat bor",
+    "zh": "钻机"
+   },
+   "lead": {
+    "en": "Blasthole rigs on tracks, with a compressor working next to the engine.",
+    "id": "Rig lubang ledak di atas track, dengan kompresor di samping mesin.",
+    "zh": "履带式爆破孔钻机，压缩机与发动机并列工作。"
+   },
+   "models": [
+    {
+     "key": "epiroc-smartroc-d65",
+     "name": "Epiroc SmartROC D65",
+     "photo": null,
+     "sizes": [],
+     "confidence": "maker"
+    },
+    {
+     "key": "sandvik-leopard-di650i",
+     "name": "Sandvik Leopard DI650i",
+     "photo": null,
+     "sizes": [],
+     "confidence": "maker"
+    },
+    {
+     "key": "caterpillar-md6250",
+     "name": "Caterpillar MD6250",
+     "photo": null,
+     "sizes": [],
+     "confidence": "maker"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics",
+      "id": "Hidrolik",
+      "zh": "液压系统"
+     },
+     "product": "lubricants/mobil-dte-10-excel",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "High pressure and heat",
+      "id": "Tekanan dan panas tinggi",
+      "zh": "高压高温"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Hydraulics, option",
+      "id": "Hidrolik, pilihan",
+      "zh": "液压系统，可选"
+     },
+     "product": "lubricants/mobil-dte-20-ultra",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "Keeps valves free of deposits",
+      "id": "Menjaga valve bebas endapan",
+      "zh": "保持阀件无沉积"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Track final drives",
+      "id": "Final drive track",
+      "zh": "履带终传动"
+     },
+     "product": "lubricants/mobiltrans-hd",
+     "grade": {
+      "en": "By manual",
+      "id": "Sesuai buku manual",
+      "zh": "按设备手册"
+     },
+     "why": {
+      "en": "Caterpillar TO-4",
+      "id": "Caterpillar TO-4",
+      "zh": "Caterpillar TO-4"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Air compressor",
+      "id": "Kompresor udara",
+      "zh": "空气压缩机"
+     },
+     "product": "lubricants/mobil-rarus-shc-1020",
+     "grade": {
+      "en": "Synthetic, grade by manual",
+      "id": "Sintetik, grade sesuai manual",
+      "zh": "合成，牌号按手册"
+     },
+     "why": {
+      "en": "Oil-injected screw compressors",
+      "id": "Kompresor sekrup injeksi oli",
+      "zh": "喷油螺杆压缩机"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Boom, mast and feed points",
+      "id": "Titik boom, mast dan feed",
+      "zh": "钻臂、桅杆与推进润滑点"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 462 Moly",
+      "id": "XHP 222 atau 462 Moly",
+      "zh": "XHP 222 或 462 Moly"
+     },
+     "why": {
+      "en": "Holds under shock load and water",
+      "id": "Bertahan di beban kejut dan air",
+      "zh": "耐冲击载荷和水"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N100 to N200",
+      "id": "N100 sampai N200",
+      "zh": "N100 至 N200"
+     },
+     "why": {
+      "en": "Heavy equipment sizes",
+      "id": "Ukuran alat berat",
+      "zh": "工程设备规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Mining Drills",
+    "id": "Alat Bor Tambang",
+    "zh": "矿用钻机"
+   }
+  },
+  {
+   "id": "smelter",
+   "slug": "nickel-smelter",
+   "group": "site",
+   "name": {
+    "en": "Nickel Smelter Line",
+    "id": "Lini Smelter Nikel",
+    "zh": "镍冶炼生产线"
+   },
+   "short": {
+    "en": "Smelter line",
+    "id": "Lini smelter",
+    "zh": "冶炼线"
+   },
+   "lead": {
+    "en": "Kiln, furnace and slag car, running day and night in heat and dust.",
+    "id": "Kiln, tungku dan slag car, berjalan siang malam dalam panas dan debu.",
+    "zh": "回转窑、电炉和渣车，在高温粉尘中昼夜运行。"
+   },
+   "models": [],
+   "points": [
+    {
+     "system": "grease",
+     "point": {
+      "en": "Kiln support rollers",
+      "id": "Support roller kiln",
+      "zh": "窑托轮"
+     },
+     "product": "grease/mobilith-shc",
+     "grade": {
+      "en": "Mobilith SHC 1500",
+      "id": "Mobilith SHC 1500",
+      "zh": "Mobilith SHC 1500"
+     },
+     "why": {
+      "en": "Rotary kiln and slag car bearings",
+      "id": "Bearing rotary kiln dan slag car",
+      "zh": "回转窑与渣车轴承"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Slag car bearings",
+      "id": "Bearing slag car",
+      "zh": "渣车轴承"
+     },
+     "product": "grease/mobilith-shc",
+     "grade": {
+      "en": "Mobilith SHC 1500",
+      "id": "Mobilith SHC 1500",
+      "zh": "Mobilith SHC 1500"
+     },
+     "why": {
+      "en": "Radiant heat from the slag",
+      "id": "Panas radiasi dari slag",
+      "zh": "炉渣辐射热"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Kiln gearbox",
+      "id": "Gearbox kiln",
+      "zh": "窑减速机"
+     },
+     "product": "lubricants/mobil-shc-gear",
+     "grade": {
+      "en": "Synthetic gear oil",
+      "id": "Oli gear sintetik",
+      "zh": "合成齿轮油"
+     },
+     "why": {
+      "en": "Heavily loaded gearboxes",
+      "id": "Gearbox beban berat",
+      "zh": "重载减速机"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Conveyors and crushers",
+      "id": "Konveyor dan crusher",
+      "zh": "输送机与破碎机"
+     },
+     "product": "lubricants/mobilgear-600-xp",
+     "grade": {
+      "en": "ISO VG 150 to 460",
+      "id": "ISO VG 150 sampai 460",
+      "zh": "ISO VG 150 至 460"
+     },
+     "why": {
+      "en": "Enclosed industrial gears",
+      "id": "Gear industri tertutup",
+      "zh": "闭式工业齿轮"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Electric motors",
+      "id": "Motor listrik",
+      "zh": "电动机"
+     },
+     "product": "grease/mobil-polyrex-em",
+     "grade": {
+      "en": "Polyurea grease",
+      "id": "Gemuk polyurea",
+      "zh": "聚脲润滑脂"
+     },
+     "why": {
+      "en": "Motor and fan bearings",
+      "id": "Bearing motor dan fan",
+      "zh": "电机与风机轴承"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Kiln and electrode hydraulics",
+      "id": "Hidrolik kiln dan elektroda",
+      "zh": "窑与电极液压"
+     },
+     "product": "lubricants/mobil-dte-20-ultra",
+     "grade": {
+      "en": "ISO VG 32, 46 or 68",
+      "id": "ISO VG 32, 46 atau 68",
+      "zh": "ISO VG 32、46 或 68"
+     },
+     "why": {
+      "en": "Keeps servo valves clean",
+      "id": "Menjaga servo valve bersih",
+      "zh": "保持伺服阀清洁"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Air compressors",
+      "id": "Kompresor udara",
+      "zh": "空气压缩机"
+     },
+     "product": "lubricants/mobil-rarus-shc-1020",
+     "grade": {
+      "en": "Synthetic compressor oil",
+      "id": "Oli kompresor sintetik",
+      "zh": "合成压缩机油"
+     },
+     "why": {
+      "en": "Screw and vane compressors",
+      "id": "Kompresor sekrup dan vane",
+      "zh": "螺杆与叶片压缩机"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Nickel Smelter Line",
+    "id": "Lini Smelter Nikel",
+    "zh": "镍冶炼生产线"
+   }
+  },
+  {
+   "id": "truck",
+   "slug": "cargo-truck",
+   "group": "road",
+   "name": {
+    "en": "Cargo and Wingbox Truck",
+    "id": "Truk Kargo dan Wingbox",
+    "zh": "载货车与翼展厢车"
+   },
+   "short": {
+    "en": "Cargo truck",
+    "id": "Truk kargo",
+    "zh": "载货车"
+   },
+   "lead": {
+    "en": "Tronton haulers from the port of Makassar along the Trans-Sulawesi road.",
+    "id": "Tronton dari pelabuhan Makassar di sepanjang jalan Trans-Sulawesi.",
+    "zh": "从望加锡港出发、行驶于跨苏拉威西公路的重型卡车。"
+   },
+   "models": [
+    {
+     "key": "hino-500-fm-260-jd",
+     "name": "Hino 500 FM 260 JD",
+     "photo": "ranger",
+     "sizes": [
+      "11.00R20"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "isuzu-giga-fvm-fvz",
+     "name": "Isuzu Giga FVM, FVZ",
+     "photo": "giga",
+     "sizes": [
+      "11.00-20"
+     ],
+     "alt": [
+      "11.00R20"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "mitsubishi-fuso-fighter-fn-62",
+     "name": "Mitsubishi Fuso Fighter FN 62",
+     "photo": "fighter",
+     "sizes": [
+      "11.00-20"
+     ],
+     "alt": [
+      "11.00R20"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "mitsubishi-fuso-fighter-fn-61",
+     "name": "Mitsubishi Fuso Fighter FN 61",
+     "photo": null,
+     "sizes": [
+      "10.00-20"
+     ],
+     "alt": [
+      "10.00R20"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, standard",
+      "id": "Mesin, standar",
+      "zh": "发动机，标准"
+     },
+     "product": "lubricants/mobil-delvac-legend-15w-40",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Older diesel engines",
+      "id": "Mesin diesel lama",
+      "zh": "老款柴油发动机"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Gearbox",
+      "id": "Gearbox",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobilube-hd-80w-90",
+     "grade": {
+      "en": "SAE 80W-90",
+      "id": "SAE 80W-90",
+      "zh": "SAE 80W-90"
+     },
+     "why": {
+      "en": "API GL-5",
+      "id": "API GL-5",
+      "zh": "API GL-5"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential",
+      "id": "Diferensial",
+      "zh": "差速器"
+     },
+     "product": "lubricants/mobilube-hd-85w-140",
+     "grade": {
+      "en": "SAE 85W-140",
+      "id": "SAE 85W-140",
+      "zh": "SAE 85W-140"
+     },
+     "why": {
+      "en": "API GL-5 and MT-1",
+      "id": "API GL-5 and MT-1",
+      "zh": "API GL-5 and MT-1"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings",
+      "id": "Bearing roda",
+      "zh": "轮毂轴承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 223",
+      "id": "XHP 222 atau 223",
+      "zh": "XHP 222 或 223"
+     },
+     "why": {
+      "en": "Braking heat in the hubs",
+      "id": "Panas pengereman di hub",
+      "zh": "轮毂制动热"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis points",
+      "id": "Titik sasis",
+      "zh": "底盘润滑点"
+     },
+     "product": "grease/champoil-wheel-power-200f",
+     "grade": {
+      "en": "Calcium grease",
+      "id": "Gemuk kalsium",
+      "zh": "钙基润滑脂"
+     },
+     "why": {
+      "en": "Resists water, up to 70 °C",
+      "id": "Tahan air, sampai 70 °C",
+      "zh": "抗水，最高 70 °C"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N70 to N150",
+      "id": "N70 sampai N150",
+      "zh": "N70 至 N150"
+     },
+     "why": {
+      "en": "Truck and bus sizes",
+      "id": "Ukuran truk dan bus",
+      "zh": "卡车与客车规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Cargo and Wingbox Trucks",
+    "id": "Truk Kargo dan Wingbox",
+    "zh": "载货车与翼展厢车"
+   }
+  },
+  {
+   "id": "coach",
+   "slug": "intercity-bus",
+   "group": "road",
+   "name": {
+    "en": "Intercity Bus",
+    "id": "Bus Antarkota",
+    "zh": "城际客车"
+   },
+   "short": {
+    "en": "Intercity bus",
+    "id": "Bus AKAP",
+    "zh": "城际客车"
+   },
+   "lead": {
+    "en": "Makassar to Palopo and Morowali, overnight and on schedule.",
+    "id": "Makassar ke Palopo dan Morowali, malam hari dan tepat jadwal.",
+    "zh": "望加锡至帕洛波和莫罗瓦利，夜间准点运行。"
+   },
+   "models": [
+    {
+     "key": "mercedes-benz-oh-1626",
+     "name": "Mercedes-Benz OH 1626",
+     "photo": null,
+     "sizes": [
+      "11R22.5"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "hino-rk8",
+     "name": "Hino RK8",
+     "photo": "hinobus",
+     "sizes": [
+      "11R22.5"
+     ],
+     "confidence": "usual"
+    },
+    {
+     "key": "hino-rk280-rm280",
+     "name": "Hino RK280, RM280",
+     "photo": null,
+     "sizes": [
+      "11R22.5"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "mercedes-benz-o-500-rsd",
+     "name": "Mercedes-Benz O 500 RSD",
+     "photo": null,
+     "sizes": [
+      "295/80R22.5"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "volvo-b11r",
+     "name": "Volvo B11R",
+     "photo": null,
+     "sizes": [
+      "295/80R22.5"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "scania-k410ib",
+     "name": "Scania K410IB",
+     "photo": null,
+     "sizes": [
+      "295/80R22.5"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, longer drain",
+      "id": "Mesin, interval ganti lebih panjang",
+      "zh": "发动机，长换油周期"
+     },
+     "product": "lubricants/mobil-delvac-1-5w-40",
+     "grade": {
+      "en": "SAE 5W-40, synthetic",
+      "id": "SAE 5W-40, sintetik",
+      "zh": "SAE 5W-40，合成"
+     },
+     "why": {
+      "en": "High-load engines, including EGR",
+      "id": "Mesin beban tinggi, termasuk EGR",
+      "zh": "高负荷发动机，包括 EGR"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Automatic transmission",
+      "id": "Transmisi otomatis",
+      "zh": "自动变速箱"
+     },
+     "product": "lubricants/mobil-delvac-1-atf",
+     "grade": {
+      "en": "Synthetic ATF",
+      "id": "ATF sintetik",
+      "zh": "合成 ATF"
+     },
+     "why": {
+      "en": "Allison TES-295",
+      "id": "Allison TES-295",
+      "zh": "Allison TES-295"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Manual gearbox",
+      "id": "Gearbox manual",
+      "zh": "手动变速箱"
+     },
+     "product": "lubricants/mobilube-hd-80w-90",
+     "grade": {
+      "en": "SAE 80W-90",
+      "id": "SAE 80W-90",
+      "zh": "SAE 80W-90"
+     },
+     "why": {
+      "en": "API GL-5",
+      "id": "API GL-5",
+      "zh": "API GL-5"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential",
+      "id": "Diferensial",
+      "zh": "差速器"
+     },
+     "product": "lubricants/mobilube-hd-85w-140",
+     "grade": {
+      "en": "SAE 85W-140",
+      "id": "SAE 85W-140",
+      "zh": "SAE 85W-140"
+     },
+     "why": {
+      "en": "API GL-5 and MT-1",
+      "id": "API GL-5 and MT-1",
+      "zh": "API GL-5 and MT-1"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings",
+      "id": "Bearing roda",
+      "zh": "轮毂轴承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222 or 223",
+      "id": "XHP 222 atau 223",
+      "zh": "XHP 222 或 223"
+     },
+     "why": {
+      "en": "Braking heat in the hubs",
+      "id": "Panas pengereman di hub",
+      "zh": "轮毂制动热"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis points",
+      "id": "Titik sasis",
+      "zh": "底盘润滑点"
+     },
+     "product": "grease/champoil-wheel-power-200f",
+     "grade": {
+      "en": "Calcium grease",
+      "id": "Gemuk kalsium",
+      "zh": "钙基润滑脂"
+     },
+     "why": {
+      "en": "Resists water, up to 70 °C",
+      "id": "Tahan air, sampai 70 °C",
+      "zh": "抗水，最高 70 °C"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-premium",
+     "grade": {
+      "en": "N70 to N150",
+      "id": "N70 sampai N150",
+      "zh": "N70 至 N150"
+     },
+     "why": {
+      "en": "Truck and bus sizes",
+      "id": "Ukuran truk dan bus",
+      "zh": "卡车与客车规格"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Intercity Buses",
+    "id": "Bus Antarkota",
+    "zh": "城际客车"
+   }
+  },
+  {
+   "id": "light",
+   "slug": "light-truck",
+   "group": "road",
+   "name": {
+    "en": "Six-Wheel Truck and Microbus",
+    "id": "Truk Enam Roda dan Microbus",
+    "zh": "六轮轻卡与小巴"
+   },
+   "short": {
+    "en": "Light truck",
+    "id": "Truk ringan",
+    "zh": "轻卡"
+   },
+   "lead": {
+    "en": "Twin rear tires for city freight, tippers and shuttle service.",
+    "id": "Ban belakang ganda untuk angkutan kota, dump dan antar jemput.",
+    "zh": "后轮双胎，用于城市货运、自卸和接驳。"
+   },
+   "models": [
+    {
+     "key": "hino-dutro-130-and-136",
+     "name": "Hino Dutro 130 and 136",
+     "photo": "dutro",
+     "sizes": [
+      "7.50-16"
+     ],
+     "alt": [
+      "7.50R16"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "fuso-canter-fe-74-fe-shdx",
+     "name": "Fuso Canter FE 74, FE SHDX",
+     "photo": "canter",
+     "sizes": [
+      "7.50-16"
+     ],
+     "alt": [
+      "7.50R16"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "isuzu-elf-nmr",
+     "name": "Isuzu Elf NMR",
+     "photo": "elf",
+     "sizes": [
+      "7.50-16"
+     ],
+     "alt": [
+      "7.50R16"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "fuso-canter-fe-71",
+     "name": "Fuso Canter FE 71",
+     "photo": null,
+     "sizes": [
+      "7.50-15"
+     ],
+     "alt": [
+      "7.50R15"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "isuzu-elf-nlr",
+     "name": "Isuzu Elf NLR",
+     "photo": null,
+     "sizes": [
+      "7.50-15"
+     ],
+     "alt": [
+      "7.50R15"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "isuzu-elf-microbus",
+     "name": "Isuzu Elf microbus",
+     "photo": null,
+     "sizes": [
+      "225/75R16"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine",
+      "id": "Mesin",
+      "zh": "发动机"
+     },
+     "product": "lubricants/mobil-delvac-modern-15w-40-super-defense",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Mixed diesel fleets",
+      "id": "Armada diesel campuran",
+      "zh": "混合柴油车队"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Engine, standard",
+      "id": "Mesin, standar",
+      "zh": "发动机，标准"
+     },
+     "product": "lubricants/mobil-delvac-legend-15w-40",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Older diesel engines",
+      "id": "Mesin diesel lama",
+      "zh": "老款柴油发动机"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Gearbox",
+      "id": "Gearbox",
+      "zh": "变速箱"
+     },
+     "product": "lubricants/mobilube-hd-80w-90",
+     "grade": {
+      "en": "SAE 80W-90",
+      "id": "SAE 80W-90",
+      "zh": "SAE 80W-90"
+     },
+     "why": {
+      "en": "API GL-5",
+      "id": "API GL-5",
+      "zh": "API GL-5"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Differential",
+      "id": "Diferensial",
+      "zh": "差速器"
+     },
+     "product": "lubricants/mobilube-hd-85w-140",
+     "grade": {
+      "en": "SAE 85W-140",
+      "id": "SAE 85W-140",
+      "zh": "SAE 85W-140"
+     },
+     "why": {
+      "en": "API GL-5 and MT-1",
+      "id": "API GL-5 and MT-1",
+      "zh": "API GL-5 and MT-1"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings",
+      "id": "Bearing roda",
+      "zh": "轮毂轴承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 222",
+      "id": "XHP 222",
+      "zh": "XHP 222"
+     },
+     "why": {
+      "en": "Braking heat in the hubs",
+      "id": "Panas pengereman di hub",
+      "zh": "轮毂制动热"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Chassis points",
+      "id": "Titik sasis",
+      "zh": "底盘润滑点"
+     },
+     "product": "grease/champoil-wheel-power-200f",
+     "grade": {
+      "en": "Calcium grease",
+      "id": "Gemuk kalsium",
+      "zh": "钙基润滑脂"
+     },
+     "why": {
+      "en": "Resists water, up to 70 °C",
+      "id": "Tahan air, sampai 70 °C",
+      "zh": "抗水，最高 70 °C"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/gs-astra-maintenance-free",
+     "grade": {
+      "en": "Up to N70Z",
+      "id": "Sampai N70Z",
+      "zh": "最大 N70Z"
+     },
+     "why": {
+      "en": "Sealed, no water top-up",
+      "id": "Tertutup, tanpa isi air",
+      "zh": "免维护，无需加水"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery, option",
+      "id": "Aki, pilihan",
+      "zh": "蓄电池，可选"
+     },
+     "product": "batteries/gs-astra-hybrid",
+     "grade": {
+      "en": "Up to N70Z",
+      "id": "Sampai N70Z",
+      "zh": "最大 N70Z"
+     },
+     "why": {
+      "en": "Fewer water top-ups",
+      "id": "Lebih jarang isi air",
+      "zh": "减少加水"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Six-Wheel Trucks and Microbuses",
+    "id": "Truk Enam Roda dan Microbus",
+    "zh": "六轮轻卡与小巴"
+   }
+  },
+  {
+   "id": "pickup",
+   "slug": "pickup",
+   "group": "road",
+   "name": {
+    "en": "Pickup and Pete-Pete",
+    "id": "Pikap dan Pete-Pete",
+    "zh": "皮卡与 Pete-Pete 小巴"
+   },
+   "short": {
+    "en": "Pickup",
+    "id": "Pikap",
+    "zh": "皮卡"
+   },
+   "lead": {
+    "en": "Last-mile freight, market runs and city passengers.",
+    "id": "Antar barang jarak dekat, pasar dan penumpang kota.",
+    "zh": "末端配送、集市运输和城市客运。"
+   },
+   "shop": true,
+   "models": [
+    {
+     "key": "mitsubishi-l300",
+     "name": "Mitsubishi L300",
+     "photo": "l300",
+     "sizes": [
+      "185R14"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "suzuki-carry",
+     "name": "Suzuki Carry",
+     "photo": "carry",
+     "sizes": [
+      "165R13",
+      "175R13"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "daihatsu-gran-max",
+     "name": "Daihatsu Gran Max",
+     "photo": "granmax",
+     "sizes": [
+      "175R13",
+      "175R14"
+     ],
+     "confidence": "dealer"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Petrol engine",
+      "id": "Mesin bensin",
+      "zh": "汽油发动机"
+     },
+     "href": "about/retail/mobil-1/",
+     "label": "Mobil Super All-In-One Protection",
+     "grade": {
+      "en": "SAE 0W-20 to 10W-40",
+      "id": "SAE 0W-20 sampai 10W-40",
+      "zh": "SAE 0W-20 至 10W-40"
+     },
+     "why": {
+      "en": "Full synthetic",
+      "id": "Full synthetic",
+      "zh": "全合成"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Diesel engine, L300",
+      "id": "Mesin diesel, L300",
+      "zh": "柴油发动机，L300"
+     },
+     "href": "about/retail/mobil-1/delvac-fp-15w40/",
+     "label": "Mobil Delvac Modern",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Synthetic technology",
+      "id": "Teknologi sintetik",
+      "zh": "合成技术"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Gearbox and axle",
+      "id": "Gearbox dan gardan",
+      "zh": "变速箱与车桥"
+     },
+     "product": "lubricants/mobilube-hd-80w-90",
+     "grade": {
+      "en": "SAE 80W-90",
+      "id": "SAE 80W-90",
+      "zh": "SAE 80W-90"
+     },
+     "why": {
+      "en": "API GL-5",
+      "id": "API GL-5",
+      "zh": "API GL-5"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Brakes",
+      "id": "Rem",
+      "zh": "制动"
+     },
+     "href": "about/retail/aspira/",
+     "label": "Aspira",
+     "grade": {
+      "en": "Brake pads",
+      "id": "Kampas rem",
+      "zh": "刹车片"
+     },
+     "why": {
+      "en": "By vehicle model",
+      "id": "Sesuai model kendaraan",
+      "zh": "按车型"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Wheel bearings and joints",
+      "id": "Bearing roda dan joint",
+      "zh": "轮毂轴承与接头"
+     },
+     "product": "grease/mobilux-ep",
+     "grade": {
+      "en": "EP 2 or EP 3",
+      "id": "EP 2 atau EP 3",
+      "zh": "EP 2 或 EP 3"
+     },
+     "why": {
+      "en": "General chassis points",
+      "id": "Titik sasis umum",
+      "zh": "一般底盘润滑点"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/incoe-maintenance-free",
+     "grade": {
+      "en": "By vehicle model",
+      "id": "Sesuai model kendaraan",
+      "zh": "按车型"
+     },
+     "why": {
+      "en": "Sealed, no water top-up",
+      "id": "Tertutup, tanpa isi air",
+      "zh": "免维护，无需加水"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery, option",
+      "id": "Aki, pilihan",
+      "zh": "蓄电池，可选"
+     },
+     "product": "batteries/gs-astra-hybrid",
+     "grade": {
+      "en": "By vehicle model",
+      "id": "Sesuai model kendaraan",
+      "zh": "按车型"
+     },
+     "why": {
+      "en": "Fewer water top-ups",
+      "id": "Lebih jarang isi air",
+      "zh": "减少加水"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Pickups and Pete-Petes",
+    "id": "Pikap dan Pete-Pete",
+    "zh": "皮卡与 Pete-Pete 小巴"
+   }
+  },
+  {
+   "id": "car",
+   "slug": "car-suv",
+   "group": "road",
+   "name": {
+    "en": "Car, SUV and Double Cab",
+    "id": "Mobil, SUV dan Double Cabin",
+    "zh": "轿车、SUV 与双排皮卡"
+   },
+   "short": {
+    "en": "Car and SUV",
+    "id": "Mobil dan SUV",
+    "zh": "轿车与 SUV"
+   },
+   "lead": {
+    "en": "Company cars, site double cabs and rental fleets.",
+    "id": "Mobil kantor, double cabin site dan armada rental.",
+    "zh": "公司用车、工地双排皮卡和租赁车队。"
+   },
+   "shop": true,
+   "models": [
+    {
+     "key": "toyota-innova-zenix",
+     "name": "Toyota Innova Zenix",
+     "photo": "innova",
+     "sizes": [
+      "205/65R16",
+      "215/60R17",
+      "225/50R18"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "toyota-hilux",
+     "name": "Toyota Hilux",
+     "photo": "hilux",
+     "sizes": [
+      "265/65R17",
+      "265/60R18"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "toyota-fortuner",
+     "name": "Toyota Fortuner",
+     "photo": "fortuner",
+     "sizes": [
+      "265/65R17",
+      "265/60R18"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "mitsubishi-triton-ultimate",
+     "name": "Mitsubishi Triton Ultimate",
+     "photo": "triton",
+     "sizes": [
+      "265/60R18"
+     ],
+     "confidence": "dealer"
+    },
+    {
+     "key": "toyota-avanza",
+     "name": "Toyota Avanza",
+     "photo": "avanza",
+     "sizes": [
+      "185/65R15",
+      "195/60R16"
+     ],
+     "confidence": "maker"
+    },
+    {
+     "key": "mitsubishi-xpander",
+     "name": "Mitsubishi Xpander",
+     "photo": "xpander",
+     "sizes": [
+      "195/65R16",
+      "205/55R17"
+     ],
+     "confidence": "maker"
+    }
+   ],
+   "points": [
+    {
+     "system": "engine",
+     "point": {
+      "en": "Petrol engine, top range",
+      "id": "Mesin bensin, kelas atas",
+      "zh": "汽油发动机，高端"
+     },
+     "href": "about/retail/mobil-1/",
+     "label": "Mobil 1",
+     "grade": {
+      "en": "SAE 0W-20, 0W-40",
+      "id": "SAE 0W-20, 0W-40",
+      "zh": "SAE 0W-20, 0W-40"
+     },
+     "why": {
+      "en": "Full synthetic",
+      "id": "Full synthetic",
+      "zh": "全合成"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Petrol engine",
+      "id": "Mesin bensin",
+      "zh": "汽油发动机"
+     },
+     "href": "about/retail/mobil-1/",
+     "label": "Mobil Super All-In-One Protection",
+     "grade": {
+      "en": "SAE 0W-20 to 10W-40",
+      "id": "SAE 0W-20 sampai 10W-40",
+      "zh": "SAE 0W-20 至 10W-40"
+     },
+     "why": {
+      "en": "Full synthetic",
+      "id": "Full synthetic",
+      "zh": "全合成"
+     }
+    },
+    {
+     "system": "engine",
+     "point": {
+      "en": "Diesel double cab and SUV",
+      "id": "Double cabin dan SUV diesel",
+      "zh": "柴油双排皮卡与 SUV"
+     },
+     "href": "about/retail/mobil-1/delvac-fp-15w40/",
+     "label": "Mobil Delvac Modern",
+     "grade": {
+      "en": "SAE 15W-40",
+      "id": "SAE 15W-40",
+      "zh": "SAE 15W-40"
+     },
+     "why": {
+      "en": "Synthetic technology",
+      "id": "Teknologi sintetik",
+      "zh": "合成技术"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "Automatic transmission",
+      "id": "Transmisi otomatis",
+      "zh": "自动变速箱"
+     },
+     "href": "about/retail/mobil-1/dexron-vi/",
+     "label": "Mobil Dexron-VI ATF",
+     "grade": {
+      "en": "Dexron-VI",
+      "id": "Dexron-VI",
+      "zh": "Dexron-VI"
+     },
+     "why": {
+      "en": "Automatic gearboxes",
+      "id": "Transmisi otomatis",
+      "zh": "自动变速箱"
+     }
+    },
+    {
+     "system": "drive",
+     "point": {
+      "en": "CVT",
+      "id": "CVT",
+      "zh": "CVT"
+     },
+     "href": "about/retail/mobil-1/cvtf/",
+     "label": "Mobil CVTF",
+     "grade": {
+      "en": "CVT fluid",
+      "id": "Oli CVT",
+      "zh": "CVT 油"
+     },
+     "why": {
+      "en": "Belt and chain CVTs",
+      "id": "CVT belt dan rantai",
+      "zh": "钢带与链式 CVT"
+     }
+    },
+    {
+     "system": "hydraulic",
+     "point": {
+      "en": "Brakes",
+      "id": "Rem",
+      "zh": "制动"
+     },
+     "href": "about/retail/aspira/",
+     "label": "Aspira",
+     "grade": {
+      "en": "Brake pads",
+      "id": "Kampas rem",
+      "zh": "刹车片"
+     },
+     "why": {
+      "en": "By vehicle model",
+      "id": "Sesuai model kendaraan",
+      "zh": "按车型"
+     }
+    },
+    {
+     "system": "battery",
+     "point": {
+      "en": "Battery",
+      "id": "Aki",
+      "zh": "蓄电池"
+     },
+     "product": "batteries/incoe-maintenance-free",
+     "grade": {
+      "en": "By vehicle model",
+      "id": "Sesuai model kendaraan",
+      "zh": "按车型"
+     },
+     "why": {
+      "en": "Sealed, no water top-up",
+      "id": "Tertutup, tanpa isi air",
+      "zh": "免维护，无需加水"
+     }
+    }
+   ],
+   "plural": {
+    "en": "Cars, SUVs and Double Cabs",
+    "id": "Mobil, SUV dan Double Cabin",
+    "zh": "轿车、SUV 与双排皮卡"
+   }
+  }
+ ],
+ "labels": {
+  "howo": {
+   "tire": [73, 84],
+   "engine": [32, 62],
+   "drive": [80, 74],
+   "grease": [73, 74],
+   "battery": [84, 64],
+   "hydraulic": [90, 58]
+  },
+  "quester": {
+   "tire": [57, 88],
+   "engine": [25, 58],
+   "drive": [75, 84],
+   "grease": [57, 80],
+   "battery": [67, 78],
+   "hydraulic": [88, 60]
+  },
+  "ranger": {
+   "tire": [58, 87],
+   "engine": [22, 62],
+   "drive": [82, 76],
+   "grease": [58, 80],
+   "battery": [69, 74],
+   "hydraulic": [76, 62]
+  },
+  "giga": {
+   "tire": [33, 86],
+   "engine": [9, 62],
+   "drive": [53, 82],
+   "grease": [33, 78],
+   "battery": [47, 66]
+  },
+  "fighter": {
+   "tire": [46, 86],
+   "engine": [74, 70],
+   "drive": [31, 72],
+   "grease": [46, 78],
+   "battery": [36, 74]
+  },
+  "pc200": {
+   "engine": [84, 44],
+   "drive": [43, 92],
+   "grease": [9, 66],
+   "battery": [76, 58],
+   "hydraulic": [30, 12]
+  },
+  "cat320": {
+   "engine": [40, 60],
+   "drive": [42, 93],
+   "grease": [86, 90],
+   "battery": [18, 60],
+   "hydraulic": [66, 28]
+  },
+  "zx200": {
+   "engine": [93, 58],
+   "drive": [58, 78],
+   "grease": [15, 58],
+   "battery": [84, 64],
+   "hydraulic": [72, 18]
+  },
+  "sany": {
+   "engine": [92, 50],
+   "drive": [57, 86],
+   "grease": [6, 74],
+   "battery": [82, 60],
+   "hydraulic": [46, 8]
+  },
+  "pc2000": {
+   "engine": [82, 42],
+   "drive": [65, 82],
+   "grease": [46, 66],
+   "battery": [90, 60],
+   "hydraulic": [56, 38]
+  },
+  "d85": {
+   "engine": [60, 42],
+   "drive": [38, 80],
+   "grease": [87, 72],
+   "battery": [28, 46],
+   "hydraulic": [74, 34]
+  },
+  "wa": {
+   "tire": [47, 80],
+   "engine": [10, 38],
+   "drive": [33, 60],
+   "grease": [68, 40],
+   "battery": [8, 58],
+   "hydraulic": [62, 36]
+  },
+  "gd": {
+   "tire": [56, 78],
+   "engine": [92, 46],
+   "drive": [93, 62],
+   "grease": [72, 66],
+   "battery": [84, 44],
+   "hydraulic": [60, 44]
+  },
+  "dutro": {
+   "tire": [58, 88],
+   "engine": [24, 62],
+   "drive": [82, 62],
+   "grease": [58, 80],
+   "battery": [70, 74]
+  },
+  "canter": {
+   "tire": [31, 88],
+   "engine": [52, 66],
+   "drive": [10, 70],
+   "grease": [31, 80],
+   "battery": [22, 62]
+  },
+  "elf": {
+   "tire": [57, 86],
+   "engine": [66, 64],
+   "drive": [38, 66],
+   "grease": [57, 78],
+   "battery": [46, 66]
+  },
+  "hinobus": {
+   "tire": [35, 88],
+   "engine": [6, 58],
+   "drive": [14, 78],
+   "grease": [35, 80],
+   "battery": [22, 64]
+  },
+  "l300": {
+   "tire": [49, 82],
+   "engine": [33, 54],
+   "drive": [66, 72],
+   "grease": [83, 74],
+   "battery": [56, 66],
+   "hydraulic": [49, 74]
+  },
+  "carry": {
+   "tire": [56, 88],
+   "engine": [60, 66],
+   "drive": [74, 80],
+   "grease": [88, 74],
+   "battery": [70, 70],
+   "hydraulic": [56, 80]
+  },
+  "granmax": {
+   "tire": [26, 88],
+   "engine": [56, 50],
+   "drive": [14, 58],
+   "grease": [26, 80],
+   "battery": [32, 62],
+   "hydraulic": [31, 84]
+  },
+  "innova": {
+   "tire": [59, 82],
+   "engine": [22, 30],
+   "drive": [40, 66],
+   "battery": [34, 27],
+   "hydraulic": [59, 75]
+  },
+  "hilux": {
+   "tire": [53, 84],
+   "engine": [20, 30],
+   "drive": [44, 62],
+   "battery": [32, 24],
+   "hydraulic": [53, 76]
+  },
+  "fortuner": {
+   "tire": [26, 86],
+   "engine": [62, 26],
+   "drive": [44, 62],
+   "battery": [48, 34],
+   "hydraulic": [24, 78]
+  },
+  "avanza": {
+   "tire": [53, 82],
+   "engine": [80, 38],
+   "drive": [64, 62],
+   "battery": [70, 32],
+   "hydraulic": [53, 74]
+  },
+  "xpander": {
+   "tire": [51, 82],
+   "engine": [20, 32],
+   "drive": [36, 58],
+   "battery": [32, 28],
+   "hydraulic": [51, 74]
+  },
+  "triton": {
+   "tire": [49, 84],
+   "engine": [72, 28],
+   "drive": [38, 58],
+   "battery": [60, 28],
+   "hydraulic": [49, 76]
+  }
+ },
+ "crop": {
+  "howo": [214, 48, 532, 528, 960, 600],
+  "quester": [137, 48, 686, 528, 960, 600],
+  "ranger": [89, 48, 781, 528, 960, 600],
+  "giga": [38, 130, 883, 446, 960, 600],
+  "fighter": [38, 86, 883, 490, 960, 600],
+  "pc200": [38, 85, 883, 491, 960, 600],
+  "cat320": [178, 48, 603, 528, 960, 600],
+  "zx200": [154, 48, 652, 528, 960, 600],
+  "sany": [38, 156, 883, 420, 960, 600],
+  "pc2000": [173, 48, 614, 528, 960, 600],
+  "d85": [38, 74, 883, 502, 960, 600],
+  "wa": [38, 145, 883, 431, 960, 600],
+  "gd": [133, 48, 693, 528, 960, 600],
+  "dutro": [57, 48, 846, 528, 960, 600],
+  "canter": [142, 48, 676, 528, 960, 600],
+  "elf": [38, 114, 883, 462, 960, 600],
+  "hinobus": [61, 48, 837, 528, 960, 600],
+  "l300": [38, 110, 883, 466, 960, 600],
+  "carry": [100, 48, 759, 528, 960, 600],
+  "granmax": [178, 48, 604, 528, 960, 600],
+  "innova": [38, 114, 883, 462, 960, 600],
+  "hilux": [42, 48, 875, 528, 960, 600],
+  "fortuner": [141, 48, 678, 528, 960, 600],
+  "avanza": [38, 125, 883, 451, 960, 600],
+  "xpander": [38, 54, 883, 522, 960, 600],
+  "triton": [38, 54, 883, 522, 960, 600]
+ }
+}

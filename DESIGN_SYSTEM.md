@@ -9,6 +9,18 @@ The reference sites (Rimac, DJI Enterprise, Einride, Figure, Anduril) could not 
 - monospace data labels;
 - sparse red accents on near-black.
 
+
+## Machines-First Layer (2026-12-29)
+
+`src/assets/css/machines.css` loads after `site.css` and wins where the two differ. Where this section and an older one below disagree, this section is right.
+
+- **Type:** Archivo (variable) for headings and body, IBM Plex Mono for tire sizes and codes, Noto Sans SC for Chinese. Plus Jakarta Sans and Inter are no longer loaded first.
+- **Ground:** cool pale grey for reading, near-black for the hero, machine photos and the part scene. Red for actions, WhatsApp green for WhatsApp.
+- **Corners:** 4 to 6 px everywhere, circles only for dots. No pill buttons.
+- **Labelled photo** (`src/lib/machineview.js`): real cut-out, dots and leader lines drawn at build time. From 960px the labels sit above and below; under that, numbered dots with a list.
+- **Search** (`src/lib/searchbox.js`, `src/lib/searchindex.js`, `src/assets/js/machines.js`): hero, machines page and header panel (`/` opens it).
+- **Inside the Tire:** 36 frames rendered offline by `tools/parts/tire.py`, drawn on a canvas as the page scrolls. Reduced motion, data saver and 2G get the still picture.
+
 ## Tokens
 
 | Token | Value | Use |

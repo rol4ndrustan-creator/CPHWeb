@@ -15,7 +15,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 // Phase 2 (equipment advisor, comparison, calculators) is kept in the repo but not
 // published until its data is verified. Build it locally with PHASE2=1.
 const PHASE2 = process.env.PHASE2 === '1';
-const gens = ['home', 'products', 'about', 'business', 'retail', 'sections', 'resources', 'knowledge', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
+const gens = ['home', 'machines', 'products', 'about', 'business', 'retail', 'sections', 'resources', 'knowledge', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
 let total = 0; let ROUTES = []; const STUBS = new Set();
 for (const lang of Object.keys(ctx.LANGS)) {
   ctx.lang = lang;
@@ -58,6 +58,8 @@ fs.writeFileSync(path.join(OUT, '404.html'), `<!doctype html><html lang="id"><he
 </div></main></body></html>`);
 
 fs.cpSync(path.join(__dirname, 'src/assets'), path.join(OUT, 'assets'), { recursive: true, filter: (s) => (!s.endsWith('.jpg') || s.endsWith('share.jpg')) && (PHASE2 || !/js[\\/](advisor|compare|calc|calc-core|contact|resources)\.js$/.test(s)) });
+fs.mkdirSync(path.join(OUT, 'assets/data'), { recursive: true });
+for (const lang of Object.keys(ctx.LANGS)) { ctx.lang = lang; fs.writeFileSync(path.join(OUT, `assets/data/search-${lang}.json`), JSON.stringify(require('./src/lib/searchindex')())); }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 // Preview builds are not indexed. INDEX=1 publishes an open robots.txt with the sitemap.
 fs.writeFileSync(path.join(OUT, 'robots.txt'), process.env.INDEX === '1' ? `User-agent: *\nAllow: /\nSitemap: ${ctx.site}${ctx.base}sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');

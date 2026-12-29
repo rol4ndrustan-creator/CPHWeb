@@ -1,9 +1,9 @@
-// Public address for links in WhatsApp messages: strips the build base so forwarded links point at the company domain.
+// Public address for links in WhatsApp messages: swaps the build base for the address the build was given (ctx.pubBase).
 window.CPHpub = function (href) {
   var a = document.createElement('a'); a.href = href || location.href.split('#')[0];
   var base = (document.body && document.body.dataset.base) || '/';
   var path = a.pathname.indexOf(base) === 0 ? a.pathname.slice(base.length) : a.pathname.replace(/^\//, '');
-  return 'https://www.catur-putraharmonis.com/' + path;
+  return ((document.body && document.body.dataset.pub) || location.origin + base) + path;
 };
 /* CPH V3 site behaviour. Progressive: every page works without this file.
    Motion only when the user has not asked for reduced motion. */
