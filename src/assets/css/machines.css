@@ -135,3 +135,4 @@ h1, h2, h3, h4 { font-weight: 650; letter-spacing: -.018em; line-height: 1.1; }
 .hx-in, .md-in, .part-in, .mc { grid-template-columns: minmax(0, 1fr); } .hx-quick ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 600px) { .hx-quick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .hx-in, .md-in, .part-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .mc { grid-template-columns: 230px minmax(0, 1fr); } }
+@media (max-width: 959px) { .is-live .part-fig { max-width: min(94vw, 50svh); } }
