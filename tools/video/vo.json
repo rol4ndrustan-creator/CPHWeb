@@ -1,7 +1,7 @@
 {
  "1-utama-cph": {
-  "voice": 6,
-  "music": "korporat",
+  "voice": 0,
+  "music": "santai",
   "lines": [
    "Catur Putraharmonis. Distributor ban dan pelumas untuk Indonesia Timur.",
    "Di Makassar sejak seribu sembilan ratus tujuh puluh dua.",
@@ -89,26 +89,6 @@
    "Mekanik Anda juga bisa kami latih.",
    "Mulai dengan menyebutkan unit dan lokasi. Setelah itu Anda menerima rekomendasi dan penawaran tertulis.",
    "Minta kunjungan teknis lewat WhatsApp."
-  ]
- },
- "utama-f": {
-  "voice": 0,
-  "music": "korporat",
-  "lines": [
-   "Catur Putraharmonis. Distributor ban dan pelumas untuk Indonesia Timur.",
-   "Di Makassar sejak seribu sembilan ratus tujuh puluh dua.",
-   "Kami memasok ban, pelumas, gemuk dan aki.",
-   "Dari merek yang sudah Anda kenal.",
-   "Lima gudang kami ada di Jakarta, Makassar, Kendari, Morowali dan Palu.",
-   "Luas totalnya lebih dari lima puluh ribu meter persegi.",
-   "Untuk tambang,",
-   "smelter,",
-   "pelabuhan,",
-   "dan perkebunan.",
-   "Termasuk ban besar untuk alat berat.",
-   "Tim teknis kami memeriksa ban dan oli di lokasi Anda.",
-   "Perusahaan ini sudah menjadi pelanggan kami.",
-   "Sebutkan unit, ukuran dan lokasi Anda lewat WhatsApp."
   ]
  }
 }
