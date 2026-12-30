@@ -71,6 +71,7 @@ A local preview without the right `BASE`/`PREFIX` pair loads without CSS. Always
 - Aspira line `about/retail/aspira/` (generator `src/pages/retail/parts.js`: 8 group pages with searchable vehicle / OE / Aspira number tables, battery page). Data in `data/retail/aspira/` from the Aspira price list (`src-aspira-pl-2026`, not public): never publish its prices or box quantities.
 - The car finder ("Cari per mobil") also returns the GS Astra / INCOE battery rows and Aspira parts for the car (see `data/retail/README.md`).
 - Dunlop/Falken catalogue pages (leaflet scans) in `src/assets/img/retail/dunlop-falken/sheet/`, mapped per pattern in `images.json` `sheets`; shown with a zoom viewer.
+- Videos (2026-12-30): six films (company, mining, smelter, bus and truck, shops, services) are built from `tools/video/` (text in `films.js`, steps in its README). MP4 files are not in the repo.
 - `src/lib/indgroups.js` / `svcgroups.js`: groups plus the shared icon map per industry and service.
 - `src/assets/css/site.css`: the whole design system. `src/assets/js/site.js`: menus, motion, map.
 - Docs: `PRODUCT.md`, `DESIGN_SYSTEM.md`, `CPH_KNOWLEDGE_BASE.md`, `PRODUCT_DATA_SCHEMA.md`, `DEPLOYMENT_GUIDE.md`, `QA_REPORT.md`, `SEO_IMPLEMENTATION.md`, `PHASE_2_ROADMAP.md`.
