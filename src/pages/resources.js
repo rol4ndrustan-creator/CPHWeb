@@ -15,6 +15,14 @@ const T = PG.tools;
 const topic = (a) => { const c = categories.find((x) => x.slug === a.topic); return c ? L(c.name) : ''; };
 const ART_PHOTO = { tires: 'makassar-tire-stacks', lubricants: 'kendari-drum-stock', grease: 'kendari-pail-stock', batteries: 'jakarta-racking-pallets' };
 
+// Extra tools live here, not on the homepage: the homepage is only about CPH, its products and its brands.
+function tools() {
+  return h`<section class="sec light2" aria-labelledby="tools-h"><div class="wrap">
+  <h2 class="h-l" id="tools-h">${s('home.toolsH')}</h2>
+  <ul class="tools3">${require('../../data/i18n/site.json').homeTools.map((x) => h`<li><a href="${u(x.href)}"><span class="tools3-img">${C.img(x.img, '', { sizes: '(max-width: 700px) 120px, 400px', w: 960, h: 600 })}</span><span><b class="tc">${L(x.t)}</b><small>${L(x.p)}</small></span></a></li>`)}</ul>
+</div></section>`;
+}
+
 function resources() {
   const path = 'resources/';
   // One data sheet per product: the ones product pages link to (no older regional duplicates), A to Z.
@@ -22,6 +30,7 @@ function resources() {
   const docs = sources.filter((x) => x.public && x.type === 'tds' && x.url && linked.has(x.id)).sort((a, b) => a.title.localeCompare(b.title));
   const catMsg = wa.link([t('msg.hello'), L(T.catalogDoc), '', t('msg.company')]);
   const body = h`${require('./knowledge').hubBlock()}
+${tools()}
 <section class="sec"><div class="wrap">
   <div class="cat-dl rv">
     <div>

@@ -45,14 +45,6 @@ function hero() {
 </div></div></section>`;
 }
 
-// The extra tools have one section of their own, so the rest of the page stays about what CPH sells.
-function tools() {
-  return h`<section class="sec light2" aria-labelledby="tools-h"><div class="wrap">
-  <h2 class="h-l" id="tools-h">${s('home.toolsH')}</h2>
-  <ul class="tools3">${require('../../data/i18n/site.json').homeTools.map((x) => h`<li><a href="${u(x.href)}"><span class="tools3-img">${C.img(x.img, '', { sizes: '(max-width: 700px) 120px, 400px', w: 960, h: 600 })}</span><span><b class="tc">${L(x.t)}</b><small>${L(x.p)}</small></span></a></li>`)}</ul>
-</div></section>`;
-}
-
 function story() {
   return h`<section class="sec" aria-labelledby="story-h"><div class="wrap story">
   <div class="story-copy">
@@ -147,7 +139,7 @@ module.exports = () => [{
   path: '',
   html: page({
     title: s('home.title'), description: s('home.desc'), path: '', section: 'home', hero: true,
-    body: h`${hero()}${chapters()}${brandWall()}${story()}${network()}${clientWall()}${require('../lib/trophies').strip()}${industriesSwitch()}${support()}${tools()}`,
+    body: h`${hero()}${chapters()}${brandWall()}${story()}${network()}${clientWall()}${require('../lib/trophies').strip()}${industriesSwitch()}${support()}`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

@@ -81,10 +81,11 @@ test.describe('machine pages', () => {
 });
 
 test.describe('home', () => {
-  test('home says who CPH is and what it sells first; extras sit in one section', async ({ page }) => {
+  test('home is about CPH and what it sells; the tools sit on Resources', async ({ page }) => {
     await page.goto('en/'); await expect(page.locator('.hero')).toContainText('PT Catur Putraharmonis');
     const order = await page.locator('main > section').evaluateAll((e) => e.map((x) => x.getAttribute('aria-labelledby')));
-    expect(order.slice(0, 2)).toEqual(['hero-h', 'prod-h']); expect(await page.locator('[data-part]').count()).toBe(0);
+    expect(order.slice(0, 2)).toEqual(['hero-h', 'prod-h']); expect(await page.locator('[data-part], .tools3').count()).toBe(0);
+    await page.goto('en/resources/');
     const hrefs = await page.locator('.tools3 a').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(3);
     for (const x of hrefs) expect((await page.request.get(x)).status(), x).toBe(200);
   });
