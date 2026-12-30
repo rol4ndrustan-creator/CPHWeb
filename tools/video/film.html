@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><script src="/img-root/../vendor/gsap.min.js"></script><script src="films.js"></script>
+<!doctype html><html lang="id"><meta charset="utf-8"><script src="/img-root/../vendor/gsap.min.js"></script><script src="films.js"></script><script src="vert.js"></script>
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/archivo-latin.woff2);font-weight:100 900;font-stretch:62% 125%}
 *{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#0E1012;font-family:Archivo;color:#0E1012;-webkit-font-smoothing:antialiased}
@@ -57,7 +57,7 @@ map(d,t,D){const e=$(`<div class="sc dk"><canvas width="1600" height="900" style
  seqs.push({c:e.querySelector('canvas').getContext('2d'),im:SEQ.map,t0:t,t1:t+D-1,ease:'none',labs:[...e.querySelectorAll('.lab')]});const T2=t+(D-1)*.55;rise(e,T2);inP(e.querySelector('p'),T2+.45);return e},
 end(d,t,D){const e=$(`<div class="sc end" style="color:#fff"><div style="position:absolute;inset:0;display:grid;grid-template-columns:660px 1fr;gap:90px;align-items:center;padding:0 110px"><div class="lg" style="background:#fff;border-radius:16px;padding:56px 50px"><img src="/img/cph-logo.png" style="width:100%;display:block"></div><div>${lines(d.h,'h2',`font-size:${d.fs||84}px`)}<p style="margin:30px 0 42px">${d.p}</p><span class="wa">WhatsApp 0811-4150-3957</span><p class="ct" style="margin-top:36px;font-size:36px">Makassar, Kendari, Palu, Morowali, Jakarta</p></div></div><div class="cr" style="left:110px;right:110px;text-shadow:none;color:#FFE1E5;line-height:1.35">${d.note||''}</div></div>`);
  tl.fromTo(e.querySelector('.lg'),{clipPath:'inset(0 100% 0 0 round 16px)'},{clipPath:'inset(0 0% 0 0 round 16px)',duration:.8,ease:'expo.out'},t+.25);rise(e,t+.5);inP(e.querySelector('p'),t+.95);tl.fromTo(e.querySelector('.wa'),{scale:.7,opacity:0},{scale:1,opacity:1,duration:.6,ease:'back.out(1.5)'},t+1.2);inP(e.querySelector('.ct'),t+1.5);return e}};
-const counters=[];const SEQ={};const pad=(n,k)=>String(n).padStart(k,'0');
+if(V)Object.assign(T,VT);const counters=[];const SEQ={};const pad=(n,k)=>String(n).padStart(k,'0');
 const load=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error('missing '+u));i.src=u});
 let scenes=[],mpos;
 async function init(){const need=k=>F.scenes.some(k);
@@ -75,8 +75,8 @@ async function init(){const need=k=>F.scenes.some(k);
  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{throw new Error('img '+i.src)})));await document.fonts.load('700 40px Archivo');await document.fonts.ready;
  const eases={};const D0=F.scenes[0].d-.5;window.seek=s=>{if(s<D0)s=1.7+s*(D0-1.7)/D0;tl.seek(s,false);scenes.forEach(x=>x.e.style.visibility=s>=x.t0&&s<x.t1?'visible':'hidden');
   counters.forEach(({b,o,x})=>b.textContent=(x[0]===1972?String(Math.round(o.v)):Math.round(o.v).toLocaleString('id-ID'))+(x[2]||''));
-  seqs.forEach(q=>{let u=Math.max(0,Math.min(1,(s-q.t0)/(q.t1-q.t0)));u=gsap.parseEase(q.ease)(u);const f=u*(q.im.length-1),i=Math.floor(f),c=q.c;const bl=()=>{if(f>i&&q.im[i+1]){c.globalAlpha=f-i;c.drawImage(q.im[i+1],0,0,c.canvas.width,c.canvas.height);c.globalAlpha=1}};c.globalAlpha=1;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(q.im[i],0,0,c.canvas.width,c.canvas.height);bl();
-   if(q.labs){q.labs.forEach(l=>{const a=mpos[i][l.dataset.k],b=mpos[Math.min(119,i+1)][l.dataset.k],m=j=>a[j]+(b[j]-a[j])*(f-i);l.style.left=m(0)*1920+'px';l.style.top=(1-m(1))*1080-16+'px';l.style.opacity=Math.max(0,(m(2)-.6)/.4)*(m(0)<.06||m(0)>.97?0:1)})}})};
+  seqs.forEach(q=>{let u=Math.max(0,Math.min(1,(s-q.t0)/(q.t1-q.t0)));u=gsap.parseEase(q.ease)(u);const f=u*(q.im.length-1),i=Math.floor(f),c=q.c,draw=(im)=>q.draw?q.draw(c,im,f):c.drawImage(im,0,0,c.canvas.width,c.canvas.height);const bl=()=>{if(f>i&&q.im[i+1]){c.globalAlpha=f-i;draw(q.im[i+1]);c.globalAlpha=1}};c.globalAlpha=1;c.clearRect(0,0,c.canvas.width,c.canvas.height);draw(q.im[i]);bl();
+   if(q.labs){q.labs.forEach(l=>{const a=mpos[i][l.dataset.k],b=mpos[Math.min(119,i+1)][l.dataset.k],m=j=>a[j]+(b[j]-a[j])*(f-i);const P=q.pos?q.pos(f,m(0),m(1)):[m(0)*1920,(1-m(1))*1080-16];l.style.left=P[0]+'px';l.style.top=P[1]+'px';l.style.opacity=Math.max(0,(m(2)-.6)/.4)*((q.pos?P[0]<110||P[0]>970:m(0)<.06||m(0)>.97)?0:1)})}})};
  window.total=total;seek(0);window.ready=true}
 init().catch(e=>{window.err=String(e)});
 </script>

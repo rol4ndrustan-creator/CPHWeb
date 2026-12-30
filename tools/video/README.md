@@ -22,6 +22,10 @@ python qc.py 2-tambang
 - No prices, stock or delivery claims. Machine films end with the "saran" remark.
 - Rendered files are not kept in the repo.
 
+## Upright Version (WhatsApp Status, Instagram Reels and Stories)
+
+`vert.js` lays out the same scenes at 1080×1920. Text and products stay between y 220 and 1590, because the apps draw their buttons over the top and bottom. Put the finished 16:9 film with sound at `fin/<film>.mp4`, then run `node render.js 2-tambang 2 v`: the picture goes to `out-v/`, the sound is copied from `fin/`. Preview: `http://localhost:4190/film.html?f=v&v=2-tambang`.
+
 ## Voice and Music
 
 Everything runs offline and free. Do not use a paid voice or music service (owner's rule, 2026-12-30).
