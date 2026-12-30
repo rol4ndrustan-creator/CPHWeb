@@ -11,6 +11,8 @@ const tiresFor = (sizes) => sizes.map((size) => ({ size, products: TIRES.filter(
 const product = (id) => PRODUCTS.find((p) => p.id === id);
 const machines = DATA.machines;
 const bySlug = (slug) => machines.find((m) => m.slug === slug);
+// Picture of a machine: the chosen model's own photo, else the reference picture (m.pic), else another model's photo.
+const picOf = (m, model) => (model && model.photo ? model : m.pic || m.models.find((x) => x.photo) || null);
 const labelsOf = (photo) => (photo && DATA.labels[photo]) || {};
 // Short model name for the message reference: "Komatsu WA500" -> "WA500".
 const ref = (m, model, lang) => `Ref: M-${m.id} / ${model ? model.name.replace(/^(Komatsu|Caterpillar|Volvo|SANY|XCMG|Mercedes-Benz|Mitsubishi Fuso|Mitsubishi|Fuso|Isuzu|Hamm|Bomag|Dynapac|Tadano|Zoomlion|Epiroc|Sandvik|Scania|Toyota|Suzuki|Daihatsu|Sinotruk|UD|Hino)\s/, '') : '-'} / ${model && model.sizes[0] ? model.sizes[0] : '-'} / ${lang.toUpperCase()}`;
@@ -21,4 +23,4 @@ const allSizes = () => {
   machines.forEach((m) => m.models.forEach((x) => [...x.sizes, ...(x.alt || [])].forEach((k) => at(k).machines.push({ m, x }))));
   return [...map.values()];
 };
-module.exports = { DATA, PRODUCTS, machines, groups: DATA.groups, systems: DATA.systems, bySlug, product, tiresFor, sizeOf, sizesOf, labelsOf, ref, allSizes };
+module.exports = { DATA, PRODUCTS, machines, groups: DATA.groups, systems: DATA.systems, bySlug, product, tiresFor, sizeOf, sizesOf, picOf, labelsOf, ref, allSizes };

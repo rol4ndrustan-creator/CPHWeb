@@ -222,12 +222,12 @@
  "veh-hilux": {
   "src": "vehicles/hilux",
   "alt": "",
-  "title": "2021 Toyota Hilux Revo Prerunner Double-Cab 2.4 Entry.jpg (background removed)",
-  "author": "Chanokchon",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Hilux_Revo_Prerunner_Double-Cab_2.4_Entry.jpg",
-  "source": "Wikimedia Commons"
+  "title": "Toyota Hilux double cabin (background removed)",
+  "author": "Toyota",
+  "license": "© Toyota",
+  "licenseUrl": "",
+  "page": "",
+  "source": "Manufacturer product picture"
  },
  "veh-hinobus": {
   "src": "vehicles/hinobus",
@@ -348,5 +348,55 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Singapore_Hitachi-ZAXIS-200-excavator-01.jpg",
   "source": "Wikimedia Commons"
+ },
+ "veh-sany8x4": {
+  "src": "vehicles/sany8x4",
+  "alt": "",
+  "title": "SANY 8x4 dump truck (background removed)",
+  "author": "SANY",
+  "license": "© SANY",
+  "licenseUrl": "",
+  "page": "",
+  "source": "Manufacturer product picture"
+ },
+ "veh-a60": {
+  "src": "vehicles/a60",
+  "alt": "",
+  "title": "Volvo A60 articulated hauler (background removed)",
+  "author": "Volvo Construction Equipment",
+  "license": "© Volvo Construction Equipment",
+  "licenseUrl": "",
+  "page": "",
+  "source": "Manufacturer product picture"
+ },
+ "veh-bomag": {
+  "src": "vehicles/bomag",
+  "alt": "",
+  "title": "BOMAG single drum roller (background removed)",
+  "author": "BOMAG",
+  "license": "© BOMAG",
+  "licenseUrl": "",
+  "page": "",
+  "source": "Manufacturer product picture"
+ },
+ "veh-zmc": {
+  "src": "vehicles/zmc",
+  "alt": "",
+  "title": "Zoomlion ZMC450V5 truck crane (background removed)",
+  "author": "Zoomlion",
+  "license": "© Zoomlion",
+  "licenseUrl": "",
+  "page": "",
+  "source": "Manufacturer product picture"
+ },
+ "veh-d65": {
+  "src": "vehicles/d65",
+  "alt": "",
+  "title": "Epiroc FlexiROC D65 drill rig (background removed)",
+  "author": "Epiroc",
+  "license": "© Epiroc",
+  "licenseUrl": "",
+  "page": "",
+  "source": "Manufacturer product picture"
  }
 }

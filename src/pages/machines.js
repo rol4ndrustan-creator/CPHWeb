@@ -33,8 +33,8 @@ function tires(m, model, on) {
 function detail(m) {
   const first = m.models[0] || null; const n = L(m.name); const path = pathOf(m);
   const crumbs = [{ label: s('nav.machines'), href: 'machines/' }, { label: n, href: path }];
-  const pics = m.models.filter((x) => x.photo); const hasPic = pics.length > 0;
-  const stage = hasPic ? m.models.map((x, i) => h`<div data-stage="${x.key}"${i ? raw(' hidden') : ''}>${V.photo(m, x, { eager: i === 0 })}</div>`) : V.tiles(m);
+  const hasPic = !!M.picOf(m);
+  const stage = hasPic ? !m.models.length ? V.photo(m, null, { eager: true }) : m.models.map((x, i) => h`<div data-stage="${x.key}"${i ? raw(' hidden') : ''}>${V.photo(m, x, { eager: i === 0 })}</div>`) : V.tiles(m);
   const send = (cls) => h`<a class="btn btn-wa ${cls}" href="${message(m, first)}" target="_blank" rel="noopener" data-wa data-list-wa>${C.icon('chat')}<span>${s('mc.send')}</span></a>`;
   const inds = m.group === 'site' ? ['mining', 'construction', 'smelters', 'ports'] : ['logistics', 'mining', 'plantation', 'rental'];
   return {
@@ -82,7 +82,7 @@ function hub() {
     html: page({
       title: s('mc.hubH1'), description: s('mc.hubLead'), path: 'machines/', section: 'machines',
       body: h`<header class="md md-hub dark"><div class="wrap">${C.crumbs([{ label: s('nav.machines'), href: 'machines/' }])}<h1>${s('mc.hubH1')}</h1><p class="lede">${s('mc.hubLead')}</p>${require('../lib/searchbox').box()}</div></header>
-${M.groups.map((g) => h`<section class="sec sec-tight" aria-labelledby="g-${g.key}"><div class="wrap"><h2 class="h-m" id="g-${g.key}">${L(g.name)}</h2><ul class="mgrid">${M.machines.filter((m) => m.group === g.key).map((m) => { const pic = m.models.find((x) => x.photo); return h`<li><a href="${ctx.url(pathOf(m))}"><span class="mgrid-img${pic ? '' : ' is-prod'}">${pic ? C.img(`vehicles/${pic.photo}`, '', { sizes: '300px', w: 960, h: 600 }) : C.productVisual(cover(m))}</span><b class="tc">${L(m.name)}</b><small>${m.models.slice(0, 3).map((x) => x.name).join(', ') || L(m.lead)}</small></a></li>`; })}</ul></div></section>`)}`,
+${M.groups.map((g) => h`<section class="sec sec-tight" aria-labelledby="g-${g.key}"><div class="wrap"><h2 class="h-m" id="g-${g.key}">${L(g.name)}</h2><ul class="mgrid">${M.machines.filter((m) => m.group === g.key).map((m) => { const pic = M.picOf(m, m.models[0]); return h`<li><a href="${ctx.url(pathOf(m))}"><span class="mgrid-img${pic ? '' : ' is-prod'}">${pic ? C.img(`vehicles/${pic.photo}`, '', { sizes: '300px', w: 960, h: 600 }) : C.productVisual(cover(m))}</span><b class="tc">${L(m.name)}</b><small>${m.models.slice(0, 3).map((x) => x.name).join(', ') || L(m.lead)}</small></a></li>`; })}</ul></div></section>`)}`,
     }),
   };
 }

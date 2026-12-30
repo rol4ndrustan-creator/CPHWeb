@@ -70,6 +70,14 @@
     "id": "Truk angkut rigid dan wide-body di tanjakan bermuatan.",
     "zh": "满载爬坡的刚性及宽体矿用卡车。"
    },
+   "pic": {
+    "photo": "sany8x4",
+    "name": {
+     "en": "SANY 8x4 dump truck",
+     "id": "Dump truck SANY 8x4",
+     "zh": "三一 8x4 自卸车"
+    }
+   },
    "models": [
     {
      "key": "komatsu-hd785-7",
@@ -313,6 +321,10 @@
     "en": "Wet, soft and steep haul roads at nickel laterite sites.",
     "id": "Jalan angkut basah, lunak dan curam di tambang nikel laterit.",
     "zh": "红土镍矿湿软、陡峭的运输道路。"
+   },
+   "pic": {
+    "photo": "a60",
+    "name": "Volvo A60"
    },
    "models": [
     {
@@ -1608,6 +1620,14 @@
     "id": "Memadatkan dasar jalan angkut dan timbunan.",
     "zh": "压实运输道路基层和路堤。"
    },
+   "pic": {
+    "photo": "bomag",
+    "name": {
+     "en": "BOMAG single drum roller",
+     "id": "Vibro roller BOMAG",
+     "zh": "宝马格 BOMAG 单钢轮压路机"
+    }
+   },
    "models": [
     {
      "key": "bomag-bw-211-d",
@@ -1825,6 +1845,10 @@
     "id": "Area perawatan, penggantian komponen dan laydown yard.",
     "zh": "检修区、部件更换和堆放场。"
    },
+   "pic": {
+    "photo": "zmc",
+    "name": "Zoomlion ZMC450V5"
+   },
    "models": [
     {
      "key": "tadano-rough-terrain-crane",
@@ -2024,6 +2048,10 @@
     "en": "Blasthole rigs on tracks, with a compressor working next to the engine.",
     "id": "Rig lubang ledak di atas track, dengan kompresor di samping mesin.",
     "zh": "履带式爆破孔钻机，压缩机与发动机并列工作。"
+   },
+   "pic": {
+    "photo": "d65",
+    "name": "Epiroc FlexiROC D65"
    },
    "models": [
     {
@@ -2226,6 +2254,15 @@
     "en": "Kiln, furnace and slag car, running day and night in heat and dust.",
     "id": "Kiln, tungku dan slag car, berjalan siang malam dalam panas dan debu.",
     "zh": "回转窑、电炉和渣车，在高温粉尘中昼夜运行。"
+   },
+   "pic": {
+    "photo": "smelter",
+    "drawn": true,
+    "name": {
+     "en": "CPH illustration, simplified: rotary dryer, rotary kiln and electric furnace",
+     "id": "Ilustrasi CPH, disederhanakan: rotary dryer, rotary kiln dan tungku listrik",
+     "zh": "CPH 示意图（简化）：回转干燥机、回转窑和电炉"
+    }
    },
    "models": [],
    "points": [
@@ -3297,6 +3334,16 @@
    "shop": true,
    "models": [
     {
+     "key": "toyota-hilux",
+     "name": "Toyota Hilux",
+     "photo": "hilux",
+     "sizes": [
+      "265/65R17",
+      "265/60R18"
+     ],
+     "confidence": "dealer"
+    },
+    {
      "key": "toyota-innova-zenix",
      "name": "Toyota Innova Zenix",
      "photo": "innova",
@@ -3304,16 +3351,6 @@
       "205/65R16",
       "215/60R17",
       "225/50R18"
-     ],
-     "confidence": "dealer"
-    },
-    {
-     "key": "toyota-hilux",
-     "name": "Toyota Hilux",
-     "photo": "hilux",
-     "sizes": [
-      "265/65R17",
-      "265/60R18"
      ],
      "confidence": "dealer"
     },
@@ -3662,11 +3699,11 @@
    "hydraulic": [59, 75]
   },
   "hilux": {
-   "tire": [53, 84],
-   "engine": [20, 30],
-   "drive": [44, 62],
-   "battery": [32, 24],
-   "hydraulic": [53, 76]
+   "tire": [43, 83],
+   "engine": [12, 32],
+   "drive": [59, 69],
+   "battery": [23, 29],
+   "hydraulic": [43, 72]
   },
   "fortuner": {
    "tire": [26, 86],
@@ -3695,6 +3732,50 @@
    "drive": [38, 58],
    "battery": [60, 28],
    "hydraulic": [49, 76]
+  },
+  "sany8x4": {
+   "tire": [52, 81],
+   "engine": [13, 56],
+   "drive": [91, 66],
+   "grease": [70, 74],
+   "battery": [80, 66],
+   "hydraulic": [64, 14]
+  },
+  "a60": {
+   "tire": [55, 82],
+   "engine": [30, 52],
+   "drive": [85, 77],
+   "grease": [65, 61],
+   "battery": [38, 68],
+   "hydraulic": [83, 40]
+  },
+  "bomag": {
+   "tire": [88, 70],
+   "engine": [88, 40],
+   "drive": [78, 62],
+   "grease": [51, 71],
+   "battery": [73, 42],
+   "hydraulic": [69, 59]
+  },
+  "zmc": {
+   "tire": [80, 87],
+   "engine": [77, 61],
+   "drive": [95, 77],
+   "grease": [14, 58],
+   "battery": [89, 76],
+   "hydraulic": [55, 26]
+  },
+  "d65": {
+   "engine": [84, 79],
+   "drive": [75, 95],
+   "grease": [29, 36],
+   "battery": [93, 88],
+   "hydraulic": [46, 77]
+  },
+  "smelter": {
+   "grease": [67, 56],
+   "drive": [55, 51],
+   "hydraulic": [82, 30]
   }
  },
  "crop": {
@@ -3719,10 +3800,16 @@
   "carry": [100, 48, 759, 528, 960, 600],
   "granmax": [178, 48, 604, 528, 960, 600],
   "innova": [38, 114, 883, 462, 960, 600],
-  "hilux": [42, 48, 875, 528, 960, 600],
+  "hilux": [38, 133, 883, 443, 960, 600],
   "fortuner": [141, 48, 678, 528, 960, 600],
   "avanza": [38, 125, 883, 451, 960, 600],
   "xpander": [38, 54, 883, 522, 960, 600],
-  "triton": [38, 54, 883, 522, 960, 600]
+  "triton": [38, 54, 883, 522, 960, 600],
+  "sany8x4": [107, 48, 745, 528, 960, 600],
+  "a60": [38, 168, 883, 408, 960, 600],
+  "bomag": [125, 48, 710, 528, 960, 600],
+  "zmc": [74, 48, 812, 528, 960, 600],
+  "d65": [303, 48, 354, 528, 960, 600],
+  "smelter": [38, 180, 883, 396, 960, 600]
  }
 }

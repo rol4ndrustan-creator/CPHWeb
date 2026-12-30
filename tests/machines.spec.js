@@ -63,6 +63,16 @@ test.describe('machine pages', () => {
       expect(await r.text(), `${lang} ${m.slug}`).toContain(REMARK[lang]);
     }
   });
+  test('every machine has its own picture, on the list and on its page', async ({ page }) => {
+    await page.goto('id/machines/'); await expect(page.locator('.mgrid-img img[src*="/vehicles/"]')).toHaveCount(M.machines.length);
+    await expect(page.locator('.mgrid a[href*="car-suv"] img')).toHaveAttribute('src', /hilux/);
+    for (const m of M.machines) {
+      await page.goto(`en/machines/${m.slug}/`); const img = page.locator('.mp-pic:visible img').first();
+      await expect.poll(() => img.evaluate((i) => i.naturalWidth), m.slug).toBeGreaterThan(0);
+    }
+    // A reference picture names itself, and the tire label names the chosen model.
+    await page.goto('en/machines/articulated-dump-truck/'); await expect(page.locator('figcaption:visible')).toContainText('Volvo A60'); await expect(page.locator('.mp:visible')).toContainText('Volvo A40 · 29.5R25');
+  });
   test('wheel loader: model changes tires, address and message', async ({ page }) => {
     const errors = watchErrors(page); await page.goto('en/machines/wheel-loader/');
     await expect(page.locator('[data-tires]:visible')).toContainText('MS405');

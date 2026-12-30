@@ -9,17 +9,20 @@ const pointsOf = (m, sys) => m.points.find((p) => p.system === sys);
 const nameOf = (p) => { const x = p.product && M.product(p.product); return x ? C.fullName(x) : p.label; };
 const hrefOf = (p) => { const x = p.product && M.product(p.product); return x ? C.productUrl(x) : ctx.url(p.href); };
 // Label text for a system on the photo: the first tire match, or the first product for that point.
-function labelFor(m, model, sys) {
+// On a reference picture the size belongs to the chosen model, so the label names that model.
+function labelFor(m, model, sys, ref) {
   if (sys !== 'tire') { const p = pointsOf(m, sys); return p ? { cap: L(p.point), text: nameOf(p), href: hrefOf(p) } : null; }
   if (!model || !model.sizes.length) return null;
   const all = M.tiresFor([...model.sizes, ...(model.alt || [])]); const hit = all.find((x) => x.products.length);
-  return hit ? { cap: hit.size, text: C.fullName(hit.products[0]), href: C.productUrl(hit.products[0]) } : { cap: model.sizes[0], text: s('mc.onRequest'), href: null };
+  const cap = (z) => (ref ? `${model.name} · ${z}` : z);
+  return hit ? { cap: cap(hit.size), text: C.fullName(hit.products[0]), href: C.productUrl(hit.products[0]) } : { cap: cap(model.sizes[0]), text: s('mc.onRequest'), href: null };
 }
 // Real photo with leader lines. Labels sit in one row above and one below, in the order of their points, so lines never cross.
 function photo(m, model, { eager = false, sizes = '(max-width: 960px) 100vw, 60vw' } = {}) {
-  const pic = model && model.photo ? model : m.models.find((x) => x.photo);
+  const pic = M.picOf(m, model);
   if (!pic) return null;
-  const pts = Object.entries(M.labelsOf(pic.photo)).map(([sys, [x, y]]) => ({ sys, x, y, l: labelFor(m, model, sys) })).filter((p) => p.l).sort((a, b) => a.y - b.y);
+  const name = typeof pic.name === 'string' ? pic.name : L(pic.name);
+  const pts = Object.entries(M.labelsOf(pic.photo)).map(([sys, [x, y]]) => ({ sys, x, y, l: labelFor(m, model, sys, pic === m.pic) })).filter((p) => p.l).sort((a, b) => a.y - b.y);
   const k = Math.floor(pts.length / 2); const rows = [pts.slice(0, k), pts.slice(k)].map((r) => r.sort((a, b) => a.x - b.x));
   const place = (r, top) => r.map((p, i) => ({ ...p, sx: ((i + 0.5) / r.length) * 100, top }));
   const all = [...place(rows[0], true), ...place(rows[1], false)]; let n = 0; all.forEach((p) => { p.n = ++n; });
@@ -29,12 +32,12 @@ function photo(m, model, { eager = false, sizes = '(max-width: 960px) 100vw, 60v
   return h`<figure class="mp" style="--ar:${(cw / ch).toFixed(3)}">
   ${row(all.filter((p) => p.top), 'mp-top')}
   <div class="mp-pic">
-    <span class="mp-crop" style="left:${pct(-cx / cw)};top:${pct(-cy / ch)};width:${pct(iw / cw)};height:${pct(ih / ch)}">${C.img(`vehicles/${pic.photo}`, pic.name, { eager, sizes, w: 960, h: 600 })}</span>
+    <span class="mp-crop" style="left:${pct(-cx / cw)};top:${pct(-cy / ch)};width:${pct(iw / cw)};height:${pct(ih / ch)}">${C.img(`vehicles/${pic.photo}`, name, { eager, sizes, w: 960, h: 600 })}</span>
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${all.map((p) => raw(`<polyline vector-effect="non-scaling-stroke" points="${p.sx.toFixed(1)},${p.top ? 0 : 100} ${p.sx.toFixed(1)},${p.top ? 4 : 96} ${p.x},${p.y}"/>`))}</svg>
     ${all.map((p) => h`<i class="mp-dot" style="left:${p.x}%;top:${p.y}%" aria-hidden="true">${p.n}</i>`)}
   </div>
   ${row(all.filter((p) => !p.top), 'mp-bot')}
-  <figcaption>${s('mc.photo', { n: pic.name })}</figcaption>
+  <figcaption>${pic.drawn ? name : s('mc.photo', { n: name })}</figcaption>
 </figure>`;
 }
 // The photo alone, cropped to the machine: homepage hero.
