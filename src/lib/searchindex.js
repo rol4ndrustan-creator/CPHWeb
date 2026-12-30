@@ -11,14 +11,13 @@ module.exports = () => {
   const out = [];
   const add = (g, title, note, path, keys, extra) => out.push([g, String(title), String(note || ''), path, kw(title, note, keys), ...(extra ? [extra] : [])]);
   M.machines.forEach((m) => {
-    add('m', L(m.name), m.models.slice(0, 3).map((x) => x.name).join(' · ') || L(m.lead), `machines/${m.slug}/`, [every(m.name), every(m.short)]);
-    m.models.forEach((x) => add('m', x.name, [L(m.name), x.sizes.join(' / ')].filter(Boolean).join(' · '), `machines/${m.slug}/?model=${x.key}`, [every(m.name), every(m.short), x.key.replace(/-/g, '')]));
+    add('m', L(m.name), m.models.slice(0, 3).map((x) => x.name).join(' · ') || L(m.lead), `machines/${m.slug}/`, [every(m.name), every(m.short), m.known.map((x) => `${x.name} ${x.key.replace(/-/g, '')}`).join(' ')]);
   });
   const sizes = M.allSizes(); const has = new Set(sizes.map((x) => x.size));
   sizes.forEach(({ size, products, machines }) => {
     const other = size.includes('R') ? size.replace('R', '-') : size.replace('-', 'R');
-    const fits = [...new Set(machines.map((x) => x.x.name))].slice(0, 3).join(', ');
-    const path = require('./sizes').path(size) || (products.length ? `products/tires/?q=${encodeURIComponent(size)}` : `machines/${machines[0].m.slug}/?model=${machines[0].x.key}`);
+    const fits = [...new Set(machines.map((x) => L(x.m.name)))].slice(0, 3).join(', ');
+    const path = require('./sizes').path(size) || (products.length ? `products/tires/?q=${encodeURIComponent(size)}` : `machines/${machines[0].m.slug}/?size=${machines[0].x.key}`);
     add('s', size, [products.length ? [...new Set(products.map((p) => C.fullName(p)))].slice(0, 3).join(', ') : s('mc.onRequest'), fits].filter(Boolean).join(' · '), path, ['ban tire tyre 轮胎'], has.has(other) ? other : null);
   });
   const points = {}; M.machines.forEach((m) => m.points.forEach((x) => { if (x.product) (points[x.product] = points[x.product] || new Set()).add(every(x.point)).add(every(x.grade)); }));

@@ -19,12 +19,12 @@ test.describe('size matching', () => {
 });
 
 test.describe('search', () => {
-  const Q = [['HD785', /HD785/], ['hd 785-7', /HD785/], ['WA500', /WA500/], ['Hino 500', /Hino 500/], ['27.00R49', /27\.00R49/], ['29.5 r25', /29\.5R25/], ['N100', /N100/], ['15w40', /15W-40/], ['15W-40', /15W-40/], ['ISO VG 46', /DTE/]];
+  const Q = [['HD785', /27\.00R49/], ['hd 785-7', /27\.00R49/], ['WA500', /29\.5R25/], ['Hino 500', /11\.00/], ['27.00R49', /27\.00R49/], ['29.5 r25', /29\.5R25/], ['N100', /N100/], ['15w40', /15W-40/], ['15W-40', /15W-40/], ['ISO VG 46', /DTE/]];
   for (const lang of LANGS) {
     test(`common queries find the right thing (${lang})`, async ({ page }) => {
       await page.goto(`${lang}/`); await page.locator('[data-search-open]').click();
       const box = page.locator('#search-panel [data-search] input'); const out = page.locator('#search-panel [data-search-out]');
-      for (const [q, re] of [...Q, [{ id: 'ekskavator', en: 'excavator', 'zh-cn': '挖掘机' }[lang], /PC200|Excavator|Ekskavator|挖掘机/], [{ id: 'pin bucket', en: 'bucket pins', 'zh-cn': '铲斗销轴' }[lang], /XHP/]]) {
+      for (const [q, re] of [...Q, [{ id: 'ekskavator', en: 'excavator', 'zh-cn': '挖掘机' }[lang], /Excavator|Ekskavator|挖掘机/], [{ id: 'pin bucket', en: 'bucket pins', 'zh-cn': '铲斗销轴' }[lang], /XHP/]]) {
         await box.fill(q); await expect(out.locator('a[data-hit]').first(), q).toBeVisible();
         await expect(out, q).toContainText(re);
       }
@@ -70,23 +70,29 @@ test.describe('machine pages', () => {
       await page.goto(`en/machines/${m.slug}/`); const img = page.locator('.mp-pic:visible img').first();
       await expect.poll(() => img.evaluate((i) => i.naturalWidth), m.slug).toBeGreaterThan(0);
     }
-    // A reference picture names itself, and the tire label names the chosen model.
-    await page.goto('en/machines/articulated-dump-truck/'); await expect(page.locator('figcaption:visible')).toContainText('Volvo A60'); await expect(page.locator('.mp:visible')).toContainText('Volvo A40 · 29.5R25');
   });
-  test('wheel loader: model changes tires, address and message', async ({ page }) => {
+  test('machine, size and industry pages name no machine make', async ({ request }) => {
+    const Z = require('../src/lib/sizes'); const MAKES = /\b(Komatsu|Caterpillar|Hitachi|SANY|Volvo|XCMG|Scania|Hino|Isuzu|Fuso|Mercedes|Toyota|Bomag|Zoomlion|Tadano|Epiroc|Sandvik|Sinotruk|Hamm|Dynapac|Mitsubishi|Suzuki|Daihatsu)\b/i;
+    for (const lang of LANGS) for (const p of ['machines/', ...M.machines.map((m) => `machines/${m.slug}/`), ...Z.LIST.map((x) => Z.path(x)), 'industries/mining-construction/', 'industries/plants-power/', 'industries/transport-plantation/']) {
+      const t = await (await request.get(`${lang}/${p}`)).text(); const main = t.slice(t.indexOf('<main'), t.indexOf('</main>')).replace(/ (src|srcset|data-src)="[^"]*"/g, '').replace(/ESDM[\s\S]*?<\/details>/g, '');
+      const seen = decodeURIComponent(main.replace(/Caterpillar TO-4|Volvo VDS/g, '').replace(/<section class="cs[\s\S]*?<\/section>/g, '').replace(/%(?![0-9A-F]{2})/g, '%25')); const hit = seen.match(MAKES);
+      expect(hit && seen.slice(Math.max(0, hit.index - 60), hit.index + 40), `${lang}/${p}`).toBeNull();
+    }
+  });
+  test('wheel loader: size changes tires, address and message', async ({ page }) => {
     const errors = watchErrors(page); await page.goto('en/machines/wheel-loader/');
     await expect(page.locator('[data-tires]:visible')).toContainText('MS405');
     let msg = wa(await page.locator('[data-list-wa]').first().getAttribute('href'));
-    expect(msg).toContain('Ref: M-loader / WA500 / 29.5R25 / EN'); expect(msg).toContain(REMARK.en); expect(msg).not.toMatch(/undefined|null/);
-    await page.locator('[data-model="komatsu-wa470"]').click();
+    expect(msg).toContain('Ref: M-loader / 29.5R25 / EN'); expect(msg).toContain(REMARK.en); expect(msg).not.toMatch(/undefined|null/);
+    await page.locator('[data-model="26-5r25"]').click();
     await expect(page.locator('[data-tires]:visible')).toContainText('26.5R25'); await expect(page.locator('[data-tires]:visible')).toContainText('Available on request');
-    expect(page.url()).toContain('model=komatsu-wa470');
-    msg = wa(await page.locator('[data-list-wa]').first().getAttribute('href')); expect(msg).toContain('Ref: M-loader / WA470 / 26.5R25 / EN');
-    await page.reload(); await expect(page.locator('[data-model="komatsu-wa470"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(page.url()).toContain('size=26-5r25');
+    msg = wa(await page.locator('[data-list-wa]').first().getAttribute('href')); expect(msg).toContain('Ref: M-loader / 26.5R25 / EN');
+    await page.reload(); await expect(page.locator('[data-model="26-5r25"]')).toHaveAttribute('aria-pressed', 'true');
     expect(errors).toEqual([]);
   });
-  test('an unknown model in the address falls back to the first', async ({ page }) => {
-    await page.goto('en/machines/wheel-loader/?model=nope'); await expect(page.locator('[data-model="komatsu-wa500"]')).toHaveAttribute('aria-pressed', 'true');
+  test('an unknown size in the address falls back to the first', async ({ page }) => {
+    await page.goto('en/machines/wheel-loader/?size=nope'); await expect(page.locator('[data-model="29-5r25"]')).toHaveAttribute('aria-pressed', 'true');
   });
 });
 

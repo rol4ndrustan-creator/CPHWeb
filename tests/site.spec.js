@@ -477,6 +477,15 @@ test.describe('Industry stage', () => {
     await st.locator('[data-turn-in]').fill('0'); const a = await shot(); await st.locator('[data-turn-in]').fill('100');
     expect(await shot()).not.toBe(a);
   });
+  for (const w of [390, 768, 1440]) test(`every stage button and label can be tapped at ${w}px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 850 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const g of ['mining-construction', 'plants-power', 'transport-plantation']) {
+      await page.goto(`id/industries/${g}/`);
+      const covered = await page.evaluate(() => { const out = []; document.querySelectorAll('[data-ind-tabs] [role=tab]').forEach((t) => { t.click(); const st = document.querySelector('.ind-panel:not([hidden]) .stage');
+        st.querySelectorAll('[data-st]').forEach((b) => { b.click(); st.querySelectorAll('button, a, input').forEach((x) => { if (!x.checkVisibility()) return; x.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); const q = x.getClientRects()[0]; const e = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); if (e && e !== x && !x.contains(e) && !e.closest('[data-fab]')) out.push(`${t.textContent.trim()} / ${b.textContent}: ${x.textContent.trim().slice(0, 30)}`); }); }); }); return out; });
+      expect(covered, g).toEqual([]);
+    }
+  });
   test('power plants show the turbine and link to the power plant oil page; no motion when reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('id/industries/plants-power/#power');

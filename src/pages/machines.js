@@ -17,7 +17,7 @@ const tireRows = (model) => [...model.sizes.map((x) => [x, false]), ...(model.al
 
 function message(m, model) {
   const tires = model ? tireRows(model).map((r) => `- ${L(M.systems.tire)} ${r.size}: ${r.products.length ? r.products.slice(0, 4).map(C.fullName).join(' / ') : s('mc.onRequest')}`) : [];
-  return wa.link([t('msg.hello'), s('mc.msg'), `*${model ? `${model.name} (${L(m.name)})` : L(m.name)}*`, '', ...tires, ...m.points.map((p) => `- ${L(p.point)}: ${V.nameOf(p)}, ${L(p.grade)}`), '', t('msg.qty'), t('msg.site'), t('msg.company'), '', s('mc.remark'), `${t('msg.page')}: ${ctx.pub(pathOf(m))}${model ? `?model=${model.key}` : ''}`, M.ref(m, model, ctx.lang)]);
+  return wa.link([t('msg.hello'), s('mc.msg'), `*${L(m.name)}${model ? `, ${L(M.systems.tire)} ${model.name}` : ''}*`, '', ...tires, ...m.points.map((p) => `- ${L(p.point)}: ${V.nameOf(p)}, ${L(p.grade)}`), '', t('msg.qty'), t('msg.site'), t('msg.company'), '', s('mc.remark'), `${t('msg.page')}: ${ctx.pub(pathOf(m))}${model ? `?size=${model.key}` : ''}`, M.ref(m, model, ctx.lang)]);
 }
 
 const thumb = (p) => h`<span class="sl-img">${p.image ? C.img(p.image.src, '', { sizes: '64px' }) : ''}</span>`;
@@ -27,7 +27,7 @@ const prodCell = (p) => h`<a class="sl-p" href="${C.productUrl(p)}">${thumb(p)}<
 function tires(m, model, on) {
   return h`<tbody data-tires="${model.key}"${on ? '' : raw(' hidden')}>${tireRows(model).map((r) => row(L(M.systems.tire), r.alt ? s('mc.alt') : s(model.confidence === 'usual' ? 'mc.usual' : 'mc.factory'),
     r.products.length ? h`<div class="sl-ps">${r.products.slice(0, 6).map(prodCell)}</div>` : h`<span class="sl-req">${m.shop ? h`<a href="${ctx.url('about/retail/find-by-car/')}">${s('mc.finder')}</a>` : s('mc.onRequest')}</span>`,
-    require('../lib/sizes').href(r.size) ? h`<a class="mono" href="${require('../lib/sizes').href(r.size)}"><b>${r.size}</b></a>` : h`<b class="mono">${r.size}</b>`, r.products.length ? '' : m.shop ? '' : h`<a class="link" target="_blank" rel="noopener" data-wa href="${wa.link([t('msg.hello'), s('mc.msg'), `${model.name}: ${L(M.systems.tire)} ${r.size}`, '', t('msg.qty'), t('msg.site'), t('msg.company'), '', M.ref(m, model, ctx.lang)])}">${s('mc.askReq')}</a>`))}</tbody>`;
+    require('../lib/sizes').href(r.size) ? h`<a class="mono" href="${require('../lib/sizes').href(r.size)}"><b>${r.size}</b></a>` : h`<b class="mono">${r.size}</b>`, r.products.length ? '' : m.shop ? '' : h`<a class="link" target="_blank" rel="noopener" data-wa href="${wa.link([t('msg.hello'), s('mc.msg'), `${L(m.name)}: ${L(M.systems.tire)} ${r.size}`, '', t('msg.qty'), t('msg.site'), t('msg.company'), '', M.ref(m, model, ctx.lang)])}">${s('mc.askReq')}</a>`))}</tbody>`;
 }
 
 // Tracked and fixed machines: the search description must not offer tires.
@@ -52,7 +52,7 @@ function detail(m) {
     ${C.crumbs(crumbs)}
     <h1>${h1Of(m)}</h1>
     <p class="lede">${L(m.lead)}</p>
-    ${m.models.length ? h`<div class="md-models" role="group" aria-label="${s('mc.model')}">${m.models.map((x, i) => h`<button type="button" data-model="${x.key}" data-href="${message(m, x)}" aria-pressed="${i ? 'false' : 'true'}"><b>${x.name}</b>${x.sizes.length ? h`<span>${x.sizes.join(' / ')}</span>` : ''}</button>`)}</div>` : ''}
+    ${m.models.length ? h`<p class="md-pick">${s('mc.model')}</p><div class="md-models" role="group" aria-label="${s('mc.model')}">${m.models.map((x, i) => h`<button type="button" data-model="${x.key}" data-href="${message(m, x)}" aria-pressed="${i ? 'false' : 'true'}"><b class="mono">${x.name}</b></button>`)}</div>` : ''}
     <div class="md-act">${send('')}</div>
   </div>
   <div class="md-stage">${stage}</div>
@@ -84,7 +84,7 @@ function hub() {
     html: page({
       title: s('mc.hubH1'), description: s('mc.hubLead'), path: 'machines/', section: 'machines',
       body: h`<header class="md md-hub dark"><div class="wrap">${C.crumbs([{ label: s('nav.machines'), href: 'machines/' }])}<h1>${s('mc.hubH1')}</h1><p class="lede">${s('mc.hubLead')}</p>${require('../lib/searchbox').box()}</div></header>
-${M.groups.map((g) => h`<section class="sec sec-tight" aria-labelledby="g-${g.key}"><div class="wrap"><h2 class="h-m" id="g-${g.key}">${L(g.name)}</h2><ul class="mgrid">${M.machines.filter((m) => m.group === g.key).map((m) => { const pic = M.picOf(m, m.models[0]); return h`<li><a href="${ctx.url(pathOf(m))}"><span class="mgrid-img${pic ? '' : ' is-prod'}">${pic ? C.img(`vehicles/${pic.photo}`, '', { sizes: '300px', w: 960, h: 600 }) : C.productVisual(cover(m))}</span><b class="tc">${L(m.name)}</b><small>${m.models.slice(0, 3).map((x) => x.name).join(', ') || L(m.lead)}</small></a></li>`; })}</ul></div></section>`)}`,
+${M.groups.map((g) => h`<section class="sec sec-tight" aria-labelledby="g-${g.key}"><div class="wrap"><h2 class="h-m" id="g-${g.key}">${L(g.name)}</h2><ul class="mgrid">${M.machines.filter((m) => m.group === g.key).map((m) => { const pic = M.picOf(m, m.models[0]); return h`<li><a href="${ctx.url(pathOf(m))}"><span class="mgrid-img${pic ? '' : ' is-prod'}">${pic ? C.img(`vehicles/${pic.photo}`, '', { sizes: '300px', w: 960, h: 600 }) : C.productVisual(cover(m))}</span><b class="tc">${L(m.name)}</b><small>${m.models.slice(0, 3).map((x) => x.name).join(' · ') || L(m.lead)}</small></a></li>`; })}</ul></div></section>`)}`,
     }),
   };
 }

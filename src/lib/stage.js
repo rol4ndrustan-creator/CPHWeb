@@ -45,7 +45,8 @@ function three(k) {
   </div>`;
 }
 function photo(slug, key) {
-  const m = M.bySlug(slug); const model = m.models.find((x) => (key ? x.key === key : x.photo)) || m.models[0] || null;
+  const m = M.bySlug(slug); const known = m.known.find((x) => (key ? x.key === key : x.photo)) || null;
+  const model = known ? { ...known, name: L(m.name) } : m.models[0] || null;
   return h`${V.photo(m, model, { thumbs: true, sizes: '(max-width: 960px) 100vw, 50vw' })}<p class="st-note"><a class="link" href="${ctx.url(`machines/${m.slug}/`)}">${s('ind.allFor', { n: L(m.name) })}${C.icon('arrow')}</a></p>`;
 }
 function stage(slug) {

@@ -47,7 +47,7 @@ function sizePage(size) {
   const by = new Map(); machines.forEach(({ m, x }) => by.set(m, [...(by.get(m) || []), x]));
   const lead = s(list.length > 1 ? 'sz.lead' : 'sz.lead1', { c: list.length, n: size, b: brandList(list) });
   return { path, html: page({
-    title: `${name}: ${brandList(list)}`, description: `${lead} ${by.size ? s('sz.descFor', { m: [...new Set(machines.map((x) => x.x.name))].slice(0, 3).join(', ') }) : ''}`.trim(), path, section: 'products', waFab: msg,
+    title: `${name}: ${brandList(list)}`, description: `${lead} ${by.size ? s('sz.descFor', { m: [...new Set(machines.map((x) => L(x.m.name).toLowerCase().replace(/\bsuv/, 'SUV')))].slice(0, 3).join(', ') }) : ''}`.trim(), path, section: 'products', waFab: msg,
     jsonld: [crumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'ItemList', name, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: C.fullName(p), url: ctx.site + C.productUrl(p) })) }],
     body: h`<header class="md lp dark"><div class="wrap md-in">
   <div class="md-copy">${C.crumbs(crumbs)}<h1>${name}</h1><p class="lede">${lead}</p><div class="md-act">${send}</div></div>
@@ -61,7 +61,7 @@ function sizePage(size) {
   <div class="sl-foot"><p class="remark">${C.icon('info')}<span>${s('mc.remark')}</span></p>${send}</div>
 </div></section>
 <section class="sec sec-tight light2"><div class="wrap lp-two">
-  ${by.size ? h`<div><h2 class="h-s">${s('sz.machinesH', { n: size })}</h2><ul class="lp-list">${[...by].map(([m, xs]) => h`<li><a href="${u(`machines/${m.slug}/?model=${xs[0].key}`)}"><b>${L(m.name)}</b><span>${[...new Set(xs.map((x) => x.name))].join(', ')}</span></a></li>`)}</ul></div>` : ''}
+  ${by.size ? h`<div><h2 class="h-s">${s('sz.machinesH', { n: size })}</h2><ul class="lp-list">${[...by].map(([m, xs]) => h`<li><a href="${u(`machines/${m.slug}/?size=${xs[0].key}`)}"><b>${L(m.name)}</b><span>${L(m.lead)}</span></a></li>`)}</ul></div>` : ''}
   <div><h2 class="h-s">${s('sz.readH', { n: size })}</h2><dl class="lp-read"><div><dt class="mono">${width}</dt><dd>${s('sz.width')}</dd></div><div><dt class="mono">${build}</dt><dd>${s(build === 'R' ? 'sz.radial' : 'sz.bias')}</dd></div><div><dt class="mono">${rim}</dt><dd>${s('sz.rim')}</dd></div></dl>
     ${other ? h`<p class="small"><a class="link" href="${SZ.href(other)}">${s('sz.other', { n: other })}${C.icon('arrow')}</a></p>` : ''}</div>
 </div></section>

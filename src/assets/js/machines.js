@@ -68,17 +68,17 @@
     d.addEventListener('keydown', function (e) { if (panel.hidden ? (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(d.activeElement.tagName)) : e.key === 'Escape') { e.preventDefault(); toggle(panel.hidden); } });
   }
 
-  /* ---------- Machine page: model picker, kept in the address ---------- */
+  /* ---------- Machine page: tire size picker, kept in the address ---------- */
   $$('[data-machine]').forEach(function (box) {
     var btns = $$('[data-model]', box); if (!btns.length) return; var fab = $('[data-fab]');
     function pick(b, push) {
       var k = b.getAttribute('data-model'); btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       $$('[data-stage]', box).forEach(function (x) { x.hidden = x.getAttribute('data-stage') !== k; }); $$('[data-tires]', box).forEach(function (x) { x.hidden = x.getAttribute('data-tires') !== k; });
       $$('[data-list-wa]', box).concat(fab || []).forEach(function (a) { a.href = b.getAttribute('data-href'); });
-      if (push) { var u = new URL(location.href); u.searchParams.set('model', k); history.replaceState(null, '', u); $$('[data-lang-link]').forEach(function (a) { a.href = a.href.split('?')[0] + u.search; }); track('model', k); }
+      if (push) { var u = new URL(location.href); u.searchParams.set('size', k); history.replaceState(null, '', u); $$('[data-lang-link]').forEach(function (a) { a.href = a.href.split('?')[0] + u.search; }); track('size', k); }
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b, true); }); });
-    var want = new URLSearchParams(location.search).get('model'), hit = btns.filter(function (b) { return b.getAttribute('data-model') === want; })[0]; if (hit) pick(hit, false);
+    var want = new URLSearchParams(location.search).get('size'), hit = btns.filter(function (b) { return b.getAttribute('data-model') === want; })[0]; if (hit) pick(hit, false);
   });
 
   /* ---------- Part sequence: pre-rendered frames follow the scroll ---------- */

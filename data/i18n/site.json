@@ -2865,9 +2865,9 @@
       "zh": "适用于{n}的轮胎、发动机油、液压油、齿轮油、润滑脂和蓄电池：{m}。由 CPH 从望加锡、肯达里、帕卢、莫罗瓦利和雅加达供应。"
     },
     "model": {
-      "en": "Model",
-      "id": "Model",
-      "zh": "型号"
+      "en": "Choose the tire size",
+      "id": "Pilih ukuran ban",
+      "zh": "选择轮胎规格"
     },
     "tableH": {
       "en": "What We Supply for {n}",
@@ -2962,9 +2962,9 @@
       "zh": "搜索设备、轮胎规格、产品或油品牌号"
     },
     "ph": {
-      "en": "WA500, 29.5R25, 15W-40",
-      "id": "WA500, 29.5R25, 15W-40",
-      "zh": "WA500, 29.5R25, 15W-40"
+      "en": "Wheel loader, 29.5R25, 15W-40",
+      "id": "Wheel loader, 29.5R25, 15W-40",
+      "zh": "装载机, 29.5R25, 15W-40"
     },
     "btn": {
       "en": "Search",
@@ -3094,8 +3094,8 @@
     },
     "descFor": {
       "en": "For {m} and similar units.",
-      "id": "Untuk {m} dan unit sekelasnya.",
-      "zh": "适用于 {m} 及同级设备。"
+      "id": "Untuk {m} dan unit sejenis.",
+      "zh": "适用于{m}及同类设备。"
     },
     "ask": {
       "en": "Ask for {n}",
