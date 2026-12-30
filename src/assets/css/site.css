@@ -218,7 +218,7 @@ dl, dd { margin: 0; }
 .sheet-foot { margin-top: auto; display: grid; gap: 16px; }
 .sheet .lang { display: flex; }
 
-@media (min-width: 1100px) {
+@media (min-width: 1240px) {
   .nav { display: block; }
   .burger, .sheet { display: none; }
   .hdr .lang { display: flex; }
@@ -2212,10 +2212,9 @@ body.hdr-up .subnav { top: 0; }
 .mega-big a { font: 600 var(--t-2xl)/1.1 var(--f-display); color: #fff; text-decoration: none; }
 .mega-big a:hover { color: var(--red); }
 .mega-sub { display: block; font-size: var(--t-xs); color: var(--mid); margin-top: 2px; }
-/* Seven top-level items: keep labels on one line and tighten between 1100 and 1359px */
+/* Eight top-level items from 1240px; the phone menu serves everything below */
 .nav-link { white-space: nowrap; }
 @media (max-width: 1359px) { .nav-link { padding: 0 8px; } .nav-link::after { left: 8px; right: 8px; } .hdr-act .lang { gap: 2px; } }
-@media (max-width: 1219px) { .nav-link { font-size: .8125rem; padding: 0 6px; } .nav-link::after { left: 6px; right: 6px; } .hdr-cta span:not(.sr-only) { display: none; } .hdr-cta { padding: 0 14px; } }
 .rt-line-img { position: relative; }
 .rt-line-show { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 8px; }
 .rt-line-show img { flex: 1; min-width: 0; aspect-ratio: 1 !important; object-fit: contain !important; background: rgba(255,255,255,.92); border-radius: 50%; padding: 6px; }

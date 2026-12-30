@@ -101,7 +101,7 @@
       "zh": "门店供货"
     },
     "partners": {
-      "en": "For shops",
+      "en": "For Shops",
       "id": "Untuk Toko",
       "zh": "门店专区"
     },
@@ -209,6 +209,31 @@
       "en": "Makassar, since 1972",
       "id": "Makassar, sejak 1972",
       "zh": "望加锡，始于1972年"
+    },
+    "svcShort": {
+      "en": "Services",
+      "id": "Layanan",
+      "zh": "技术服务"
+    },
+    "shopHub": {
+      "en": "All shop products",
+      "id": "Semua produk toko",
+      "zh": "全部门店产品"
+    },
+    "wsAll": {
+      "en": "About the workshops",
+      "id": "Tentang bengkel",
+      "zh": "汽修厂介绍"
+    },
+    "wsLoc": {
+      "en": "Five workshops",
+      "id": "Lima lokasi",
+      "zh": "五家门店"
+    },
+    "wsBook": {
+      "en": "Book a service",
+      "id": "Pesan servis",
+      "zh": "预约服务"
     }
   },
   "home": {

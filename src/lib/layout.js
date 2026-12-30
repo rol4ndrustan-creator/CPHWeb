@@ -28,24 +28,27 @@ const heroProduct = { tires: 'tires/ms405', lubricants: 'lubricants/mobil-delvac
 const TOP_BRANDS = Object.entries(products.reduce((m, p) => { m[p.brand] = (m[p.brand] || 0) + 1; return m; }, {})).sort((x, y) => y[1] - x[1]).slice(0, 6);
 const catImg = (slug) => { const p = products.find((x) => x.id === heroProduct[slug]); return p && p.image ? ctx.asset('img/' + p.image.src) : ''; };
 
-// The company first, then what it sells. Tools, machines and guides all sit under Resources; shops under Products.
+// One heading per subject: company, products, industries, services, shops, workshop, then tools and guides.
+// `icon` is shown in the phone menu.
 const NAV = [
-  { key: 'about', href: 'about/', mega: 'about', match: ['workshop'] },
-  { key: 'products', href: 'products/', mega: 'products', match: ['partners'] },
-  { key: 'indsvc', href: 'industries/', mega: 'indsvc', match: ['industries', 'services'] },
-  { key: 'resources', href: 'resources/', mega: 'resources', match: ['machines', 'tools'] },
-  { key: 'contact', href: 'contact/' },
+  { key: 'about', href: 'about/', mega: 'about', icon: 'users' },
+  { key: 'products', href: 'products/', mega: 'products', icon: 'grid' },
+  { key: 'industries', href: 'industries/', mega: 'industries', icon: 'factory' },
+  { key: 'services', label: 'svcShort', href: 'services/', mega: 'services', icon: 'gauge' },
+  { key: 'partners', href: 'about/retail/', mega: 'partners', icon: 'box' },
+  { key: 'workshop', href: 'about/workshop/', mega: 'workshop', icon: 'wrench' },
+  { key: 'resources', href: 'resources/', mega: 'resources', match: ['machines', 'tools'], icon: 'book' },
+  { key: 'contact', href: 'contact/', icon: 'mail' },
 ];
+const navLabel = (n) => s('nav.' + (n.label || n.key));
 const MC = require('./machines');
 const SB = require('./searchbox');
 const SUB = {
-  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')], ['about/workshop/', s('nav.workshop')]],
+  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')]],
   tools: () => [['machines/', s('nav.findMachine')], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : []), ['resources/inside-the-tire/', s('nav.inside')]],
   knowledge: () => [...require('../pages/knowledge').CH.map((c) => [`resources/${c.slug}/`, L(c.name)]), ['resources/', s('nav.guidesDocs')]],
   resources: () => [...SUB.knowledge(), ...SUB.tools()],
-  shops: () => [...SHOP().flatMap((c) => c.lines.filter((x) => x.line).map((x) => [x.href, L(x.line.name)])), ['about/retail/', s('nav.retail')]],
-  indsvc: () => [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]), ['industries/', s('nav.allIndustries')], ...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]), ['services/', s('nav.allServices')]],
-  products: () => [['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)]), ['about/retail/', s('nav.partners')]],
+  products: () => [['products/', s('nav.allProducts')], ...categories.map((c) => [`products/${c.slug}/`, L(c.name)])],
   industries: () => [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]), ['industries/', s('nav.allIndustries')]],
   services: () => [...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]), ['services/', s('nav.allServices')]],
 };
@@ -57,24 +60,47 @@ const RETAIL = () => require('../../data/retail/lines.json').filter((l) => l.pub
 const FINDER = () => require('../pages/retail').hasFinder();
 const SHOP = () => require('../pages/retail/catalog').byCategory();
 
+const WSHOPS = () => require('../pages/business').WORKSHOPS;
+const shopLines = (c) => c.lines.map((x) => [x.href, x.line ? L(x.line.name) : L(x.label)]);
+
+// Phone menu: [groups of links, closing "all" link]. A group is [heading or null, [[href, label, icon]]].
+const CAT_IC = { tires: 'tyre', lubricants: 'drop', grease: 'cog', batteries: 'battery' };
+const SHEET = {
+  about: () => [[[null, SUB.about()]]],
+  products: () => [[[null, categories.map((c) => [`products/${c.slug}/`, L(c.name), CAT_IC[c.slug]])]], ['products/', s('nav.allProducts')]],
+  industries: () => [[[null, IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name), g.icon])]], ['industries/', s('nav.allIndustries')]],
+  services: () => [[[null, SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name), g.icon])]], ['services/', s('nav.allServices')]],
+  partners: () => [SHOP().map((c) => [c.name, shopLines(c)]), ['about/retail/', s('nav.shopHub')]],
+  workshop: () => [[[s('nav.wsLoc'), WSHOPS().map((w) => [`about/workshop/#ws-${w.key}`, w.name.replace('Mahaputra ', ''), 'pin']).concat([['about/workshop/#booking', s('nav.wsBook'), 'clipboard']])]], ['about/workshop/', s('nav.wsAll')]],
+  resources: () => [[[s('nav.productGuides'), SUB.knowledge()], [s('nav.tools'), SUB.tools()]]],
+};
+const sheetSub = (key) => {
+  const [groups, all] = SHEET[key]();
+  return h`<div class="sheet-sub">${groups.map(([head, items]) => h`${head ? h`<p>${head}</p>` : ''}<ul${items.some((x) => x[1].length > 24) ? raw(' class="one"') : ''}>${items.map(([href, label, ic]) => h`<li><a href="${u(href)}">${ic ? C.icon(ic) : ''}<span>${label}</span></a></li>`)}</ul>`)}${all ? h`<a class="sheet-all" href="${u(all[0])}">${all[1]}${C.icon('arrow')}</a>` : ''}</div>`;
+};
+
 const MEGA = {
   resources: () => h`<div><h3>${s('nav.productGuides')}</h3>${list(SUB.knowledge())}</div>
     <div><h3>${s('nav.tools')}</h3>${list(SUB.tools())}</div>
     <a class="mega-feat" href="${u('resources/')}">${C.img('makassar-tire-stacks', '')}<span class="tc">${s('nav.resources')}</span></a>`,
-  indsvc: () => h`<div data-mfeat="0"><h3>${s('nav.industries')}</h3><ul>${IG.GROUPS.map((g) => h`<li><a href="${u(`industries/${g.slug}/`)}"><span class="mi">${C.icon(g.icon)}${L(g.name)}</span></a></li>`)}<li><a href="${u('industries/')}"><span>${s('nav.allIndustries')}</span></a></li></ul></div>
-    <div data-mfeat="1"><h3>${s('nav.services')}</h3><ul>${SG.GROUPS.map((g) => h`<li><a href="${u(`services/${g.slug}/`)}"><span class="mi">${C.icon(g.icon)}${L(g.name)}</span></a></li>`)}<li><a href="${u('services/')}"><span>${s('nav.allServices')}</span></a></li></ul></div>
-    <a class="mega-feat mega-swap" href="${u('industries/')}">${['stock/ind-construction', 'field/dual-pressure', 'stock/ind-ports'].map((src, n) => C.img(src, '', { cls: n ? '' : 'on' }))}<span class="tc">${s('nav.indsvc')}</span></a>`,
+  partners: () => h`${SHOP().map((c) => h`<div><h3>${C.icon(c.icon)}${c.name}</h3>${list(shopLines(c))}</div>`)}
+    <a class="mega-feat" href="${u('about/retail/')}">${C.img('makassar-tire-stacks', '')}<span class="tc">${s('nav.shopHub')}</span></a>`,
+  workshop: () => h`<div><h3>${s('nav.wsLoc')}</h3>${list(WSHOPS().map((w) => [`about/workshop/#ws-${w.key}`, w.name]))}</div>
+    <a class="mega-feat" href="${u('about/workshop/')}">${C.img('workshop/pitgo-frontage', '')}<span class="tc">${s('nav.wsAll')}</span></a>
+    <a class="mega-feat" href="${u('about/workshop/')}#booking">${C.img('workshop/service-yard', '')}<span class="tc">${s('nav.wsBook')}</span></a>`,
   about: () => h`<div><h3>${s('nav.about')}</h3>${list(SUB.about())}</div>
     <a class="mega-feat" href="${u('about/network/')}">${C.img('kendari-drum-hall', '')}<span class="tc">${s('nav.network')}</span></a>
     <a class="mega-feat" href="${u('about/history/')}">${C.img('makassar-branch-frontage', '')}<span class="tc">${s('nav.history')} · 1972</span></a>`,
   products: () => h`<div><h3>${s('nav.products')}</h3><ul class="mega-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><strong>${L(c.name)}</strong><img src="${catImg(c.slug)}" alt="" loading="lazy"></a></li>`)}</ul></div>
     <div><h3>${s('home.brandsH')}</h3>${list(TOP_BRANDS.map(([b, n]) => [`products/?brand=${b}`, C.brandName(b), n]))}</div>
-    <div><h3>${s('nav.partners')}</h3>${list(SUB.shops())}</div>`,
+    <a class="mega-feat" href="${u('products/')}">${C.img('makassar-drum-aisle', '')}<span class="tc">${s('nav.allProducts')}</span></a>`,
   industries: () => h`${IG.GROUPS.map((g, n) => h`<div data-mfeat="${n}"><h3><a href="${u(`industries/${g.slug}/`)}">${C.icon(g.icon)}${L(g.short)}</a></h3><ul>${g.industries.map((x) => h`<li><a href="${IG.href(x)}"><span class="mi">${C.icon(IG.ICON[x])}${L(industries.find((y) => y.slug === x).name)}</span></a></li>`)}</ul></div>`)}
     <a class="mega-feat mega-swap" href="${u('industries/')}">${['stock/ind-construction', 'stock/ind-smelters', 'stock/ind-ports'].map((src, n) => C.img(src, '', { cls: n ? '' : 'on' }))}<span class="tc">${s('nav.allIndustries')}</span></a>`,
   services: () => h`${SG.GROUPS.map((g, n) => h`<div data-mfeat="${n}"><h3><a href="${u(`services/${g.slug}/`)}">${C.icon(g.icon)}${L(g.short)}</a></h3><ul>${g.services.map((x) => h`<li><a href="${SG.href(x)}"><span class="mi">${C.icon(SG.ICON[x])}${L(services.find((y) => y.slug === x).name)}</span></a></li>`)}</ul></div>`)}
     <a class="mega-feat mega-swap" href="${u('services/')}">${['field/dual-pressure', 'field/hydro-oil-sample', 'field/hydro-sampling'].map((src, n) => C.img(src, '', { cls: n ? '' : 'on' }))}<span class="tc">${s('nav.allServices')}</span></a>`,
 };
+
+const MEGA_CLS = { industries: ' mega-4', services: ' mega-4', partners: ' mega-5' };
 
 const langSwitch = (path) => h`<ul class="lang" aria-label="Language">
   ${Object.keys(ctx.LANGS).map((l) => h`<li><a href="${ctx.url(path, l)}" hreflang="${ctx.LANGS[l].html}" lang="${ctx.LANGS[l].html}" data-lang-link${l === ctx.lang ? raw(' aria-current="true"') : ''}>${t('lang.short', {}, l)}</a></li>`)}
@@ -87,8 +113,8 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
     <nav class="nav" aria-label="Main">
       <ul class="nav-list">
         ${NAV.map((n) => h`<li class="nav-item"${n.mega ? raw(' data-mega') : ''}>
-          <a class="nav-link" href="${u(n.href)}"${n.key === section || (n.match || []).includes(section) ? raw(' aria-current="page"') : ''}${n.mega ? raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`) : ''}>${s('nav.' + n.key)}${n.mega ? C.icon('chev') : ''}</a>
-          ${n.mega ? h`<div class="mega" id="mega-${n.key}"><div class="wrap mega-in">${MEGA[n.mega]()}</div></div>` : ''}
+          <a class="nav-link" href="${u(n.href)}"${n.key === section || (n.match || []).includes(section) ? raw(' aria-current="page"') : ''}${n.mega ? raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`) : ''}>${navLabel(n)}${n.mega ? C.icon('chev') : ''}</a>
+          ${n.mega ? h`<div class="mega" id="mega-${n.key}"><div class="wrap mega-in${MEGA_CLS[n.mega] || ''}">${MEGA[n.mega]()}</div></div>` : ''}
         </li>`)}
       </ul>
     </nav>
@@ -103,14 +129,12 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
 </header>
 <div class="sheet" id="sheet" data-sheet>
   <ul class="sheet-list">
-    <li><a href="${u('')}">${s('nav.home')}</a></li>
-    ${NAV.map((n) => (n.mega ? h`<li><details><summary>${s('nav.' + n.key)}${C.icon('plus')}</summary><ul class="sheet-sub">${SUB[n.mega]().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}</ul></details></li>`
-    : h`<li><a href="${u(n.href)}">${s('nav.' + n.key)}${C.icon('arrow')}</a></li>`))}
+    <li${section === 'home' ? raw(' class="cur"') : ''}><a href="${u('')}">${C.icon('home', 'lead')}<span>${s('nav.home')}</span></a></li>
+    ${NAV.map((n) => { const cur = n.key === section || (n.match || []).includes(section) ? raw(' class="cur"') : ''; return n.mega
+    ? h`<li${cur}><details name="sheet"><summary>${C.icon(n.icon, 'lead')}<span>${navLabel(n)}</span>${C.icon('plus', 'tog')}</summary>${sheetSub(n.mega)}</details></li>`
+    : h`<li${cur}><a href="${u(n.href)}">${C.icon(n.icon, 'lead')}<span>${navLabel(n)}</span>${C.icon('arrow', 'tog')}</a></li>`; })}
   </ul>
-  <div class="sheet-foot">
-    ${C.waBtn(`${s('nav.talk')} · ${wa.display}`, wa.msg.general(path))}
-    ${langSwitch(path)}
-  </div>
+  <div class="sheet-foot">${C.waBtn(`${s('nav.talk')} · ${wa.display}`, wa.msg.general(path))}</div>
 </div>`;
 
 // Closing contact card on every page: three ways to reach CPH, WhatsApp first.
@@ -142,11 +166,11 @@ const footer = (path, fab) => h`<footer class="ftr">
         <p>${t('foot.about')}</p>
         <p><a href="mailto:${company.email.value}">${company.email.value}</a><br><a href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>WhatsApp ${wa.display}</a></p>
       </div>
-      <nav aria-label="${s('nav.about')}"><h3>${s('nav.about')}</h3><ul>${SUB.about().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}<li><a href="${u('contact/')}">${s('nav.contact')}</a></li></ul></nav>
-      <nav aria-label="${s('nav.products')}"><h3>${s('nav.products')}</h3><ul>${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}">${L(c.name)}</a></li>`)}<li><a href="${u('products/')}">${s('nav.allProducts')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.about')}"><h3>${s('nav.about')}</h3><ul>${SUB.about().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}<li><a href="${u('about/workshop/')}">${s('nav.workshop')}</a></li><li><a href="${u('contact/')}">${s('nav.contact')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.products')}"><h3>${s('nav.products')}</h3><ul>${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}">${L(c.name)}</a></li>`)}<li><a href="${u('products/')}">${s('nav.allProducts')}</a></li><li><a href="${u('about/retail/')}">${s('nav.partners')}</a></li></ul></nav>
       <nav aria-label="${s('nav.industries')}"><h3>${s('nav.industries')}</h3><ul>${IG.GROUPS.map((g) => h`<li><a href="${u(`industries/${g.slug}/`)}">${L(g.short)}</a></li>`)}<li><a href="${u('industries/')}">${s('nav.allIndustries')}</a></li></ul></nav>
       <nav aria-label="${s('nav.services')}"><h3>${s('nav.services')}</h3><ul>${SG.GROUPS.map((g) => h`<li><a href="${u(`services/${g.slug}/`)}">${L(g.name)}</a></li>`)}<li><a href="${u('services/')}">${s('nav.allServices')}</a></li></ul></nav>
-      <nav aria-label="${s('nav.resources')}"><h3>${s('nav.resources')}</h3><ul>${[['resources/', s('nav.productGuides')], ...SUB.tools(), ['about/retail/', s('nav.partners')]].map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}</ul></nav>
+      <nav aria-label="${s('nav.resources')}"><h3>${s('nav.resources')}</h3><ul>${[['resources/', s('nav.productGuides')], ...SUB.tools()].map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}</ul></nav>
     </div>
     <div class="ftr-big" aria-hidden="true"></div>
     <div class="ftr-legal">

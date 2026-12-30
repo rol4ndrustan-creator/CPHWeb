@@ -157,7 +157,7 @@ h1, h2, h3, h4 { font-weight: 650; letter-spacing: -.018em; line-height: 1.1; }
 .logo-t b { display: block; font: 700 1rem/1.15 var(--f-display); letter-spacing: -.01em; white-space: nowrap; } .logo-t small { display: block; margin-top: 2px; font-size: .75rem; line-height: 1.2; color: #C9CDD2; white-space: nowrap; }
 @media (min-width: 1240px) { .logo-t { display: block; } }
 /* The floating WhatsApp button already serves phones, so the header gives that space to the company name */
-@media (max-width: 1099px) { .hdr-cta { display: none; } .logo-t { display: block; } } @media (max-width: 480px) { .hdr .logo { gap: 8px; } .logo-t b { white-space: normal; width: min-content; font-size: .8125rem; line-height: 1.1; } .logo-t small { display: none; } .hdr .logo img { height: 40px; padding: 4px 5px; } }
+@media (max-width: 1239px) { .hdr-cta { display: none; } .logo-t { display: block; } } @media (max-width: 480px) { .hdr .logo { gap: 8px; } .logo-t b { white-space: normal; width: min-content; font-size: .8125rem; line-height: 1.1; } .logo-t small { display: none; } .hdr .logo img { height: 40px; padding: 4px 5px; } }
 .hero.hc::after { content: ""; position: absolute; inset: 0 0 auto; height: 130px; z-index: -1; background: linear-gradient(180deg, rgba(12,13,15,.92), rgba(12,13,15,0)); }
 body[data-lang="zh"] .hero.hc h1 { font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem); line-height: 1.35; }
 .hdr .lang a { white-space: nowrap; }
@@ -189,3 +189,19 @@ body[data-lang="zh"] .hero.hc h1 { font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
 }
 /* Folded rows that follow each other read as one list */
 section:has(> .wrap > .fold:only-child) { padding-block: clamp(20px, 2.5vw, 32px); } section:has(> .wrap > .fold:only-child) + section:has(> .wrap > .fold:only-child) { padding-top: 0; margin-top: calc(-1 * clamp(10px, 1.3vw, 18px)); }
+
+/* Menu: eight headings */
+.mega-in.mega-5 { grid-template-columns: repeat(4, minmax(0, 1fr)) 1.1fr; gap: 28px; } .mega h3 { display: flex; align-items: center; gap: 8px; } .ws-loc { scroll-margin-top: calc(var(--hdr) + 20px); }
+@media (min-width: 1240px) and (max-width: 1439px) { .hdr-cta span:not(.sr-only) { display: none; } .hdr .nav-link { padding: 0 5px; } .hdr-cta { padding: 0 13px; } }
+@media (min-width: 1240px) { .hdr-in { gap: 14px; } .hdr-s span, .logo-t small { display: none; } .nav-link { padding: 0 7px; } .nav-link::after { left: 7px; right: 7px; } .logo-t b { white-space: normal; width: min-content; font-size: .875rem; } }
+/* Phone menu: one compact row per heading with an icon; opened rows show their links as cells; WhatsApp stays in view */
+.sheet { padding: calc(var(--hdr) + 6px) var(--gut) 0; gap: 0; } .sheet-list > li > a, .sheet-list summary { justify-content: flex-start; gap: 14px; min-height: 52px; padding: 0; font: 600 1.125rem/1.2 var(--f-display); }
+.sheet-list .lead { width: 20px; height: 20px; flex: none; color: #969CA3; } .sheet-list .tog { width: 18px; height: 18px; flex: none; margin-left: auto; color: #C9CDD2; } .sheet-list summary .lead { transform: none !important; }
+.sheet-list .cur > a, .sheet-list .cur summary { box-shadow: inset 3px 0 var(--red); padding-left: 12px; } .sheet-list details[open] .lead, .sheet-list .cur .lead { color: #FF6B80; }
+.sheet-sub { display: block; padding: 2px 0 16px; } .sheet-sub p { margin: 12px 0 6px; font-size: .8125rem; font-weight: 600; color: #969CA3; } .sheet-sub p:first-child { margin-top: 0; }
+.sheet-sub ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .sheet-sub ul.one { grid-template-columns: minmax(0, 1fr); } .sheet-sub ul + ul { margin-top: 6px; }
+.sheet-sub li a { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; background: #1B1F23; border-radius: var(--r-s); color: #E8EAEC; font-size: .9375rem; line-height: 1.25; } .sheet-sub li a:active { background: #2A3036; } .sheet-sub li .i { width: 18px; height: 18px; flex: none; color: #969CA3; }
+.sheet-all { display: inline-flex !important; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-weight: 600; color: #fff !important; } .sheet-all .i { width: 16px; height: 16px; }
+.sheet-foot { position: sticky; bottom: 0; margin: auto calc(-1 * var(--gut)) 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background: var(--ink); border-top: 1px solid var(--line-d); } .sheet-foot .btn { width: 100%; justify-content: center; }
+.sheet-list > li:last-child { border-bottom: 0; } .sheet a:focus-visible, .sheet summary:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (min-width: 700px) { .sheet-sub ul, .sheet-sub ul.one { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

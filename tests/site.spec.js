@@ -83,6 +83,25 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
   });
 
+  test('industries, services, shops and the workshop each have their own heading, and the header fits', async ({ page }) => {
+    const HEADS = ['Tentang CPH', 'Produk', 'Industri', 'Layanan', 'Untuk Toko', 'Bengkel Mahaputra', 'Referensi', 'Kontak'];
+    for (const lang of ['id', 'en', 'zh-cn']) for (const width of [1240, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 }); await page.goto(`${lang}/about/workshop/`);
+      const r = await page.evaluate(() => { const q = (x) => document.querySelector(x).getBoundingClientRect(); return { logo: q('.hdr .logo').right, l: q('.nav-list').left, r: q('.nav-list').right, act: q('.hdr-act').left, end: q('.hdr-act').right, w: q('.hdr-in').right }; });
+      expect(r.logo, `${lang} ${width}`).toBeLessThanOrEqual(r.l); expect(r.r, `${lang} ${width}`).toBeLessThanOrEqual(r.act); expect(r.end, `${lang} ${width}`).toBeLessThanOrEqual(r.w + 1);
+    }
+    await page.goto('id/about/workshop/');
+    expect((await page.locator('.nav-link').allInnerTexts()).map((x) => x.trim())).toEqual(HEADS);
+    await expect(page.locator('.nav-link[aria-current]')).toHaveText('Bengkel Mahaputra');
+    await page.setViewportSize({ width: 390, height: 700 }); await page.locator('[data-burger]').click();
+    expect((await page.locator('.sheet-list > li').allInnerTexts()).map((x) => x.trim())).toEqual(['Beranda', ...HEADS]);
+    // One section open at a time; a workshop link closes the menu and lands on that branch.
+    await page.locator('.sheet summary').nth(2).click(); await page.locator('.sheet summary').nth(5).click();
+    await expect(page.locator('.sheet details[open]')).toHaveCount(1);
+    await page.locator('.sheet a[href$="#ws-hertasning"]').click();
+    await expect(page.locator('#sheet')).toBeHidden(); await expect(page.locator('#ws-hertasning')).toBeInViewport();
+  });
+
   test('mobile menu on a shop page does not open the catalogue viewer; thumbnails still do', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('id/about/retail/dunlop-falken/reading-a-tyre/');

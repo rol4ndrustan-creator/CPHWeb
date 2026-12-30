@@ -62,7 +62,7 @@ window.CPHpub = function (href) {
   var burger = $('[data-burger]');
   function toggleMenu(v) { body.classList.toggle('menu-open', v); burger.setAttribute('aria-expanded', v ? 'true' : 'false'); if (lenis) { if (v) lenis.stop(); else lenis.start(); } if (!v) burger.focus(); }
   if (burger) burger.addEventListener('click', function () { toggleMenu(!body.classList.contains('menu-open')); });
-  $$('.sheet a').forEach(function (a) { a.addEventListener('click', function () { body.classList.remove('menu-open'); }); });
+  $$('.sheet a').forEach(function (a) { a.addEventListener('click', function () { body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); if (lenis) lenis.start(); }); });
 
   /* ---------- Language links keep the query string (filters) ---------- */
   $$('[data-lang-link]').forEach(function (a) { if (location.search) a.href = a.href.split('?')[0] + location.search; });

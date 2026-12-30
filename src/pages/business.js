@@ -130,7 +130,7 @@ function workshop() {
 </div></section>
 <section class="sec-tight ws-branches" id="lokasi"><div class="wrap">
   <div class="pf-hrow"><h2 class="pf-h">${L(WS.locH)}</h2><p class="muted small">${L(WS.locLead)}</p></div>
-  <div class="ws-locs">${WORKSHOPS.map((w, i) => h`<article class="ws-loc rv rv-d${(i % 3) + 1}${w.photo ? ' has-photo' : ''}">
+  <div class="ws-locs">${WORKSHOPS.map((w, i) => h`<article id="ws-${w.key}" class="ws-loc rv rv-d${(i % 3) + 1}${w.photo ? ' has-photo' : ''}">
     ${w.photo ? h`<figure>${C.img(w.photo, w.name, { sizes: '(max-width: 960px) 100vw, 33vw' })}</figure>` : h`<div class="ws-loc-ph" aria-hidden="true"><img src="${ctx.asset('img/workshop/mahaputra-logo.webp')}" alt="" width="56" height="47" loading="lazy"><span>${w.name.replace('Mahaputra ', '')}</span></div>`}
     <div class="ws-loc-b">
       <p class="role">${L(w.tag)}</p>
@@ -242,4 +242,4 @@ ${knowledgeRow()}
   return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink, scripts: ['retail.js'] }) };
 }
 
-module.exports = Object.assign(() => [workshop(), retail()], { guidesBlock: guides, catsBlock: categories, findBlock, knowledgeRow });
+module.exports = Object.assign(() => [workshop(), retail()], { guidesBlock: guides, catsBlock: categories, findBlock, knowledgeRow, WORKSHOPS });
