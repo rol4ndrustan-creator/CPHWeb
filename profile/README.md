@@ -76,3 +76,13 @@ Machines with no photo show their products across the full width. Put a cut-out 
 
 - No machine photo: mining dump truck, articulated dump truck, vibratory roller, mobile crane, mining drill.
 - Products marked "Photo on request": MAXAM MS305 and MS968A, Hankook DM06 and AH31, Mobil Delvac Modern 15W-40 Super Fleet, Mobil Delvac Modern Coolant.
+
+## Compact PDF
+
+`npm run pdf` writes `dist/CPH-Company-Profile.pdf`: 19 A4 landscape pages, about 4 MB, for email and WhatsApp. It uses the same data as the live deck.
+
+- `pdf/pages.js`: page content. The build stops if a catalogue product is missing from the PDF.
+- `pdf/industries.js`: the nine industries, shortened from `data/industries.json` on the live site.
+- `pdf/pdf.css`: layout. The build prints "DOES NOT FIT" when something spills off a page.
+- `pdf/images.py`: shrinks the photos (needs Python with Pillow).
+- `assets/pdf/`: the PDF's own photos. `ind-ports` and `ind-plantation` are Wikimedia Commons photos, credited on the last page. `dump-3d` is a picture of the deck's own 3D truck.

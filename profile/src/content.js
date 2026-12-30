@@ -34,7 +34,7 @@ export const SIZES = [['Mining and Earthmoving', ['29.5R25', '23.5R25', '23.5-25
 
 /* === HISTORY === photos show the sites as they are today */
 const T = Object.fromEntries(D.timeline.map((t) => [t.year, t.text]));
-const ERAS = [
+export const ERAS = [
   ['1972', 'A Workshop in Makassar', [['1972', T[1972]]], 's-mahaputra-frontage', 'Bengkel Mahaputra, Makassar, today'],
   ['1993', 'First Step Out of Makassar', [['1993', T[1993]]], 's-kendari-tire-yard', 'Kendari branch today'],
   ['1996', 'The Company Is Formed', [['1996', T[1996]]], 's-makassar-branch-frontage', 'Makassar head office today'],
