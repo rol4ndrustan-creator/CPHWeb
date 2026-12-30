@@ -6,7 +6,8 @@ const names = fs.readdirSync(path.join(root, 'assets/img')).filter((f) => f.ends
 const stub = { name: 'photos', setup(b) { b.onLoad({ filter: /assets[\\/]img[\\/]index\.js$/ }, () => ({ contents: `export default {${names.map((n) => `'${n}':'data:,'`)}}` })); } };
 await build({ entryPoints: [path.join(dir, 'pages.js')], bundle: true, platform: 'node', format: 'esm', outfile: path.join(tmp, 'pages.mjs'), plugins: [stub], logLevel: 'warning' });
 const { html, jobs } = await import(pathToFileURL(path.join(tmp, 'pages.mjs')));
-for (const j of Object.values(jobs)) j.src = j.key.startsWith('x-') ? path.join(root, 'assets/pdf', j.key.slice(2) + '.jpg') : path.join(root, 'assets/img', j.key + '.webp');
+for (const j of Object.values(jobs)) j.src = j.key.startsWith('y-') ? path.join(root, 'private', j.key.slice(2) + '.jpg') : j.key.startsWith('x-') ? path.join(root, 'assets/pdf', j.key.slice(2) + '.jpg') : path.join(root, 'assets/img', j.key + '.webp');
+const gone = Object.values(jobs).filter((j) => !fs.existsSync(j.src)); if (gone.length) throw new Error('Photos missing (for private/ see pdf/btr.py): ' + gone.map((j) => j.key));
 fs.writeFileSync(path.join(tmp, 'jobs.json'), JSON.stringify(jobs)); execFileSync('python3', ['-I', path.join(dir, 'images.py'), path.join(tmp, 'jobs.json'), path.join(tmp, 'img.json')], { stdio: 'inherit' });
 const img = JSON.parse(fs.readFileSync(path.join(tmp, 'img.json'), 'utf8')), font = (f) => `url(${pathToFileURL(path.join(root, '../src/assets/fonts', f))})`;
 const css = fs.readFileSync(path.join(dir, 'pdf.css'), 'utf8').replace('ARCHIVO', font('archivo-latin.woff2')).replace('PLEX', font('ibm-plex-mono-500-latin.woff2')), logo = `<img src="${pathToFileURL(path.join(root, '../src/assets/img/cph-logo.png'))}" alt="CPH">`;

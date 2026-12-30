@@ -79,11 +79,12 @@ Machines with no photo show their products across the full width. Put a cut-out 
 
 ## Compact PDF
 
-`npm run pdf` writes `dist/CPH-Company-Profile.pdf`: 15 A4 landscape pages, about 5 MB (the last three are the product guide by machine), for email and WhatsApp. It uses the same data as the live deck.
+`npm run pdf` writes `dist/CPH-Company-Profile.pdf`: 16 A4 landscape pages, about 5 MB (the last three are the product guide by machine), for email and WhatsApp. It uses the same data as the live deck.
 
 - `pdf/pages.js`: page content. `OUT` lists the brands left out (MRF, Apollo); passenger car tires are left out too. The build stops if any other catalogue product is missing.
 - `pdf/industries.js`: the nine industries, shortened from `data/industries.json` on the live site.
 - `pdf/pdf.css`: layout. The build prints "DOES NOT FIT" when something spills off a page.
 - `pdf/images.py`: shrinks the photos (needs Python with Pillow).
+- `private/` (never commit it, this repository is public): the BTR plant photos on the industrial page. Recreate them with `python3 pdf/btr.py <report>.pdf`, from the BTR Engineering Benefit Report in the company Drive.
 - `pdf/tread.py`: cuts every tire photo to the same tread close-up, into `assets/pdf/tread/`. Add new tires to its `CUT` list.
 - `assets/pdf/`: the PDF's own photos. `trucks` and `van` come from the Dunlop catalog photos on the CPH website. `ind-ports` and `ind-plantation` are Wikimedia Commons photos, credited on the last page. `dump-3d` is a picture of the deck's own 3D truck.
