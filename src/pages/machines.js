@@ -27,7 +27,7 @@ const prodCell = (p) => h`<a class="sl-p" href="${C.productUrl(p)}">${thumb(p)}<
 function tires(m, model, on) {
   return h`<tbody data-tires="${model.key}"${on ? '' : raw(' hidden')}>${tireRows(model).map((r) => row(L(M.systems.tire), r.alt ? s('mc.alt') : s(model.confidence === 'usual' ? 'mc.usual' : 'mc.factory'),
     r.products.length ? h`<div class="sl-ps">${r.products.slice(0, 6).map(prodCell)}</div>` : h`<span class="sl-req">${m.shop ? h`<a href="${ctx.url('about/retail/find-by-car/')}">${s('mc.finder')}</a>` : s('mc.onRequest')}</span>`,
-    h`<b class="mono">${r.size}</b>`, r.products.length ? '' : m.shop ? '' : h`<a class="link" target="_blank" rel="noopener" data-wa href="${wa.link([t('msg.hello'), s('mc.msg'), `${model.name}: ${L(M.systems.tire)} ${r.size}`, '', t('msg.qty'), t('msg.site'), t('msg.company'), '', M.ref(m, model, ctx.lang)])}">${s('mc.askReq')}</a>`))}</tbody>`;
+    require('../lib/sizes').href(r.size) ? h`<a class="mono" href="${require('../lib/sizes').href(r.size)}"><b>${r.size}</b></a>` : h`<b class="mono">${r.size}</b>`, r.products.length ? '' : m.shop ? '' : h`<a class="link" target="_blank" rel="noopener" data-wa href="${wa.link([t('msg.hello'), s('mc.msg'), `${model.name}: ${L(M.systems.tire)} ${r.size}`, '', t('msg.qty'), t('msg.site'), t('msg.company'), '', M.ref(m, model, ctx.lang)])}">${s('mc.askReq')}</a>`))}</tbody>`;
 }
 
 function detail(m) {
@@ -64,7 +64,7 @@ function detail(m) {
   <div class="sl-foot"><p class="remark">${C.icon('info')}<span>${s('mc.remark')}</span></p>${send('')}</div>
 </div></section>
 <section class="sec sec-tight light2"><div class="wrap md-rel">
-  <div><h2 class="h-s">${s('mc.whH')}</h2><ul class="tags">${branches.map((b) => h`<li><a href="${ctx.url('about/network/')}">${b.city}</a></li>`)}</ul></div>
+  <div><h2 class="h-s">${s('mc.whH')}</h2><ul class="tags">${branches.map((b) => h`<li><a href="${ctx.url(b.slug === 'jakarta' ? 'about/network/' : `areas/${b.slug}/`)}">${b.city}</a></li>`)}</ul></div>
   <div><h2 class="h-s">${s('nav.industries')}</h2><ul class="tags">${inds.map((x) => h`<li><a href="${IG.href(x)}">${L(industries.find((i) => i.slug === x).name)}</a></li>`)}</ul></div>
   <div><h2 class="h-s">${s('mc.related')}</h2><ul class="tags">${M.machines.filter((x) => x !== m && x.group === m.group).map((x) => h`<li><a href="${ctx.url(pathOf(x))}">${L(x.name)}</a></li>`)}</ul></div>
 </div></section></div>`,

@@ -131,7 +131,7 @@ ${subnav(path)}
     <div class="fac-photos${b.photos.length < 3 ? ' two-up' : ''}">${b.photos.slice(0, 3).map((p) => C.img(p.src.replace('.webp', ''), L(p.alt)))}</div>
     <div class="fac-body">
       <p class="role">${L(b.role)}</p>
-      <h3>${b.city}</h3>
+      <h3>${b.slug === 'jakarta' ? b.city : h`<a href="${u(`areas/${b.slug}/`)}">${b.city}</a>`}</h3>
       <p class="muted" style="margin:0">${L(b.summary)}</p>
       <dl>
         ${b.area.value ? h`<div><dt>${s('about.area')}</dt><dd>${fmt(b.area.value)} m²</dd></div>` : ''}

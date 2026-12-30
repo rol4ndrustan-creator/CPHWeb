@@ -57,6 +57,9 @@ MC.machines.forEach((m) => {
   m.points.forEach((p) => { if (p.product ? !liveIds.has(p.product) : !p.href) errors.push(`machines[${m.id}] ${p.point.en}: product ${p.product} is not live`); });
 });
 Object.entries(MC.labels).forEach(([k, v]) => Object.values(v).forEach(([x, y]) => { if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) errors.push(`machines labels ${k}: off the photo`); }));
+// Size pages need at least one live product each.
+const SM = require('../src/lib/machines');
+require('../src/lib/sizes').LIST.forEach((z) => { if (!SM.tiresFor([z])[0].products.length) errors.push(`sizes: ${z} has a page but no live product`); });
 // Retail (toko) brand lines: registry, brands, generator, and each live line's own data checks.
 const lines = D('retail/lines.json'); const brandSlugs = new Set(D('brands.json').map((b) => b.slug));
 if (new Set(lines.map((l) => l.slug)).size !== lines.length) errors.push('retail/lines.json: duplicate slug');

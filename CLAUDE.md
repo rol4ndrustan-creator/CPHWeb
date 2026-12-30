@@ -33,7 +33,7 @@ Plain Node static generator, no framework. Three languages: Bahasa Indonesia (de
 npm ci --ignore-scripts
 BASE=/CPHWeb/ node build.js                 # validates data/, builds dist/
 PREFIX=/CPHWeb PORT=4175 node serve.js      # http://localhost:4175/CPHWeb/id/
-npx playwright test --trace off             # 60 tests: templates, links, WhatsApp, overflow, axe
+npx playwright test --trace off             # 124 tests: templates, links, WhatsApp, overflow, axe
 ```
 
 A local preview without the right `BASE`/`PREFIX` pair loads without CSS. Always build and serve with matching paths.
@@ -46,6 +46,7 @@ A local preview without the right `BASE`/`PREFIX` pair loads without CSS. Always
 - `src/lib/layout.js`: header, mega menus, footer. `src/lib/titlecase.js`: build-time Title Case for h1–h4 and `class="tc"` elements (EN/ID minor-word lists; Chinese untouched). Fix heading case there, not by editing every string.
 - **Machines-first design (2026-12-29, supersedes the menu, hero and type rules below).** Spec and plan in `docs/superpowers/`. Menu: Products · Machines · Industries & Services · For shops (incl. find by car) · About (incl. Bengkel Mahaputra, resources) · Contact, plus site search. 16 machine pages at `machines/<slug>/` from `data/machines.json` (generator `src/pages/machines.js`, tire matching `src/lib/machines.js`, labelled photo `src/lib/machineview.js`). Sizes we do not carry show "Available on request" with no brand. Every machine page and message carries the suggestion-only remark. `confidence` in the data is internal: never publish it. Styles in `src/assets/css/machines.css`, browser code in `src/assets/js/machines.js`.
 - **Homepage rule (Roland, 2026-12-30): the page's job is to say simply who CPH is and what it sells.** Order: company and hero, products, brands, story, network, customers, awards, industries, services, contact. No tools on the homepage: the extras (find by machine, inside the tire, find by car) are cards on `resources/` (`tools()` in `src/pages/resources.js`). New 3D or interactive features get their own page (`src/pages/part.js` = `resources/inside-the-tire/`) and a card there.
+- Search landing pages (2026-12-30), generator `src/pages/landing.js`: 12 tire sizes at `products/tires/size/<size>/` (list in `src/lib/sizes.js`; add a size there only if a live product has it, `validate.js` checks) and four areas at `areas/<city>/`. Plain pages: products, machines, address, WhatsApp. No stock or delivery-time claims.
 - Links inside WhatsApp messages use `ctx.pubBase()`: the github.io address until the company domain serves this site, then build with `PUB=https://…/`.
 - Machine photos still missing: mining dump truck, articulated truck, roller, crane, drill (those pages show products).
 - Top menu (2026-12-08): Tentang (incl. Referensi) · Produk (industrial) · Industri & Layanan (one menu) · Untuk Toko (four category columns only: Ban, Oli, Aki, Suku cadang, from `src/pages/retail/catalog.js`) · Bengkel Mahaputra (own item, `about/workshop/`, section `workshop`) · Kontak, plus one "Cari per mobil" button in the header (shown from 1280px; the mobile sheet has it too). Avoid adding more links to the finder or the knowledge course: one entry point each.

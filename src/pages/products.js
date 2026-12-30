@@ -91,6 +91,8 @@ ${browser('all', products, path)}`;
   return { path, html: page({ title: t('catalog.title'), description: t('catalog.intro'), path, section: 'products', body, scripts: ['catalog.js'] }) };
 }
 
+const SZ = require('../lib/sizes');
+const MC = require('../lib/machines');
 function category(c) {
   const path = `products/${c.slug}/`;
   const items = products.filter((p) => p.category === c.slug);
@@ -111,6 +113,7 @@ function category(c) {
   </div>
 </header>
 ${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map((p) => C.productCard(p)), path) : browser(c.slug, items, path)}
+${c.slug === 'tires' ? h`<section class="sec sec-tight light2"><div class="wrap"><h2 class="h-s">${s('sz.bySize')}</h2><ul class="tags">${SZ.LIST.map((x) => h`<li><a href="${SZ.href(x)}">${x}</a></li>`)}</ul></div></section>` : ''}
 ${c.slug === 'batteries' ? require('../lib/vehicles').strip() : ''}
 ${c.slug === 'grease' ? h`<section class="sec light2"><div class="wrap">${require('../lib/cases').caseStudies({ cat: 'grease' })}</div></section>` : ''}
 ${c.slug === 'lubricants' ? h`<section class="sec light2"><div class="wrap">${require('../lib/cases').caseStudies()}</div></section>` : ''}`;
@@ -182,7 +185,7 @@ function detail(p) {
         <tr><th scope="row">${t('f.industry')}</th><td>${p.industries.map((i) => L(industries.find((x) => x.slug === i).name)).join(', ') || '—'}</td></tr>
       </tbody>
     </table>
-    ${p.sizes && p.sizes.length ? h`<table class="sizes" style="margin-bottom:24px"><caption class="sr-only">${s('common.sizes')}</caption><thead><tr><th scope="col">${s('common.sizes')}</th></tr></thead><tbody>${p.sizes.map((z) => h`<tr><td>${z}</td></tr>`)}</tbody></table>` : ''}
+    ${p.sizes && p.sizes.length ? h`<table class="sizes" style="margin-bottom:24px"><caption class="sr-only">${s('common.sizes')}</caption><thead><tr><th scope="col">${s('common.sizes')}</th></tr></thead><tbody>${p.sizes.map((z) => { const to = SZ.href(MC.sizeOf(z)); return h`<tr><td>${to ? h`<a href="${to}">${z}</a>` : z}</td></tr>`; })}</tbody></table>` : ''}
     <p class="pd-note">${t('spec.onRequestList')} ${t('wa.note')}</p>
   </div>
 </section>

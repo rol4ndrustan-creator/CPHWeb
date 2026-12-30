@@ -2945,5 +2945,154 @@
         "zh": "轿车或皮卡适用的机油、轮胎、蓄电池和配件。"
       }
     }
-  ]
+  ],
+  "sz": {
+    "h1": {
+      "en": "{n} Tires",
+      "id": "Ban {n}",
+      "zh": "{n} 轮胎"
+    },
+    "lead": {
+      "en": "CPH supplies {c} tire patterns in {n}: {b}.",
+      "id": "CPH memasok {c} pola ban ukuran {n}: {b}.",
+      "zh": "CPH 供应 {c} 款 {n} 花纹轮胎：{b}。"
+    },
+    "lead1": {
+      "en": "CPH supplies one tire pattern in {n}: {b}.",
+      "id": "CPH memasok satu pola ban ukuran {n}: {b}.",
+      "zh": "CPH 供应一款 {n} 花纹轮胎：{b}。"
+    },
+    "descFor": {
+      "en": "For {m} and similar units.",
+      "id": "Untuk {m} dan unit sekelasnya.",
+      "zh": "适用于 {m} 及同级设备。"
+    },
+    "ask": {
+      "en": "Ask for {n}",
+      "id": "Tanya ban {n}",
+      "zh": "询问 {n} 轮胎"
+    },
+    "msg": {
+      "en": "I need tires in size {n}.",
+      "id": "Saya membutuhkan ban ukuran {n}.",
+      "zh": "我需要 {n} 规格的轮胎。"
+    },
+    "listH": {
+      "en": "Patterns in {n}",
+      "id": "Pola Ban {n}",
+      "zh": "{n} 花纹"
+    },
+    "thPattern": {
+      "en": "Pattern",
+      "id": "Pola",
+      "zh": "花纹"
+    },
+    "thUse": {
+      "en": "Use",
+      "id": "Penggunaan",
+      "zh": "用途"
+    },
+    "thVersion": {
+      "en": "Version",
+      "id": "Versi",
+      "zh": "版本"
+    },
+    "thIndex": {
+      "en": "Load and speed index",
+      "id": "Indeks beban dan kecepatan",
+      "zh": "载重与速度指数"
+    },
+    "machinesH": {
+      "en": "Machines That Use {n}",
+      "id": "Unit yang Memakai {n}",
+      "zh": "使用 {n} 的设备"
+    },
+    "readH": {
+      "en": "How to Read {n}",
+      "id": "Cara Membaca {n}",
+      "zh": "如何读懂 {n}"
+    },
+    "width": {
+      "en": "Tire width in inches",
+      "id": "Lebar ban dalam inci",
+      "zh": "轮胎断面宽度（英寸）"
+    },
+    "radial": {
+      "en": "Radial construction",
+      "id": "Konstruksi radial",
+      "zh": "子午线结构"
+    },
+    "bias": {
+      "en": "A dash means bias construction",
+      "id": "Tanda hubung berarti konstruksi bias",
+      "zh": "短横线表示斜交结构"
+    },
+    "rim": {
+      "en": "Rim diameter in inches",
+      "id": "Diameter velg dalam inci",
+      "zh": "轮辋直径（英寸）"
+    },
+    "other": {
+      "en": "See {n}, a different construction",
+      "id": "Lihat {n}, konstruksi berbeda",
+      "zh": "查看 {n}（不同结构）"
+    },
+    "moreH": {
+      "en": "Other Sizes",
+      "id": "Ukuran Lain",
+      "zh": "其他规格"
+    },
+    "bySize": {
+      "en": "Tires by Size",
+      "id": "Ban Menurut Ukuran",
+      "zh": "按规格查找轮胎"
+    }
+  },
+  "ar": {
+    "h1": {
+      "en": "Tire and Lubricant Supplier in {n}",
+      "id": "Distributor Ban dan Oli di {n}",
+      "zh": "{n}轮胎与润滑油供应商"
+    },
+    "lead": {
+      "en": "Tires, lubricants, grease and batteries from CPH.",
+      "id": "Ban, pelumas, gemuk dan aki dari CPH.",
+      "zh": "CPH 供应轮胎、润滑油、润滑脂和蓄电池。"
+    },
+    "desc": {
+      "en": "Tires, Mobil lubricants, grease and batteries in {n}, {p}. Warehouse address, products and WhatsApp contact of PT Catur Putraharmonis.",
+      "id": "Ban, pelumas Mobil, gemuk dan aki di {n}, {p}. Alamat gudang, produk dan kontak WhatsApp PT Catur Putraharmonis.",
+      "zh": "{p}{n}的轮胎、美孚润滑油、润滑脂和蓄电池。PT Catur Putraharmonis 仓库地址、产品及 WhatsApp 联系方式。"
+    },
+    "ask": {
+      "en": "Ask CPH {n}",
+      "id": "Hubungi CPH {n}",
+      "zh": "联系 CPH {n}"
+    },
+    "msg": {
+      "en": "I would like to ask about products for {n}.",
+      "id": "Saya ingin bertanya tentang produk untuk {n}.",
+      "zh": "我想咨询{n}的产品供应。"
+    },
+    "need": {
+      "en": "Product or size",
+      "id": "Produk atau ukuran",
+      "zh": "产品或规格"
+    },
+    "machinesH": {
+      "en": "Products by Machine",
+      "id": "Produk Menurut Unit",
+      "zh": "按设备查看产品"
+    },
+    "sizesH": {
+      "en": "Tire Sizes",
+      "id": "Ukuran Ban",
+      "zh": "轮胎规格"
+    },
+    "otherH": {
+      "en": "Other Areas",
+      "id": "Wilayah Lain",
+      "zh": "其他地区"
+    }
+  }
 }

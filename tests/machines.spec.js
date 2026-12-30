@@ -97,6 +97,30 @@ test.describe('home', () => {
   });
   for (const w of [1440, 768, 390, 375]) test(`home and wheel loader do not overflow at ${w}px`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: 850 });
-    for (const lang of LANGS) for (const p of ['', 'machines/', 'machines/wheel-loader/', 'resources/inside-the-tire/']) { await page.goto(`${lang}/${p}`); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${lang}/${p}`).toBeLessThanOrEqual(0); }
+    for (const lang of LANGS) for (const p of ['', 'machines/', 'machines/wheel-loader/', 'resources/inside-the-tire/', 'products/tires/size/7-50r16/', 'areas/morowali/']) { await page.goto(`${lang}/${p}`); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${lang}/${p}`).toBeLessThanOrEqual(0); }
+  });
+});
+
+test.describe('size and area pages', () => {
+  const Z = require('../src/lib/sizes');
+  test('every size page lists exactly the products in that size, in every language', async ({ page, request }) => {
+    for (const size of Z.LIST) {
+      for (const lang of LANGS) expect((await request.get(`${lang}/${Z.path(size)}`)).status(), size).toBe(200);
+      await page.goto(`en/${Z.path(size)}`); await expect(page.locator('h1')).toHaveText(`${size} Tires`);
+      const hrefs = await page.locator('.sl-sz .sl-p').evaluateAll((e) => e.map((x) => x.getAttribute('href').split('/').slice(-2)[0]).sort());
+      expect(hrefs, size).toEqual(M.tiresFor([size])[0].products.map((p) => p.slug).sort());
+      const msg = wa(await page.locator('.md-act [data-wa]').getAttribute('href')); expect(msg).toContain(`Ref: T-${size} / EN`); expect(msg).not.toMatch(/undefined|null/);
+    }
+  });
+  test('area pages show the address and an enquiry for that area', async ({ page }) => {
+    for (const c of ['morowali', 'kendari', 'palu', 'makassar']) for (const lang of LANGS) {
+      await page.goto(`${lang}/areas/${c}/`); await expect(page.locator('address').first()).toBeVisible();
+      expect(wa(await page.locator('.md-act [data-wa]').getAttribute('href'))).toContain(`Ref: A-${c} / ${lang === 'zh-cn' ? 'ZH' : lang.toUpperCase()}`);
+      await expect(page.locator('.lp-cats a')).toHaveCount(4);
+    }
+  });
+  test('search leads to the size page', async ({ page }) => {
+    await page.goto('en/'); await page.locator('.hero [data-search] input').fill('29.5R25');
+    await expect(page.locator('.hero a[data-hit]').first()).toHaveAttribute('href', /products\/tires\/size\/29-5r25\/$/);
   });
 });

@@ -18,7 +18,7 @@ module.exports = () => {
   sizes.forEach(({ size, products, machines }) => {
     const other = size.includes('R') ? size.replace('R', '-') : size.replace('-', 'R');
     const fits = [...new Set(machines.map((x) => x.x.name))].slice(0, 3).join(', ');
-    const path = products.length ? `products/tires/?q=${encodeURIComponent(size)}` : `machines/${machines[0].m.slug}/?model=${machines[0].x.key}`;
+    const path = require('./sizes').path(size) || (products.length ? `products/tires/?q=${encodeURIComponent(size)}` : `machines/${machines[0].m.slug}/?model=${machines[0].x.key}`);
     add('s', size, [products.length ? [...new Set(products.map((p) => C.fullName(p)))].slice(0, 3).join(', ') : s('mc.onRequest'), fits].filter(Boolean).join(' · '), path, ['ban tire tyre 轮胎'], has.has(other) ? other : null);
   });
   const points = {}; M.machines.forEach((m) => m.points.forEach((x) => { if (x.product) (points[x.product] = points[x.product] || new Set()).add(every(x.point)).add(every(x.grade)); }));
