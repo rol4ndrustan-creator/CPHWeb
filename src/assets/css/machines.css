@@ -177,3 +177,15 @@ body[data-lang="zh"] .hero.hc h1 { font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
   [data-catalog] .pc-media { width: 92px; height: 92px; aspect-ratio: auto; padding: 8px; } [data-catalog] .pc-body { padding: 10px 14px; } [data-catalog] .pc-act, [data-catalog] .pc-specs { display: none; } [data-catalog] .pc-app { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--t-s); }
   .pg-more { width: 100%; justify-content: center; }
 }
+
+/* Phones: shorter footer, logo walls, warehouse and service cards. The menu carries every footer link. */
+@media (max-width: 700px) {
+  .ftr-grid nav:nth-of-type(n+3) { display: none; } .ftr-grid a { padding-block: 3px; }
+  .logo-groups { gap: 28px; } .logo-group h2 { margin-bottom: 10px; } .logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .logo-grid li { padding: 8px; } .logo-grid img { max-height: 40px; max-width: 92%; }
+  .fac-photos { height: 150px; } .fac-photos img { aspect-ratio: auto !important; min-height: 0; } .fac-photos:not(.two-up) { grid-template-rows: repeat(2, minmax(0, 1fr)); } .fac-body { padding: 14px 16px 16px; gap: 6px; } .fac-body h3 { font-size: var(--t-xl); } .fac-body dd { font-size: 1rem !important; } .fac-body .btn { min-height: 44px; padding-inline: 14px; }
+  .grp-card { padding: 16px; gap: 8px; } .grp-card .grp-tool, .grp-card .ch-ic { display: none; } .grp-card ul { padding: 10px 0; gap: 5px; }
+  .est-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .est-i { padding: 14px 12px; gap: 5px; } .est-n { font-size: 1.375rem; } .est-i strong { font-size: var(--t-s); margin-top: 2px; } .est-c, .est-go { display: none; }
+  .ws-branches .ws-loc figure, .ws-branches .ws-loc-ph { display: none; } .ws-branches .ws-loc-b { gap: 5px; }
+}
+/* Folded rows that follow each other read as one list */
+section:has(> .wrap > .fold:only-child) { padding-block: clamp(20px, 2.5vw, 32px); } section:has(> .wrap > .fold:only-child) + section:has(> .wrap > .fold:only-child) { padding-top: 0; margin-top: calc(-1 * clamp(10px, 1.3vw, 18px)); }

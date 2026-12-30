@@ -237,14 +237,13 @@ function servicesHub() {
 <section class="sec sec-tight" id="field"><div class="wrap">
   ${C.fold(s('fr.h'), s('fr.lead'), require('../lib/field').fieldReports())}
 </div></section>
-<section class="sec light2" aria-labelledby="act-h"><div class="wrap">
-  ${C.sectionHead(s('svc.actH'), s('svc.actLead'), null, '02 · ' + s('svc.actIdx'), 'act-h')}
-  <ul class="svc-act">${services.map((x, n) => { const g = GROUPS.find((gg) => gg.services.includes(x.slug)); return h`<li class="rv rv-d${(n % 3) + 1}">
+<section class="sec sec-tight" id="act"><div class="wrap">
+  ${C.fold(s('svc.actH'), s('svc.actLead'), h`<ul class="svc-act">${services.map((x, n) => { const g = GROUPS.find((gg) => gg.services.includes(x.slug)); return h`<li >
     <a href="${u(`services/${g.slug}/`)}#${x.slug}">
       <span class="ch-ic">${C.icon(svcIcon[x.slug] || 'wrench')}</span>
       <h3>${L(x.name)}</h3>
       <dl><div><dt>${s('svc.weDo')}</dt><dd>${first(x.expect)}</dd></div><div><dt>${s('svc.youGet')}</dt><dd>${first(x.outputs)}</dd></div></dl>
-    </a></li>`; })}</ul>
+    </a></li>`; })}</ul>`)}
 </div></section>
 <section class="sec sec-tight"><div class="wrap">
   ${C.fold(s('svc.delivH'), s('svc.delivLead'), h`<div class="svc-deliv">${['tire-management', 'lubricant-analysis', 'cost-analysis', 'training'].map((slug) => { const x = services.find((y) => y.slug === slug); const g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="svc-deliv-i rv" href="${u(`services/${g.slug}/`)}#${slug}">
@@ -254,7 +253,7 @@ function servicesHub() {
   <p class="small muted" style="margin-top:16px">${s('svc.sampleNote')}</p>`)}
 </div></section>
 <section class="sec" aria-labelledby="save-h"><div class="wrap">
-  ${C.sectionHead(s('svc.saveH'), s('svc.proofNote'), null, '03 · ' + s('svc.proofIdx'), 'save-h')}
+  ${C.sectionHead(s('svc.saveH'), s('svc.proofNote'), null, '02 · ' + s('svc.proofIdx'), 'save-h')}
   <div class="est-block">
     <h3 class="est-h rv">${s('svc.estH')}</h3>
     <p class="est-lead rv">${s('svc.estLead')}</p>
@@ -273,7 +272,7 @@ function servicesHub() {
   </div>
 </div></section>
 <section class="sec graphite grain"><div class="wrap two">
-  <div><p class="idx rv">04 · ${s('svc.howH')}</p><h2 class="h-l rv" style="margin:20px 0 24px">${L(S.workflowH)}</h2><p class="lede rv">${L(S.scope)}</p></div>
+  <div><p class="idx rv">03 · ${s('svc.howH')}</p><h2 class="h-l rv" style="margin:20px 0 24px">${L(S.workflowH)}</h2><p class="lede rv">${L(S.scope)}</p></div>
   <ol class="steps">${L(S.workflow).map((w) => h`<li class="rv">${w}</li>`)}</ol>
 </div></section>`;
   return { path, html: page({ title: s('nav.services'), description: s('svc.lead'), path, section: 'services', body }) };

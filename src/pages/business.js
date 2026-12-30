@@ -169,10 +169,7 @@ function workshop() {
   <div class="hero-strip" style="margin:0">${WS.stats.map(([n, l]) => h`<div><b>${n}</b><span>${L(l)}</span></div>`)}</div>
 </div></section>
 <section class="sec-tight"><div class="wrap">${C.fold(L(WS.whyH), null, h`<ul class="ws-why">${WS.why.map(([ic, t1, t2]) => h`<li><span class="ws-ic">${C.icon(ic)}</span><h3>${L(t1)}</h3><p>${L(t2)}</p></li>`)}</ul>`)}</div></section>
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('biz.svcH'), s('biz.svcLead'))}
-  <div class="awards biz-svc">${SITE.biz.svc.map((g, i) => h`<div class="rv rv-d${i + 1}"><span class="ws-ic">${C.icon(SVC_ICONS[i])}</span><h3>${L(g.h)}</h3><ul>${g.items.map((x) => h`<li>${C.icon('check')}${L(x)}</li>`)}</ul></div>`)}</div>
-</div></section>
+<section class="sec-tight"><div class="wrap">${C.fold(s('biz.svcH'), s('biz.svcLead'), h`<div class="awards biz-svc">${SITE.biz.svc.map((g, i) => h`<div><span class="ws-ic">${C.icon(SVC_ICONS[i])}</span><h3>${L(g.h)}</h3><ul>${g.items.map((x) => h`<li>${C.icon('check')}${L(x)}</li>`)}</ul></div>`)}</div>`)}</div></section>
 <section class="sec-tight"><div class="wrap">${C.fold(L(WS.msH), L(WS.msLead), h`<ol class="ws-ms">${WS.ms.map(([y, tx]) => h`<li><b>${y}</b><p>${L(tx)}</p></li>`)}</ol><div class="ws-gal" style="margin-top:20px">${WS.gal.map(([src, cap]) => h`<figure>${C.img(src, L(cap))}<figcaption>${L(cap)}</figcaption></figure>`)}</div>`)}</div></section>
 <section class="sec-tight"><div class="wrap">${C.fold(L(WS.prodH), L(WS.prodLead), h`<div class="pgrid ws-prod">${feat.map((p) => C.productCard(p))}</div><p style="margin:14px 0 0"><a class="link" href="${u('products/')}">${L(WS.prodAll)}${C.icon('arrow')}</a></p>`)}</div></section>
 <section class="sec light2"><div class="wrap two">

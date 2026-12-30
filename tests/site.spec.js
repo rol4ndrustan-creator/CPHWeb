@@ -118,6 +118,14 @@ test.describe('navigation', () => {
   });
 });
 
+test('English pages say tire, never tyre, and no internal notes are shown', async ({ page }) => {
+  for (const p of ['', 'products/', 'resources/', 'resources/tyres/', 'about/retail/', 'about/retail/dunlop-falken/', 'about/retail/dunlop-falken/reading-a-tyre/', 'about/retail/find-by-car/', 'about/retail/michelin/', 'about/workshop/']) {
+    await page.goto(`en/${p}`);
+    const text = (await page.locator('body').innerText()).replace(/(MRF|Bridgestone) Tyres?/gi, '');
+    expect(text.match(/.{0,30}\btyres?\b.{0,30}/i), p).toBeNull(); expect(text, p).not.toMatch(/to confirm\b/i);
+  }
+});
+
 test.describe('catalogue', () => {
   test('long lists open short, show all on request, and search covers everything', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });

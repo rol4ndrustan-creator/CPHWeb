@@ -33,7 +33,7 @@ Plain Node static generator, no framework. Three languages: Bahasa Indonesia (de
 npm ci --ignore-scripts
 BASE=/CPHWeb/ node build.js                 # validates data/, builds dist/
 PREFIX=/CPHWeb PORT=4175 node serve.js      # http://localhost:4175/CPHWeb/id/
-npx playwright test --trace off             # 126 tests: templates, links, WhatsApp, overflow, axe
+npx playwright test --trace off             # 127 tests: templates, links, WhatsApp, overflow, axe
 ```
 
 A local preview without the right `BASE`/`PREFIX` pair loads without CSS. Always build and serve with matching paths.
@@ -46,6 +46,7 @@ A local preview without the right `BASE`/`PREFIX` pair loads without CSS. Always
 - `src/lib/layout.js`: header, mega menus, footer. `src/lib/titlecase.js`: build-time Title Case for h1–h4 and `class="tc"` elements (EN/ID minor-word lists; Chinese untouched). Fix heading case there, not by editing every string.
 - **Machines-first design (2026-12-29, supersedes the menu, hero and type rules below).** Spec and plan in `docs/superpowers/`. Site search is in the header. 16 machine pages at `machines/<slug>/` from `data/machines.json` (generator `src/pages/machines.js`, tire matching `src/lib/machines.js`, labelled photo `src/lib/machineview.js`). Sizes we do not carry show "Available on request" with no brand. Every machine page and message carries the suggestion-only remark. `confidence` in the data is internal: never publish it. Styles in `src/assets/css/machines.css`, browser code in `src/assets/js/machines.js`.
 - **Company first (Roland, 2026-12-30): the brand must be easy to find and the pages must not feel bulky.** Homepage order: company name over its own warehouse photo, who CPH is, products and brands, network, customers, awards, industries and services in one block, contact. No machine photo in the hero, no tools or search box on the homepage. Company name sits beside the logo in the header. Menu: About CPH · Products (incl. For shops) · Industries & Services · Resources (product knowledge, find by machine, find by car, inside the tire, guides) · Contact. Award lists and trophies live on `about/awards/`, not on the overview. New 3D or interactive features get their own page and a card on `resources/` (`tools()` in `src/pages/resources.js`), never a homepage section or a top menu item.
+- Page length (2026-12-30): product lists open with 10 rows on phones, 24 on desktop, then "Show all" (`catalog.js`). Detail that repeats goes into `C.fold`. On phones the footer shows About and Products only. English pages say "tire": `src/lib/ustire.js` changes "tyre" in visible text at build time (links and company names keep theirs).
 - Search landing pages (2026-12-30), generator `src/pages/landing.js`: 12 tire sizes at `products/tires/size/<size>/` (list in `src/lib/sizes.js`; add a size there only if a live product has it, `validate.js` checks) and four areas at `areas/<city>/`. Plain pages: products, machines, address, WhatsApp. No stock or delivery-time claims.
 - Links inside WhatsApp messages use `ctx.pubBase()`: the github.io address until the company domain serves this site, then build with `PUB=https://…/`.
 - Machine photos still missing: mining dump truck, articulated truck, roller, crane, drill (those pages show products).
