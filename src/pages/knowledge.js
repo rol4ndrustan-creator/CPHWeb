@@ -48,8 +48,8 @@ const CH = [
       ['wave', T('Rides comfortably', 'Meredam guncangan', '舒适减震'), T('A tyre balances grip, wear, rolling resistance, comfort and noise.', 'Ban adalah kompromi antara cengkeraman, keausan, hambatan gulir, kenyamanan dan suara.', '轮胎在抓地、磨耗、滚阻、舒适和噪音之间取得平衡。')],
     ],
     code: { sample: '215/55 R17 94V', parts: [
-      ['215', T('Width', 'Lebar', '宽度'), T('215 mm from sidewall to sidewall, inflated.', '215 mm dari dinding ke dinding, saat dipompa.', '充气后两侧胎壁间宽 215 毫米。')],
-      ['/55', T('Aspect ratio', 'Rasio aspek', '扁平比'), T('Sidewall height is 55% of the width: 118 mm. A lower number means a shorter, firmer sidewall.', 'Tinggi dinding samping 55% dari lebar: 118 mm. Angka lebih kecil berarti dinding lebih pendek dan lebih keras.', '胎壁高度为宽度的 55%，即 118 毫米。数字越小，胎壁越矮越硬。')],
+      ['215', T('Width', 'Lebar', '宽度'), T('215 mm from sidewall to sidewall, inflated.', '215 mm dari dinding ke dinding, saat dipompa.', '充气后两侧胎侧间宽 215 毫米。')],
+      ['/55', T('Aspect ratio', 'Rasio aspek', '扁平比'), T('Sidewall height is 55% of the width: 118 mm. A lower number means a shorter, firmer sidewall.', 'Tinggi dinding samping 55% dari lebar: 118 mm. Angka lebih kecil berarti dinding lebih pendek dan lebih keras.', '胎侧高度为宽度的 55%，即 118 毫米。数字越小，胎侧越矮越硬。')],
       ['R', T('Construction', 'Konstruksi', '结构'), T('R is radial. A dash (−) means bias, common on motorcycle and truck tyres.', 'R berarti radial. Tanda strip (−) berarti bias, umum di ban motor dan truk.', 'R 表示子午线。短横 (−) 表示斜交，常见于摩托车和卡车轮胎。')],
       ['17', T('Rim', 'Pelek', '轮辋'), T('Fits a 17-inch rim. It stays the same unless the rim changes.', 'Untuk pelek 17 inci. Tidak berubah kecuali peleknya diganti.', '适配 17 英寸轮辋。除非换轮辋，否则不变。')],
       ['94', T('Load index', 'Indeks beban', '载重指数'), T('94 = 670 kg per tyre. A replacement must be the same or higher.', '94 = 670 kg per ban. Ban pengganti harus sama atau lebih tinggi.', '94 = 每条 670 公斤。替换胎须相同或更高。')],
@@ -74,22 +74,22 @@ const CH = [
     fn: [
       ['shield', T('Less wear', 'Mengurangi keausan', '减少磨损'), T('Anti-wear additives protect moving parts.', 'Aditif anti wear melindungi komponen yang bergerak.', '抗磨添加剂保护运动部件。')],
       ['drop', T('Keeps it clean', 'Menjaga kebersihan', '保持清洁'), T('Detergents and dispersants hold dirt and sludge away.', 'Detergent dan dispersant menahan kotoran dan sludge.', '清净剂和分散剂阻挡污垢和油泥。')],
-      ['thermo', T('Flows hot and cold', 'Mengalir saat dingin dan panas', '冷热均可流动'), T('Viscosity improvers keep it stable across temperatures.', 'Viscosity index improver menjaga oli stabil di rentang suhu.', '粘度指数改进剂使其在不同温度下保持稳定。')],
+      ['thermo', T('Flows hot and cold', 'Mengalir saat dingin dan panas', '冷热均可流动'), T('Viscosity improvers keep it stable across temperatures.', 'Viscosity index improver menjaga oli stabil di rentang suhu.', '黏度指数改进剂使其在不同温度下保持稳定。')],
     ],
     code: { sample: '5W-30 API SP', parts: [
       ['5W', T('Cold start', 'Start dingin', '冷启动'), T('The number before W: lower starts the engine more easily when cold.', 'Angka sebelum W: makin rendah, mesin makin mudah dihidupkan saat dingin.', 'W 前的数字：越低，冷启动越容易。')],
-      ['-30', T('Hot thickness', 'Kekentalan panas', '高温粘度'), T('The number after W: thickness at engine running temperature (100 °C). A higher number is thicker.', 'Angka sesudah W: kekentalan pada suhu kerja mesin (100 °C). Makin tinggi, makin kental.', 'W 后的数字：发动机工作温度（100 °C）下的粘度。数字越高越稠。')],
+      ['-30', T('Hot thickness', 'Kekentalan panas', '高温黏度'), T('The number after W: thickness at engine running temperature (100 °C). A higher number is thicker.', 'Angka sesudah W: kekentalan pada suhu kerja mesin (100 °C). Makin tinggi, makin kental.', 'W 后的数字：发动机工作温度（100 °C）下的黏度。数字越高越稠。')],
       ['API', T('Standard', 'Standar', '标准'), T('American Petroleum Institute: one of the standards car makers name in the owner’s manual.', 'American Petroleum Institute: salah satu standar yang disebut pabrikan di buku manual.', '美国石油学会：车厂在车主手册中列明的标准之一。')],
-      ['SP', T('Grade', 'Grade', '等级'), T('SP and SQ are the latest petrol grades: protection against LSPI, timing-chain wear and deposits in turbo engines.', 'SP dan SQ adalah grade terbaru untuk mesin bensin: melindungi dari LSPI, keausan rantai waktu dan endapan di mesin turbo.', 'SP 与 SQ 是最新的汽油机等级：防 LSPI、正时链磨损和涡轮发动机积碳。')],
+      ['SP', T('Grade', 'Grade', '等级'), T('SP and SQ are the latest petrol grades: protection against LSPI, timing-chain wear and deposits in turbo engines.', 'SP dan SQ adalah grade terbaru untuk mesin bensin: melindungi dari LSPI, keausan timing chain dan endapan di mesin turbo.', 'SP 与 SQ 是最新的汽油机等级：防 LSPI、正时链磨损和涡轮发动机积碳。')],
     ] },
     choose: [
-      T('Follow the owner’s manual: the viscosity and the standard it names.', 'Ikuti buku manual pemilik: viskositas dan standar yang disebut di sana.', '遵循车主手册：其中列明的粘度和标准。'),
-      T('Check the oil is rated for the fuel: API petrol grades start with S (SP), diesel grades with C (CK-4). Some oils carry both; Mobil Delvac is made for diesel.', 'Pastikan oli sesuai bahan bakarnya: grade API bensin diawali S (SP), diesel diawali C (CK-4). Ada oli yang punya keduanya; Mobil Delvac dibuat untuk diesel.', '确认机油适用于燃料：API 汽油等级以 S 开头（SP），柴油以 C 开头（CK-4）。有的机油两者兼具；Mobil Delvac 专为柴油机设计。'),
+      T('Follow the owner’s manual: the viscosity and the standard it names.', 'Ikuti buku manual pemilik: viskositas dan standar yang disebut di sana.', '遵循车主手册：其中列明的黏度和标准。'),
+      T('Check the oil is rated for the fuel: API petrol grades start with S (SP), diesel grades with C (CK-4). Some oils carry both; Mobil Delvac is made for diesel.', 'Pastikan oli sesuai bahan bakarnya: grade API bensin diawali S (SP), diesel diawali C (CK-4). Ada oli yang punya keduanya; Mobil Delvac dibuat untuk diesel.', '确认机油与燃料类型相符：API 汽油机油等级以 S 开头（如 SP），柴油机油以 C 开头（如 CK-4）。有的机油两者兼具；Mobil Delvac 专为柴油机设计。'),
       T('Gearbox oil is not engine oil: manual uses MTF, automatic ATF, CVT the thinnest, CVTF.', 'Oli girboks bukan oli mesin: manual memakai MTF, otomatis ATF, CVT yang paling encer, CVTF.', '变速箱油不是机油：手动用 MTF，自动用 ATF，CVT 用最稀的 CVTF。'),
     ],
     care: [
-      T('Change engine oil at the interval in the owner’s manual. Manuals usually give a shorter interval for severe use, such as short trips or heavy loads.', 'Ganti oli mesin sesuai interval di buku manual. Buku manual biasanya memberi interval lebih pendek untuk pemakaian berat, seperti perjalanan pendek atau beban berat.', '按车主手册的间隔更换机油。手册通常为严苛使用（如短途或重载）规定更短的间隔。'),
-      T('Gearbox oil has its own interval. Mobil gives: manual 24,000–48,000 km, automatic 20,000–50,000 km, CVT 40,000–100,000 km.', 'Oli girboks punya interval sendiri. Menurut Mobil: manual 24.000–48.000 km, otomatis 20.000–50.000 km, CVT 40.000–100.000 km.', '变速箱油有自己的间隔。Mobil 建议：手动 24,000–48,000 公里，自动 20,000–50,000 公里，CVT 40,000–100,000 公里。'),
+      T('Change engine oil at the interval in the owner’s manual. Manuals usually give a shorter interval for severe use, such as short trips or heavy loads.', 'Ganti oli mesin sesuai interval di buku manual. Buku manual biasanya memberi interval lebih pendek untuk pemakaian berat, seperti perjalanan pendek atau beban berat.', '按车主手册规定的周期更换机油。对于严苛工况（如短途或重载），手册通常规定更短的更换周期。'),
+      T('Gearbox oil has its own interval. Mobil gives: manual 24,000–48,000 km, automatic 20,000–50,000 km, CVT 40,000–100,000 km.', 'Oli girboks punya interval sendiri. Menurut Mobil: manual 24.000–48.000 km, otomatis 20.000–50.000 km, CVT 40.000–100.000 km.', '变速箱油有单独的更换周期。Mobil 建议：手动 24,000–48,000 公里，自动 20,000–50,000 公里，CVT 40,000–100,000 公里。'),
       T('Mobil explains that synthetic base oil has molecules of one size, so it lubricates more evenly than mineral oil.', 'Menurut Mobil, base oil sintetis punya molekul berukuran sama, sehingga melumasi lebih merata daripada oli mineral.', '据 Mobil 介绍，合成基础油分子大小一致，润滑比矿物油更均匀。'),
     ],
     deep: () => [live('mobil-1') && ['about/retail/mobil-1/know-your-oil/', T('Know your oil', 'Kenali oli', '认识机油')]],
@@ -97,7 +97,7 @@ const CH = [
   },
   {
     slug: 'battery', icon: 'battery', img: 'retail/gs-astra/mf', name: T('Batteries', 'Aki', '蓄电池'),
-    lead: T('The battery starts the engine and feeds the electrics. Its type code tells you size, strength and which side the posts are on.', 'Aki menyalakan mesin dan memberi listrik ke kelistrikan. Kode tipenya menunjukkan ukuran, kekuatan dan sisi terminalnya.', '蓄电池启动发动机并为电器供电。型号代码说明尺寸、强度和端子位置。'),
+    lead: T('The battery starts the engine and feeds the electrics. Its type code tells you size, strength and which side the posts are on.', 'Aki menyalakan mesin dan memasok listrik ke sistem kelistrikan. Kode tipenya menunjukkan ukuran, kekuatan dan sisi terminalnya.', '蓄电池启动发动机并为电器供电。型号代码说明尺寸、强度和端子位置。'),
     fn: [
       ['bolt', T('Starts the engine', 'Menyalakan mesin', '启动发动机'), T('Gives current and voltage to the starter motor.', 'Memberi arus dan tegangan ke motor starter.', '为起动机提供电流和电压。')],
       ['gauge', T('Steadies the ignition', 'Menstabilkan pengapian', '稳定点火'), T('Stable current for ignition while the engine runs.', 'Arus stabil untuk pengapian saat mesin menyala.', '发动机运转时为点火提供稳定电流。')],
@@ -107,11 +107,11 @@ const CH = [
       ['46', T('Performance rank', 'Ranking performa', '性能等级'), T('The performance ranking: a higher number is a higher-performing battery.', 'Ranking performa: angka lebih tinggi berarti performa aki lebih tinggi.', '性能等级：数字越大，性能越高。')],
       ['B', T('Case size', 'Dimensi', '外壳尺寸'), T('Width × height group of the case.', 'Grup lebar × tinggi kotak aki.', '外壳的宽 × 高分组。')],
       ['24', T('Length', 'Panjang', '长度'), T('About 24 cm long.', 'Panjang sekitar 24 cm.', '长约 24 厘米。')],
-      ['L', T('Terminal side', 'Posisi terminal', '端子位置'), T('Terminal position: L (left) or R (right). The old battery’s letter must match.', 'Posisi terminal: L (kiri) atau R (kanan). Hurufnya harus sama dengan aki lama.', '端子位置：L（左）或 R（右），须与旧电池一致。')],
+      ['L', T('Terminal side', 'Posisi terminal', '端子位置'), T('Terminal position: L (left) or R (right). The old battery’s letter must match.', 'Posisi terminal: L (kiri) atau R (kanan). Hurufnya harus sama dengan aki lama.', '端子位置：L（左）或 R（右），须与旧蓄电池一致。')],
     ] },
     choose: [
       T('Same code, or the same size and terminal side with an equal or higher rank.', 'Kode yang sama, atau ukuran dan sisi terminal sama dengan ranking sama atau lebih tinggi.', '相同代码，或相同尺寸与端子位置、等级相同或更高。'),
-      T('No readable code? Measure length, width, height and the terminals of the old battery.', 'Kode tidak terbaca? Ukur panjang, lebar, tinggi dan terminal aki lama.', '代码看不清？测量旧电池的长宽高和端子。'),
+      T('No readable code? Measure length, width, height and the terminals of the old battery.', 'Kode tidak terbaca? Ukur panjang, lebar, tinggi dan terminal aki lama.', '代码看不清？测量旧蓄电池的长宽高和端子。'),
       T('Pick the type by use: wet (needs water checks), hybrid, maintenance free, ISS for start-stop cars, DIN for the European size standard.', 'Pilih jenis sesuai pemakaian: basah (cek air), hybrid, maintenance free, ISS untuk mobil start-stop, DIN untuk standar ukuran Eropa.', '按用途选择类型：加水式、混合型、免维护、启停车用 ISS、欧洲尺寸标准用 DIN。'),
     ],
     care: [
@@ -141,7 +141,7 @@ const CH = [
       T('Brake fluid, filters and belts are wear items: replace them with the service schedule.', 'Minyak rem, filter dan belt adalah barang habis pakai: ganti sesuai jadwal servis.', '刹车油、滤清器和皮带是易耗件：按保养计划更换。'),
     ],
     care: [
-      T('Follow the service schedule in the owner’s manual for each part.', 'Ikuti jadwal servis di buku manual untuk setiap part.', '每个零件都按车主手册的保养计划进行。'),
+      T('Follow the service schedule in the owner’s manual for each part.', 'Ikuti jadwal servis di buku manual untuk setiap part.', '每个零件都应按车主手册的保养计划检查和更换。'),
       T('The owner’s manual also gives the oil filter change interval.', 'Buku manual juga mencantumkan interval ganti filter oli.', '车主手册也列明机油滤清器的更换周期。'),
       T('Noise, vibration or pulling to one side are signs to check brakes, steering and suspension.', 'Bunyi, getaran atau mobil menarik ke satu sisi adalah tanda untuk cek rem, kemudi dan suspensi.', '异响、抖动或跑偏是检查刹车、转向和悬挂的信号。'),
     ],

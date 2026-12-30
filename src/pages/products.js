@@ -94,9 +94,12 @@ ${browser('all', mixed(), path)}`;
 }
 
 const SZ = require('../lib/sizes');
+const SEO = require('../lib/seo');
 const MC = require('../lib/machines');
 // Product knowledge chapter that belongs to a category.
 const GUIDE = { tires: 'tyres', lubricants: 'oil', grease: 'oil', batteries: 'battery' };
+// Search pages and guides that answer the next question.
+const MORE = { tires: [['resources/cheap-or-good-tires/', 'pw.guideTire']], lubricants: [['products/lubricants/power-plant/', 'pw.name'], ['resources/choosing-good-oil/', 'pw.guideOil']] };
 function category(c) {
   const path = `products/${c.slug}/`;
   const items = products.filter((p) => p.category === c.slug);
@@ -107,7 +110,7 @@ function category(c) {
   <div class="wrap cat-hero">
     <div>
       ${C.crumbs([{ label: s('nav.products'), href: 'products/' }, { label: L(c.name), href: path }])}
-      <h1 class="rise">${L(c.name)}</h1>
+      <h1 class="rise">${s('catH1.' + c.slug)}</h1>
       <p class="lede rise rise-d1">${s('catShort.' + c.slug)}</p>
     </div>
   </div>
@@ -116,21 +119,21 @@ ${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map
 <section class="sec sec-tight cat-about"><div class="wrap">
   <p>${s('catIntro.' + c.slug)}</p>
   ${PACKS[c.slug] ? h`<p><b>${s('pack.k')}: ${c.slug === 'grease' ? 'Mobil · ' : ''}${packText(PACKS[c.slug])}.</b> ${s(c.slug === 'grease' ? 'pack.leadGrease' : 'pack.leadLube')}</p>` : ''}
-  <ul class="tags"><li><a href="${ctx.url(`resources/${GUIDE[c.slug]}/`)}">${s('nav.productGuides')}: ${L(c.name)}</a></li><li><a href="${ctx.url('machines/')}">${s('nav.findMachine')}</a></li></ul>
+  <ul class="tags"><li><a href="${ctx.url(`resources/${GUIDE[c.slug]}/`)}">${s('nav.productGuides')}: ${L(c.name)}</a></li><li><a href="${ctx.url('machines/')}">${s('nav.findMachine')}</a></li>${(MORE[c.slug] || []).map(([href, key]) => h`<li><a href="${ctx.url(href)}">${s(key)}</a></li>`)}</ul>
 </div></section>
 ${c.slug === 'tires' ? h`<section class="sec sec-tight light2"><div class="wrap"><h2 class="h-s">${s('sz.bySize')}</h2><ul class="tags">${SZ.LIST.map((x) => h`<li><a href="${SZ.href(x)}">${x}</a></li>`)}</ul></div></section>` : ''}
 ${c.slug === 'batteries' ? require('../lib/vehicles').strip() : ''}
 ${c.slug === 'grease' ? h`<section class="sec light2"><div class="wrap">${C.fold(s('svc.pubH'), null, require('../lib/cases').caseStudies({ cat: 'grease', head: false }))}</div></section>` : ''}
 ${c.slug === 'lubricants' ? h`<section class="sec light2"><div class="wrap">${C.fold(s('svc.pubH'), null, require('../lib/cases').caseStudies({ head: false }))}</div></section>` : ''}`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
-  return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug), waFab: ask }) };
+  return { path, html: page({ title: L(c.name), description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug), waFab: ask }) };
 }
 
 // Source line and manufacturer data tables (typical properties, sizes, fitment).
 const srcLine = (x) => {
   if (x.id === 'src-cph-catalog') return t('spec.catalog', { p: x.page });
   const src = sources.find((y) => y.id === x.id);
-  return src && src.label ? L(src.label) + (x.page ? `, ${x.page}` : '') : '';
+  return src && src.label ? L(src.label) + (x.page ? `, ${/^\d+$/.test(x.page) ? L({ en: `page ${x.page}`, id: `halaman ${x.page}`, zh: `第 ${x.page} 页` }) : x.page}` : '') : '';
 };
 const cell = (v) => (v && typeof v === 'object' ? L(v) : v);
 const dataTable = (x, p) => {
@@ -218,7 +221,7 @@ ${related.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHe
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: s('nav.home'), href: '' }, ...cr].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: ctx.abs(c.href) })) },
     { '@context': 'https://schema.org', '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: brand }, category: L(cat.name), description: L(p.label), url: ctx.abs(path), ...(p.image ? { image: ctx.site + ctx.asset('img/' + p.image.src) } : {}) },
   ];
-  return { path, html: page({ title: C.fullName(p), description: `${C.fullName(p)}: ${L(p.label)}. ${t('catalog.notStock')}`, path, section: 'products', body, jsonld: ld, ctaMsg: wa.msg.product(p, brand, path), ogImage: p.image ? ctx.site + ctx.asset('img/' + p.image.src) : null }) };
+  return { path, html: page({ title: SEO.productTitle(p.category, C.fullName(p), /to confirm/.test(p.label.en) ? '' : L(p.label)), description: `${C.fullName(p)}: ${/to confirm/.test(p.label.en) ? C.groupName(p) : L(p.label)}. ${s('sz.prodDesc')}`, path, section: 'products', body, jsonld: ld, ctaMsg: wa.msg.product(p, brand, path), ogImage: p.image ? ctx.site + ctx.asset('img/' + p.image.src) : null }) };
 }
 
 module.exports = () => [catalog(), ...categories.map(category), ...products.map(detail), ...require('./hdbatteries').pages()];

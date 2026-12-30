@@ -12,7 +12,7 @@ const card = (c) => {
   <p class="cs-prod">${p ? h`<a href="${ctx.url(`products/${p.category}/${p.slug}/`)}">${c.product}${C.icon('arrow')}</a>` : c.product}</p>
   <h3>${L(c.headline)}</h3>
   <p class="cs-who"><strong>${c.customer}</strong><span>${C.icon('pin')}${L(c.where)}</span><span>${L(c.equipment)}</span></p>
-  <dl class="cs-stats">${c.stats.map((x) => h`<div><dt>${L(x.l)}</dt><dd>${x.v}</dd></div>`)}</dl>
+  <dl class="cs-stats">${c.stats.map((x) => h`<div><dt>${L(x.l)}</dt><dd>${ctx.lang === 'id' ? x.v.replace(/(\d),(?=\d{3})/g, '$1.') : x.v}</dd></div>`)}</dl>
   <details class="cs-more"><summary>${s('cs.more')}</summary>
     <p><b>${s('cs.sit')}.</b> ${L(c.situation)}</p>
     <p><b>${s('cs.act')}.</b> ${L(c.action)}</p>

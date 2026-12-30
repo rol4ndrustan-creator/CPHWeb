@@ -55,8 +55,8 @@ NX120-7L 95D31L 12 80 653 125 306 173 204 225 17 14.0 5.2 2 A`,
     features: [
       T('More power.', 'Tenaga lebih besar.', '动力更强。'),
       T('Filled with battery acid at the factory.', 'Telah terisi accu zuur dari pabrik.', '出厂已加注电解液。'),
-      T('Lower evaporation: the water needs topping up less often.', 'Tingkat penguapan lebih rendah, jarang menambah air accu.', '蒸发更少，补水次数更少。'),
-      T('Calcium on the negative plate, so it needs recharging less often.', 'Kalsium pada plate negatif, memperpanjang penyetruman ulang.', '负极板含钙，延长充电间隔。'),
+      T('Lower evaporation: the water needs topping up less often.', 'Tingkat penguapan lebih rendah, jarang menambah air aki.', '蒸发更少，补水次数更少。'),
+      T('Calcium on the negative plate, so it needs recharging less often.', 'Kalsium pada plate negatif, sehingga lebih jarang perlu disetrum ulang.', '负极板含钙，延长充电间隔。'),
     ],
     cols: [...JIS_FULL, 'kg', 'hold', 'lay', 'term'],
     rows: `NS40 32B20R 12 32 300 36 195 127 201 225 9.7 - 1 B
@@ -165,8 +165,8 @@ MF720-18 12 220 1250 950 517 274 214 234 56.4 4 A`,
     slug: 'commercial', name: 'INCOE Commercial', kind: 'conventional', use: 'truck', page: 17, img: `${IMG}/commercial`,
     tag: T('Trucks and buses, 100 to 200 Ah', 'Truk dan bus, 100 sampai 200 Ah', '卡车与客车，100 至 200 Ah'),
     features: [
-      T('A trusted partner for running and growing your business.', 'Rekan terpercaya dalam menjalankan dan mengembangkan bisnis anda.', '助力您经营和发展业务的可靠伙伴。'),
-      T('Reliable power for commercial vehicles, in Premium (conventional) and Maintenance Free.', 'Memberikan pelayanan energi kendaraan komersial dengan handal, dalam varian Premium (konvensional) dan Maintenance Free.', '为商用车提供可靠电力，提供 Premium（传统型）和免维护两种。'),
+      T('A trusted partner for running and growing your business.', 'Rekan tepercaya dalam menjalankan dan mengembangkan bisnis Anda.', '助力您经营和发展业务的可靠伙伴。'),
+      T('Reliable power for commercial vehicles, in Premium (conventional) and Maintenance Free.', 'Memberikan pelayanan energi kendaraan komersial dengan andal, dalam varian Premium (konvensional) dan Maintenance Free.', '为商用车提供可靠电力，提供 Premium（传统型）和免维护两种。'),
     ],
     cols: [...JIS_FULL, 'plates', 'kg', 'acid'],
     rows: `N100 95E41R 12 100 537 150 410 176 213 234 17 15.2 8.1

@@ -245,7 +245,7 @@
    {
     "en": "Grease thinned with diesel to fill hand pumps, leaving it dried out",
     "id": "Grease dicampur solar agar mudah masuk hand pump, sehingga mengering",
-    "zh": "为便于装入手动黄油枪而掺柴油，导致润滑脂干涸"
+    "zh": "为便于装入手动注脂枪而掺柴油，导致润滑脂干涸"
    },
    {
     "en": "New oil drums stored in the open, lids covered in dust and stones",
@@ -255,13 +255,13 @@
   ],
   "finding": {
    "en": "No temperature checks, no measured grease volumes and uncapped grease nipples on the conveyor bearings.",
-   "id": "Tidak ada pengukuran temperatur, volume grease tidak diukur, dan nipple bearing conveyor tanpa penutup.",
-   "zh": "未测温、加脂量未计量，输送机轴承黄油嘴没有防尘帽。"
+   "id": "Tidak ada pengukuran temperatur, volume grease tidak diukur, dan nipple bearing konveyor tanpa penutup.",
+   "zh": "未测温、加脂量未计量，输送机轴承注脂嘴没有防尘帽。"
   },
   "action": {
    "en": "Mobilgear 600 XP 150 for the gearbox, nipple caps, covered drum storage, no diesel in grease, and used-oil analysis.",
    "id": "Mobilgear 600 XP 150 untuk gearbox, penutup nipple, penyimpanan drum tertutup, tanpa solar pada grease, dan analisis oli bekas.",
-   "zh": "齿轮箱改用 Mobilgear 600 XP 150，加装黄油嘴防尘帽，油桶入库遮盖存放，润滑脂不再掺柴油，并开展在用油分析。"
+   "zh": "齿轮箱改用 Mobilgear 600 XP 150，加装注脂嘴防尘帽，油桶入库遮盖存放，润滑脂不再掺柴油，并开展在用油分析。"
   },
   "photos": [
    "crusher-cone",

@@ -462,3 +462,24 @@ test.describe('knowledge and search tabs', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('Search titles and language clean-up', () => {
+  test('main pages carry the Sulawesi search words and one link path to the power plant page', async ({ page }) => {
+    for (const [p, re] of [['id/', /Distributor Ban dan Oli di Sulawesi/], ['id/products/tires/', /Distributor Ban di Sulawesi/], ['id/products/lubricants/', /Distributor Oli di Sulawesi/], ['id/products/lubricants/power-plant/', /Oli Pembangkit Listrik/], ['en/products/lubricants/', /Lubricant Distributor in Sulawesi/], ['zh-cn/products/tires/', /苏拉威西轮胎经销商/]]) {
+      await page.goto(p); await expect(page).toHaveTitle(re);
+    }
+    await page.goto('id/products/lubricants/');
+    await page.locator('.cat-about a[href*="power-plant"]').click();
+    await expect(page.locator('h1')).toHaveText('Oli Pembangkit Listrik di Sulawesi');
+    await expect(page.locator('main a[data-wa]').first()).toHaveAttribute('href', /pembangkit%20listrik/);
+  });
+  test('Chinese pages use full-width punctuation, English pages have no Indonesian leftovers', async ({ page }) => {
+    for (const p of ['zh-cn/products/lubricants/', 'zh-cn/about/retail/dunlop-falken/d102/', 'zh-cn/contact/']) {
+      await page.goto(p); const t = await page.locator('main').innerText();
+      expect(t, p).not.toMatch(/[\u4e00-\u9fff][,:.](\s|$)|。。/);
+    }
+    await page.goto('en/about/retail/hankook-laufenn/laufenn-g-fit-as/');
+    await expect(page.locator('.pd2-bars')).toContainText('Tread life');
+    await expect(page.locator('main')).not.toContainText(/Umur pemakaian|Kebisingan|1 sizes/);
+  });
+});

@@ -1,4 +1,4 @@
-# Stock list supplied by CPH (szName column), Dunlop and Falken lines, December 2026.
+# Stock list supplied by CPH, Dunlop and Falken lines, December 2026.
 # One item per line, exactly as in the stock system. "L/" prefix and "MTR " prefix kept as given.
 L/175/70R13 FALKEN SN832i
 L/185/70R14 FALKEN SN832i

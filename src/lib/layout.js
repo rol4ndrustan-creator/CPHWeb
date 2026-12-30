@@ -139,8 +139,8 @@ const footer = (path, fab) => h`<footer class="ftr">
 </footer>
 <a class="wa-fab" href="${fab || wa.msg.general(path)}" target="_blank" rel="noopener" data-wa data-fab>${C.icon('chat')}<span>WhatsApp</span></a>`;
 
-function page({ title, description, path, section, body, scripts = [], jsonld = [], bundle = false, hero = false, ctaMsg = null, noCta = false, ogImage = null, waFab = null }) {
-  const full = path === '' ? title : `${title} | CPH`;
+function page({ title, description: descriptionIn, path, section, body, scripts = [], jsonld = [], bundle = false, hero = false, ctaMsg = null, noCta = false, ogImage = null, waFab = null }) {
+  const { full, description } = require('./seo').meta(path, title, descriptionIn);
   const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'PT Catur Putraharmonis', alternateName: 'CPH', url: ctx.abs(''), logo: ctx.site + ctx.asset('img/cph-logo.png'), email: company.email.value, telephone: company.whatsapp.number, foundingDate: '1972', address: { '@type': 'PostalAddress', streetAddress: 'Jl. Prof. Ir. Sutami No. 12', addressLocality: 'Makassar', addressRegion: 'Sulawesi Selatan', postalCode: '90212', addressCountry: 'ID' }, areaServed: ['Sulawesi', 'Maluku', 'Maluku Utara'] };
   const zhFont = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap';
   return `<!doctype html>

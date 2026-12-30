@@ -17,7 +17,7 @@ const FAMILIES = [
     slug: 'premium', name: 'GS Premium', kind: 'conventional', use: 'car', page: 6, img: `${IMG}/premium`,
     tag: T('Conventional, filled with battery acid at the shop', 'Konvensional, diisi accu zuur di toko', '传统型，在门店加注电解液'),
     features: [
-      T('Conventional car battery: trusted quality, strong and long-lasting.', 'Aki konvensional untuk mobil dengan kualitas terpercaya, kuat dan awet.', '传统汽车蓄电池：品质可靠，坚固耐用。'),
+      T('Conventional car battery: trusted quality, strong and long-lasting.', 'Aki konvensional untuk mobil dengan kualitas tepercaya, kuat dan awet.', '传统汽车蓄电池：品质可靠，坚固耐用。'),
       T('Special Quick Activation: full power straight after it is filled with battery acid.', 'Special Quick Activation: aki langsung bertenaga optimal segera setelah diisi accu zuur.', '快速激活：加注电解液后即可发挥最佳性能。'),
       T('OEM quality: the first choice of almost every vehicle maker in Indonesia.', 'OEM Quality: menjadi pilihan utama hampir seluruh produsen kendaraan bermotor di Indonesia.', 'OEM 品质：印尼几乎所有汽车制造商的首选。'),
     ],
@@ -59,7 +59,7 @@ const FAMILIES = [
     slug: 'hybrid', name: 'GS Hybrid', kind: 'hybrid', use: 'car', page: 8, img: `${IMG}/hybrid`,
     tag: T('Low maintenance, ready to use', 'Minim perawatan, siap pakai', '低维护，即装即用'),
     features: [
-      T('Low maintenance: hybrid technology means less water evaporates, so topping up is needed 4 to 5 times less often than with a conventional battery.', 'Minim perawatan: teknologi Hybrid membuat penguapan air aki lebih rendah, penambahan air aki 4 sampai 5 kali lebih lama dibanding aki konvensional.', '低维护：混合技术减少水分蒸发，补水间隔是传统蓄电池的 4 至 5 倍。'),
+      T('Low maintenance: hybrid technology means less water evaporates, so topping up is needed 4 to 5 times less often than with a conventional battery.', 'Minim perawatan: teknologi Hybrid membuat penguapan air aki lebih rendah, sehingga interval tambah air 4 sampai 5 kali lebih lama dibanding aki konvensional.', '低维护：混合技术减少水分蒸发，补水间隔是传统蓄电池的 4 至 5 倍。'),
       T('Ready to use: filled with factory-standard battery acid and already charged.', 'Siap pakai: sudah terisi accu zuur standar pabrik dan sudah terisi setrum.', '即装即用：出厂已加注标准电解液并已充电。'),
       T('Electrolyte indicator: shows the acid level and the charge at a glance.', 'Indikator elektrolit: untuk mengetahui kondisi permukaan, isi air aki dan daya setrum aki.', '电解液指示器：一眼看出液位和电量。'),
     ],
@@ -85,7 +85,7 @@ const FAMILIES = [
     slug: 'maintenance-free', name: 'GS Maintenance Free', kind: 'mf', use: 'car', page: 9, img: `${IMG}/mf`,
     tag: T('No topping up, ever', 'Tanpa tambah air aki', '免维护，无需补水'),
     features: [
-      T('Built for Indonesia’s tropical climate.', 'Tangguh untuk iklim tropis Indonesia, didesain khusus untuk iklim tropis Indonesia.', '专为印尼热带气候设计。'),
+      T('Built for Indonesia’s tropical climate.', 'Tangguh: didesain khusus untuk iklim tropis Indonesia.', '专为印尼热带气候设计。'),
       T('No maintenance: no checking or topping up the water, which saves time and service cost.', 'Tanpa perawatan: tidak perlu lagi mengecek dan menambah air aki, sehingga menghemat waktu dan biaya perawatan.', '免维护：无需检查或补水，省时省钱。'),
       T('High starting power: holds its charge longer, good for cars that are not driven often and for cold starts.', 'Daya start tinggi: menyimpan energi lebih lama, cocok untuk kendaraan yang relatif jarang dipakai atau pada kondisi mesin dingin.', '启动力强：储电时间更长，适合不常用的车辆和冷启动。'),
       T('No corrosion: keeps the battery and engine bay clean.', 'Bebas korosi/karat: kebersihan ruang mesin dan aki lebih terjaga.', '无腐蚀：保持蓄电池和发动机舱清洁。'),
@@ -144,7 +144,7 @@ const FAMILIES = [
     tag: T('For cars with idling start-stop', 'Untuk mobil Idling Start Stop', '适用于怠速启停车辆'),
     features: [
       T('Specially designed for ISS (idling start-stop) cars.', 'Specially designed for ISS car: dirancang khusus untuk mobil dengan Idling Start Stop System.', '专为怠速启停（ISS）车辆设计。'),
-      T('Takes in a large amount of electrical energy in a short time (regenerated energy).', 'Mampu menerima energi listrik dalam jumlah besar dalam waktu singkat.', '能在短时间内吸收大量电能（回收能量）。'),
+      T('Takes in a large amount of electrical energy in a short time (regenerative energy).', 'Mampu menerima energi listrik dalam jumlah besar dalam waktu singkat.', '能在短时间内吸收大量电能（回收能量）。'),
       T('High performance, so the battery lasts.', 'Memiliki performa tinggi sehingga aki memiliki daya tahan tinggi.', '性能强劲，经久耐用。'),
     ],
     cols: ['n', 'ah', 'cca', 'L', 'W', 'H', 'TH'],
@@ -172,11 +172,11 @@ GM7B-4B 12 7 151 61 131 0.49 E`,
   },
   {
     slug: 'sealed-mf', name: 'GS Sealed MF (VRLA)', kind: 'vrla', use: 'moto', page: 21, img: `${IMG}/motomf`,
-    tag: T('Sealed, spill-proof motorcycle batteries', 'Aki motor kering, anti tumpah', '密封防漏摩托车蓄电池'),
+    tag: T('Sealed, spill-proof motorcycle batteries', 'Aki motor kering, antitumpah', '密封防漏摩托车蓄电池'),
     features: [
       T('Maintenance free: Valve Regulated Lead Acid technology, no water to add.', 'Bebas perawatan: dengan teknologi Valve Regulated Lead Acid, aki tidak perlu ditambahkan air lagi.', '免维护：阀控式铅酸（VRLA）技术，无需加水。'),
       T('Ready to use: filled with factory-standard acid and charged.', 'Siap pakai: sudah terisi accu zuur standar pabrik dan sudah terisi setrum.', '即装即用：出厂已加注电解液并已充电。'),
-      T('Spill-proof: the AGM (Absorbent Glass Mat) separator holds the acid.', 'Anti tumpah/bocor: accu zuur dijamin tidak tumpah atau bocor karena memakai separator AGM (Absorbent Glass Mat).', '防溢漏：AGM（吸附式玻璃纤维）隔板吸附电解液。'),
+      T('Spill-proof: the AGM (Absorbent Glass Mat) separator holds the acid.', 'Antitumpah/antibocor: accu zuur dijamin tidak tumpah atau bocor karena memakai separator AGM (Absorbent Glass Mat).', '防溢漏：AGM（吸附式玻璃纤维）隔板吸附电解液。'),
       T('Long-lasting: lead-calcium grid holds the charge longer with low self-discharge, so the battery does not go flat quickly.', 'Awet dan tahan lama: grid lead calcium alloy menyimpan setrum lebih lama dan hanya sedikit kehilangan muatan (low self discharge), sehingga aki tidak cepat soak.', '经久耐用：铅钙合金板栅储电更久、自放电低，不易亏电。'),
       T('Safer: a safety valve releases gas when overcharged so the battery does not swell; a ceramic filter keeps sparks away from the gas inside.', 'Lebih aman: katup pengaman melepas gas bila terjadi overcharging agar aki tidak menggelembung; filter keramik menahan kontak api dengan gas dari dalam.', '更安全：过充时安全阀排气，防止鼓包；陶瓷过滤器阻隔火花与内部气体接触。'),
     ],

@@ -249,3 +249,4 @@ section.dark:has(> .folds) { padding-block: clamp(20px, 2.5vw, 32px); } .ind-one
   .lp-two .lp-list span { display: none; } .lp-two .lp-list a { padding: 12px 0; } .marquee-row span { width: 140px; height: 68px; padding: 10px 16px; }
 }
 .mp { overflow-x: clip; }
+.lp-need { padding-left: 18px; display: grid; gap: 6px; }

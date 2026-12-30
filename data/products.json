@@ -577,7 +577,7 @@
    "id": [
     "Tapak lebar untuk berkendara stabil",
     "Tapak ekstra dalam untuk umur panjang",
-    "Rusuk zig-zag untuk traksi di rute regional",
+    "Rib zig-zag untuk traksi di rute regional",
     "Sipe melintang untuk kendali di jalan basah"
    ],
    "zh": [
@@ -849,7 +849,7 @@
    ],
    "id": [
     "Tapak lebar dan dalam untuk umur pakai panjang",
-    "Rusuk zig-zag untuk keausan rata dan cengkeraman di jalan basah dan kering"
+    "Rib zig-zag untuk keausan rata dan cengkeraman di jalan basah dan kering"
    ],
    "zh": [
     "宽而深的胎面，使用寿命长",
@@ -2775,7 +2775,7 @@
    ],
    "id": [
     "Tapak lebar untuk jarak tempuh lebih panjang",
-    "Empat alur lurus bergelombang untuk traksi dan pembuangan air",
+    "Empat alur memanjang bergelombang untuk traksi dan pembuangan air",
     "Sipe 3D untuk traksi",
     "Profil SCCT untuk handling, pengereman dan daya tahan"
    ],
@@ -3160,7 +3160,7 @@
    ],
    "id": [
     "Tapak dirancang untuk traksi ke segala arah",
-    "Scoop kombinasi silang di bahu untuk traksi off-road",
+    "Scoop bersilang di bahu untuk traksi off-road",
     "Blok dinding samping yang dalam melindungi dari sobekan dan kerusakan di off-road",
     "Penghalang suara dan blok tapak yang stabil untuk berkendara lebih senyap dan nyaman di jalan",
     "Kompon tahan lama dan teknologi jarak tempuh untuk umur tapak panjang"
@@ -3239,7 +3239,7 @@
     "Tapak lebar dengan alur vertikal lurus dan alur horizontal kuat untuk daya tahan, jarak tempuh dan pengereman di jalan basah",
     "Profil persegi lebar dan kompon tahan lama untuk umur tapak",
     "Pengisi bead ramping mengurangi tekanan di area bead",
-    "Tape ujung sabuk lipat untuk stabilitas kecepatan tinggi dan ketahanan sabuk",
+    "Pita lipat di tepi sabuk untuk stabilitas pada kecepatan tinggi dan ketahanan sabuk",
     "Tata letak alur untuk stabilitas saat menikung"
    ],
    "zh": [
@@ -3315,7 +3315,7 @@
     "Profil tapak lebar untuk stabilitas, handling dan umur tapak",
     "Tiga alur utama zig-zag agresif untuk traksi dan pengereman",
     "Sudut alur asimetris membantu mencegah batu tersangkut",
-    "Desain lug bahu dan jejak tapak untuk aus panjang dan merata"
+    "Desain lug bahu dan jejak tapak agar aus lebih lambat dan merata"
    ],
    "zh": [
     "宽胎面轮廓，提升稳定性、操控与胎面寿命",
@@ -3663,7 +3663,7 @@
   "features": {
    "en": [
     "All-terrain and off-road tire for SUVs and 4x4s",
-    "Resists cuts and splinters on rocks and mud"
+    "Resists cuts and chipping on rocks and in mud"
    ],
    "id": [
     "Ban all terrain dan off-road untuk SUV dan 4x4",
@@ -5003,7 +5003,7 @@
    ],
    "id": [
     "Sistem dengan pompa roda gigi, vane, piston radial dan aksial",
-    "Sistem roda gigi dan bearing yang butuh sifat anti-aus ringan",
+    "Sistem roda gigi dan bearing yang butuh sifat antiaus ringan",
     "Kondisi kontaminasi atau kebocoran yang tidak terhindarkan",
     "Kondisi yang tidak terhindar dari sedikit kandungan air"
    ],
@@ -5021,7 +5021,7 @@
     "Filterability, including with water present"
    ],
    "id": [
-    "Kinerja anti-aus",
+    "Kinerja antiaus",
     "Perlindungan korosi",
     "Kemampuan filtrasi, juga saat ada air"
    ],
@@ -5239,9 +5239,9 @@
    ],
    "id": [
     "As dan penggerak akhir medan berat yang memerlukan API GL-5",
-    "Mobil penumpang, truk ringan dan medan berat, kendaraan komersial",
+    "Mobil penumpang, truk ringan dan truk berat, serta kendaraan komersial",
     "Konstruksi, tambang, penggalian dan pertanian",
-    "Roda gigi hipoid dengan beban guncang kecepatan tinggi atau torsi tinggi kecepatan rendah"
+    "Roda gigi hipoid dengan beban kejut, kecepatan tinggi, atau torsi tinggi pada kecepatan rendah"
    ],
    "zh": [
     "需要 API GL-5 的重负荷车桥与终传动",
@@ -5480,7 +5480,7 @@
    ],
    "id": [
     "Roda gigi industri untuk konveyor, agitator, pengering, ekstruder, kipas, mixer, press, pompa dan screen",
-    "Roda gigi kapal: propulsi utama, sentrifugal, mesin dek seperti derek, turning gear, pompa, elevator dan rudder carrier",
+    "Roda gigi kapal: propulsi utama, sentrifuga, mesin dek seperti derek, turning gear, pompa, elevator dan rudder carrier",
     "Kopling poros dan gearbox beban berat kecepatan rendah"
    ],
    "zh": [
@@ -5729,7 +5729,7 @@
    "id": [
     "Turbin uap darat dan laut, turbin air dan sistem sirkulasi turbin gas",
     "Bearing luncur, bearing gelinding dan roda gigi poros paralel yang beroperasi terus-menerus",
-    "Turbin dengan pelumasan percikan, rendam atau ring oiling",
+    "Turbin dengan pelumasan percikan, rendaman atau ring oiling",
     "Pompa hidrolik beban sedang"
    ],
    "zh": [
@@ -5748,7 +5748,7 @@
    "id": [
     "Stabilitas kimia dan termal",
     "Pelepasan air",
-    "Perlindungan anti-aus"
+    "Perlindungan antiaus"
    ],
    "zh": [
     "化学及热稳定性",
@@ -5811,13 +5811,13 @@
     "Rod mill tanpa puntiran",
     "Unit roda gigi spur, bevel, heliks dan herringbone beban sedang",
     "Sistem sirkulasi",
-    "Vacuoline 525, 528, 533 juga untuk sistem hidrolik viskositas tinggi anti-aus"
+    "Vacuoline 525, 528, 533 juga untuk sistem hidrolik viskositas tinggi antiaus"
    ],
    "zh": [
     "无扭转线材轧机",
     "中等负荷直齿、锥齿、斜齿及人字齿轮装置",
     "循环系统",
-    "Vacuoline 525、528、533亦适用于高粘度抗磨液压系统"
+    "Vacuoline 525、528、533亦适用于高黏度抗磨液压系统"
    ]
   },
   "features": {
@@ -5882,7 +5882,7 @@
     "Sistem hidrolik industri dan alat berat bertekanan dan bersuhu tinggi",
     "Sistem yang rawan endapan",
     "Sistem dengan start dingin dan suhu operasi tinggi",
-    "Sistem yang membutuhkan daya dukung beban dan perlindungan anti-aus tinggi"
+    "Sistem yang membutuhkan daya dukung beban dan perlindungan antiaus tinggi"
    ],
    "zh": [
     "高压高温工况下的工业及工程机械液压系统",
@@ -6028,7 +6028,7 @@
    ],
    "zh": [
     "抗微点蚀保护",
-    "高粘度指数，低牵引系数",
+    "高黏度指数，低牵引系数",
     "高温抗氧化"
    ]
   },
@@ -6120,7 +6120,7 @@
    ],
    "zh": [
     "高温热氧化稳定性",
-    "高粘度指数，无蜡",
+    "高黏度指数，无蜡",
     "低牵引系数"
    ]
   },
@@ -6518,7 +6518,7 @@
     "TOST 名义寿命 10,000 小时（ASTM D943 9,500 小时）",
     "高热氧化稳定性与沉积物控制",
     "低温流动性优异（824 倾点低于 -54 °C）",
-    "天然高粘度指数（135 与 145）",
+    "天然高黏度指数（135 与 145）",
     "空气释放与抗泡性好；抗磨（FZG 失效级 8 与 10）",
     "认可：Siemens TLV 9013 04 与 05；Mitsubishi Power MS04-MA-CL003（824）"
    ]
@@ -6706,7 +6706,7 @@
    ],
    "id": [
     "GE Jenbacher, MAN, MTU dan mesin gas empat langkah kecepatan menengah-tinggi lainnya",
-    "Mesin gas lean-burn dan stoikiometri beban, suhu dan tekanan tinggi",
+    "Mesin gas empat langkah lean-burn dan stoikiometrik pada beban, suhu dan tekanan tinggi",
     "Pegasus 1107: mesin piston baja BMEP tinggi (22 bar atau lebih)"
    ],
    "zh": [
@@ -6724,7 +6724,7 @@
    "id": [
     "Sistem deterjen dispersan",
     "Stabilitas oksidasi",
-    "Sifat anti-aus"
+    "Sifat antiaus"
    ],
    "zh": [
     "清净分散体系",
@@ -6783,7 +6783,7 @@
     "Alternative fuels with low sulphur or chlorine content"
    ],
    "id": [
-    "Mesin empat langkah lean-burn dan stoikiometri beban dan suhu tinggi",
+    "Mesin empat langkah lean-burn dan stoikiometrik pada beban dan suhu tinggi",
     "Mesin gas kecepatan tinggi untuk kogenerasi",
     "Mesin gas alam dengan catalytic converter",
     "Bahan bakar alternatif rendah sulfur atau klorin"
@@ -7154,7 +7154,7 @@
     "Pour point rendah (-48 °C) dengan indeks viskositas tinggi (140)"
    ],
    "zh": [
-    "低倾点（-48 °C），高粘度指数（140）"
+    "低倾点（-48 °C），高黏度指数（140）"
    ]
   },
   "image": null,
@@ -7249,7 +7249,7 @@
    ],
    "zh": [
     "需要 API GL-5 与 MT-1 的重负荷手动变速箱、车桥与终传动",
-    "公路卡车、客车和面包车",
+    "公路卡车、客车和厢式车",
     "建筑、采矿、采石及农业",
     "不适用于需要 API GL-4 的场合，或要求使用机油或 ATF 的变速箱"
    ]
@@ -7374,15 +7374,15 @@
   "features": {
    "en": [
     "Allison TES-295",
-    "Pour point -54 °C, viscosity index 168"
+    "Titik tuang -54 °C, viscosity index 168"
    ],
    "id": [
     "Allison TES-295",
-    "Pour point -54 °C, indeks viskositas 168"
+    "Titik tuang -54 °C, indeks viskositas 168"
    ],
    "zh": [
     "Allison TES-295",
-    "倾点 -54 °C，粘度指数 168"
+    "倾点 -54 °C，黏度指数 168"
    ]
   },
   "image": {
@@ -7488,7 +7488,7 @@
    ],
    "zh": [
     "Caterpillar TO-4",
-    "四个粘度等级：SAE 10W、30、50、60"
+    "四个黏度等级：SAE 10W、30、50、60"
    ]
   },
   "image": {
@@ -7619,7 +7619,7 @@
     "Resistance to water washout and spray",
     "Adhesive and cohesive structure",
     "Rust and corrosion protection",
-    "XHP 462 Moly contains 3% molybdenum disulfide for bucket pins and fifth wheels"
+    "XHP 462 Moly contains 3% molybdenum disulphide for bucket pins and fifth wheels"
    ],
    "id": [
     "Tahan pencucian dan semprotan air",
@@ -7757,7 +7757,7 @@
    ],
    "id": [
     "Sistem pelumasan terpusat dan aplikasi suhu rendah",
-    "Bearing anti-gesek dan plain bearing, bushing dan pin pada kondisi normal"
+    "Bearing antigesek dan plain bearing, bushing dan pin pada kondisi normal"
    ],
    "zh": [
     "集中润滑系统及低温应用",
@@ -8506,7 +8506,7 @@
   "label": {
    "en": "Dry (maintenance-free) batteries for trucks and buses",
    "id": "Aki kering (bebas perawatan) untuk truk dan bus",
-   "zh": "卡车和客车用免维护（干式）蓄电池"
+   "zh": "卡车和客车用免维护蓄电池"
   },
   "applications": {
    "en": [
@@ -8523,7 +8523,7 @@
    "en": [
     "Sealed: no water top-up",
     "Tropical design for Indonesian heat",
-    "Corrosion-free terminals area"
+    "Corrosion-free terminal area"
    ],
    "id": [
     "Tertutup: tidak perlu tambah air aki",

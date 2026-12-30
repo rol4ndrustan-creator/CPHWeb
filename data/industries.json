@@ -115,7 +115,7 @@
   "lubeApps": {
    "en": "Heavy-duty diesel engine oil, hydraulic oil that holds viscosity when hot, and water-resistant grease for pins and bushings.",
    "id": "Oli mesin diesel tugas berat, oli hidrolik yang menjaga viskositas saat panas, dan gemuk tahan air untuk pin dan bushing.",
-   "zh": "重负荷柴油机油、高温下保持粘度的液压油，以及用于销轴和衬套的抗水润滑脂。"
+   "zh": "重负荷柴油机油、高温下保持黏度的液压油，以及用于销轴和衬套的抗水润滑脂。"
   }
  },
  {
@@ -320,7 +320,7 @@
   "environment": {
    "en": "Tractor heads, rigid trucks and light trucks cover the Trans Sulawesi road, port access roads and city deliveries, often overloaded on mixed asphalt and gravel.",
    "id": "Tractor head, truk rigid dan truk ringan melintasi jalan Trans Sulawesi, jalan akses pelabuhan dan rute dalam kota, sering kelebihan muatan di jalan aspal bercampur kerikil.",
-   "zh": "牵引车、单体卡车和轻卡往返于跨苏拉威西公路、港口通道及城市配送，常在沥青与碎石混合路面超载运行。"
+   "zh": "牵引车、载货车和轻卡行驶于跨苏拉威西公路和港口通道，并承担城市配送，常在沥青与碎石混合路面超载运行。"
   },
   "challenges": [
    {
@@ -545,7 +545,7 @@
   },
   "environment": {
    "en": "Plants run hydraulic presses, compressors, gearboxes and machine tools, often in hot, humid halls, with forklifts moving material between lines.",
-   "id": "Pabrik menjalankan press hidrolik, kompresor, gearbox dan mesin perkakas, sering di ruang panas dan lembap, dengan forklift memindahkan material antar lini.",
+   "id": "Pabrik menjalankan press hidrolik, kompresor, gearbox dan mesin perkakas, sering di ruang panas dan lembap, dengan forklift memindahkan material antarlini.",
    "zh": "工厂运行液压机、压缩机、齿轮箱和机床，车间常常高温潮湿，叉车在生产线之间搬运物料。"
   },
   "challenges": [
@@ -654,7 +654,7 @@
    ]
   },
   "environment": {
-   "en": "Diesel and gas generating sets, steam and gas turbines run long hours at steady load, often in remote sites where an unplanned stop is expensive.",
+   "en": "Diesel and gas generating sets and steam and gas turbines run long hours at steady load, often in remote sites where an unplanned stop is expensive.",
    "id": "Genset diesel dan gas serta turbin uap dan gas beroperasi berjam-jam pada beban tetap, sering di lokasi terpencil, tempat unit yang berhenti mendadak menimbulkan biaya besar.",
    "zh": "柴油和燃气发电机组、汽轮机和燃气轮机长时间稳定负荷运行，常位于偏远地区，非计划停机代价高昂。"
   },
@@ -968,7 +968,7 @@
    ],
    "zh": [
     "各地车型及数量",
-    "轮胎尺寸及电池型号",
+    "轮胎尺寸及蓄电池型号",
     "机油等级",
     "保养计划及补货周期"
    ]
@@ -986,7 +986,7 @@
    },
    {
     "en": "Fast turnaround between contracts",
-    "id": "Perputaran cepat antar kontrak",
+    "id": "Perputaran cepat antarkontrak",
     "zh": "合同之间快速周转"
    },
    {

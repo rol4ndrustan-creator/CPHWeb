@@ -173,7 +173,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -394,7 +394,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -617,7 +617,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -679,8 +679,8 @@
      },
      "why": {
       "en": "API GL-5 and MT-1",
-      "id": "API GL-5 and MT-1",
-      "zh": "API GL-5 and MT-1"
+      "id": "API GL-5 dan MT-1",
+      "zh": "API GL-5 和 MT-1"
      }
     },
     {
@@ -763,7 +763,7 @@
    },
    "lead": {
     "en": "Oil under pressure does the digging. Pins and bushings work in dust and mud.",
-    "id": "Oli bertekanan yang menggali. Pin dan bushing bekerja di debu dan lumpur.",
+    "id": "Digerakkan oli hidrolik bertekanan. Pin dan bushing bekerja di debu dan lumpur.",
     "zh": "挖掘靠高压液压油，销轴与衬套在粉尘和泥浆中工作。"
    },
    "models": [
@@ -833,7 +833,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -979,7 +979,7 @@
    },
    "lead": {
     "en": "Ripping, pushing and bench preparation, with the undercarriage in the dirt.",
-    "id": "Ripping, dorong dan persiapan bench, dengan undercarriage di tanah.",
+    "id": "Ripping, pendorongan material dan persiapan bench, dengan undercarriage di tanah.",
     "zh": "松土、推土和台阶整备，底盘长期接触泥土。"
    },
    "models": [
@@ -1021,7 +1021,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -1250,7 +1250,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -1312,8 +1312,8 @@
      },
      "why": {
       "en": "API GL-5 and MT-1",
-      "id": "API GL-5 and MT-1",
-      "zh": "API GL-5 and MT-1"
+      "id": "API GL-5 dan MT-1",
+      "zh": "API GL-5 和 MT-1"
      }
     },
     {
@@ -1471,7 +1471,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -1533,8 +1533,8 @@
      },
      "why": {
       "en": "API GL-5 and MT-1",
-      "id": "API GL-5 and MT-1",
-      "zh": "API GL-5 and MT-1"
+      "id": "API GL-5 dan MT-1",
+      "zh": "API GL-5 和 MT-1"
      }
     },
     {
@@ -1696,7 +1696,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -1758,8 +1758,8 @@
      },
      "why": {
       "en": "API GL-5 and MT-1",
-      "id": "API GL-5 and MT-1",
-      "zh": "API GL-5 and MT-1"
+      "id": "API GL-5 dan MT-1",
+      "zh": "API GL-5 和 MT-1"
      }
     },
     {
@@ -1900,7 +1900,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -2106,7 +2106,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -2182,7 +2182,7 @@
      "product": "lubricants/mobil-rarus-shc-1020",
      "grade": {
       "en": "Synthetic, grade by manual",
-      "id": "Sintetik, grade sesuai manual",
+      "id": "Sintetis, grade sesuai manual",
       "zh": "合成，牌号按手册"
      },
      "why": {
@@ -2314,7 +2314,7 @@
      "product": "lubricants/mobil-shc-gear",
      "grade": {
       "en": "Synthetic gear oil",
-      "id": "Oli gear sintetik",
+      "id": "Oli gear sintetis",
       "zh": "合成齿轮油"
      },
      "why": {
@@ -2352,7 +2352,7 @@
      "product": "grease/mobil-polyrex-em",
      "grade": {
       "en": "Polyurea grease",
-      "id": "Gemuk polyurea",
+      "id": "Gemuk poliurea",
       "zh": "聚脲润滑脂"
      },
      "why": {
@@ -2390,7 +2390,7 @@
      "product": "lubricants/mobil-rarus-shc-1020",
      "grade": {
       "en": "Synthetic compressor oil",
-      "id": "Oli kompresor sintetik",
+      "id": "Oli kompresor sintetis",
       "zh": "合成压缩机油"
      },
      "why": {
@@ -2421,8 +2421,8 @@
     "zh": "载货车"
    },
    "lead": {
-    "en": "Tronton haulers from the port of Makassar along the Trans-Sulawesi road.",
-    "id": "Tronton dari pelabuhan Makassar di sepanjang jalan Trans-Sulawesi.",
+    "en": "Tronton haulers from the port of Makassar along the Trans Sulawesi road.",
+    "id": "Tronton dari pelabuhan Makassar di sepanjang jalan Trans Sulawesi.",
     "zh": "从望加锡港出发、行驶于跨苏拉威西公路的重型卡车。"
    },
    "models": [
@@ -2502,7 +2502,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -2564,8 +2564,8 @@
      },
      "why": {
       "en": "API GL-5 and MT-1",
-      "id": "API GL-5 and MT-1",
-      "zh": "API GL-5 and MT-1"
+      "id": "API GL-5 dan MT-1",
+      "zh": "API GL-5 和 MT-1"
      }
     },
     {
@@ -2718,7 +2718,7 @@
      "product": "lubricants/mobil-delvac-1-5w-40",
      "grade": {
       "en": "SAE 5W-40, synthetic",
-      "id": "SAE 5W-40, sintetik",
+      "id": "SAE 5W-40, sintetis",
       "zh": "SAE 5W-40，合成"
      },
      "why": {
@@ -2756,7 +2756,7 @@
      "product": "lubricants/mobil-delvac-1-atf",
      "grade": {
       "en": "Synthetic ATF",
-      "id": "ATF sintetik",
+      "id": "ATF sintetis",
       "zh": "合成 ATF"
      },
      "why": {
@@ -2799,8 +2799,8 @@
      },
      "why": {
       "en": "API GL-5 and MT-1",
-      "id": "API GL-5 and MT-1",
-      "zh": "API GL-5 and MT-1"
+      "id": "API GL-5 dan MT-1",
+      "zh": "API GL-5 和 MT-1"
      }
     },
     {
@@ -2889,7 +2889,7 @@
    "models": [
     {
      "key": "hino-dutro-130-and-136",
-     "name": "Hino Dutro 130 and 136",
+     "name": "Hino Dutro 130 / 136",
      "photo": "dutro",
      "sizes": [
       "7.50-16"
@@ -3030,8 +3030,8 @@
      },
      "why": {
       "en": "API GL-5 and MT-1",
-      "id": "API GL-5 and MT-1",
-      "zh": "API GL-5 and MT-1"
+      "id": "API GL-5 dan MT-1",
+      "zh": "API GL-5 和 MT-1"
      }
     },
     {
@@ -3205,7 +3205,7 @@
      },
      "why": {
       "en": "Synthetic technology",
-      "id": "Teknologi sintetik",
+      "id": "Teknologi sintetis",
       "zh": "合成技术"
      }
     },
@@ -3451,7 +3451,7 @@
      },
      "why": {
       "en": "Synthetic technology",
-      "id": "Teknologi sintetik",
+      "id": "Teknologi sintetis",
       "zh": "合成技术"
      }
     },

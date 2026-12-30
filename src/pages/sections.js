@@ -61,6 +61,7 @@ function indPanel(i, n) {
       <ul class="pkg-needs">${L(i.needs).map((e) => h`<li>${C.icon('check')}<span>${e}</span></li>`)}</ul>
       <p class="k">${s('ind.servedFrom')}</p><p class="pkg-br">${br.map((b) => h`<span>${C.icon('pin')}${b.city}</span>`)}</p></div>
   </div>`)}
+  ${i.slug === 'power' ? h`<p style="margin-top:20px"><a class="link" href="${ctx.url('products/lubricants/power-plant/')}">${s('pw.tableH')}${C.icon('arrow')}</a></p>` : ''}
   ${i.slug === 'mining' ? C.fold(s('svc.pubH'), null, require('../lib/cases').caseStudies({ head: false })) : ''}
 </div>`;
 }

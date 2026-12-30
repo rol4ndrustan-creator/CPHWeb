@@ -13,7 +13,7 @@ const { T, lineUrl, crumbsFor, shopMsg, sourceList, linePage, TX, lineCatalog, d
 const X = {
   lead: T('Hankook and its sister brand Laufenn: car, SUV, 4x4 and van tyres. Type a size or pick a use.', 'Hankook dan merek saudaranya, Laufenn: ban mobil, SUV, 4x4 dan van. Ketik ukuran atau pilih kegunaan.', 'Hankook 及其姊妹品牌 Laufenn：轿车、SUV、四驱和厢式车轮胎。输入规格或选择用途。'),
   stat: T('{p} patterns · {s} sizes', '{p} pola · {s} ukuran', '{p} 款花纹 · {s} 个规格'),
-  size: T('Tyre size', 'Ukuran ban', '轮胎规格'),
+  size: T('Tire size', 'Ukuran ban', '轮胎规格'),
   sizePh: T('e.g. 185/65R15 or 1856515', 'mis. 185/65R15 atau 1856515', '例如 185/65R15 或 1856515'),
   all: T('All', 'Semua', '全部'),
   none: T('We do not list this size for Hankook or Laufenn. Ask us on WhatsApp: we check other brands.', 'Ukuran ini tidak ada di daftar Hankook atau Laufenn. Tanyakan lewat WhatsApp: kami cek merek lain.', 'Hankook 与 Laufenn 未列出此规格。请通过 WhatsApp 询问，我们会查询其他品牌。'),
@@ -22,9 +22,9 @@ const X = {
   fits: T('Cars that use these sizes', 'Mobil yang memakai ukuran ini', '使用这些规格的车型'),
   fitsNote: T('From the Dunlop fitment list, matched by size. Check the size on the car’s tyre before ordering.', 'Dari daftar ukuran bawaan Dunlop, dicocokkan per ukuran. Cek ukuran di ban mobil sebelum memesan.', '来自 Dunlop 原厂规格表，按规格匹配。订购前请核对车上轮胎的规格。'),
   bars: T('Laufenn’s own rating', 'Penilaian Laufenn', 'Laufenn 自评'),
-  barsNote: T('Laufenn’s guide for comparing its own patterns.', 'Pedoman Laufenn untuk membandingkan antar produknya.', 'Laufenn 用于比较自家花纹的参考。'),
+  barsNote: T('Laufenn’s guide for comparing its own patterns.', 'Pedoman Laufenn untuk membandingkan produk-produknya.', 'Laufenn 用于比较自家花纹的参考。'),
   ask: T('Ask for this tyre', 'Tanyakan ban ini', '咨询此轮胎'),
-  askLine: T('I would like to order Hankook/Laufenn tyres:', 'Saya ingin pesan ban Hankook/Laufenn:', '我想订购韩泰/Laufenn 轮胎：'),
+  askLine: T('I would like to order Hankook/Laufenn tires:', 'Saya ingin pesan ban Hankook/Laufenn:', '我想订购韩泰/Laufenn 轮胎：'),
   others: T('Other patterns for {u}', 'Pola lain untuk {u}', '{u} 的其他花纹'),
   xl: T('XL = extra load', 'XL = beban ekstra', 'XL = 加强型'),
   sizeCodes: T('Pattern code', 'Kode pola', '花纹代码'),
@@ -87,17 +87,20 @@ function overview(line, D) {
   });
 }
 
+// Rating names on laufenn.com/id.
+const BAR = { Basah: T('Wet', 'Basah', '湿地'), Kering: T('Dry', 'Kering', '干地'), Kenyamanan: T('Comfort', 'Kenyamanan', '舒适性'), Kebisingan: T('Noise', 'Kebisingan', '噪音'), Pengendalian: T('Handling', 'Pengendalian', '操控性'), Pengereman: T('Braking', 'Pengereman', '制动'), Traksi: T('Traction', 'Traksi', '牵引力'), 'Umur pemakaian': T('Tread life', 'Umur pemakaian', '使用寿命'), 'Efisiensi bahan bakar': T('Fuel efficiency', 'Efisiensi bahan bakar', '燃油效率'), 'Jarak tempuh': T('Mileage', 'Jarak tempuh', '行驶里程') };
+
 function patternPage(line, D, p) {
   const path = lineUrl(line, `${p.slug}/`);
   const byRim = p.rims.map((r) => [r, p.sizes.filter((z) => z.rim === r)]);
-  const cars = D.carsFor(p);
+  const cars = D.carsFor(p).map((x) => String(x).replace(/^(\S+) (?=\1\b)/i, ''));
   const others = D.patterns.filter((x) => x.use === p.use && x !== p).sort((a, b) => (b.brand === p.brand) - (a.brand === p.brand)).slice(0, 6);
   const msg = shopMsg(path, tx(D, 'askLine'), [`${p.brand} ${p.name}${codes(p)}`, `${L(X.size)}: `]);
   const stock = D.STOCK_SRC || 'src-cph-stock-hankook-laufenn';
   const about = p.pts || p.bars || p.note;
   const body = h`${about ? h`<section class="pf-sec"><div class="wrap rt-two">
   <div>${p.pts ? h`<ul class="pd2-pts">${p.pts.map((x) => h`<li>${C.icon('check')}<span>${L(x)}</span></li>`)}</ul>` : ''}${p.note ? h`<p class="pd2-codes">${L(p.note)}</p>` : ''}</div>
-  <div>${p.bars ? h`<div class="pd2-bars" data-bars><p>${L(X.bars)}</p><ul>${p.bars.map(([k, v]) => h`<li><span>${k}</span><i style="--v:${v}%"></i><b class="mono">${v}</b></li>`)}</ul><small>${L(X.barsNote)}</small></div>` : ''}</div>
+  <div>${p.bars ? h`<div class="pd2-bars" data-bars><p>${L(X.bars)}</p><ul>${p.bars.map(([k, v]) => h`<li><span>${L(BAR[k] || k)}</span><i style="--v:${v}%"></i><b class="mono">${v}</b></li>`)}</ul><small>${L(X.barsNote)}</small></div>` : ''}</div>
 </div></section>` : h`<section class="pf-sec"><div class="wrap"><p class="pd2-tag">${L(X.noText)}</p></div></section>`}
 <section class="pf-sec pf-alt"><div class="wrap">
   <h2 class="pf-h">${L(X.sizes)} <span class="mono">${p.sizes.length}</span></h2>

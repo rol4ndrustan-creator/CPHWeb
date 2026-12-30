@@ -46,7 +46,7 @@ const W = {
   life: { id: 'Umur tercatat', en: 'Recorded life', zh: '记录寿命' },
   perKm: { id: 'Biaya per km', en: 'Cost per km', zh: '每公里成本' },
   cheaper: { id: 'lebih hemat per km', en: 'cheaper per km', zh: '每公里更省' },
-  dearer: { id: 'lebih mahal saat beli', en: 'dearer to buy', zh: '采购价更高' },
+  dearer: { id: 'lebih mahal saat beli', en: 'more expensive to buy', zh: '采购价更高' },
   pesT: { id: 'Register tindakan', en: 'Action register', zh: '措施登记' },
   crusher: { id: 'Area crusher · 8 minggu', en: 'Crusher area · 8 weeks', zh: '破碎区 · 8周' },
   sched: { id: 'Jadwal inspeksi', en: 'Inspection schedule', zh: '检查计划' },
@@ -77,7 +77,7 @@ const W = {
   base: { id: 'Baseline', en: 'Baseline', zh: '基线' },
   measure: { id: 'Cara ukur', en: 'Measured by', zh: '衡量方法' },
   o1: { id: 'Interval ganti oli kompresor', en: 'Compressor oil drain interval', zh: '空压机换油周期' },
-  o2: { id: 'Pemakaian gemuk conveyor', en: 'Conveyor grease use', zh: '输送机润滑脂用量' },
+  o2: { id: 'Pemakaian gemuk konveyor', en: 'Conveyor grease use', zh: '输送机润滑脂用量' },
   o3: { id: 'Kerusakan bearing pompa', en: 'Pump bearing failures', zh: '泵轴承故障' },
   b1: { id: '1.000 jam', en: '1,000 h', zh: '1000小时' },
   b2: { id: '12 kg/bulan', en: '12 kg/month', zh: '12公斤/月' },
@@ -89,7 +89,7 @@ const W = {
   trT: { id: 'Agenda klinik pelumasan', en: 'Lubrication clinic agenda', zh: '润滑讲座议程' },
   onsite: { id: 'Di lokasi Anda', en: 'At your site', zh: '在贵方现场' },
   lang: { id: 'Bahasa Indonesia', en: 'Bahasa Indonesia', zh: '印尼语' },
-  s1: { id: 'Dasar pelumasan dan viskositas', en: 'Lubrication and viscosity basics', zh: '润滑与粘度基础' },
+  s1: { id: 'Dasar pelumasan dan viskositas', en: 'Lubrication and viscosity basics', zh: '润滑与黏度基础' },
   s2: { id: 'Produk yang dipakai di unit Anda', en: 'The products used on your units', zh: '贵方设备在用产品' },
   s3: { id: 'Penyimpanan dan kontrol kontaminasi', en: 'Storage and contamination control', zh: '储存与污染控制' },
   s4: { id: 'Praktik: mengambil sampel oli', en: 'Hands-on: taking an oil sample', zh: '实操：采集油样' },
@@ -175,7 +175,7 @@ const M = {
     return `<div class="mock">
     ${head(l('costT'), '', `<span class="tag">${l('example')}</span>`)}
     <div class="cost-grid">${col('tireA', A, ca, false, 1, true)}${col('tireB', B, cb, true, 2, false)}</div>
-    <div class="mock-float mf-win" ${a(5)}><b>−${Math.round((1 - cb / ca) * 100)}%</b><div><p class="mk-t">${l('tireB')}: ${l('cheaper')}</p><p class="mk-s">+${Math.round((B.p / A.p - 1) * 100)}% ${l('dearer')}</p></div></div>
+    <div class="mock-float mf-win" ${a(5)}><b>−${Math.round((1 - cb / ca) * 100)}%</b><div><p class="mk-t">${l('tireB')}: ${l('cheaper')}</p><p class="mk-s">${Math.round((B.p / A.p - 1) * 100)}% ${l('dearer')}</p></div></div>
   </div>`;
   },
 

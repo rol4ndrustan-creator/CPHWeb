@@ -182,7 +182,7 @@
   "p": {
    "id": "Rekomendasi tanpa baseline tidak bisa dibuktikan hasilnya.",
    "en": "A recommendation without a baseline can never prove its result.",
-   "zh": "没有基线的建议，无法证明效果。"
+   "zh": "没有基准的建议，无法证明效果。"
   },
   "pts": [
    {

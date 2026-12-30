@@ -24,8 +24,8 @@ const X = {
   oemTitle: T('Listed on Dunlop’s OEM partner page', 'Tercantum di halaman mitra OEM Dunlop', '列于 Dunlop 原厂配套合作页面'),
   patternsSizes: T('{p} patterns, {n} sizes', '{p} pola, {n} ukuran', '{p} 款花纹，{n} 个规格'),
   ask: T('Ask on WhatsApp', 'Tanya lewat WhatsApp', '通过 WhatsApp 咨询'),
-  askLine: T('Hello CPH, I run a shop and would like to ask about Dunlop and Falken tyres:', 'Halo CPH, saya punya toko dan ingin menanyakan ban Dunlop dan Falken:', '您好 CPH，我经营一家门店，想咨询 Dunlop 和 Falken 轮胎：'),
-  askPattern: T('Hello CPH, I run a shop and would like to ask about this tyre:', 'Halo CPH, saya punya toko dan ingin menanyakan ban berikut:', '您好 CPH，我经营一家门店，想咨询以下轮胎：'),
+  askLine: T('Hello CPH, I run a shop and would like to ask about Dunlop and Falken tires:', 'Halo CPH, saya punya toko dan ingin menanyakan ban Dunlop dan Falken:', '您好 CPH，我经营一家门店，想咨询 Dunlop 和 Falken 轮胎：'),
+  askPattern: T('Hello CPH, I run a shop and would like to ask about this tire:', 'Halo CPH, saya punya toko dan ingin menanyakan ban berikut:', '您好 CPH，我经营一家门店，想咨询以下轮胎：'),
   askSize: T('Ask', 'Tanya', '咨询'),
   askSizeLabel: T('Ask about {x} on WhatsApp', 'Tanyakan {x} lewat WhatsApp', '通过 WhatsApp 咨询 {x}'),
   sizeLine: T('Size', 'Ukuran', '规格'),
@@ -77,7 +77,7 @@ const X = {
   set: T('Set: tyre, tube, flap', 'Set: ban, ban dalam, flap', '套装：外胎、内胎、垫带'),
   pageSource: T('Source: {x}.', 'Sumber: {x}.', '资料来源：{x}。'),
   page: T('p. {x}', 'hlm. {x}', '第 {x} 页'),
-  offLink: T('Sizes and car models from dunlop.co.id:', 'Ukuran dan model mobil dari dunlop.co.id:', '规格与适配车型来自 dunlop.co.id：'),
+  offLink: T('Sizes and car models from dunlop.co.id:', 'Ukuran dan model kendaraan dari dunlop.co.id:', '规格与适配车型来自 dunlop.co.id：'),
   statSizes: T('sizes we supply', 'ukuran yang kami pasok', '个供应规格'),
   statPatterns: T('patterns', 'pola', '款花纹'),
   statModels: T('car models matched', 'model mobil tercocokkan', '款适配车型'),
@@ -116,7 +116,7 @@ const LADDER = [
   { tier: T('Eco', 'Eco', '节能'), patterns: ['enasave-ec300-plus', 'enasave-ec350-plus', 'enasave-ec330'], customer: T('Wants low fuel use and long life. City cars, LCGC, compact sedans.', 'Ingin hemat bahan bakar dan awet. City car, LCGC, sedan kompak.', '注重省油和耐用。城市车、LCGC、紧凑型轿车。') },
   { tier: T('Standard', 'Standard', '标准'), patterns: ['sp-touring-r1', 'falken-sincera-sn832i', 'sp-sport-300', 'sp-31'], customer: T('Wants a dependable tyre at a good price. Small and mid-size cars, small MPVs.', 'Ingin ban andal dengan harga baik. Mobil kecil dan menengah, MPV kecil.', '想要价格合适、可靠的轮胎。小型及中型车、小型 MPV。') },
   { tier: T('Comfort', 'Comfort', '舒适'), patterns: ['sp-sport-lm705', 'falken-ziex-ze310r'], customer: T('Complains of noise or a hard ride. Family sedans and MPVs.', 'Mengeluh ban berisik atau keras. Sedan dan MPV keluarga.', '抱怨噪音大或乘坐偏硬。家用轿车和 MPV。') },
-  { tier: T('Smart premium', 'Smart premium', '智选高端'), patterns: ['blue-response-tg'], customer: T('Wants comfort and longer life, or drives an EV or hybrid.', 'Ingin nyaman dan lebih awet, atau memakai mobil listrik atau hybrid.', '想要舒适且更耐用，或驾驶电动车、混动车。') },
+  { tier: T('Smart premium', 'Smart premium', '智能高端'), patterns: ['blue-response-tg'], customer: T('Wants comfort and longer life, or drives an EV or hybrid.', 'Ingin nyaman dan lebih awet, atau memakai mobil listrik atau hybrid.', '想要舒适且更耐用，或驾驶电动车、混动车。') },
   { tier: T('Sport', 'Sport', '运动'), patterns: ['direzza-dz102'], customer: T('Wants sharper steering and a sporty look on a sedan or hatchback.', 'Ingin kemudi lebih tajam dan tampilan sporty di sedan atau hatchback.', '希望轿车或两厢车转向更精准、外观更运动。') },
   { tier: T('Premium sport', 'Premium sport', '高端运动'), patterns: ['sp-sport-maxx-050-plus', 'sp-sport-maxx-060', 'sp-sport-maxx-050'], customer: T('Drives fast, owns a premium or performance car or a large crossover.', 'Berkendara cepat, memiliki mobil premium, mobil performa atau crossover besar.', '驾驶速度快，拥有高端车、性能车或大型跨界车。') },
 ];
@@ -275,7 +275,7 @@ module.exports = function tires(line, R) {
     const ask = (size) => shopMsg(path, X.askPattern, [`${p.brand} ${p.name}`, `${L(X.sizeLine)}: ${size || ''}`]);
     const norm = (x) => x.toUpperCase().replace(/^(F\/R|F|R)\s+/, '').replace(/\s*M\/C|\s+MC\b/g, '').replace(/\s*-\s*/, '-').replace(/\s+(Z?R)\s*(?=\d)/, '$1').replace(/ZR(?=\d)/, 'R').trim();
     // Truck catalogue lines carry rim and load words: say them in the page language.
-    const catLoc = (c) => c.replace(/, rim ([\d.]+), single ([\d,]+) kg at (\d+) psi, dual ([\d,]+) kg/, (m, r, sg, ps, d) => L(T(m, `, pelek ${r}, tunggal ${sg} kg pada ${ps} psi, ganda ${d} kg`, `，轮辋 ${r}，单胎 ${sg} kg（${ps} psi），双胎 ${d} kg`)));
+    const catLoc = (c) => c.replace(/, rim ([\d.]+), single ([\d,]+) kg at (\d+) psi, dual ([\d,]+) kg/, (m, r, sg, ps, d) => L(T(m, `, pelek ${r}, tunggal ${sg.replace(',', '.')} kg pada ${ps} psi, ganda ${d.replace(',', '.')} kg`, `，轮辋 ${r}，单胎 ${sg} kg（${ps} psi），双胎 ${d} kg`)));
     const catFor = (size) => (p.catSizes || []).filter((c) => (`${norm(c)} `).startsWith(`${norm(size)} `)).map((c) => catLoc(c.replace(/^(F\/R|F|R)\s+/, '')));
     const extraOf = (x) => [x.position && L(X[x.position]), x.variant, x.ply, x.tube && L(X[x.tube]), x.set ? L(X.set) : ''].filter(Boolean).join(' · ');
     const fullOf = (x) => (x.spec[0] ? x.spec.map((y) => y.size).join(' / ') : [...new Set(catFor(x.size))].join(' / '));
@@ -361,7 +361,7 @@ ${vehicles.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-fit">
 </div></section>` : ''}
 <section class="sec sec-tight rt" aria-label="${L(TX.sources)}"><div class="wrap rt-foot">
   <p class="rt-note">${srcLine} ${off ? h`${L(X.offLink)} <a href="${off.url}" target="_blank" rel="noopener">${off.name}</a>.` : L(X.noOff)} ${p.tire ? L(X.photo) : ''}</p>
-  <p><a class="link" href="${url()}#${p.segment}">${f(X.allSeg, { x: String(L(p.segmentInfo.name)).toLowerCase() })}${C.icon('arrow')}</a></p>
+  <p><a class="link" href="${url()}#${p.segment}">${f(X.allSeg, { x: String(L(p.segmentInfo.name)).replace(/^(?!4x4)[A-Z](?=[a-z])/, (c) => c.toLowerCase()) })}${C.icon('arrow')}</a></p>
 </div></section>`;
     return linePage({
       line, path, title: `${p.brand} ${p.name}`,

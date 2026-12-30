@@ -59,7 +59,7 @@
   "title": {"en":"Solutions & Services","id":"Solusi & Layanan","zh":"解决方案与服务"},
   "h1": {"en":"Technical support for fleets and industrial equipment","id":"Dukungan teknis untuk armada dan peralatan industri","zh":"为车队和工业设备提供技术支持"},
   "lead": {"en":"Our team reviews tire and lubricant condition with your maintenance and procurement staff, checks the requirement against the maker's documentation, and puts the follow-up in writing.","id":"Tim kami meninjau kondisi ban dan pelumas bersama tim maintenance dan procurement Anda, mencocokkan kebutuhan dengan dokumen pabrikan, lalu menuliskan tindak lanjutnya.","zh":"我们的团队与贵司的维修和采购人员一起检查轮胎和润滑油状况，对照制造商文件核对要求，并以书面形式落实后续措施。"},
-  "workflowH": {"en":"How a program starts","id":"Cara program dimulai","zh":"项目如何启动"},
+  "workflowH": {"en":"How a programme starts","id":"Cara program dimulai","zh":"项目如何启动"},
   "workflow": {"en":["You tell us the equipment, the site and what you want to look at","We collect unit lists, current products and operating conditions","We check the application against the maker's documentation","You receive a written recommendation and quotation","Scope, frequency and reporting are agreed","Findings are documented and reviewed with your team"],"id":["Anda sampaikan unit, site dan hal yang ingin ditinjau","Kami kumpulkan daftar unit, produk yang dipakai sekarang dan kondisi operasi","Kami cocokkan aplikasinya dengan dokumen pabrikan","Anda menerima rekomendasi tertulis dan penawaran","Cakupan, frekuensi dan bentuk laporan disepakati","Temuan dicatat dan dibahas bersama tim Anda"],"zh":["您告诉我们设备、现场以及想重点了解的问题","我们收集设备清单、在用产品和工况信息","我们对照制造商文件核对使用要求","您将收到书面建议和报价","双方商定服务范围、频次和报告方式","记录检查结果，并与贵司团队一起复盘"]},
   "expectH": {"en":"What you can expect","id":"Yang bisa Anda harapkan","zh":"服务内容"},
   "inputsH": {"en":"What we need from you","id":"Yang kami butuhkan dari Anda","zh":"需要您提供"},
@@ -67,7 +67,7 @@
   "limitsH": {"en":"Scope and limits","id":"Cakupan dan batasan","zh":"范围与限制"},
   "sampleH": {"en":"Inspection record format","id":"Format catatan inspeksi","zh":"巡检记录格式"},
   "sampleNote": {"en":"Format example with blank rows. It contains no customer data.","id":"Contoh format dengan baris kosong. Tidak berisi data pelanggan.","zh":"格式示例，表格为空白，不含客户数据。"},
-  "scope": {"en":"Program scope, and which branches can deliver it, is agreed in the quotation.","id":"Cakupan program, dan cabang mana yang dapat melaksanakannya, disepakati dalam penawaran.","zh":"服务范围以及由哪个分公司提供服务，均在报价中约定。"}
+  "scope": {"en":"Programme scope, and which branches can deliver it, is agreed in the quotation.","id":"Cakupan program, dan cabang mana yang dapat melaksanakannya, disepakati dalam penawaran.","zh":"服务范围以及由哪个分公司提供服务，均在报价中约定。"}
  },
  "tools": {
   "title": {"en":"Tools & Resources","id":"Alat & Referensi","zh":"工具与资源"},

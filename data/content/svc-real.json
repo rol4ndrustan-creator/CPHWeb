@@ -437,7 +437,7 @@
    {
     "en": "We send it to the Mobil Lubricant Analysis (MLA) laboratory",
     "id": "Kami kirim ke laboratorium Mobil Lubricant Analysis (MLA)",
-    "zh": "送至 Mobil 油液分析（MLA）实验室"
+    "zh": "送至 美孚润滑油分析（MLA）实验室"
    },
    {
     "en": "We read the result: wear metals, dust, water, fuel in the oil, and oil life left",
@@ -737,7 +737,7 @@
     },
     {
      "en": "Safety hours, waste litres and Rupiah, with the working shown",
-     "id": "Jam keselamatan, liter limbah dan Rupiah, dengan perhitungannya",
+     "id": "Jam kerja berisiko, liter limbah dan rupiah, dengan perhitungannya",
      "zh": "安全工时、废油升数和印尼盾金额，并附计算过程"
     }
    ],
@@ -925,7 +925,7 @@
      "l": {
       "en": "Target with Mobiltherm 605",
       "id": "Target dengan Mobiltherm 605",
-      "zh": "使用美孚导热油605的目标"
+      "zh": "使用Mobiltherm 605的目标"
      }
     }
    },

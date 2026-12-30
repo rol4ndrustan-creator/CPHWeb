@@ -599,7 +599,7 @@
  },
  {
   "id": "src-cph-retail-stock",
-  "title": "CPH stock list, Dunlop and Falken lines (szName column)",
+  "title": "CPH stock list, Dunlop and Falken lines",
   "titleL": {"id": "Daftar stok CPH, lini Dunlop dan Falken", "zh": "CPH 库存清单（邓禄普与飞劲）"},
   "manufacturer": "PT Catur Putraharmonis",
   "url": null,
@@ -733,7 +733,7 @@
  {
   "id": "src-gs-astra-2020",
   "title": "Katalog GS Astra 2020: car, truck and motorcycle batteries, specification tables, battery per vehicle lists, handling and safety guide",
-  "titleL": {"id": "Katalog GS Astra 2020: aki mobil, truk dan sepeda motor, tabel spesifikasi, daftar aki per kendaraan, panduan penanganan dan keselamatan", "zh": "GS Astra 2020 目录：汽车、卡车和摩托车蓄电池，规格表，按车型蓄电池清单，操作与安全指南"},
+  "titleL": {"id": "Katalog GS Astra 2020: aki mobil, truk dan sepeda motor, tabel spesifikasi, daftar aki per kendaraan, panduan penanganan dan keselamatan", "zh": "GS Astra 2020 目录：汽车、卡车和摩托车蓄电池，规格表，各车型适配蓄电池清单，操作与安全指南"},
   "manufacturer": "PT GS Battery / PT Astra Otoparts Tbk",
   "url": "https://aki.gs-astra.com",
   "type": "manufacturer-catalog",
@@ -751,7 +751,7 @@
  {
   "id": "src-incoe-2019",
   "title": "Katalog INCOE 2019: automotive, commercial, heavy-duty and industrial batteries, specification tables, battery per vehicle list, handling and safety",
-  "titleL": {"id": "Katalog INCOE 2019: aki otomotif, niaga, heavy-duty dan industri, tabel spesifikasi, daftar aki per kendaraan, penanganan dan keselamatan", "zh": "INCOE 2019 目录：汽车、商用、重型和工业蓄电池，规格表，按车型蓄电池清单，操作与安全"},
+  "titleL": {"id": "Katalog INCOE 2019: aki otomotif, niaga, heavy-duty dan industri, tabel spesifikasi, daftar aki per kendaraan, penanganan dan keselamatan", "zh": "INCOE 2019 目录：汽车、商用、重型和工业蓄电池，规格表，各车型适配蓄电池清单，操作与安全"},
   "manufacturer": "PT Century Batteries Indonesia",
   "url": "https://www.aki.incoe-astra.com",
   "type": "manufacturer-catalog",
@@ -792,7 +792,7 @@
   "public": false,
   "note": "A listing is not a stock promise: availability is confirmed per order on WhatsApp.",
   "id": "src-cph-stock-hankook-laufenn",
-  "title": "CPH stock list, Hankook and Laufenn lines (szName column)",
+  "title": "CPH stock list, Hankook and Laufenn lines",
   "titleL": {"id": "Daftar stok CPH, lini Hankook dan Laufenn", "zh": "CPH 库存清单（韩泰与 Laufenn）"},
   "type": "internal-records",
   "covers": "The Hankook and Laufenn sizes and patterns on the toko pages",

@@ -38,7 +38,7 @@ const X = {
   family: T('Family', 'Keluarga', '系列'),
   inFams: T('Available as', 'Tersedia sebagai', '可选系列'),
   fitsShort: T('Fits {x}', 'Cocok untuk {x}', '适用于 {x}'),
-  fitsMore: T('{x} and {n} more', '{x} dan {n} lainnya', '{x} 等另外 {n} 款'),
+  fitsMore: T('{x} and {n} more', '{x} dan {n} lainnya', '{x}，以及另外 {n} 款'),
   fitsAsk: T('Not in the catalogue’s vehicle list: ask us which vehicles take it', 'Tidak ada di daftar kendaraan katalog: tanyakan kendaraan yang memakainya', '目录车型清单未列出：欢迎询问适用车型'),
   sizeShort: T('Size', 'Ukuran', '尺寸'),
   ahBand: T('Capacity', 'Kapasitas', '容量'),
@@ -49,7 +49,7 @@ const X = {
   // family page
   featH: T('Why customers pick it', 'Kenapa pelanggan memilihnya', '顾客为何选择'),
   exH: T('Find the type', 'Cari tipenya', '查找型号'),
-  exLead: T('Tap a type. The drawing changes to its real proportions; posts are placed as in the catalogue layout drawing.', 'Ketuk sebuah tipe. Gambar berubah sesuai proporsi aslinya; posisi kutub mengikuti gambar layout di katalog.', '点击型号，图示按真实比例变化；极柱位置与目录中的布局图一致。'),
+  exLead: T('Tap a type. The drawing changes to its real proportions; posts are placed as in the catalogue layout drawing.', 'Ketuk sebuah tipe. Gambar berubah sesuai proporsi aslinya; posisi kutub mengikuti gambar layout di katalog.', '点击型号，图示按真实比例变化；端子位置与目录中的布局图一致。'),
   oldName: T('Old name', 'Nama lama', '旧型号'),
   size: T('Size L × W × H', 'Ukuran P × L × T', '尺寸 长 × 宽 × 高'),
   total: T('Total height', 'Tinggi total', '总高'),
@@ -58,7 +58,7 @@ const X = {
   postStd: T('standard posts', 'terminal standar', '标准端子'),
   fits: T('In the catalogue list for', 'Di daftar katalog untuk', '目录中适配车型'),
   fitsNone: T('The catalogue’s vehicle list does not name this type. Ask us which cars use it.', 'Daftar kendaraan di katalog tidak mencantumkan tipe ini. Tanyakan kepada kami mobil apa yang memakainya.', '目录的车型清单未列出此型号。欢迎询问适用车型。'),
-  andMore: T('and {n} more', 'dan {n} lainnya', '等另外 {n} 款'),
+  andMore: T('and {n} more', 'dan {n} lainnya', '以及另外 {n} 款'),
   allVeh: T('All vehicles for this type', 'Semua kendaraan untuk tipe ini', '此型号的全部车型'),
   order: T('Order this type', 'Pesan tipe ini', '订购此型号'),
   tableH: T('Full table', 'Tabel lengkap', '完整规格表'),
@@ -68,7 +68,7 @@ const X = {
   tracH: T('Traction batteries', 'Aki traction', '牵引蓄电池'),
   others: T('Other {b} families', 'Keluarga {b} lainnya', '{b} 其他系列'),
   // by vehicle
-  vH1: T('{b} battery by vehicle', 'Aki {b} per kendaraan', '{b} 蓄电池按车型'),
+  vH1: T('{b} battery by vehicle', 'Aki {b} per kendaraan', '按车型查找 {b} 蓄电池'),
   vLead: T('The catalogue’s list of which battery each vehicle takes. Type the model or pick the make.', 'Daftar dari katalog: aki untuk tiap kendaraan. Ketik modelnya atau pilih mereknya.', '目录中各车型适配的蓄电池。输入车型或选择品牌。'),
   q: T('Vehicle', 'Kendaraan', '车型'),
   qPh: T('For example Avanza, Hilux, Beat', 'Misalnya Avanza, Hilux, Beat', '例如 Avanza、Hilux、Beat'),
@@ -268,7 +268,7 @@ ${sourceList([R.SOURCE])}`;
       img: C.img(fam.img, fam.name, { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' }),
       facts: [[L(T('Vehicle', 'Kendaraan', '车辆')), L(X.use[fam.use])], [L(X.type), f(X.types, { n: allRows(fam).length })], [L(X.capacity), ahSpan(allRows(fam))]],
     });
-    return linePage({ line, path, title: fam.name, description: `${L(fam.tag)}. ${fam.features.map((x) => L(x)).join(' ')}`.slice(0, 300), headHtml, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]), scripts: ['retail.js'] });
+    return linePage({ line, path, title: fam.name, description: `${L(fam.tag)}. ${fam.features.map((x) => L(x)).join(' ')}`, headHtml, tabsHtml: tabs(line, TABS, ''), body, ctaMsg: shopMsg(path, X.askType, [`${L(X.type)}: ${fam.name} `]), scripts: ['retail.js'] });
   }
 
   // ------------------------------------------------------------ by vehicle

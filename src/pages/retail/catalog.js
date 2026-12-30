@@ -18,7 +18,7 @@ const GUIDES = () => {
   return [
     has('dunlop-falken') && ['about/retail/dunlop-falken/reading-a-tyre/', T('Reading a tyre', 'Cara membaca ban', '读懂轮胎'), T('Size, load, speed and date on the sidewall', 'Ukuran, beban, kecepatan dan tanggal di dinding ban', '胎侧上的规格、载重、速度与日期'), 'truck'],
     has('dunlop-falken') && ['about/retail/dunlop-falken/technology/', T('Tyre technology', 'Teknologi ban', '轮胎技术'), T('What is inside a tyre and why it matters', 'Isi di dalam ban dan pengaruhnya', '轮胎内部结构及其作用'), 'shield'],
-    has('mobil-1') && ['about/retail/mobil-1/know-your-oil/', T('Know your oil', 'Kenali oli', '认识机油'), T('Viscosity, API and ACEA in plain words', 'Viskositas, API dan ACEA dengan bahasa sederhana', '用通俗语言解释粘度、API 与 ACEA'), 'drop'],
+    has('mobil-1') && ['about/retail/mobil-1/know-your-oil/', T('Know your oil', 'Kenali oli', '认识机油'), T('Viscosity, API and ACEA in plain words', 'Viskositas, API dan ACEA dengan bahasa sederhana', '用通俗语言解释黏度、API 与 ACEA'), 'drop'],
     batteryLines().length && ['about/retail/battery-guide/', T('Know your battery', 'Kenali aki', '认识蓄电池'), T('Type codes, sizes, charging and care', 'Kode tipe, ukuran, pengisian dan perawatan', '型号代码、尺寸、充电与保养'), 'battery'],
   ].filter(Boolean);
 };

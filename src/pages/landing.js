@@ -99,5 +99,42 @@ function areaPage(slug) {
   <div><h2 class="h-s">${s('ar.otherH')}</h2>${tags(Object.keys(AREAS).filter((k) => k !== slug).map((k) => [u(`areas/${k}/`), cityOf(branches.find((x) => x.slug === k))]))}</div>
 </div></section>` }) };
 }
-module.exports = () => [...SZ.LIST.map(sizePage), ...Object.keys(AREAS).map(areaPage)];
+// Oil for power plants: one row per kind of equipment, products from data/products.json.
+const EQ = [
+  [{ en: 'Steam and hydro turbines', id: 'Turbin uap dan air (PLTU, PLTA, PLTMH)', zh: '汽轮机和水轮机' }, ['mobil-dte-named']],
+  [{ en: 'Gas turbines and combined cycle', id: 'Turbin gas dan siklus gabungan (PLTG, PLTGU)', zh: '燃气轮机与联合循环机组' }, ['mobil-dte-700', 'mobil-shc-800']],
+  [{ en: 'Gas engines', id: 'Mesin gas (PLTMG)', zh: '燃气发动机' }, ['mobil-pegasus-1107', 'mobil-pegasus-1005', 'jenbacher-n-oil-40']],
+  [{ en: 'Diesel gensets', id: 'Genset diesel (PLTD)', zh: '柴油发电机组' }, ['mobil-delvac-modern-15w-40-super-defense', 'mobil-delvac-1-5w-40']],
+  [{ en: 'Gearboxes, conveyors and fans', id: 'Gearbox, konveyor dan kipas', zh: '齿轮箱、输送机和风机' }, ['mobilgear-600-xp', 'mobil-shc-gear']],
+  [{ en: 'Hydraulic systems', id: 'Sistem hidrolik', zh: '液压系统' }, ['mobil-dte-10-excel', 'mobil-dte-20-ultra']],
+  [{ en: 'Air compressors', id: 'Kompresor udara', zh: '空压机' }, ['mobil-rarus-shc-1020']],
+  [{ en: 'Electric motor bearings', id: 'Bearing motor listrik', zh: '电机轴承' }, ['mobil-polyrex-em']],
+];
+function powerPage() {
+  const path = 'products/lubricants/power-plant/'; const ind = industries.find((i) => i.slug === 'power');
+  const get = (slug) => { const p = M.PRODUCTS.find((x) => x.slug === slug); if (!p) throw new Error(`power page: ${slug} is not live`); return p; };
+  const rows = EQ.map(([name, slugs]) => ({ name: L(name), list: slugs.map(get) })); const all = rows.flatMap((r) => r.list);
+  const crumbs = [{ label: s('nav.products'), href: 'products/' }, { label: L(categories.find((c) => c.slug === 'lubricants').name), href: 'products/lubricants/' }, { label: s('pw.name'), href: path }];
+  const msg = wa.link([t('msg.hello'), s('pw.msg'), '', `- ${s('pw.unit')}: `, t('msg.qty'), t('msg.site'), t('msg.company'), '', `${t('msg.page')}: ${ctx.pub(path)}`, `Ref: P-power / ${ctx.lang.toUpperCase()}`]);
+  const send = h`<a class="btn btn-wa" href="${msg}" target="_blank" rel="noopener" data-wa>${C.icon('chat')}<span>${s('pw.ask')}</span></a>`;
+  return { path, html: page({
+    title: s('pw.h1'), description: s('pw.lead'), path, section: 'products', waFab: msg,
+    jsonld: [crumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'ItemList', name: s('pw.h1'), itemListElement: all.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: C.fullName(p), url: ctx.site + C.productUrl(p) })) }],
+    body: h`<header class="md lp dark"><div class="wrap md-in">
+  <div class="md-copy">${C.crumbs(crumbs)}<h1>${s('pw.h1')}</h1><p class="lede">${s('pw.lead')}</p><div class="md-act">${send}</div></div>
+  <ul class="lp-pics" aria-hidden="true">${all.filter((p) => p.image).slice(0, 3).map((p) => h`<li>${C.img(p.image.src, '', { eager: true, sizes: '260px' })}</li>`)}</ul>
+</div></header>
+<section class="sec sec-tight" aria-labelledby="lp-h"><div class="wrap">
+  <h2 id="lp-h" class="h-m">${s('pw.tableH')}</h2>
+  <div class="sl-wrap"><table class="sl"><thead><tr><th scope="col">${s('pw.thEq')}</th><th scope="col">${s('mc.thProduct')}</th><th scope="col">${s('sz.thUse')}</th></tr></thead><tbody>${rows.map((r) => r.list.map((p, i) => h`<tr><th scope="row">${i ? h`<span class="sr-only">${r.name}</span>` : r.name}</th><td><a class="sl-p" href="${C.productUrl(p)}"><span class="sl-img">${p.image ? C.img(p.image.src, '', { sizes: '64px' }) : ''}</span><b>${C.fullName(p)}</b></a></td><td class="sl-w">${L(p.label)}</td></tr>`))}</tbody></table></div>
+  <p class="small" style="margin-top:14px">${s('pw.other')}</p>
+  <div class="sl-foot"><p class="remark">${C.icon('info')}<span>${s('mc.remark')}</span></p>${send}</div>
+</div></section>
+<section class="sec sec-tight light2"><div class="wrap lp-two">
+  <div><h2 class="h-s">${s('pw.needH')}</h2><ul class="lp-need">${L(ind.needs).map((x) => h`<li>${x}</li>`)}</ul></div>
+  <div><h2 class="h-s">${s('pw.relH')}</h2>${tags([[IG.href('power'), L(ind.name)], [u('services/lubrication/'), s('pw.program')], [u('services/site-support/#field'), s('pw.field')], [u('resources/choosing-good-oil/'), s('pw.guideOil')]])}
+    <h2 class="h-s" style="margin-top:20px">${s('mc.whH')}</h2>${areaTags()}</div>
+</div></section>` }) };
+}
+module.exports = () => [powerPage(), ...SZ.LIST.map(sizePage), ...Object.keys(AREAS).map(areaPage)];
 module.exports.AREAS = AREAS;

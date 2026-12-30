@@ -30,6 +30,8 @@ function tires(m, model, on) {
     require('../lib/sizes').href(r.size) ? h`<a class="mono" href="${require('../lib/sizes').href(r.size)}"><b>${r.size}</b></a>` : h`<b class="mono">${r.size}</b>`, r.products.length ? '' : m.shop ? '' : h`<a class="link" target="_blank" rel="noopener" data-wa href="${wa.link([t('msg.hello'), s('mc.msg'), `${model.name}: ${L(M.systems.tire)} ${r.size}`, '', t('msg.qty'), t('msg.site'), t('msg.company'), '', M.ref(m, model, ctx.lang)])}">${s('mc.askReq')}</a>`))}</tbody>`;
 }
 
+// Tracked and fixed machines: the search description must not offer tires.
+const NO_TIRES = { en: ['Tires, engine oil', 'Engine oil'], id: ['Ban, oli mesin', 'Oli mesin'], zh: ['轮胎、', ''] };
 function detail(m) {
   const first = m.models[0] || null; const n = L(m.name); const path = pathOf(m);
   const crumbs = [{ label: s('nav.machines'), href: 'machines/' }, { label: n, href: path }];
@@ -41,7 +43,7 @@ function detail(m) {
     path,
     html: page({
       title: h1Of(m), path, section: 'machines', waFab: message(m, first), noCta: false,
-      description: s('mc.desc', { n: ctx.lang === 'zh' ? n : L(m.plural).toLowerCase().replace(/\bsuv/, 'SUV'), m: m.models.slice(0, 4).map((x) => x.name).join(', ') || L(m.lead) }),
+      description: s('mc.desc', { n: ctx.lang === 'zh' ? n : L(m.plural).toLowerCase().replace(/\bsuv/, 'SUV'), m: m.models.slice(0, 4).map((x) => x.name).join(', ') || L(m.lead).replace(/[.。]$/, '') }).replace(m.models.some((x) => x.sizes.length) ? '' : NO_TIRES[ctx.lang][0], m.models.some((x) => x.sizes.length) ? '' : NO_TIRES[ctx.lang][1]),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['', s('nav.home')], ['machines/', s('nav.machines')], [path, n]].map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ctx.abs(p) })) },
         { '@context': 'https://schema.org', '@type': 'ItemList', name: h1Of(m), itemListElement: [...new Set(m.points.map((p) => p.product).filter(Boolean))].map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: C.fullName(M.product(id)), url: ctx.site + C.productUrl(M.product(id)) })) }],
       body: h`<div data-machine>

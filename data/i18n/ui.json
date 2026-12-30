@@ -358,7 +358,7 @@
  "f.viscosity": {
   "en": "Viscosity",
   "id": "Viskositas",
-  "zh": "粘度"
+  "zh": "黏度"
  },
  "f.base": {
   "en": "Base oil",
@@ -543,7 +543,7 @@
  "spec.viscosity": {
   "en": "Viscosity",
   "id": "Viskositas",
-  "zh": "粘度"
+  "zh": "黏度"
  },
  "spec.api": {
   "en": "API categories (data sheet)",
@@ -573,7 +573,7 @@
  "spec.baseVisc": {
   "en": "Base oil viscosity",
   "id": "Viskositas base oil",
-  "zh": "基础油粘度"
+  "zh": "基础油黏度"
  },
  "spec.series": {
   "en": "Series",
@@ -733,7 +733,7 @@
  "cmp.note": {
   "en": "Similar viscosity, size or capacity does not make two products interchangeable. Check the equipment maker's requirement.",
   "id": "Viskositas, ukuran atau kapasitas yang mirip tidak berarti produk bisa saling menggantikan. Cek kebutuhan pabrikan unit.",
-  "zh": "粘度、尺寸或容量相近并不代表可以互换，请以设备制造商要求为准。"
+  "zh": "黏度、尺寸或容量相近并不代表可以互换，请以设备制造商要求为准。"
  },
  "cmp.tray": {
   "en": "{n} selected for comparison",
@@ -898,7 +898,7 @@
  "adv.visc": {
   "en": "Viscosity grade",
   "id": "Grade viskositas",
-  "zh": "粘度等级"
+  "zh": "黏度等级"
  },
  "adv.oem": {
   "en": "OEM or API specification",
@@ -1107,11 +1107,11 @@
  },
  "tbl.typical": {
   "en": "Typical values from the manufacturer. They are not a specification and may vary between batches.",
-  "id": "Nilai tipikal dari pabrikan, bukan spesifikasi, dan bisa sedikit berbeda antar batch.",
+  "id": "Nilai tipikal dari pabrikan, bukan spesifikasi, dan bisa sedikit berbeda antarbatch.",
   "zh": "制造商公布的典型值，并非规格，不同批次可能有差异。"
  },
  "tbl.moly": {
-  "en": "XHP 462 Moly contains 3% molybdenum disulfide; maximum operating temperature 140 °C.",
+  "en": "XHP 462 Moly contains 3% molybdenum disulphide; maximum operating temperature 140 °C.",
   "id": "XHP 462 Moly mengandung 3% molibdenum disulfida; suhu kerja maksimum 140 °C.",
   "zh": "XHP 462 Moly 含 3% 二硫化钼，最高工作温度 140 °C。"
  },
@@ -1138,17 +1138,17 @@
  "col.kv40": {
   "en": "Viscosity 40 °C, cSt",
   "id": "Viskositas 40 °C, cSt",
-  "zh": "40 °C 粘度，cSt"
+  "zh": "40 °C 黏度，cSt"
  },
  "col.kv100": {
   "en": "Viscosity 100 °C, cSt",
   "id": "Viskositas 100 °C, cSt",
-  "zh": "100 °C 粘度，cSt"
+  "zh": "100 °C 黏度，cSt"
  },
  "col.vi": {
   "en": "Viscosity index",
   "id": "Indeks viskositas",
-  "zh": "粘度指数"
+  "zh": "黏度指数"
  },
  "col.flash": {
   "en": "Flash point, °C",
@@ -1213,7 +1213,7 @@
  "col.bvi": {
   "en": "Base oil VI",
   "id": "VI base oil",
-  "zh": "基础油粘度指数"
+  "zh": "基础油黏度指数"
  },
  "col.ratio": {
   "en": "Coolant / water",
@@ -1367,7 +1367,7 @@
  },
  "v.light-vehicle": {
   "en": "4x4, SUV, pickup and van",
-  "id": "4x4, SUV, pick-up dan van",
+  "id": "4x4, SUV, pikap dan van",
   "zh": "四驱车、SUV、皮卡及厢式车"
  },
  "col.psi": {

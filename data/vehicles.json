@@ -4,7 +4,7 @@
   "excavator": {"id": "Ekskavator", "en": "Excavator", "zh": "挖掘机"},
   "mining-excavator": {"id": "Ekskavator tambang", "en": "Mining excavator", "zh": "矿用挖掘机"},
   "haul-truck": {"id": "Dump truck tambang", "en": "Mining dump truck", "zh": "矿用自卸车"},
-  "dozer": {"id": "Buldoser", "en": "Bulldozer", "zh": "推土机"},
+  "dozer": {"id": "Bulldozer", "en": "Bulldozer", "zh": "推土机"},
   "grader": {"id": "Motor grader", "en": "Motor grader", "zh": "平地机"},
   "loader": {"id": "Wheel loader", "en": "Wheel loader", "zh": "轮式装载机"},
   "light-truck": {"id": "Truk ringan", "en": "Light truck", "zh": "轻型卡车"},

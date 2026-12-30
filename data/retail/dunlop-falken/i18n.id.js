@@ -25,7 +25,7 @@ module.exports = {
       group: 'Premium sport / crossover',
       concept: ['Pola premium sport dengan telapak asimetris baru, untuk mobil sport dan crossover (CUV).'],
       pattern: 'Asimetris, untuk cengkeraman dan kendali saat melaju kencang dan menikung.',
-      sellingPoints: ['Dunlop mencantumkan 225/55R19 di beberapa crossover bawaan pabrik: lihat tabel kendaraan di bawah.'],
+      sellingPoints: ['Dunlop mencantumkan 225/55R19 sebagai ban bawaan beberapa crossover: lihat tabel kendaraan di bawah.'],
     },
     'direzza-dz102': {
       group: 'Medium sport',
@@ -101,7 +101,7 @@ module.exports = {
     },
     'sp-sport-300': {
       group: 'Standard',
-      concept: ['Ban mobil penumpang segala musim dengan performa kering dan basah yang seimbang, hemat bahan bakar dan nyaman. Dunlop mencantumkan 185/65R15 88H di banyak MPV dan SUV kecil bawaan pabrik.'],
+      concept: ['Ban mobil penumpang segala musim dengan performa kering dan basah yang seimbang, hemat bahan bakar dan nyaman. Dunlop mencantumkan 185/65R15 88H sebagai ban bawaan banyak MPV dan SUV kecil.'],
     },
     'sp-31': {
       group: 'Standard',
@@ -158,7 +158,7 @@ module.exports = {
     lt30a: { group: 'Truk ringan (C)', concept: ['Tidak ada di katalog terbaru. Ukuran truk ringan 8PR (165R14, 175R14).'] },
     sp320: {
       group: 'Radial truk & bus (kemudi / semua posisi)',
-      concept: ['Konstruksi sabuk dan bead baru untuk daya tahan. Formula inner liner yang menahan kelembapan masuk ke casing. Tipe ban dalam (tube type).'],
+      concept: ['Konstruksi sabuk dan bead baru untuk daya tahan. Formula inner liner yang mencegah kelembapan masuk ke casing. Tipe ban dalam (tube type).'],
       pattern: 'Lima rib, lebih dalam dan lebih lebar, untuk umur lebih panjang. Kompon telapak baru dengan 4D Nano Design untuk keausan dan hambatan gulir rendah. Stone ejector lebih besar.',
     },
     sp571: {
@@ -168,7 +168,7 @@ module.exports = {
     },
     sp343: {
       group: 'Radial truk & bus (jalan raya)',
-      concept: ['Lebih efisien dan menempuh jarak lebih jauh dari ban bias. Tahan panas di aspal dan beton. Tubeless.', 'Daftar stok juga memuat item “SP343 OD” ukuran 11R22.5: pastikan variannya ke pemasok.'],
+      concept: ['Lebih efisien dan menempuh jarak lebih jauh dari ban bias. Tahan panas di aspal dan beton. Tubeless.', 'Daftar stok juga memuat item “SP343 OD” ukuran 11R22.5.'],
       pattern: 'Lima rib tebal untuk umur panjang dan dinding samping yang kuat di aspal. Rib yang seimbang aus merata di posisi mana pun. Pelindung dinding samping menjaga bahu dari gesekan trotoar.',
     },
     le: { group: 'Bias truk & bus (rib)', concept: ['Rangkaian ban truk dan bus bias yang tercantum di dunlop.co.id untuk bus, truk sedang dan truk berat. Dijual ban saja atau satu set (ban, ban dalam dan flap).'] },
@@ -187,7 +187,7 @@ module.exports = {
     d110: { group: 'Bias on-road', concept: ['Tidak ada di line-up motor terbaru. Ukuran 16 inci dengan ban dalam.'] },
     scootsmart: { group: 'Skutik, bias premium', concept: ['Pola skutik premium.'] },
     'scootsmart-2': { group: 'Skutik, bias premium', concept: ['Membuat berkendara harian lebih menyenangkan: aman dan tenang di kota maupun saat touring, juga saat hujan.', 'Cocok untuk Honda Scoopy, Honda PCX, Yamaha NMAX, Yamaha XMAX, Yamaha Aerox dan Vespa.'] },
-    smart: { group: 'Skutik', concept: ['Nama di daftar stok yang tidak dipakai di line-up terbaru. Ukurannya sama dengan ScootSmart 2 (RF sesuai dengan REINF 130/70-13). Tanyakan ke pemasok apakah item ini ScootSmart 2 dengan kode lama.'] },
+    smart: { group: 'Skutik', concept: ['Nama di daftar stok yang tidak dipakai di line-up terbaru. Ukurannya sama dengan ScootSmart 2 (RF sesuai dengan REINF 130/70-13).'] },
     d604: { group: 'Skutik, dual purpose', concept: ['Pola dual purpose yang condong ke jalan raya, stabil dan awet di aspal dengan tampilan blok.'] },
     tt93gp: { group: 'Skutik, sport', concept: ['Ban sport yang memadukan cengkeraman tinggi dan umur panjang, untuk motor mini dan skutik besar.'] },
     'sportmax-q-lite': { group: 'Bias sport, serbaguna', concept: ['Ban bias sporty yang andal. Pola agresif dari seri Sportmax Q yang dikembangkan di MotoAmerica; baik di jalan basah dan awet.', 'Kompon lunak; bisa dipakai untuk balap supermoto di Indonesia.'] },
@@ -246,7 +246,7 @@ module.exports = {
     '4d-nano': { name: '4D Nano Design', what: 'Metode pengembangan kompon Sumitomo Rubber: simulasi superkomputer tentang interaksi karet, bahan pengisi dan polimer di skala nano, dari waktu ke waktu (dimensi keempat).', does: 'Insinyur dapat mengatur hambatan gulir, cengkeraman basah dan keausan sekaligus, tanpa mengorbankan salah satunya. Meraih Tire Technology of the Year di Tire Technology Awards 2017 (katalog Falken).', notice: 'Terlihat pada klaim cengkeraman, efisiensi dan keausan pola yang memakainya.' },
     'soft-compound': { name: 'Kompon soft dan medium (motor)', what: 'Beberapa ban motor sport dan off-road tersedia dengan kompon lebih lunak.', does: 'Karet lunak mengikuti permukaan untuk cengkeraman dan rasa lebih; lebih cepat aus.', notice: 'Pengendara yang balap atau berkendara agresif memilih Soft; pengendara harian memilih versi standar atau Medium.' },
     ecorun: { name: 'Label Ecorun (Falken)', what: 'Label Falken untuk pola dengan hambatan gulir rendah.', does: 'Lebih sedikit energi yang hilang sebagai panas di ban, sehingga mesin lebih hemat bahan bakar.', notice: 'Biaya operasional lebih rendah; konsepnya sama dengan Dunlop Enasave.' },
-    'jointless-band': { name: 'Jointless nylon full band', what: 'Lapisan benang nylon yang dililitkan mengelilingi ban di atas sabuk baja dalam satu jalur utuh, tanpa sambungan tumpuk.', does: 'Menahan sabuk baja tetap di tempatnya saat kencang dan saat berbeban; tanpa sambungan berarti tanpa titik lemah atau titik berat.', notice: 'Stabil di kecepatan tol, putaran lebih bulat, getaran lebih sedikit.' },
+    'jointless-band': { name: 'Jointless nylon full band', what: 'Lapisan benang nilon yang dililitkan mengelilingi ban di atas sabuk baja dalam satu jalur utuh, tanpa sambungan tumpuk.', does: 'Menahan sabuk baja tetap di tempatnya saat kencang dan saat berbeban; tanpa sambungan berarti tanpa titik lemah atau titik berat.', notice: 'Stabil di kecepatan tol, putaran lebih bulat, getaran lebih sedikit.' },
     'full-edge-band': { name: 'Nylon band Full + Edge', what: 'Nylon band selebar telapak ditambah lapisan band ekstra di tepi sabuk, bagian sabuk baja yang paling banyak bergerak.', does: 'Mencegah tepi sabuk melentur; bersama kawat breaker berkekakuan tinggi menjaga telapak tetap rata.', notice: 'Keausan dan suara jalan berkurang.' },
     'high-stability-band': { name: 'Band dan breaker berstabilitas tinggi', what: 'Dua lapis nylon band di atas dua breaker baja berstabilitas tinggi.', does: 'Menjaga profil telapak tidak berubah bentuk di kecepatan tinggi.', notice: 'Cengkeraman dan rasa kemudi konsisten di kecepatan tinggi.' },
     'wide-steel-belt': { name: 'Sabuk baja diperkuat yang lebih lebar', what: 'Sabuk baja yang menjangkau lebih jauh ke arah bahu.', does: 'Menopang seluruh lebar telapak sehingga bidang kontak lebih rata dan merata.', notice: 'Keausan lebih merata di seluruh telapak.' },

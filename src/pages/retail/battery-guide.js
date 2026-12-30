@@ -70,12 +70,12 @@ const G = {
     iss: [T('ISS (start-stop)', 'ISS (start-stop)', 'ISS（启停）'), T('Designed for cars with idling start-stop: it takes in a lot of energy in a short time.', 'Dirancang khusus untuk mobil Idling Start Stop: mampu menerima energi besar dalam waktu singkat.', '专为怠速启停车辆设计，可短时间吸收大量电能。')],
     din: [T('DIN (European size)', 'DIN (ukuran Eropa)', 'DIN（欧标尺寸）'), T('For European cars, in the German DIN case sizes.', 'Untuk mobil Eropa, dengan ukuran kotak standar DIN Jerman.', '适用于欧洲车型，采用德国 DIN 外壳尺寸。')],
     hd: [T('Heavy duty', 'Heavy duty', '重载型'), T('High durability for trucks and heavy equipment.', 'Daya tahan tinggi untuk truk dan alat berat.', '高耐久，适用于卡车和重型设备。')],
-    vrla: [T('Sealed VRLA (motorcycle)', 'VRLA tertutup (motor)', '密封 VRLA（摩托车）'), T('Sealed and spill-proof (AGM separator), ready to use, no water.', 'Tertutup rapat dan anti tumpah (separator AGM), siap pakai, tanpa tambah air.', '全密封防溢漏（AGM 隔板），即装即用，无需加水。')],
+    vrla: [T('Sealed VRLA (motorcycle)', 'VRLA tertutup (motor)', '密封 VRLA（摩托车）'), T('Sealed and spill-proof (AGM separator), ready to use, no water.', 'Tertutup rapat dan antitumpah (separator AGM), siap pakai, tanpa tambah air.', '全密封防溢漏（AGM 隔板），即装即用，无需加水。')],
     industrial: [T('Deep cycle and traction', 'Deep cycle dan traction', '深循环与牵引型'), T('A small, steady current for a long time: solar, UPS, telecom, golf cars and forklifts.', 'Arus kecil yang stabil untuk waktu lama: solar panel, UPS, telekomunikasi, mobil golf dan forklift.', '长时间输出稳定的小电流：太阳能、UPS、通信、高尔夫球车和叉车。')],
   },
   // fitting
   fitH: T('Taking out and fitting a battery', 'Melepas dan memasang aki', '拆卸与安装蓄电池'),
-  fitLead: T('Work in this order and carefully, so nothing shorts the positive post to the negative or to the car body.', 'Kerjakan dengan urutan ini dan hati-hati, agar tidak terjadi hubungan pendek antara terminal positif dengan negatif maupun bodi mobil.', '按此顺序小心操作，避免正极与负极或车身短路。'),
+  fitLead: T('Work in this order and carefully, so nothing shorts the positive post to the negative or to the car body.', 'Kerjakan dengan urutan ini dan hati-hati, agar tidak terjadi hubungan pendek antara terminal positif dan terminal negatif atau bodi mobil.', '按此顺序小心操作，避免正极与负极或车身短路。'),
   remove: T('Taking out', 'Melepas', '拆卸'),
   fit: T('Fitting', 'Memasang', '安装'),
   play: T('Play the steps', 'Putar langkahnya', '播放步骤'),
@@ -129,7 +129,7 @@ const G = {
   aid: [
     T('On skin or clothes: rinse with water, then neutralise with baking soda and water.', 'Di kulit atau pakaian: bilas dengan air, lalu netralkan dengan baking soda dan air.', '皮肤或衣物：用水冲洗，再用小苏打水中和。'),
     T('In the eyes: open them slowly and rinse with clean water for 5 minutes, then see a doctor.', 'Di mata: buka mata perlahan dan bilas dengan air bersih selama 5 menit, lalu hubungi dokter.', '眼睛：慢慢睁开，用清水冲洗 5 分钟，然后就医。'),
-    T('Swallowed: drink as much clean water or milk as possible and see a doctor at once.', 'Tertelan: minum air bersih atau susu sebanyak mungkin dan segera hubungi dokter.', '误食：尽量多喝清水或牛奶，并立即就医。'),
+    T('Swallowed: drink as much clean water or milk as possible and see a doctor at once.', 'Tertelan: minum air bersih atau susu sebanyak mungkin dan segera hubungi dokter.', '误饮：尽量多喝清水或牛奶，并立即就医。'),
     T('Mixing acid: pour the acid into the water, never water into the acid.', 'Mencampur accu zuur: tuang asam ke dalam air, bukan sebaliknya.', '配制电解液：把酸倒入水中，切勿把水倒入酸中。'),
   ],
   genH: T('Is it genuine?', 'Asli atau bukan?', '是否正品？'),

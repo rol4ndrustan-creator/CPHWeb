@@ -32,7 +32,7 @@ const X = {
   versions: T('{n} versions: {x}', '{n} versi: {x}', '{n} 个版本：{x}'),
   oneVersion: T('1 version: {x}', '1 versi: {x}', '1 个版本：{x}'),
   fits: T('Fits {x}', 'Untuk {x}', '适用于 {x}'),
-  fitsMore: T('{x} and {n} more', '{x} dan {n} lainnya', '{x} 等 {n} 款'),
+  fitsMore: T('{x} and {n} more', '{x} dan {n} lainnya', '{x}，以及另外 {n} 款'),
   noUnits: T('Ask us which units take this size', 'Tanyakan unit yang memakai ukuran ini', '请咨询适用此规格的设备'),
   details: T('See size', 'Lihat ukuran', '查看规格'),
   g: { truck: T('Trucks, buses and commercial vehicles', 'Truk, bus dan kendaraan niaga', '卡车、客车及商用车'), heavy: T('Heavy equipment', 'Alat berat', '重型设备') },
@@ -78,7 +78,7 @@ const sid = (n) => {
 const side = (n) => { const m = key(n).match(/\d([LR])(\(S\))?$/); return m ? m[1] : ''; };
 const group = (id) => (id.match(/^\d+([A-H]\d{2})$/) || [])[1] || 'DIN';
 const BIG = new Set(['D31', 'E41', 'F51', 'G51', 'H52']);
-const fixUnit = (x) => x.replace(/\bDozeer\b/, 'Dozer').replace(/\bDum Truk\b/, 'Dump Truck').replace(/\bGreder\b/, 'Grader').replace(/\s+\)/g, ')').replace(/;/g, '; ');
+const fixUnit = (x) => x.replace(/\bDozer\b/, 'Dozer').replace(/\bDump Truck\b/, 'Dump Truck').replace(/\bGreder\b/, 'Grader').replace(/\s+\)/g, ')').replace(/;/g, '; ');
 
 function build() {
   // Units from the GS catalogue's commercial list: Komatsu = heavy equipment, the rest trucks, buses, pickups.
@@ -333,7 +333,7 @@ ${seriesLinks.length ? h`<section class="sec light2"><div class="wrap">${C.secti
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: s('nav.home'), href: '' }, ...cr].map((c, n) => ({ '@type': 'ListItem', position: n + 1, name: c.label, item: ctx.abs(c.href) })) },
     { '@context': 'https://schema.org', '@type': 'Product', name: `${L(X.kicker)} ${title(z)}`, description: lede, url: ctx.abs(path), brand: [...new Set(z.versions.map((v) => v.brand))].map((b) => ({ '@type': 'Brand', name: b })) },
   ];
-  return { path, html: page({ title: `${f(X.msgSize, { x: title(z) })} · ${ahText(z)}`, description: `${lede} ${fitsLine(z)}.`.slice(0, 300), path, section: 'products', body, jsonld: ld, ctaMsg: msg(z, path) }) };
+  return { path, html: page({ title: `${f(X.msgSize, { x: title(z) })} · ${ahText(z)}`, description: `${lede} ${fitsLine(z)}.`, path, section: 'products', body, jsonld: ld, ctaMsg: msg(z, path) }) };
 }
 
 const pages = () => { const list = SIZES(); return list.map((z, i) => detail(z, i, list)); };

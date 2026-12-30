@@ -1,30 +1,661 @@
 [
- {"slug":"reading-tire-sizes","topic":"tires","sources":[],
-  "title":{"en":"How to read truck and OTR tire sizes","id":"Cara membaca ukuran ban truk dan OTR","zh":"如何读懂卡车和工程胎尺寸"},
-  "summary":{"en":"What 11.00-20, 12.00R20, 295/80R22.5 and 29.5R25 mean, and what to send when you ask for a tire.","id":"Arti 11.00-20, 12.00R20, 295/80R22.5 dan 29.5R25, serta data yang perlu dikirim saat menanyakan ban.","zh":"11.00-20、12.00R20、295/80R22.5 和 29.5R25 的含义，以及询价时应提供的信息。"},
-  "body":{
-   "en":[{"p":"Truck and earthmover tires use three common size formats. A dash means bias construction: 11.00-20 is a tire about 11 inches wide for a 20-inch rim. An R means radial: 12.00R20 is the radial version of the same system."},{"p":"Metric sizes such as 295/80R22.5 give width in millimetres (295), the sidewall height as a percentage of width (80), radial construction and the rim diameter in inches (22.5)."},{"p":"Earthmover sizes such as 29.5R25 or 27.00R49 follow the same idea at a larger scale. For these tires the tread type code (L3, L5, E3, E4) and the TKPH or TMPH rating matter as much as the size."},{"h":"What to send with a tire enquiry"},{"list":["The full size as moulded on the sidewall, including ply rating or load index","Construction: bias or radial","Position: steer, drive, trailer, or loader front and rear","Road or haul road condition and average speed","Quantity and delivery site"]},{"p":"A photo of the sidewall is often the quickest way to share all of this."}],
-   "id":[{"p":"Ban truk dan alat berat memakai tiga format ukuran umum. Tanda hubung (-) berarti konstruksi bias: 11.00-20 adalah ban dengan lebar sekitar 11 inci untuk velg 20 inci. Huruf R berarti radial: 12.00R20 adalah versi radial dari sistem yang sama."},{"p":"Ukuran metrik seperti 295/80R22.5 menyebut lebar dalam milimeter (295), tinggi dinding ban sebagai persen dari lebar (80), konstruksi radial dan diameter velg dalam inci (22.5)."},{"p":"Ukuran alat berat seperti 29.5R25 atau 27.00R49 mengikuti prinsip yang sama dalam skala lebih besar. Untuk ban ini, kode tipe tapak (L3, L5, E3, E4) dan rating TKPH atau TMPH sama pentingnya dengan ukuran."},{"h":"Data yang perlu dikirim saat menanyakan ban"},{"list":["Ukuran lengkap sesuai tulisan di dinding ban, termasuk ply rating atau load index","Konstruksi: bias atau radial","Posisi: steer, drive, trailer, atau roda depan dan belakang loader","Kondisi jalan atau jalan hauling dan kecepatan rata-rata","Jumlah dan lokasi pengiriman"]},{"p":"Foto dinding ban sering menjadi cara tercepat untuk mengirim semua data ini."}],
-   "zh":[{"p":"卡车和工程机械轮胎常用三种尺寸格式。中间为横线表示斜交结构：11.00-20 表示宽约11英寸、配20英寸轮辋的轮胎。字母 R 表示子午线结构：12.00R20 即同一体系的子午线版本。"},{"p":"公制尺寸如 295/80R22.5 依次表示断面宽度（295毫米）、扁平比（80%）、子午线结构及轮辋直径（22.5英寸）。"},{"p":"工程胎尺寸如 29.5R25 或 27.00R49 原理相同，只是规格更大。对这类轮胎而言，花纹类型代码（L3、L5、E3、E4）和 TKPH 或 TMPH 额定值与尺寸同样重要。"},{"h":"轮胎询价时请提供"},{"list":["胎侧上标注的完整尺寸，包括层级或负荷指数","结构：斜交或子午线","位置：转向轴、驱动轴、挂车，或装载机前后轮","道路或矿区运输道路状况及平均车速","数量及交货地点"]},{"p":"拍一张胎侧照片通常是提供上述信息最快的方式。"}]}},
- {"slug":"engine-oil-api-categories","topic":"lubricants","sources":["src-hino-oil-flyer","src-mobil-delvac-modern-fp"],
-  "title":{"en":"Diesel engine oil categories: CH-4, CI-4 and CK-4","id":"Kategori oli mesin diesel: CH-4, CI-4 dan CK-4","zh":"柴油机油等级：CH-4、CI-4 与 CK-4"},
-  "summary":{"en":"How API diesel categories relate, and why the equipment manual decides.","id":"Hubungan kategori diesel API, dan mengapa manual unit yang menentukan.","zh":"API 柴油机油等级之间的关系，以及为何以设备手册为准。"},
-  "body":{
-   "en":[{"p":"API service categories for heavy-duty diesel engines start with C. Newer categories were written for newer engines with exhaust gas recirculation and after-treatment: CH-4, then CI-4 and CI-4 PLUS, CJ-4, and CK-4."},{"p":"API states that CK-4 oils can be used where CJ-4, CI-4 PLUS, CI-4 and CH-4 are recommended. The reverse is not true: an older-category oil does not meet a newer requirement."},{"p":"The viscosity grade is a separate choice. 15W-40 is common for trucks and mining equipment in Indonesia's climate, but the manual sets the grade by ambient temperature and engine."},{"h":"Before you change oil"},{"list":["Read the oil table in the operation and maintenance manual for your serial number","Check whether the maker requires its own specification as well as API (for example Cat ECF, Cummins CES, Volvo VDS)","Keep the drain interval in the manual unless oil analysis supports a change"]},{"p":"Product names differ between countries. We confirm the Indonesian data sheet before quoting a product against a requirement."}],
-   "id":[{"p":"Kategori layanan API untuk mesin diesel tugas berat diawali huruf C. Kategori yang lebih baru dibuat untuk mesin dengan EGR dan sistem after-treatment: CH-4, lalu CI-4 dan CI-4 PLUS, CJ-4, dan CK-4."},{"p":"API menyatakan oli CK-4 dapat dipakai bila yang direkomendasikan CJ-4, CI-4 PLUS, CI-4 dan CH-4. Tidak berlaku sebaliknya: oli kategori lama tidak memenuhi persyaratan yang lebih baru."},{"p":"Grade viskositas adalah pilihan terpisah. 15W-40 umum untuk truk dan alat tambang di iklim Indonesia, tetapi manual menentukan grade berdasarkan suhu lingkungan dan mesin."},{"h":"Sebelum mengganti oli"},{"list":["Baca tabel oli di operation and maintenance manual sesuai nomor seri unit","Cek apakah pabrikan mewajibkan spesifikasi sendiri selain API (misalnya Cat ECF, Cummins CES, Volvo VDS)","Pertahankan interval ganti sesuai manual kecuali hasil analisis oli mendukung perubahan"]},{"p":"Nama produk bisa berbeda antarnegara. Kami mengonfirmasi lembar data Indonesia sebelum menawarkan produk untuk suatu persyaratan."}],
-   "zh":[{"p":"API 重负荷柴油机油等级以字母 C 开头。较新的等级针对配备废气再循环和后处理系统的新型发动机制定：CH-4，其后为 CI-4 和 CI-4 PLUS、CJ-4 及 CK-4。"},{"p":"API 规定 CK-4 机油可用于推荐 CJ-4、CI-4 PLUS、CI-4 和 CH-4 的场合；反之则不成立，旧等级机油不能满足新等级要求。"},{"p":"粘度等级需另行选择。在印尼气候下，卡车和矿山设备常用 15W-40，但应按手册根据环境温度和发动机确定。"},{"h":"换油之前"},{"list":["查阅对应机号的操作保养手册中的油品表","确认制造商是否在 API 之外另有自有规格（如 Cat ECF、Cummins CES、Volvo VDS）","除非油液分析支持，否则按手册保持换油周期"]},{"p":"各国产品名称可能不同，我们会在针对某项要求报价前核对印尼版数据表。"}]}},
- {"slug":"tire-inspection-checklist","topic":"tires","sources":[],
-  "title":{"en":"Fleet tire inspection checklist","id":"Daftar periksa inspeksi ban armada","zh":"车队轮胎巡检清单"},
-  "summary":{"en":"What to record at each inspection so tire life can be compared later.","id":"Hal yang perlu dicatat di setiap inspeksi agar umur ban bisa dibandingkan.","zh":"每次巡检应记录哪些内容，以便日后比较轮胎寿命。"},
-  "body":{
-   "en":[{"p":"Tire life can only be compared when each tire has a history. The basic record is the same for road trucks and mining equipment."},{"h":"Record for each tire"},{"list":["Unit ID and position","Tire serial number, brand and pattern","Fitting date and odometer or hour meter at fitting","Tread depth at two or three points across the tread","Cold inflation pressure","Visible damage: cuts, chips, bulges, irregular wear","Removal date, reading and reason"]},{"h":"Good practice"},{"list":["Measure pressure cold, before the first shift","Use the same depth gauge and the same measuring points each time","Photograph damage with the serial number visible","Send safety concerns to qualified staff before the unit runs again"]},{"p":"With a few months of records, cost per kilometre or per hour can be calculated by tire type and route."}],
-   "id":[{"p":"Umur ban hanya bisa dibandingkan bila setiap ban punya riwayat. Catatan dasarnya sama untuk truk jalan raya dan alat tambang."},{"h":"Catat untuk setiap ban"},{"list":["ID unit dan posisi","Nomor seri, merek dan pola ban","Tanggal pasang dan odometer atau hour meter saat pasang","Kedalaman tapak di dua atau tiga titik","Tekanan angin dalam kondisi dingin","Kerusakan yang terlihat: sayatan, gompal, benjolan, aus tidak rata","Tanggal lepas, pembacaan meter dan alasannya"]},{"h":"Praktik yang baik"},{"list":["Ukur tekanan saat ban dingin, sebelum shift pertama","Pakai alat ukur dan titik ukur yang sama setiap kali","Foto kerusakan dengan nomor seri terlihat","Laporkan masalah keselamatan ke petugas berwenang sebelum unit jalan lagi"]},{"p":"Dengan catatan beberapa bulan, biaya per kilometer atau per jam bisa dihitung per tipe ban dan rute."}],
-   "zh":[{"p":"只有每条轮胎都有记录，才能比较轮胎寿命。公路卡车和矿山设备的基本记录内容相同。"},{"h":"每条轮胎需记录"},{"list":["设备编号及轮位","轮胎序列号、品牌和花纹","装胎日期及装胎时的里程表或小时表读数","胎面两到三个位置的花纹深度","冷态充气压力","可见损伤：割伤、崩块、鼓包、偏磨","拆胎日期、读数及原因"]},{"h":"良好做法"},{"list":["在首班前冷态测量气压","每次使用同一深度尺和相同测量点","拍摄损伤照片时露出序列号","车辆再次出车前，将安全隐患报告给具备资质的人员"]},{"p":"积累几个月的记录后，即可按胎型和路线计算每公里或每小时成本。"}]}},
- {"slug":"lubricant-enquiry-guide","topic":"lubricants","sources":["src-mobil-dte10excel"],
-  "title":{"en":"What to send when you ask for an industrial lubricant","id":"Data yang perlu dikirim saat menanyakan pelumas industri","zh":"询价工业润滑油时应提供的信息"},
-  "summary":{"en":"The facts our team needs to match a hydraulic, gear or compressor oil.","id":"Data yang dibutuhkan tim kami untuk mencocokkan oli hidrolik, gear atau kompresor.","zh":"团队匹配液压油、齿轮油或压缩机油所需的信息。"},
-  "body":{
-   "en":[{"p":"Industrial lubricants are chosen from the equipment maker's requirement, then checked against operating conditions. The fastest enquiry gives us both."},{"list":["Equipment make and model, and the compartment (hydraulic tank, gearbox, compressor)","The specification or grade in the manual, for example ISO VG 46, DIN 51524-2 or an OEM approval","The product in use now, if it works well","Operating temperature range and any water or dust exposure","Reservoir volume and yearly consumption","Pack size: pail, drum or bulk"]},{"p":"Hydraulic oils are sold by ISO viscosity grade. Mobil DTE 10 Excel, for example, is made in ISO VG 15 to 150. The grade in the manual is the starting point; it is not changed to match what is in stock."}],
-   "id":[{"p":"Pelumas industri dipilih dari persyaratan pabrikan unit, lalu dicek terhadap kondisi operasi. Agar cepat, kirimkan keduanya sekaligus."},{"list":["Merek dan model unit, serta kompartemennya (tangki hidrolik, gearbox, kompresor)","Spesifikasi atau grade di manual, misalnya ISO VG 46, DIN 51524-2 atau approval OEM","Produk yang dipakai sekarang, bila hasilnya baik","Rentang suhu operasi dan paparan air atau debu","Volume reservoir dan konsumsi tahunan","Kemasan: pail, drum atau bulk"]},{"p":"Oli hidrolik dijual berdasarkan grade viskositas ISO. Mobil DTE 10 Excel, misalnya, tersedia dalam ISO VG 15 sampai 150. Grade di manual adalah titik awal dan tidak kami ubah hanya karena menyesuaikan stok."}],
-   "zh":[{"p":"工业润滑油应先依据设备制造商的要求选型，再结合工况核对。同时提供这两方面信息，询价最快。"},{"list":["设备品牌型号及部位（液压油箱、齿轮箱、压缩机）","手册中的规格或等级，例如 ISO VG 46、DIN 51524-2 或 OEM 批准","目前在用且效果良好的产品","工作温度范围及水、粉尘暴露情况","油箱容量和年用量","包装：小桶、大桶或散装"]},{"p":"液压油按 ISO 粘度等级销售，例如美孚 DTE 10 Excel 有 ISO VG 15 至 150 各等级。应以手册规定的等级为起点，不能为迁就库存而更改。"}]}}
+  {
+    "slug": "reading-tire-sizes",
+    "topic": "tires",
+    "sources": [],
+    "title": {
+      "en": "How to read truck and OTR tire sizes",
+      "id": "Cara membaca ukuran ban truk dan OTR",
+      "zh": "如何读懂卡车和工程胎尺寸"
+    },
+    "summary": {
+      "en": "What 11.00-20, 12.00R20, 295/80R22.5 and 29.5R25 mean, and what to send when you ask for a tire.",
+      "id": "Arti 11.00-20, 12.00R20, 295/80R22.5 dan 29.5R25, serta data yang perlu dikirim saat menanyakan ban.",
+      "zh": "11.00-20、12.00R20、295/80R22.5 和 29.5R25 的含义，以及询价时应提供的信息。"
+    },
+    "body": {
+      "en": [
+        {
+          "p": "Truck and earthmover tires use three common size formats. A dash means bias construction: 11.00-20 is a tire about 11 inches wide for a 20-inch rim. An R means radial: 12.00R20 is the radial version of the same system."
+        },
+        {
+          "p": "Metric sizes such as 295/80R22.5 give width in millimetres (295), the sidewall height as a percentage of width (80), radial construction and the rim diameter in inches (22.5)."
+        },
+        {
+          "p": "Earthmover sizes such as 29.5R25 or 27.00R49 follow the same idea at a larger scale. For these tires the tread type code (L3, L5, E3, E4) and the TKPH or TMPH rating matter as much as the size."
+        },
+        {
+          "h": "What to send with a tire enquiry"
+        },
+        {
+          "list": [
+            "The full size as moulded on the sidewall, including ply rating or load index",
+            "Construction: bias or radial",
+            "Position: steer, drive, trailer, or loader front and rear",
+            "Road or haul road condition and average speed",
+            "Quantity and delivery site"
+          ]
+        },
+        {
+          "p": "A photo of the sidewall is often the quickest way to share all of this."
+        }
+      ],
+      "id": [
+        {
+          "p": "Ban truk dan alat berat memakai tiga format ukuran umum. Tanda hubung (-) berarti konstruksi bias: 11.00-20 adalah ban dengan lebar sekitar 11 inci untuk pelek 20 inci. Huruf R berarti radial: 12.00R20 adalah versi radial dari sistem yang sama."
+        },
+        {
+          "p": "Ukuran metrik seperti 295/80R22.5 menyebut lebar dalam milimeter (295), tinggi dinding ban sebagai persen dari lebar (80), konstruksi radial dan diameter pelek dalam inci (22.5)."
+        },
+        {
+          "p": "Ukuran alat berat seperti 29.5R25 atau 27.00R49 mengikuti prinsip yang sama dalam skala lebih besar. Untuk ban ini, kode tipe tapak (L3, L5, E3, E4) dan rating TKPH atau TMPH sama pentingnya dengan ukuran."
+        },
+        {
+          "h": "Data yang perlu dikirim saat menanyakan ban"
+        },
+        {
+          "list": [
+            "Ukuran lengkap sesuai tulisan di dinding ban, termasuk ply rating atau load index",
+            "Konstruksi: bias atau radial",
+            "Posisi: steer, drive, trailer, atau roda depan dan belakang loader",
+            "Kondisi jalan atau jalan hauling dan kecepatan rata-rata",
+            "Jumlah dan lokasi pengiriman"
+          ]
+        },
+        {
+          "p": "Foto dinding ban sering menjadi cara tercepat untuk mengirim semua data ini."
+        }
+      ],
+      "zh": [
+        {
+          "p": "卡车和工程机械轮胎常用三种尺寸格式。中间为横线表示斜交结构：11.00-20 表示宽约11英寸、配20英寸轮辋的轮胎。字母 R 表示子午线结构：12.00R20 即同一体系的子午线版本。"
+        },
+        {
+          "p": "公制尺寸如 295/80R22.5 依次表示断面宽度（295毫米）、扁平比（80%）、子午线结构及轮辋直径（22.5英寸）。"
+        },
+        {
+          "p": "工程胎尺寸如 29.5R25 或 27.00R49 原理相同，只是规格更大。对这类轮胎而言，花纹类型代码（L3、L5、E3、E4）和 TKPH 或 TMPH 额定值与尺寸同样重要。"
+        },
+        {
+          "h": "轮胎询价时请提供"
+        },
+        {
+          "list": [
+            "胎侧上标注的完整尺寸，包括层级或负荷指数",
+            "结构：斜交或子午线",
+            "位置：转向轴、驱动轴、挂车，或装载机前后轮",
+            "道路或矿区运输道路状况及平均车速",
+            "数量及交货地点"
+          ]
+        },
+        {
+          "p": "拍一张胎侧照片通常是提供上述信息最快的方式。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "engine-oil-api-categories",
+    "topic": "lubricants",
+    "sources": [
+      "src-hino-oil-flyer",
+      "src-mobil-delvac-modern-fp"
+    ],
+    "title": {
+      "en": "Diesel engine oil categories: CH-4, CI-4 and CK-4",
+      "id": "Kategori oli mesin diesel: CH-4, CI-4 dan CK-4",
+      "zh": "柴油机油等级：CH-4、CI-4 与 CK-4"
+    },
+    "summary": {
+      "en": "How API diesel categories relate, and why the equipment manual decides.",
+      "id": "Hubungan kategori diesel API, dan mengapa manual unit yang menentukan.",
+      "zh": "API 柴油机油等级之间的关系，以及为何以设备手册为准。"
+    },
+    "body": {
+      "en": [
+        {
+          "p": "API service categories for heavy-duty diesel engines start with C. Newer categories were written for newer engines with exhaust gas recirculation and after-treatment: CH-4, then CI-4 and CI-4 PLUS, CJ-4, and CK-4."
+        },
+        {
+          "p": "API states that CK-4 oils can be used where CJ-4, CI-4 PLUS, CI-4 and CH-4 are recommended. The reverse is not true: an older-category oil does not meet a newer requirement."
+        },
+        {
+          "p": "The viscosity grade is a separate choice. 15W-40 is common for trucks and mining equipment in Indonesia's climate, but the manual sets the grade by ambient temperature and engine."
+        },
+        {
+          "h": "Before you change oil"
+        },
+        {
+          "list": [
+            "Read the oil table in the operation and maintenance manual for your serial number",
+            "Check whether the maker requires its own specification as well as API (for example Cat ECF, Cummins CES, Volvo VDS)",
+            "Keep the drain interval in the manual unless oil analysis supports a change"
+          ]
+        },
+        {
+          "p": "Product names differ between countries. We confirm the Indonesian data sheet before quoting a product against a requirement."
+        }
+      ],
+      "id": [
+        {
+          "p": "Kategori layanan API untuk mesin diesel tugas berat diawali huruf C. Kategori yang lebih baru dibuat untuk mesin dengan EGR dan sistem after-treatment: CH-4, lalu CI-4 dan CI-4 PLUS, CJ-4, dan CK-4."
+        },
+        {
+          "p": "API menyatakan oli CK-4 dapat dipakai bila yang direkomendasikan CJ-4, CI-4 PLUS, CI-4 dan CH-4. Tidak berlaku sebaliknya: oli kategori lama tidak memenuhi persyaratan yang lebih baru."
+        },
+        {
+          "p": "Grade viskositas adalah pilihan terpisah. 15W-40 umum untuk truk dan alat tambang di iklim Indonesia, tetapi manual menentukan grade berdasarkan suhu lingkungan dan mesin."
+        },
+        {
+          "h": "Sebelum mengganti oli"
+        },
+        {
+          "list": [
+            "Baca tabel oli di operation and maintenance manual sesuai nomor seri unit",
+            "Cek apakah pabrikan mewajibkan spesifikasi sendiri selain API (misalnya Cat ECF, Cummins CES, Volvo VDS)",
+            "Pertahankan interval ganti sesuai manual kecuali hasil analisis oli mendukung perubahan"
+          ]
+        },
+        {
+          "p": "Nama produk bisa berbeda antarnegara. Kami mengonfirmasi lembar data Indonesia sebelum menawarkan produk untuk suatu persyaratan."
+        }
+      ],
+      "zh": [
+        {
+          "p": "API 重负荷柴油机油等级以字母 C 开头。较新的等级针对配备废气再循环和后处理系统的新型发动机制定：CH-4，其后为 CI-4 和 CI-4 PLUS、CJ-4 及 CK-4。"
+        },
+        {
+          "p": "API 规定 CK-4 机油可用于推荐 CJ-4、CI-4 PLUS、CI-4 和 CH-4 的场合；反之则不成立，旧等级机油不能满足新等级要求。"
+        },
+        {
+          "p": "黏度等级需另行选择。在印尼气候下，卡车和矿山设备常用 15W-40，但应按手册根据环境温度和发动机确定。"
+        },
+        {
+          "h": "换油之前"
+        },
+        {
+          "list": [
+            "查阅对应机号的操作保养手册中的油品表",
+            "确认制造商是否在 API 之外另有自有规格（如 Cat ECF、Cummins CES、Volvo VDS）",
+            "除非油液分析支持，否则按手册保持换油周期"
+          ]
+        },
+        {
+          "p": "各国产品名称可能不同，我们会在针对某项要求报价前核对印尼版数据表。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tire-inspection-checklist",
+    "topic": "tires",
+    "sources": [],
+    "title": {
+      "en": "Fleet tire inspection checklist",
+      "id": "Daftar periksa inspeksi ban armada",
+      "zh": "车队轮胎巡检清单"
+    },
+    "summary": {
+      "en": "What to record at each inspection so tire life can be compared later.",
+      "id": "Hal yang perlu dicatat di setiap inspeksi agar umur ban bisa dibandingkan.",
+      "zh": "每次巡检应记录哪些内容，以便日后比较轮胎寿命。"
+    },
+    "body": {
+      "en": [
+        {
+          "p": "Tire life can only be compared when each tire has a history. The basic record is the same for road trucks and mining equipment."
+        },
+        {
+          "h": "Record for each tire"
+        },
+        {
+          "list": [
+            "Unit ID and position",
+            "Tire serial number, brand and pattern",
+            "Fitting date and odometer or hour meter at fitting",
+            "Tread depth at two or three points across the tread",
+            "Cold inflation pressure",
+            "Visible damage: cuts, chips, bulges, irregular wear",
+            "Removal date, reading and reason"
+          ]
+        },
+        {
+          "h": "Good practice"
+        },
+        {
+          "list": [
+            "Measure pressure cold, before the first shift",
+            "Use the same depth gauge and the same measuring points each time",
+            "Photograph damage with the serial number visible",
+            "Send safety concerns to qualified staff before the unit runs again"
+          ]
+        },
+        {
+          "p": "With a few months of records, cost per kilometre or per hour can be calculated by tire type and route."
+        }
+      ],
+      "id": [
+        {
+          "p": "Umur ban hanya bisa dibandingkan bila setiap ban punya riwayat. Catatan dasarnya sama untuk truk jalan raya dan alat tambang."
+        },
+        {
+          "h": "Catat untuk setiap ban"
+        },
+        {
+          "list": [
+            "ID unit dan posisi",
+            "Nomor seri, merek dan pola ban",
+            "Tanggal pasang dan odometer atau hour meter saat pasang",
+            "Kedalaman tapak di dua atau tiga titik",
+            "Tekanan angin dalam kondisi dingin",
+            "Kerusakan yang terlihat: sayatan, gompal, benjolan, aus tidak rata",
+            "Tanggal lepas, pembacaan meter dan alasannya"
+          ]
+        },
+        {
+          "h": "Praktik yang baik"
+        },
+        {
+          "list": [
+            "Ukur tekanan saat ban dingin, sebelum shift pertama",
+            "Pakai alat ukur dan titik ukur yang sama setiap kali",
+            "Foto kerusakan dengan nomor seri terlihat",
+            "Laporkan masalah keselamatan ke petugas berwenang sebelum unit jalan lagi"
+          ]
+        },
+        {
+          "p": "Dengan catatan beberapa bulan, biaya per kilometer atau per jam bisa dihitung per tipe ban dan rute."
+        }
+      ],
+      "zh": [
+        {
+          "p": "只有每条轮胎都有记录，才能比较轮胎寿命。公路卡车和矿山设备的基本记录内容相同。"
+        },
+        {
+          "h": "每条轮胎需记录"
+        },
+        {
+          "list": [
+            "设备编号及轮位",
+            "轮胎序列号、品牌和花纹",
+            "装胎日期及装胎时的里程表或小时表读数",
+            "胎面两到三个位置的花纹深度",
+            "冷态充气压力",
+            "可见损伤：割伤、崩块、鼓包、偏磨",
+            "拆胎日期、读数及原因"
+          ]
+        },
+        {
+          "h": "良好做法"
+        },
+        {
+          "list": [
+            "在首班前冷态测量气压",
+            "每次使用同一深度尺和相同测量点",
+            "拍摄损伤照片时露出序列号",
+            "车辆再次出车前，将安全隐患报告给具备资质的人员"
+          ]
+        },
+        {
+          "p": "积累几个月的记录后，即可按胎型和路线计算每公里或每小时成本。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lubricant-enquiry-guide",
+    "topic": "lubricants",
+    "sources": [
+      "src-mobil-dte10excel"
+    ],
+    "title": {
+      "en": "What to send when you ask for an industrial lubricant",
+      "id": "Data yang perlu dikirim saat menanyakan pelumas industri",
+      "zh": "询价工业润滑油时应提供的信息"
+    },
+    "summary": {
+      "en": "The facts our team needs to match a hydraulic, gear or compressor oil.",
+      "id": "Data yang dibutuhkan tim kami untuk mencocokkan oli hidrolik, gear atau kompresor.",
+      "zh": "团队匹配液压油、齿轮油或压缩机油所需的信息。"
+    },
+    "body": {
+      "en": [
+        {
+          "p": "Industrial lubricants are chosen from the equipment maker's requirement, then checked against operating conditions. The fastest enquiry gives us both."
+        },
+        {
+          "list": [
+            "Equipment make and model, and the compartment (hydraulic tank, gearbox, compressor)",
+            "The specification or grade in the manual, for example ISO VG 46, DIN 51524-2 or an OEM approval",
+            "The product in use now, if it works well",
+            "Operating temperature range and any water or dust exposure",
+            "Reservoir volume and yearly consumption",
+            "Pack size: pail, drum or bulk"
+          ]
+        },
+        {
+          "p": "Hydraulic oils are sold by ISO viscosity grade. Mobil DTE 10 Excel, for example, is made in ISO VG 15 to 150. The grade in the manual is the starting point; it is not changed to match what is in stock."
+        }
+      ],
+      "id": [
+        {
+          "p": "Pelumas industri dipilih dari persyaratan pabrikan unit, lalu dicek terhadap kondisi operasi. Agar cepat, kirimkan keduanya sekaligus."
+        },
+        {
+          "list": [
+            "Merek dan model unit, serta kompartemennya (tangki hidrolik, gearbox, kompresor)",
+            "Spesifikasi atau grade di manual, misalnya ISO VG 46, DIN 51524-2 atau approval OEM",
+            "Produk yang dipakai sekarang, bila hasilnya baik",
+            "Rentang suhu operasi dan paparan air atau debu",
+            "Volume reservoir dan konsumsi tahunan",
+            "Kemasan: pail, drum atau bulk"
+          ]
+        },
+        {
+          "p": "Oli hidrolik dijual berdasarkan grade viskositas ISO. Mobil DTE 10 Excel, misalnya, tersedia dalam ISO VG 15 sampai 150. Grade di manual adalah titik awal dan tidak kami ubah hanya untuk menyesuaikan stok."
+        }
+      ],
+      "zh": [
+        {
+          "p": "工业润滑油应先依据设备制造商的要求选型，再结合工况核对。同时提供这两方面信息，询价最快。"
+        },
+        {
+          "list": [
+            "设备品牌型号及部位（液压油箱、齿轮箱、压缩机）",
+            "手册中的规格或等级，例如 ISO VG 46、DIN 51524-2 或 OEM 批准",
+            "目前在用且效果良好的产品",
+            "工作温度范围及水、粉尘暴露情况",
+            "油箱容量和年用量",
+            "包装：小桶、大桶或散装"
+          ]
+        },
+        {
+          "p": "液压油按 ISO 黏度等级销售，例如美孚 DTE 10 Excel 有 ISO VG 15 至 150 各等级。应以手册规定的等级为起点，不能为迁就库存而更改。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cheap-or-good-tires",
+    "topic": "tires",
+    "sources": [],
+    "title": {
+      "en": "Cheap tire or good tire? Work out the cost per kilometre",
+      "id": "Ban murah atau ban bagus? Hitung biaya per kilometer",
+      "zh": "便宜轮胎还是好轮胎？算一算每公里成本"
+    },
+    "summary": {
+      "en": "The tire with the lowest price is not always the cheapest to run. Compare the fitted price with the distance it covers, then check size, load index and tread pattern.",
+      "id": "Ban yang murah saat dibeli belum tentu paling hemat. Bandingkan harga pasang dengan jarak pakainya, lalu periksa ukuran, indeks beban dan pola tapak.",
+      "zh": "售价最低的轮胎，使用成本不一定最低。用装车价格对比行驶里程，再核对尺寸、载重指数和花纹。"
+    },
+    "body": {
+      "id": [
+        {
+          "p": "Harga beli hanya sebagian dari biaya ban. Angka yang lebih berguna bagi pemilik truk dan armada adalah biaya per kilometer: harga ban ditambah biaya pasang, dibagi jarak yang ditempuh sampai ban dilepas."
+        },
+        {
+          "h": "Contoh hitungan"
+        },
+        {
+          "p": "Contoh ini memakai angka indeks, bukan harga CPH. Ban A berharga 100 dan habis pada 50.000 km. Ban B berharga 130 dan habis pada 80.000 km. Biaya ban A adalah 2,0 per 1.000 km, sedangkan ban B sekitar 1,6 per 1.000 km. Ban B lebih mahal saat dibeli, tetapi lebih murah saat dipakai."
+        },
+        {
+          "p": "Hasilnya bisa terbalik. Kalau ban sering rusak karena batu tajam atau kelebihan muatan sebelum tapaknya habis, ban yang lebih mahal tidak sempat balik modal. Catat jarak pakai ban di armada Anda sendiri sebelum memutuskan."
+        },
+        {
+          "h": "Ciri ban yang bagus untuk unit Anda"
+        },
+        {
+          "list": [
+            "Ukuran dan konstruksi (radial atau bias) sesuai buku manual kendaraan",
+            "Indeks beban dan indeks kecepatan sama atau lebih tinggi dari syarat pabrikan",
+            "Pola tapak cocok dengan jalannya: aspal jarak jauh, campuran, atau tambang",
+            "Kode produksi empat angka di dinding ban terbaca jelas: dua angka minggu, dua angka tahun",
+            "Tidak ada retak, benjolan atau bekas perbaikan pada ban baru"
+          ]
+        },
+        {
+          "h": "Supaya ban awet"
+        },
+        {
+          "list": [
+            "Periksa tekanan saat ban dingin dan ikuti tabel beban dari pabrikan ban",
+            "Jangan melebihi batas muatan",
+            "Pasang ban ganda dengan ukuran dan sisa tapak yang seimbang",
+            "Catat tanggal pasang, kilometer dan alasan ban dilepas"
+          ]
+        },
+        {
+          "p": "Kirim ukuran ban, jenis kendaraan, muatan dan rute lewat WhatsApp. Tim CPH di Makassar, Kendari, Palu dan Morowali akan menyarankan pola yang sesuai."
+        }
+      ],
+      "en": [
+        {
+          "p": "The purchase price is only part of what a tire costs. For truck and fleet owners the more useful figure is the cost per kilometre: the price of the tire plus fitting, divided by the distance it covers before it is removed."
+        },
+        {
+          "h": "A worked example"
+        },
+        {
+          "p": "This example uses index figures, not CPH prices. Tire A costs 100 and wears out at 50,000 km. Tire B costs 130 and wears out at 80,000 km. Tire A costs 2.0 per 1,000 km and tire B about 1.6 per 1,000 km. Tire B costs more to buy and less to run."
+        },
+        {
+          "p": "The result can also go the other way. If tires fail early from sharp rock or overloading, a more expensive tire never earns its price back. Record the distance your own tires cover before you decide."
+        },
+        {
+          "h": "Signs of a good tire for your unit"
+        },
+        {
+          "list": [
+            "Size and construction (radial or bias) match the vehicle manual",
+            "Load index and speed index equal or exceed the maker’s requirement",
+            "The tread pattern suits the road: long-haul asphalt, mixed service or mine",
+            "The four-digit production code on the sidewall is easy to read: two digits for the week, two for the year",
+            "A new tire has no cracks, bulges or repairs"
+          ]
+        },
+        {
+          "h": "Making tires last"
+        },
+        {
+          "list": [
+            "Check pressure when the tire is cold and follow the tire maker’s load table",
+            "Stay within the load limit",
+            "Fit dual tires with matching size and remaining tread",
+            "Record the fitting date, the kilometres and the reason for removal"
+          ]
+        },
+        {
+          "p": "Send the tire size, vehicle, load and route on WhatsApp. The CPH team in Makassar, Kendari, Palu and Morowali will suggest a suitable pattern."
+        }
+      ],
+      "zh": [
+        {
+          "p": "购买价格只是轮胎成本的一部分。对卡车和车队业主而言，更有参考价值的是每公里成本：轮胎价格加安装费用，除以拆下前的行驶里程。"
+        },
+        {
+          "h": "计算示例"
+        },
+        {
+          "p": "本例使用指数，并非 CPH 报价。轮胎 A 价格为 100，行驶 50,000 公里后磨完；轮胎 B 价格为 130，行驶 80,000 公里后磨完。轮胎 A 每千公里成本为 2.0，轮胎 B 约为 1.6。轮胎 B 购买时较贵，使用时更省。"
+        },
+        {
+          "p": "结果也可能相反。如果轮胎因尖锐石块或超载提前损坏，价格较高的轮胎就无法收回成本。决定之前，请先记录自己车队的实际轮胎里程。"
+        },
+        {
+          "h": "适合您车辆的好轮胎"
+        },
+        {
+          "list": [
+            "尺寸和结构（子午线或斜交）符合车辆手册",
+            "载重指数和速度指数不低于制造商要求",
+            "花纹适合路况：长途公路、混合路面或矿区",
+            "胎侧四位生产代码清晰可读：前两位为周，后两位为年",
+            "新轮胎没有裂纹、鼓包或修补痕迹"
+          ]
+        },
+        {
+          "h": "延长轮胎寿命"
+        },
+        {
+          "list": [
+            "在冷胎状态下检查气压，并遵循轮胎制造商的载荷表",
+            "不要超载",
+            "双胎并装时，尺寸和剩余花纹深度应一致",
+            "记录安装日期、行驶公里数和拆下原因"
+          ]
+        },
+        {
+          "p": "请通过 WhatsApp 发送轮胎尺寸、车型、载重和路线。CPH 在望加锡、肯达里、帕卢和莫罗瓦利的团队会推荐合适的花纹。"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "choosing-good-oil",
+    "topic": "lubricants",
+    "sources": [
+      "src-hino-oil-flyer",
+      "src-mobil-delvac-modern-fp"
+    ],
+    "title": {
+      "en": "What makes a good oil? Choosing engine and industrial oil",
+      "id": "Oli bagus itu seperti apa? Cara memilih oli mesin dan industri",
+      "zh": "什么样的机油才算好？发动机油与工业用油的选择"
+    },
+    "summary": {
+      "en": "A good oil is one that meets your unit’s specification. Check viscosity, performance class, maker approval and working conditions before comparing prices.",
+      "id": "Oli yang bagus adalah oli yang memenuhi spesifikasi unit Anda. Periksa kekentalan, kelas mutu, approval pabrikan dan kondisi kerja sebelum membandingkan harga.",
+      "zh": "好机油就是符合设备规格的机油。比较价格之前，请先核对黏度、质量等级、制造商认证和工况。"
+    },
+    "body": {
+      "id": [
+        {
+          "p": "Tidak ada satu oli yang bagus untuk semua mesin. Oli mahal dengan kekentalan yang salah tetap oli yang salah. Mulailah dari buku manual unit, lalu cocokkan empat hal berikut."
+        },
+        {
+          "h": "Empat hal yang diperiksa"
+        },
+        {
+          "list": [
+            "Kekentalan: SAE untuk mesin kendaraan, misalnya SAE 15W-40, dan ISO VG untuk oli industri, misalnya ISO VG 46",
+            "Kelas mutu: untuk mesin diesel, kategori API seperti CH-4, CI-4 atau CK-4",
+            "Approval atau spesifikasi pabrikan: misalnya Jenbacher untuk mesin gas atau Caterpillar TO-4 untuk transmisi",
+            "Kondisi kerja: suhu, debu, air, beban dan jam operasi per hari"
+          ]
+        },
+        {
+          "h": "Oli murah atau oli mahal"
+        },
+        {
+          "p": "Bandingkan biaya sampai penggantian berikutnya, bukan harga per litre saja. Hitung volume oli, filter, tenaga kerja dan waktu unit berhenti. Interval ganti hanya boleh diperpanjang jika pabrikan mengizinkan atau hasil analisis oli mendukung."
+        },
+        {
+          "h": "Oli untuk industri dan pembangkit listrik"
+        },
+        {
+          "p": "Turbin, mesin gas, gearbox dan kompresor memakai jenis oli yang berbeda. Oli mesin kendaraan tidak bisa menggantikan oli turbin atau oli hidrolik hanya karena kekentalannya mirip."
+        },
+        {
+          "h": "Saat menerima oli"
+        },
+        {
+          "list": [
+            "Segel dan label kemasan utuh",
+            "Nama produk dan kekentalan pada label sama dengan pesanan",
+            "Drum disimpan tertutup dan terlindung dari hujan",
+            "Setiap jenis oli memakai alat tuang sendiri"
+          ]
+        },
+        {
+          "p": "Kirim merek dan model unit, oli yang dipakai sekarang dan jam operasinya lewat WhatsApp. Kami cek produk yang sesuai dengan spesifikasinya."
+        }
+      ],
+      "en": [
+        {
+          "p": "No single oil is good for every machine. An expensive oil with the wrong viscosity is still the wrong oil. Start with the equipment manual, then match these four things."
+        },
+        {
+          "h": "Four things to check"
+        },
+        {
+          "list": [
+            "Viscosity: SAE for vehicle engines, such as SAE 15W-40, and ISO VG for industrial oils, such as ISO VG 46",
+            "Performance class: for diesel engines, an API category such as CH-4, CI-4 or CK-4",
+            "Maker approval or specification: for example Jenbacher for gas engines or Caterpillar TO-4 for transmissions",
+            "Working conditions: temperature, dust, water, load and hours per day"
+          ]
+        },
+        {
+          "h": "Cheap oil or expensive oil"
+        },
+        {
+          "p": "Compare the cost up to the next oil change, not only the price per litre. Count the oil volume, filters, labour and the time the unit stands still. Extend the drain interval only where the maker allows it or oil analysis supports it."
+        },
+        {
+          "h": "Oil for industry and power plants"
+        },
+        {
+          "p": "Turbines, gas engines, gearboxes and compressors each use a different type of oil. Vehicle engine oil cannot replace turbine or hydraulic oil just because the viscosity is similar."
+        },
+        {
+          "h": "When the oil arrives"
+        },
+        {
+          "list": [
+            "The seal and label on the pack are intact",
+            "The product name and viscosity on the label match the order",
+            "Drums are kept closed and out of the rain",
+            "Each type of oil has its own dispensing equipment"
+          ]
+        },
+        {
+          "p": "Send the make and model of the unit, the oil in use now and its operating hours on WhatsApp. We check which product meets the specification."
+        }
+      ],
+      "zh": [
+        {
+          "p": "没有一种机油适合所有机器。价格再高，黏度不对也是用错了油。请先查阅设备手册，再核对以下四点。"
+        },
+        {
+          "h": "需要核对的四点"
+        },
+        {
+          "list": [
+            "黏度：车用发动机看 SAE，例如 SAE 15W-40；工业用油看 ISO VG，例如 ISO VG 46",
+            "质量等级：柴油发动机看 API 类别，例如 CH-4、CI-4 或 CK-4",
+            "制造商认证或规格：例如燃气发动机的颜巴赫认证，或变速箱的卡特彼勒 TO-4",
+            "工况：温度、粉尘、水分、负荷和每日运行小时数"
+          ]
+        },
+        {
+          "h": "便宜机油还是高价机油"
+        },
+        {
+          "p": "应比较到下次换油为止的总成本，而不只是每升价格。请计入用油量、滤清器、人工和设备停机时间。只有在制造商允许或油液分析支持时，才可延长换油周期。"
+        },
+        {
+          "h": "工业与电厂用油"
+        },
+        {
+          "p": "涡轮机、燃气发动机、齿轮箱和压缩机各需不同类型的油品。不能因为黏度相近，就用车用机油代替涡轮机油或液压油。"
+        },
+        {
+          "h": "收货时检查"
+        },
+        {
+          "list": [
+            "包装封口和标签完好",
+            "标签上的产品名称和黏度与订单一致",
+            "油桶保持密封并避免淋雨",
+            "每种油品使用专用的加注工具"
+          ]
+        },
+        {
+          "p": "请通过 WhatsApp 发送设备品牌和型号、目前使用的油品及运行小时数，我们核对符合规格的产品。"
+        }
+      ]
+    }
+  }
 ]

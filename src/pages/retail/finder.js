@@ -227,14 +227,14 @@ function block(path, { id = 'cari', dark = false } = {}) {
 // ---- Search tabs: by car, by tyre size, oil by grade, battery by type code ----
 const TB = {
   car: T('By car', 'Per mobil', '按车型'),
-  size: T('Tyre size', 'Ukuran ban', '轮胎规格'),
+  size: T('Tire size', 'Ukuran ban', '轮胎规格'),
   oil: T('Oil', 'Oli', '机油'),
   battery: T('Battery', 'Aki', '蓄电池'),
   w: T('Width', 'Lebar', '宽度'), a: T('Ratio', 'Rasio', '扁平比'), r: T('Rim', 'Pelek', '轮辋'),
   pick: T('Choose', 'Pilih', '选择'), noRatio: T('none (e.g. 195R14)', 'tanpa (mis. 195R14)', '无（如 195R14）'),
   sizeHint: T('Read the size on the old tyre’s sidewall, then pick it here. Every brand we stock in that size appears.', 'Baca ukuran di dinding ban lama, lalu pilih di sini. Semua merek yang kami pasok di ukuran itu akan muncul.', '读取旧胎胎侧的规格并在此选择，将显示我们在该规格供应的所有品牌。'),
   sizeN: T('{n} patterns in {z}', '{n} pola di ukuran {z}', '{z} 共 {n} 款花纹'),
-  fuel: T('Engine', 'Mesin', '发动机'), visc: T('Viscosity', 'Viskositas', '粘度'), any: T('All', 'Semua', '全部'),
+  fuel: T('Engine', 'Mesin', '发动机'), visc: T('Viscosity', 'Viskositas', '黏度'), any: T('All', 'Semua', '全部'),
   oilHint: T('Use the grade in the owner’s manual, e.g. 5W-30. Not sure? Search by car instead.', 'Pakai grade di buku manual, mis. 5W-30. Ragu? Cari per mobil saja.', '使用车主手册中的等级，如 5W-30。不确定？请按车型查找。'),
   oilN: T('{n} oils', '{n} oli', '{n} 款机油'),
   type: T('Type code', 'Kode tipe', '型号代码'),

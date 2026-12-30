@@ -31,7 +31,7 @@ const CATS = {
   clutch: { name: T('Clutch disc and cover', 'Kampas kopling dan dekrup', '离合器片与压盘'), what: T('Connects the engine to the manual gearbox.', 'Menghubungkan mesin ke transmisi manual.', '连接发动机与手动变速箱。') },
   'torque-rod': { name: T('Torque rod bush', 'Bush torque rod', '推力杆衬套'), what: T('Bush for the truck axle torque rod.', 'Bush untuk torque rod gardan truk.', '卡车车桥推力杆衬套。') },
   'tie-rod': { name: T('Tie rod end', 'Tie rod', '转向横拉杆球头'), what: T('Links the steering to each front wheel.', 'Menghubungkan kemudi ke roda depan.', '连接转向机与前轮。') },
-  'rack-end': { name: T('Rack end', 'Rack end', '转向齿条端'), what: T('Inner joint of the steering rack.', 'Sambungan dalam pada steering rack.', '转向齿条的内球头。') },
+  'rack-end': { name: T('Rack end', 'Rack end', '转向横拉杆内球头'), what: T('Inner joint of the steering rack.', 'Sambungan dalam pada steering rack.', '转向齿条的内球头。') },
   'drag-link': { name: T('Drag link', 'Drag link', '直拉杆'), what: T('Steering link on trucks and older 4×4s.', 'Batang kemudi pada truk dan 4×4 lama.', '卡车和老款四驱车的转向拉杆。') },
   'ball-joint': { name: T('Ball joint', 'Ball joint', '球头'), what: T('Pivot between the suspension arm and the wheel hub.', 'Engsel antara lengan suspensi dan roda.', '悬架摆臂与轮毂之间的球铰。') },
   'lower-arm': { name: T('Lower arm assy', 'Lower arm assy', '下摆臂总成'), what: T('Lower suspension arm, complete.', 'Lengan suspensi bawah, satu set.', '下悬架摆臂总成。') },
@@ -44,10 +44,10 @@ const CATS = {
   wiper: { name: T('Wiper blade', 'Wiper blade', '雨刮片'), what: T('Conventional hook-type blades from 14 to 24 inches.', 'Wiper konvensional tipe hook, 14 sampai 24 inci.', '传统钩式雨刮片，14 至 24 英寸。') },
   'stay-damper': { name: T('Stay damper', 'Stay damper', '尾门撑杆'), what: T('Gas strut that holds up the tailgate or bonnet.', 'Penahan pintu belakang atau kap mesin.', '支撑尾门或发动机盖的气弹簧。') },
   'wheel-bearing': { name: T('Wheel bearing', 'Wheel bearing', '轮毂轴承'), what: T('Lets the wheel turn smoothly on its hub.', 'Agar roda berputar halus pada porosnya.', '让车轮在轮毂上平顺转动。') },
-  bulb: { name: T('Standard bulbs', 'Bohlam standar', '标准灯泡'), what: T('Indicator, brake, tail and accessory bulbs, 12 V and 24 V.', 'Bohlam sein, rem, senja dan aksesoris, 12 V dan 24 V.', '转向、刹车、示宽及附件灯泡，12 V 与 24 V。') },
+  bulb: { name: T('Standard bulbs', 'Bohlam standar', '标准灯泡'), what: T('Indicator, brake, tail and accessory bulbs, 12 V and 24 V.', 'Bohlam sein, rem, senja dan aksesori, 12 V dan 24 V.', '转向、刹车、示宽及附件灯泡，12 V 与 24 V。') },
   'bulb-halogen': { name: T('Halogen headlight bulbs', 'Bohlam halogen', '卤素大灯灯泡'), what: T('H4 P43T headlight bulbs.', 'Bohlam lampu depan H4 P43T.', 'H4 P43T 大灯灯泡。') },
   horn: { name: T('Horn', 'Klakson', '喇叭'), what: T('Disc and snail types.', 'Tipe disc dan snail.', '盘式和蜗牛式。') },
-  tire: { name: T('Tyres and packages', 'Ban dan paket ban', '轮胎及套装'), what: T('Light truck and pick-up tyres, also as tyre, tube and flap packages.', 'Ban truk ringan dan pick-up, juga paket ban luar, ban dalam dan ban perut.', '轻卡与皮卡轮胎，也有外胎、内胎和垫带套装。') },
+  tire: { name: T('Tyres and packages', 'Ban dan paket ban', '轮胎及套装'), what: T('Light truck and pickup tyres, also as tyre, tube and flap packages.', 'Ban truk ringan dan pick-up, juga paket ban luar, ban dalam dan ban perut.', '轻卡与皮卡轮胎，也有外胎、内胎和垫带套装。') },
   tube: { name: T('Tubes and flaps', 'Ban dalam dan ban perut', '内胎与垫带'), what: T('Butyl inner tubes and flaps for truck tyres.', 'Ban dalam butyl dan ban perut untuk ban truk.', '卡车轮胎丁基内胎与垫带。') },
 };
 
@@ -63,7 +63,7 @@ const F = {
     T('Outer or inner cover made of perforated or expanded plate', 'Cover luar atau dalam dari perforating plate atau expander plate', '内外护网采用冲孔板或拉伸网'),
     T('End plate made of rust-resistant steel', 'End plate dari besi tahan karat', '端板采用防锈钢材'),
   ],
-  cabin: [T('Maximum protection', 'Proteksi maksimal', '最大防护'), T('Maximum airflow', 'Hembusan maksimal', '最大风量'), T('Easy to fit', 'Mudah dipasang', '安装简便')],
+  cabin: [T('Maximum protection', 'Proteksi maksimal', '最大防护'), T('Maximum airflow', 'Embusan maksimal', '最大风量'), T('Easy to fit', 'Mudah dipasang', '安装简便')],
   brake: [T('Firm and responsive', 'Pakem dan responsif', '制动有力、响应灵敏'), T('No squeal', 'Tidak berdecit', '无异响'), T('Lasts longer', 'Lebih awet', '更耐用')],
   fluid: [
     T('Boiling point up to 255 °C', 'Titik didih mencapai 255 °C', '沸点高达 255 °C'), T('Does not damage wheel cylinder rubber', 'Tidak merusak karet wheel cylinder', '不损伤轮缸橡胶件'),
@@ -74,13 +74,13 @@ const F = {
   belt: [T('Resists oil and heat', 'Tahan oli dan panas', '耐油耐热'), T('Environmentally friendly', 'Ramah lingkungan', '环保'), T('Lasts longer', 'Penggunaan lebih lama', '使用寿命更长')],
   cross: [
     T('Hardness test: cap, cross body and rollers are hardness-tested so they last.', 'Hardness test: cap, cross body dan roller melalui tes kekerasan sehingga awet.', '硬度测试：轴承杯、十字轴体和滚针经硬度测试，经久耐用。'),
-    T('Roughness test: very smooth finish, so no noise and no vibration.', 'Roughness test: hasil sangat halus sehingga tidak noise dan tidak getar.', '粗糙度测试：表面极其光滑，无噪音、无振动。'),
-    T('Grease nipple: for regreasing the rollers and cross body.', 'Nipple dan grease: nipple untuk isi ulang grease yang melumasi roller dan cross body.', '黄油嘴：可补充润滑脂，润滑滚针与十字轴体。'),
+    T('Roughness test: very smooth finish, so no noise and no vibration.', 'Roughness test: hasil sangat halus sehingga tidak berisik dan tidak bergetar.', '粗糙度测试：表面极其光滑，无噪音、无振动。'),
+    T('Grease nipple: for regreasing the rollers and cross body.', 'Nipple dan grease: nipple untuk isi ulang grease yang melumasi roller dan cross body.', '注脂嘴：可补充润滑脂，润滑滚针与十字轴体。'),
   ],
   steer: [T('Quality carbon steel', 'Baja karbon berkualitas', '优质碳钢'), T('Heat treated, so it lasts', 'Melalui proses heat treatment sehingga awet dan tahan lama', '经热处理，经久耐用')],
   shock: [
     T('Chrome-plated piston rod: protection against rust and corrosion', 'Chrome plating piston rod: perlindungan maksimal terhadap karat dan korosi', '镀铬活塞杆：防锈防腐'),
-    T('Original-equipment oil seal (NOK): seals without leaks', 'Original equipment oil seal (NOK): menyekat dengan sempurna dari bocor', '原厂级油封（NOK）：密封不漏油'),
+    T('Original-equipment oil seal (NOK): seals without leaks', 'Original equipment oil seal (NOK): menyekat dengan sempurna agar tidak bocor', '原厂级油封（NOK）：密封不漏油'),
     T('Seamless tube: the piston moves smoothly', 'Seamless tube: piston bergerak lancar tanpa hambatan', '无缝管：活塞运动顺畅'),
   ],
   wiper: [T('Low noise', 'Tidak berisik', '低噪音'), T('Easy to fit', 'Pemasangan mudah', '安装简便'), T('Aerodynamic design', 'Desain aerodinamis', '空气动力学设计')],
@@ -89,7 +89,7 @@ const F = {
     T('Disc type: a soft, elegant sound that carries far', 'Tipe disc: suara lembut dan elegan hingga jarak jauh', '盘式：声音柔和优雅，传得远'),
     T('Snail type: a loud, focused sound that carries far', 'Tipe snail: suara keras dan terfokus hingga jarak jauh', '蜗牛式：声音响亮集中，传得远'),
     T('No relay needed', 'Tidak perlu menggunakan relay', '无需继电器'), T('High durability', 'Tingkat durabilitas tinggi', '高耐久'), T('Low power use', 'Konsumsi daya rendah', '低功耗'),
-    T('Splash resistant', 'Tahan percikan air', '防溅水'), T('Rust resistant', 'Anti karat', '防锈'),
+    T('Splash resistant', 'Tahan percikan air', '防溅水'), T('Rust resistant', 'Antikarat', '防锈'),
   ],
 };
 
@@ -102,7 +102,7 @@ const GROUPS = [
   { slug: 'steering', name: T('Steering', 'Kemudi', '转向系统'), cats: ['tie-rod', 'rack-end', 'drag-link'], img: `${IMG}/steering`, posters: ['steering'], features: { 'tie-rod': F.steer, 'rack-end': F.steer, 'drag-link': F.steer } },
   { slug: 'suspension', name: T('Suspension', 'Suspensi', '悬架'), cats: ['shock', 'cartridge', 'shock-support', 'ball-joint', 'lower-arm', 'upper-arm', 'bush-arm', 'stabilizer-link'], img: `${IMG}/shock`, posters: ['shock'], features: { shock: F.shock } },
   { slug: 'body-electrical', name: T('Wipers, lamps and horns', 'Wiper, lampu dan klakson', '雨刮、灯泡与喇叭'), cats: ['wiper', 'bulb-halogen', 'bulb', 'horn', 'stay-damper', 'wheel-bearing'], img: `${IMG}/wiper`, posters: ['wiper', 'bulb', 'horn'], features: { wiper: F.wiper, 'bulb-halogen': F.bulb, horn: F.horn } },
-  { slug: 'tyres', name: T('Truck tyres and tubes', 'Ban truk dan ban dalam', '卡车轮胎与内胎'), cats: ['tire', 'tube'], img: `${IMG}/sheet/tire`, posters: ['tire'], features: {} },
+  { slug: 'tyres', name: T('Truck tires and tubes', 'Ban truk dan ban dalam', '卡车轮胎与内胎'), cats: ['tire', 'tube'], img: `${IMG}/sheet/tire`, posters: ['tire'], features: {} },
 ];
 
 // Batteries: one table per type with the vehicles the price list names, and which of the three

@@ -17,6 +17,7 @@ const KEEP = new Set('km kg g l ml h rpm kw kva mm cm m x'.split(' '));
 function part(p, lang, minorOk) {
   const bare = p.replace(/&#?\w+;/g, "'");
   if (!/\p{L}/u.test(bare)) return p;
+  if (/\p{Script=Greek}/u.test(bare)) return p; // "α-13" is a product name
   if (/\p{Lu}|\d/u.test(bare)) return p; // already capitalised, acronyms, model codes
   const core = bare.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').toLowerCase();
   if (KEEP.has(core)) return p;
@@ -25,6 +26,8 @@ function part(p, lang, minorOk) {
 }
 
 function word(w, lang, first) {
+  if (lang === 'en' && /^on\/off$/.test(w)) return 'On/Off';
+  if (lang === 'en' && /^off-\p{L}/u.test(w)) return w.split('-').map((p) => part(p, lang, false)).join('-'); // Off-Road
   if (/^&|[@/\\]|\.\p{L}/u.test(w)) return w; // entities, emails, paths, domains
   // Indonesian prefix on a loan word (di-grease): one word, capitalise the prefix only.
   if (lang === 'id' && /^(di|ke|se)-\p{L}/u.test(w)) return w.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
@@ -34,7 +37,9 @@ function word(w, lang, first) {
 
 function text(s, lang, state) {
   return s.replace(/\S+/g, (w) => {
-    const out = word(w, lang, state.first);
+    // "ban dalam" (inner tube) and "lebih dalam" (deeper): a noun and an adjective, not the preposition.
+    const out = word(w, lang, state.first || (lang === 'id' && /^dalam\b/.test(w) && /^(ban|lebih)$/i.test(state.prev || '')));
+    state.prev = w;
     if (/\p{L}/u.test(w)) state.first = /[:?!]$/.test(w);
     return out;
   });

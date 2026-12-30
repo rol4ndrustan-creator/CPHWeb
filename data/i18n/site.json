@@ -428,9 +428,9 @@
       "zh": "品牌合作伙伴认可"
     },
     "h1": {
-      "en": "Tire and lubricant distributor for Eastern Indonesia",
-      "id": "Distributor ban dan pelumas untuk Indonesia Timur",
-      "zh": "印尼东部轮胎与润滑油经销商"
+      "en": "Tire and Oil Distributor for Sulawesi and Eastern Indonesia",
+      "id": "Distributor Ban dan Oli untuk Sulawesi dan Indonesia Timur",
+      "zh": "苏拉威西及印尼东部轮胎与润滑油经销商"
     },
     "lead2": {
       "en": "We supply mines, smelters and transport fleets from five warehouses, with our own technical team.",
@@ -824,12 +824,12 @@
     "hx1P": {
       "id": "Perjalanan Catur Putraharmonis dimulai pada 1972 dari Bengkel Mahaputra, sebuah bengkel mobil di Makassar.",
       "en": "Catur Putraharmonis began in 1972 as Bengkel Mahaputra, a car workshop in Makassar.",
-      "zh": "Catur Putraharmonis 的历程始于 1972 年望加锡的一家汽车修理厂——Mahaputra 修理厂。"
+      "zh": "Catur Putraharmonis 的历程始于 1972 年望加锡的一家汽车修理厂——Mahaputra 汽修厂。"
     },
     "hx1Cap": {
       "id": "Bengkel Mahaputra, Makassar",
       "en": "Bengkel Mahaputra, Makassar",
-      "zh": "Mahaputra 修理厂，望加锡"
+      "zh": "Mahaputra 汽修厂，望加锡"
     },
     "hx2T": {
       "id": "Cabang bertambah, layanan berkembang",
@@ -1039,7 +1039,7 @@
   "catIntro": {
     "tires": {
       "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Westlake, MAXAM, Hankook, Michelin, Dunlop, Maxima, Apollo and MRF.",
-      "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pick-up dan van, serta ban off-the-road untuk dump truck, loader dan grader. Westlake, MAXAM, Hankook, Michelin, Dunlop, Maxima, Apollo dan MRF.",
+      "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pikap dan van, serta ban off-the-road untuk dump truck, loader dan grader. Westlake, MAXAM, Hankook, Michelin, Dunlop, Maxima, Apollo dan MRF.",
       "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括西湖（Westlake）、MAXAM、韩泰、米其林、邓禄普、Maxima、阿波罗和 MRF。"
     },
     "lubricants": {
@@ -1255,7 +1255,7 @@
         "d": {
           "id": "Mobil Lubricant Analysis (MLA) membantu mendeteksi keausan dan kontaminasi lebih awal.",
           "en": "Mobil Lubricant Analysis helps spot wear and contamination early.",
-          "zh": "美孚油品分析（MLA）帮助及早发现磨损和污染。"
+          "zh": "美孚润滑油分析（MLA）帮助及早发现磨损和污染。"
         }
       },
       "field": {
@@ -1959,7 +1959,7 @@
     "oNote": {
       "id": "Interval hanya diperpanjang berdasarkan hasil analisis oli (MLA) dan rekomendasi OEM.",
       "en": "Intervals are only extended on oil analysis (MLA) results and the OEM recommendation.",
-      "zh": "仅依据油品分析（MLA）结果和OEM建议延长周期。"
+      "zh": "仅依据润滑油分析（MLA）结果和OEM建议延长周期。"
     },
     "est": {
       "id": "Perkiraan dari angka yang Anda masukkan, bukan penawaran atau janji hasil.",
@@ -2379,7 +2379,7 @@
           },
           {
             "en": "Puncture repair and wheel fitting",
-            "id": "Tambal ban dan pemasangan velg",
+            "id": "Tambal ban dan pemasangan pelek",
             "zh": "补胎及轮圈安装"
           }
         ]
@@ -2483,9 +2483,9 @@
       "zh": "门店地址"
     },
     "locLead": {
-      "en": "Five workshops in Makassar. Customer waiting room and prayer room (musholla).",
-      "id": "Lima bengkel di Makassar. Tersedia ruang tunggu pelanggan dan musholla.",
-      "zh": "望加锡共五家门店，均设客户休息室和祈祷室（musholla）。"
+      "en": "Five workshops in Makassar. Customer waiting room and prayer room (musala).",
+      "id": "Lima bengkel di Makassar. Tersedia ruang tunggu pelanggan dan musala.",
+      "zh": "望加锡共五家门店，均设客户休息室和祈祷室（musala）。"
     },
     "directions": {
       "en": "Directions",
@@ -2540,7 +2540,7 @@
     "what": [
       {
         "en": "Car, 4x4, SUV, pickup and van tires",
-        "id": "Ban mobil, 4x4, SUV, pick-up dan van",
+        "id": "Ban mobil, 4x4, SUV, pikap dan van",
         "zh": "轿车、四驱车、SUV、皮卡及厢式车轮胎"
       },
       {
@@ -2688,7 +2688,7 @@
     "leadGrease": {
       "id": "Pail untuk pompa gemuk dan servis lapangan, drum untuk sistem pelumasan otomatis dan pemakaian besar. Sebutkan kemasan saat bertanya di WhatsApp.",
       "en": "Pails for grease guns and field service, drums for automatic lube systems and high use. Name the pack when you ask on WhatsApp.",
-      "zh": "小桶适合黄油枪和现场保养，大桶适合自动润滑系统和大用量。在 WhatsApp 询价时请注明包装。"
+      "zh": "小桶适合注脂枪和现场保养，大桶适合自动润滑系统和大用量。在 WhatsApp 询价时请注明包装。"
     },
     "pail": {
       "id": "Pail",
@@ -2783,7 +2783,7 @@
       },
       "p": {
         "en": "The liner holds the air. Wound steel wire locks the tire to the rim.",
-        "id": "Liner menahan udara. Lilitan kawat baja mengunci ban ke velg.",
+        "id": "Liner menahan udara. Lilitan kawat baja mengunci ban ke pelek.",
         "zh": "气密层保持气压，缠绕钢丝将轮胎固定在轮辋上。"
       }
     }
@@ -3041,7 +3041,7 @@
       },
       "p": {
         "en": "Oil, tires, battery and parts for a passenger car or pickup.",
-        "id": "Oli, ban, aki dan suku cadang untuk mobil penumpang atau pickup.",
+        "id": "Oli, ban, aki dan suku cadang untuk mobil penumpang atau pikap.",
         "zh": "轿车或皮卡适用的机油、轮胎、蓄电池和配件。"
       }
     }
@@ -3055,12 +3055,12 @@
     "lead": {
       "en": "CPH supplies {c} tire patterns in {n}: {b}.",
       "id": "CPH memasok {c} pola ban ukuran {n}: {b}.",
-      "zh": "CPH 供应 {c} 款 {n} 花纹轮胎：{b}。"
+      "zh": "CPH 供应 {c} 款花纹的 {n} 轮胎：{b}。"
     },
     "lead1": {
       "en": "CPH supplies one tire pattern in {n}: {b}.",
       "id": "CPH memasok satu pola ban ukuran {n}: {b}.",
-      "zh": "CPH 供应一款 {n} 花纹轮胎：{b}。"
+      "zh": "CPH 供应一款花纹的 {n} 轮胎：{b}。"
     },
     "descFor": {
       "en": "For {m} and similar units.",
@@ -3129,7 +3129,7 @@
     },
     "rim": {
       "en": "Rim diameter in inches",
-      "id": "Diameter velg dalam inci",
+      "id": "Diameter pelek dalam inci",
       "zh": "轮辋直径（英寸）"
     },
     "other": {
@@ -3146,6 +3146,11 @@
       "en": "Tires by Size",
       "id": "Ban Menurut Ukuran",
       "zh": "按规格查找轮胎"
+    },
+    "prodDesc": {
+      "en": "Technical data and advice on WhatsApp from PT Catur Putraharmonis, Makassar, Sulawesi.",
+      "id": "Data teknis dan konsultasi lewat WhatsApp dari PT Catur Putraharmonis, Makassar, Sulawesi.",
+      "zh": "PT Catur Putraharmonis（苏拉威西望加锡）提供技术资料，可通过 WhatsApp 咨询。"
     }
   },
   "ar": {
@@ -3215,6 +3220,105 @@
       "en": "For trucks, light vehicles and equipment.",
       "id": "Untuk truk, kendaraan ringan dan alat berat.",
       "zh": "适用于卡车、轻型车辆和设备。"
+    }
+  },
+  "catH1": {
+    "tires": {
+      "en": "Tire distributor in Sulawesi",
+      "id": "Distributor ban di Sulawesi",
+      "zh": "苏拉威西轮胎经销商"
+    },
+    "lubricants": {
+      "en": "Lubricant distributor in Sulawesi",
+      "id": "Distributor oli di Sulawesi",
+      "zh": "苏拉威西润滑油经销商"
+    },
+    "grease": {
+      "en": "Grease for industry and heavy equipment",
+      "id": "Gemuk untuk industri dan alat berat",
+      "zh": "工业与工程机械润滑脂"
+    },
+    "batteries": {
+      "en": "Truck and heavy equipment batteries",
+      "id": "Aki truk dan alat berat",
+      "zh": "卡车与工程机械蓄电池"
+    }
+  },
+  "pw": {
+    "name": {
+      "en": "Power plant oil",
+      "id": "Oli pembangkit listrik",
+      "zh": "电厂润滑油"
+    },
+    "guideTire": {
+      "en": "Cheap tire or good tire?",
+      "id": "Ban murah atau ban bagus?",
+      "zh": "便宜轮胎还是好轮胎？"
+    },
+    "guideOil": {
+      "en": "How to choose good oil",
+      "id": "Cara memilih oli yang bagus",
+      "zh": "如何选择好机油"
+    },
+    "h1": {
+      "en": "Power plant oil in Sulawesi",
+      "id": "Oli pembangkit listrik di Sulawesi",
+      "zh": "苏拉威西电厂润滑油"
+    },
+    "lead": {
+      "en": "Mobil oils for steam, hydro and gas turbines, gas engines, diesel gensets and auxiliary equipment at power plants of every type.",
+      "id": "Oli Mobil untuk turbin uap, air dan gas, mesin gas, genset diesel dan peralatan bantu di PLTU, PLTA, PLTG, PLTMG dan PLTD.",
+      "zh": "美孚油品适用于汽轮机、水轮机、燃气轮机、燃气发动机、柴油发电机组及电厂辅助设备。"
+    },
+    "ask": {
+      "en": "Ask about power plant oil",
+      "id": "Tanya oli pembangkit",
+      "zh": "咨询电厂润滑油"
+    },
+    "msg": {
+      "en": "I need oil for a power plant.",
+      "id": "Saya membutuhkan oli untuk pembangkit listrik.",
+      "zh": "我需要电厂用润滑油。"
+    },
+    "unit": {
+      "en": "Asset type, make and model",
+      "id": "Jenis unit, merek dan model",
+      "zh": "设备类型、品牌和型号"
+    },
+    "tableH": {
+      "en": "Oil by power plant equipment",
+      "id": "Oli per peralatan pembangkit",
+      "zh": "按电厂设备选油"
+    },
+    "thEq": {
+      "en": "Equipment",
+      "id": "Peralatan",
+      "zh": "设备"
+    },
+    "needH": {
+      "en": "What we need from you",
+      "id": "Data yang kami perlukan",
+      "zh": "请提供以下信息"
+    },
+    "relH": {
+      "en": "Related information",
+      "id": "Informasi terkait",
+      "zh": "相关信息"
+    },
+    "other": {
+      "en": "For engines on heavy fuel oil and any oil not listed here, send the maker’s specification. Available on request.",
+      "id": "Untuk mesin berbahan bakar MFO/HFO dan oli lain di luar daftar ini, sebutkan spesifikasi pabrikan. Tersedia berdasarkan permintaan.",
+      "zh": "使用重油的发动机及未列出的油品，请提供制造商规格，可按需供应。"
+    },
+    "field": {
+      "en": "Field report: mini hydro, North Morowali",
+      "id": "Laporan lapangan: mini hydro Morowali Utara",
+      "zh": "现场报告：北莫罗瓦利小水电站"
+    },
+    "program": {
+      "en": "Lubrication programme and oil analysis",
+      "id": "Program pelumasan dan analisis oli",
+      "zh": "润滑管理与油液分析"
     }
   }
 }
