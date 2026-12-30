@@ -123,7 +123,7 @@ const lineCatalog = ({ line, path, h1, lead, heroImg, heroPhoto = false, tabsLis
         <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
         <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
       </div>
-      <div class="pgrid" data-grid>${items.map(catCard)}</div>
+      <div class="pgrid" data-grid data-all="${t('catalog.all', { n: '{n}' })}">${items.map(catCard)}</div>
       <div class="empty" data-empty hidden>
         <h2 class="h-m">${t('catalog.empty')}</h2>
         <p class="muted">${t('catalog.emptyHelp')}</p>

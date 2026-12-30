@@ -72,7 +72,7 @@ function browser(scope, items, path) {
         <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
         <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
       </div>
-      <div class="pgrid" data-grid>${items.map((p) => C.productCard(p, { filterData: true }))}</div>
+      <div class="pgrid" data-grid data-all="${t('catalog.all', { n: '{n}' })}">${items.map((p) => C.productCard(p, { filterData: true }))}</div>
       <div class="empty" data-empty hidden>
         <h2 class="h-m">${t('catalog.empty')}</h2>
         <p class="muted">${t('catalog.emptyHelp')}</p>
@@ -84,10 +84,12 @@ function browser(scope, items, path) {
 </div></section>`;
 }
 
+// All products: one of each category in turn, so the first rows show the whole range.
+const mixed = () => { const by = categories.map((c) => products.filter((p) => p.category === c.slug)); const out = []; for (let i = 0; out.length < products.length; i++) by.forEach((l) => { if (l[i]) out.push(l[i]); }); return out; };
 function catalog() {
   const path = 'products/';
   const body = h`${C.pageHead({ crumbs: [{ label: s('nav.products'), href: path }], h1: t('catalog.title'), lead: t('catalog.intro'), photo: 'kendari-tire-racks', cls: 'dark' })}
-${browser('all', products, path)}`;
+${browser('all', mixed(), path)}`;
   return { path, html: page({ title: t('catalog.title'), description: t('catalog.intro'), path, section: 'products', body, scripts: ['catalog.js'] }) };
 }
 

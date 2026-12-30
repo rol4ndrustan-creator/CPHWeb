@@ -25,7 +25,7 @@ const strip = () => {
   return h`<section class="sec tr-sec" aria-labelledby="tr-h"><div class="wrap tr-top">
   <div><p class="idx rv">${s('home.awK')}</p><h2 class="h-l rv" id="tr-h">${s('home.awH')}</h2></div>
   <div class="tr-stat rv"><b>${AWARDS.length}</b><span>${s('about.awStat1')}</span><p>${s('home.awLead', { a: Math.min(...YEARS), b: Math.max(...YEARS) })}</p>
-  <a class="link" href="${ctx.url('about/')}#awards">${s('about.awAll')}${C.icon('arrow')}</a></div>
+  <a class="link" href="${ctx.url('about/awards/')}">${s('about.awAll')}${C.icon('arrow')}</a></div>
 </div>
 <div class="tr-track"><ul class="tr-row">${list.map((p, i) => tile(p, i))}${list.map((p, i) => tile(p, i, true))}</ul></div>
 </section>`;

@@ -6,9 +6,9 @@
       "zh": "首页"
     },
     "about": {
-      "en": "About",
-      "id": "Tentang",
-      "zh": "关于我们"
+      "en": "About CPH",
+      "id": "Tentang CPH",
+      "zh": "关于 CPH"
     },
     "products": {
       "en": "Products",
@@ -179,13 +179,43 @@
       "en": "Search the site",
       "id": "Cari di situs",
       "zh": "站内搜索"
+    },
+    "awards": {
+      "en": "Awards",
+      "id": "Penghargaan",
+      "zh": "荣誉"
+    },
+    "tools": {
+      "en": "Tools",
+      "id": "Alat bantu",
+      "zh": "实用工具"
+    },
+    "findMachine": {
+      "en": "Find by machine",
+      "id": "Cari per unit",
+      "zh": "按设备查找"
+    },
+    "inside": {
+      "en": "Inside the tire (3D)",
+      "id": "Di dalam ban (3D)",
+      "zh": "轮胎内部（3D）"
+    },
+    "guidesDocs": {
+      "en": "Guides & data sheets",
+      "id": "Panduan & data sheet",
+      "zh": "指南与数据表"
+    },
+    "since": {
+      "en": "Makassar, since 1972",
+      "id": "Makassar, sejak 1972",
+      "zh": "望加锡，始于1972年"
     }
   },
   "home": {
     "title": {
-      "en": "CPH | Tires and lubricants for mining, smelters and fleets in Eastern Indonesia",
-      "id": "CPH | Ban dan oli untuk tambang, smelter dan armada di Indonesia Timur",
-      "zh": "CPH | 印尼东部矿山、冶炼厂与车队的轮胎和润滑油"
+      "en": "PT Catur Putraharmonis (CPH) | Tire and lubricant distributor, Eastern Indonesia",
+      "id": "PT Catur Putraharmonis (CPH) | Distributor ban dan pelumas Indonesia Timur",
+      "zh": "PT Catur Putraharmonis (CPH) | 印尼东部轮胎与润滑油经销商"
     },
     "desc": {
       "en": "Tires, lubricants, grease and batteries for mines, smelters and fleets across Sulawesi and Eastern Indonesia. Five warehouses from Makassar to Morowali, technical support on site.",
@@ -243,9 +273,9 @@
       "zh": "五十余年，让车辆跑得更久"
     },
     "storyP": {
-      "en": "CPH started in 1972 as Bengkel Mahaputra, a car workshop in Makassar. The workshop became a distributor, the distributor opened branches across Sulawesi, and the customers changed from car owners to mine operators, nickel smelters and logistics fleets. The workshop habit stayed: we look at the vehicle before we recommend what goes on it.",
-      "id": "CPH berawal tahun 1972 sebagai Bengkel Mahaputra, bengkel mobil di Makassar. Dari bengkel, kami menjadi distributor, lalu membuka cabang di berbagai kota di Sulawesi. Pelanggan kami pun berubah, dari pemilik mobil menjadi perusahaan tambang, smelter nikel dan armada logistik. Kebiasaan bengkel tetap kami bawa: lihat unitnya dulu, baru sarankan produknya.",
-      "zh": "CPH 于1972年在望加锡起家，前身是一家名为 Mahaputra 的汽修厂。此后由修理厂转型为经销商，并在苏拉威西各地开设分公司；客户也从私家车主扩展到矿山企业、镍冶炼厂和物流车队。修理厂的作风一直保留至今：先看车，再推荐产品。"
+      "en": "CPH started in 1972 as Bengkel Mahaputra, a car workshop in Makassar. Today we supply mine operators, nickel smelters and logistics fleets from branches across Sulawesi. The workshop habit stayed: we look at the vehicle before we recommend what goes on it.",
+      "id": "CPH berawal tahun 1972 sebagai Bengkel Mahaputra, bengkel mobil di Makassar. Kini kami memasok perusahaan tambang, smelter nikel dan armada logistik dari cabang di berbagai kota di Sulawesi. Kebiasaan bengkel tetap kami bawa: lihat unitnya dulu, baru sarankan produknya.",
+      "zh": "CPH 于1972年在望加锡起家，前身是名为 Mahaputra 的汽修厂。如今，我们通过苏拉威西各地的分公司，为矿山企业、镍冶炼厂和物流车队供货。修理厂的作风保留至今：先看车，再推荐产品。"
     },
     "storyLink": {
       "en": "Our history",
@@ -368,14 +398,14 @@
       "zh": "品牌合作伙伴认可"
     },
     "h1": {
-      "en": "Tires and Lubricants for the Machines You Run",
-      "id": "Ban dan Oli untuk Alat Berat dan Armada Anda",
-      "zh": "为您的设备和车队供应轮胎与润滑油"
+      "en": "Tire and lubricant distributor for Eastern Indonesia",
+      "id": "Distributor ban dan pelumas untuk Indonesia Timur",
+      "zh": "印尼东部轮胎与润滑油经销商"
     },
     "lead2": {
-      "en": "Tires, lubricants, grease and batteries for mines, smelters and transport fleets in Sulawesi and Eastern Indonesia, supplied from five warehouses.",
-      "id": "Ban, pelumas, gemuk dan aki untuk tambang, smelter dan armada transportasi di Sulawesi dan Indonesia Timur, dipasok dari lima gudang.",
-      "zh": "从五个仓库为苏拉威西及印尼东部的矿山、冶炼厂和运输车队供应轮胎、润滑油、润滑脂和蓄电池。"
+      "en": "We supply mines, smelters and transport fleets from five warehouses, with our own technical team.",
+      "id": "Kami memasok tambang, smelter dan armada transportasi dari lima gudang, dengan tim teknis sendiri.",
+      "zh": "我们以五座仓库和自有技术团队，为矿山、冶炼厂和运输车队供货。"
     },
     "partH": {
       "en": "Inside the Tire",
@@ -411,6 +441,21 @@
       "en": "Tools to Help You Choose",
       "id": "Alat Bantu Memilih",
       "zh": "选型工具"
+    },
+    "btnProducts": {
+      "en": "See our products",
+      "id": "Lihat produk kami",
+      "zh": "查看产品"
+    },
+    "signAlt": {
+      "en": "CPH building with the PT. Catur Putraharmonis sign, Dunlop and Mobil 1",
+      "id": "Gedung CPH dengan papan nama PT. Catur Putraharmonis, Dunlop dan Mobil 1",
+      "zh": "挂有 PT. Catur Putraharmonis、邓禄普和美孚1号招牌的 CPH 大楼"
+    },
+    "serveH": {
+      "en": "Who we serve and how we help",
+      "id": "Siapa yang kami layani dan cara kami membantu",
+      "zh": "我们服务的行业与技术支持"
     }
   },
   "about": {
@@ -857,6 +902,11 @@
         "en": "Cost per km",
         "zh": "每公里成本"
       }
+    },
+    "awardsLead": {
+      "en": "Awards CPH has received from tire, lubricant and battery principals.",
+      "id": "Penghargaan yang diterima CPH dari prinsipal ban, pelumas dan aki.",
+      "zh": "轮胎、润滑油和蓄电池品牌方授予 CPH 的荣誉。"
     }
   },
   "common": {

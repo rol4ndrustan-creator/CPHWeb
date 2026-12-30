@@ -49,12 +49,9 @@ ${tools()}
 </div></section>
 <section class="sec light2"><div class="wrap">
   ${C.sectionHead(s('res.guidesH'), s('res.guidesLead'), null, '01')}
-  <div class="res-grid">${articles.map((a) => h`<a class="res-card img-card rv" href="${u(`resources/${a.slug}/`)}">${C.img(ART_PHOTO[a.topic] || 'kendari-drum-hall', '')}<span class="k">${topic(a)}</span><h3>${L(a.title)}</h3><p>${L(a.summary)}</p><span class="link">${s('common.readArticle')}${C.icon('arrow')}</span></a>`)}</div>
+  <div class="res-grid g4">${articles.map((a) => h`<a class="res-card img-card rv" href="${u(`resources/${a.slug}/`)}">${C.img(ART_PHOTO[a.topic] || 'kendari-drum-hall', '')}<span class="k">${topic(a)}</span><h3>${L(a.title)}</h3><p>${L(a.summary)}</p><span class="link">${s('common.readArticle')}${C.icon('arrow')}</span></a>`)}</div>
 </div></section>
-${docs.length ? h`<section class="sec"><div class="wrap">
-  ${C.sectionHead(L(T.docsH), L(T.docsNote), null, '02')}
-  <ul class="addr doc-list">${docs.map((d) => h`<li class="rv"><a class="doc-row" href="${d.url}" target="_blank" rel="noopener">${C.icon('doc')}<span><strong>${d.title.replace(/, product data sheet$/, '')}</strong><span class="muted small">${d.manufacturer}</span></span>${C.icon('ext')}</a></li>`)}</ul>
-</div></section>` : ''}
+${docs.length ? h`<section class="sec"><div class="wrap">${C.fold(L(T.docsH), L(T.docsNote), h`<ul class="addr doc-list">${docs.map((d) => h`<li><a class="doc-row" href="${d.url}" target="_blank" rel="noopener">${C.icon('doc')}<span><strong>${d.title.replace(/, product data sheet$/, '')}</strong><span class="muted small">${d.manufacturer}</span></span>${C.icon('ext')}</a></li>`)}</ul>`)}</div></section>` : ''}
 `;
   return { path, html: page({ title: s('res.h1'), description: s('res.lead'), path, section: 'resources', body }) };
 }

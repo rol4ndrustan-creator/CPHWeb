@@ -304,6 +304,7 @@
   "id": "Cari model, merek atau aplikasi",
   "zh": "搜索型号、品牌或用途"
  },
+ "catalog.all": {"en": "Show all {n}", "id": "Tampilkan semua ({n})", "zh": "显示全部 {n} 款"},
  "catalog.count": {
   "en": "{n} products",
   "id": "{n} produk",

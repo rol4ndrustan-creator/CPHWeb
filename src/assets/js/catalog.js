@@ -17,6 +17,18 @@
   var opener = root.querySelector('[data-filters-open]');
   var boxes = $$('[data-filters] input[type=checkbox]');
 
+  // Long lists open with the first rows only; the button shows the rest. Search and filters always cover every product.
+  var FIRST = window.matchMedia('(max-width: 699px)').matches ? 10 : 24;
+  var all = !!(history.state && history.state.all);
+  var more = document.createElement('button');
+  more.type = 'button'; more.className = 'btn btn-line pg-more'; more.hidden = true; more.setAttribute('data-show-all', '');
+  if (grid.getAttribute('data-all')) grid.parentNode.insertBefore(more, grid.nextSibling);
+  more.addEventListener('click', function () {
+    var next = cards.filter(function (c) { return c.classList.contains('late'); })[0];
+    all = true; history.replaceState({ all: 1 }, '', location.href); apply(false);
+    var a = next && next.querySelector('a'); if (a) a.focus({ preventScroll: true });
+  });
+
   function selected() {
     var sel = {};
     boxes.forEach(function (i) { if (i.checked) (sel[i.name] = sel[i.name] || []).push(i.value); });
@@ -30,8 +42,10 @@
       var ok = keys.every(function (k) { var have = c._f[k] || []; return sel[k].some(function (v) { return have.indexOf(v) > -1; }); })
         && terms.every(function (w) { return c._t.indexOf(w) > -1; });
       c.hidden = !ok; if (ok) n++;
+      c.classList.toggle('late', ok && !all && !!grid.getAttribute('data-all') && n > FIRST);
     });
     countEl.textContent = (keys.length || terms.length) ? tpl.replace('{n}', n) : '';
+    more.hidden = all || n <= FIRST; more.textContent = (grid.getAttribute('data-all') || '').replace('{n}', n);
     empty.hidden = n > 0; grid.hidden = n === 0;
     var nSel = keys.reduce(function (a, k) { return a + sel[k].length; }, 0);
     if (active) active.textContent = nSel ? '(' + nSel + ')' : '';
@@ -40,7 +54,7 @@
       if (q.value.trim()) p.set('q', q.value.trim());
       keys.forEach(function (k) { p.set(k, sel[k].join(',')); });
       var s = p.toString();
-      history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+      history.replaceState(history.state, '', location.pathname + (s ? '?' + s : ''));
       document.querySelectorAll('[data-lang-link]').forEach(function (a) { a.href = a.href.split('?')[0] + (s ? '?' + s : ''); });
     }
   }

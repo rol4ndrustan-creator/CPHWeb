@@ -27,7 +27,7 @@ const awardStats = () => h`<div class="award-stats rv">
   <div><b>${Math.min(...awardYears)}–${Math.max(...awardYears)}</b><span>${s('about.awStat3')}</span></div>
   <div><b>MURI</b><span>${L(rec.muri)}</span></div>
 </div>`;
-const awardsShort = () => h`${awardStats()}<p class="rv" style="margin-top:28px"><a class="link" href="${u('about/')}#awards">${s('about.awAll')}${C.icon('arrow')}</a></p>`;
+const awardsShort = () => h`${awardStats()}<p class="rv" style="margin-top:28px"><a class="link" href="${u('about/awards/')}">${s('about.awAll')}${C.icon('arrow')}</a></p>`;
 function awards() {
   return h`<div id="awards">${awardStats()}<div class="awards">${rec.items.map((r) => h`<div class="rv aw-card" style="--aw:${r.color};--aw-ink:${r.ink}"><h3>${r.logo ? h`<span class="aw-logo">${C.img(r.logo, '', { sizes: '120px' })}</span>` : h`<span class="aw-logo aw-ic">${C.icon('trophy')}</span>`}<span class="aw-by">${r.by}</span><small>${r.awards.length}</small></h3><ul>${[...r.awards].sort((a, b) => b.y - a.y).map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul></div>`)}</div>${require('../lib/trophies').gallery()}</div>`;
 }
@@ -62,8 +62,9 @@ ${subnav(path)}
   ${require('../lib/catur').block()}
 </div></section>
 <section class="sec"><div class="wrap">
-  ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '03')}
-  ${awards()}
+  <div id="awards"></div>
+  ${C.sectionHead(s('about.recogH'), s('about.awardsLead'), null, '03')}
+  ${awardsShort()}
 </div></section>
 <section class="sec light2"><div class="wrap">
   ${C.sectionHead(s('about.more'), null, null, '04')}
@@ -72,6 +73,14 @@ ${subnav(path)}
   </div>
 </div></section>`;
   return { path, html: page({ title: s('about.title'), description: s('about.lead'), path, section: 'about', body }) };
+}
+
+function awardsPage() {
+  const path = 'about/awards/';
+  const body = h`${C.pageHead({ crumbs: crumb(s('nav.awards'), path), h1: s('about.recogH'), lead: s('about.recogLead'), photo: 'makassar-branch-frontage' })}
+${subnav(path)}
+<section class="sec"><div class="wrap"><h2 class="sr-only">${s('nav.awards')}</h2>${awards()}</div></section>`;
+  return { path, html: page({ title: s('about.recogH'), description: s('about.awardsLead'), path, section: 'about', body }) };
 }
 
 function history() {
@@ -176,4 +185,4 @@ ${subnav(path)}
   return { path, html: page({ title: s('about.customersH1'), description: s('about.customersIntro'), path, section: 'about', body }) };
 }
 
-module.exports = () => [overview(), history(), network(), customers()];
+module.exports = () => [overview(), history(), network(), customers(), awardsPage()];

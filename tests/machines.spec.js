@@ -22,8 +22,8 @@ test.describe('search', () => {
   const Q = [['HD785', /HD785/], ['hd 785-7', /HD785/], ['WA500', /WA500/], ['Hino 500', /Hino 500/], ['27.00R49', /27\.00R49/], ['29.5 r25', /29\.5R25/], ['N100', /N100/], ['15w40', /15W-40/], ['15W-40', /15W-40/], ['ISO VG 46', /DTE/]];
   for (const lang of LANGS) {
     test(`common queries find the right thing (${lang})`, async ({ page }) => {
-      await page.goto(`${lang}/`);
-      const box = page.locator('.hero [data-search] input'); const out = page.locator('.hero [data-search-out]');
+      await page.goto(`${lang}/`); await page.locator('[data-search-open]').click();
+      const box = page.locator('#search-panel [data-search] input'); const out = page.locator('#search-panel [data-search-out]');
       for (const [q, re] of [...Q, [{ id: 'ekskavator', en: 'excavator', 'zh-cn': '挖掘机' }[lang], /PC200|Excavator|Ekskavator|挖掘机/], [{ id: 'pin bucket', en: 'bucket pins', 'zh-cn': '铲斗销轴' }[lang], /XHP/]]) {
         await box.fill(q); await expect(out.locator('a[data-hit]').first(), q).toBeVisible();
         await expect(out, q).toContainText(re);
@@ -31,20 +31,20 @@ test.describe('search', () => {
     });
   }
   test('radial and bias results stay separate, with a cross reference', async ({ page }) => {
-    await page.goto('en/'); await page.locator('.hero [data-search] input').fill('7.50-16');
-    const out = page.locator('.hero [data-search-out]'); await expect(out.locator('a[data-hit]').first()).toContainText('7.50-16');
+    await page.goto('en/'); await page.locator('[data-search-open]').click(); await page.locator('#search-panel [data-search] input').fill('7.50-16');
+    const out = page.locator('#search-panel [data-search-out]'); await expect(out.locator('a[data-hit]').first()).toContainText('7.50-16');
     await expect(out.locator('.sr-also')).toContainText('7.50R16');
   });
   test('no match offers WhatsApp with the typed words', async ({ page }) => {
-    await page.goto('en/'); await page.locator('.hero [data-search] input').fill('zzz 99.9R99');
-    const a = page.locator('.hero [data-search-out] a[data-wa]'); await expect(a).toBeVisible();
-    await expect(page.locator('.hero [data-search-out]')).toContainText('Available on request');
+    await page.goto('en/'); await page.locator('[data-search-open]').click(); await page.locator('#search-panel [data-search] input').fill('zzz 99.9R99');
+    const a = page.locator('#search-panel [data-search-out] a[data-wa]'); await expect(a).toBeVisible();
+    await expect(page.locator('#search-panel [data-search-out]')).toContainText('Available on request');
     expect(wa(await a.getAttribute('href'))).toContain('zzz 99.9R99');
   });
   test('typed text is shown as text, never as markup', async ({ page }) => {
-    await page.goto('en/'); await page.locator('.hero [data-search] input').fill('<img src=x onerror=alert(1)>');
-    await expect(page.locator('.hero [data-search-out] a[data-wa]')).toBeVisible();
-    expect(await page.locator('.hero [data-search-out] img').count()).toBe(0);
+    await page.goto('en/'); await page.locator('[data-search-open]').click(); await page.locator('#search-panel [data-search] input').fill('<img src=x onerror=alert(1)>');
+    await expect(page.locator('#search-panel [data-search-out] a[data-wa]')).toBeVisible();
+    expect(await page.locator('#search-panel [data-search-out] img').count()).toBe(0);
   });
   test('header search opens on an inner page and works by keyboard', async ({ page }) => {
     await page.goto('en/products/'); await page.locator('[data-search-open]').click();
@@ -81,10 +81,22 @@ test.describe('machine pages', () => {
 });
 
 test.describe('home', () => {
-  test('home is about CPH and what it sells; the tools sit on Resources', async ({ page }) => {
+  test('the company name shows beside the logo and leads the menu', async ({ page }) => {
+    for (const [w, h] of [[1440, 900], [390, 844], [375, 700]]) for (const lang of LANGS) {
+      await page.setViewportSize({ width: w, height: h }); await page.goto(`${lang}/products/`);
+      await expect(page.locator('.hdr .logo-t b')).toBeVisible();
+      // Nothing in the header may touch or leave the screen.
+      const box = await page.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { logo: r('.hdr .logo').right, act: r('.hdr-act').left, end: r('.hdr-act').right, w: innerWidth, lang: r('.hdr .lang li:last-child a').height }; });
+      expect(box.logo, `${lang} ${w}`).toBeLessThanOrEqual(box.act); expect(box.end).toBeLessThanOrEqual(box.w); expect(box.lang).toBeLessThan(50);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('en/');
+    await expect(page.locator('.nav-link').first()).toContainText('About CPH');
+    await page.goto('en/about/awards/'); expect(await page.locator('#awards .aw-card').count()).toBeGreaterThan(5);
+  });
+  test('home opens with the company, then what it sells; the tools sit on Resources', async ({ page }) => {
     await page.goto('en/'); await expect(page.locator('.hero')).toContainText('PT Catur Putraharmonis');
     const order = await page.locator('main > section').evaluateAll((e) => e.map((x) => x.getAttribute('aria-labelledby')));
-    expect(order.slice(0, 2)).toEqual(['hero-h', 'prod-h']); expect(await page.locator('[data-part], .tools3').count()).toBe(0);
+    expect(order.slice(0, 2)).toEqual(['hero-h', 'story-h']); expect(await page.locator('[data-part], .tools3, main [data-search]').count()).toBe(0);
     await page.goto('en/resources/');
     const hrefs = await page.locator('.tools3 a').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(3);
     for (const x of hrefs) expect((await page.request.get(x)).status(), x).toBe(200);
@@ -120,7 +132,7 @@ test.describe('size and area pages', () => {
     }
   });
   test('search leads to the size page', async ({ page }) => {
-    await page.goto('en/'); await page.locator('.hero [data-search] input').fill('29.5R25');
-    await expect(page.locator('.hero a[data-hit]').first()).toHaveAttribute('href', /products\/tires\/size\/29-5r25\/$/);
+    await page.goto('en/'); await page.locator('[data-search-open]').click(); await page.locator('#search-panel [data-search] input').fill('29.5R25');
+    await expect(page.locator('#search-panel a[data-hit]').first()).toHaveAttribute('href', /products\/tires\/size\/29-5r25\/$/);
   });
 });

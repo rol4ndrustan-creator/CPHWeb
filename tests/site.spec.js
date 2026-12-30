@@ -64,7 +64,7 @@ test.describe('navigation', () => {
     await page.goto('en/');
     const mega = page.locator('#mega-products');
     await expect(mega).toBeHidden();
-    await page.locator('[data-mega]').first().hover();
+    await page.locator('[data-mega]:has(#mega-products)').hover();
     await expect(mega).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(mega).toBeHidden();
@@ -77,7 +77,7 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
     await page.locator('[data-burger]').click();
     await expect(sheet).toBeVisible();
-    await sheet.locator('summary').first().click();
+    await sheet.locator('summary').nth(1).click();
     await expect(sheet.getByRole('link', { name: 'Tires' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
@@ -119,6 +119,19 @@ test.describe('navigation', () => {
 });
 
 test.describe('catalogue', () => {
+  test('long lists open short, show all on request, and search covers everything', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('en/products/tires/');
+    const cards = page.locator('.pc[data-f]'); const shown = page.locator('.pc[data-f]:visible'); const total = await cards.count();
+    await expect(shown).toHaveCount(10);
+    // A product outside the first rows is still found.
+    const last = await cards.last().locator('.pc-title').textContent();
+    await page.locator('[data-q]').fill(last.trim()); await expect(cards.last()).toBeVisible();
+    await page.locator('[data-q]').fill(''); await expect(shown).toHaveCount(10);
+    await page.locator('[data-show-all]').click(); await expect(shown).toHaveCount(total);
+    await expect(page.locator('[data-show-all]')).toBeHidden();
+  });
+
   test('brand filter, search, empty state and clear', async ({ page }) => {
     await page.goto('en/products/tires/');
     const count = page.locator('[data-cat-count]');

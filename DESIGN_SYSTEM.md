@@ -19,7 +19,7 @@ The reference sites (Rimac, DJI Enterprise, Einride, Figure, Anduril) could not 
 - **Corners:** 4 to 6 px everywhere, circles only for dots. No pill buttons.
 - **Labelled photo** (`src/lib/machineview.js`): real cut-out, dots and leader lines drawn at build time. From 960px the labels sit above and below; under that, numbered dots with a list.
 - **Search** (`src/lib/searchbox.js`, `src/lib/searchindex.js`, `src/assets/js/machines.js`): hero, machines page and header panel (`/` opens it).
-- **Homepage:** company line, what CPH sells, then the company. Extra tools are cards on Resources (`.tools3`), never on the homepage.
+- **Homepage:** company name over its own warehouse (`.hero.hc`), who CPH is (`.who`), then what it sells. Extra tools are cards on Resources (`.tools3`), never on the homepage.
 - **Inside the Tire** (`resources/inside-the-tire/`): 36 frames rendered offline by `tools/parts/tire.py`, drawn on a canvas as the page scrolls. Reduced motion, data saver and 2G get the still picture.
 
 ## Tokens
