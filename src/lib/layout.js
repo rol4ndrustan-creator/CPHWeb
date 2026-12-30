@@ -29,8 +29,8 @@ const TOP_BRANDS = Object.entries(products.reduce((m, p) => { m[p.brand] = (m[p.
 const catImg = (slug) => { const p = products.find((x) => x.id === heroProduct[slug]); return p && p.image ? ctx.asset('img/' + p.image.src) : ''; };
 
 const NAV = [
-  { key: 'machines', href: 'machines/', mega: 'machines' },
   { key: 'products', href: 'products/', mega: 'products' },
+  { key: 'machines', href: 'machines/', mega: 'machines' },
   { key: 'indsvc', href: 'industries/', mega: 'indsvc', match: ['industries', 'services'] },
   { key: 'partners', href: 'about/retail/', mega: 'partners' },
   { key: 'about', href: 'about/', mega: 'about', match: ['workshop'] },

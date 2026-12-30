@@ -64,7 +64,7 @@ test.describe('navigation', () => {
     await page.goto('en/');
     const mega = page.locator('#mega-products');
     await expect(mega).toBeHidden();
-    await page.locator('[data-mega]').nth(1).hover();
+    await page.locator('[data-mega]').first().hover();
     await expect(mega).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(mega).toBeHidden();
@@ -77,7 +77,7 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
     await page.locator('[data-burger]').click();
     await expect(sheet).toBeVisible();
-    await sheet.locator('summary').nth(1).click();
+    await sheet.locator('summary').first().click();
     await expect(sheet.getByRole('link', { name: 'Tires' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();

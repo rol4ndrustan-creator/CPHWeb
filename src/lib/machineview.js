@@ -37,6 +37,11 @@ function photo(m, model, { eager = false, sizes = '(max-width: 960px) 100vw, 60v
   <figcaption>${s('mc.photo', { n: pic.name })}</figcaption>
 </figure>`;
 }
+// The photo alone, cropped to the machine: homepage hero.
+function plain(x) {
+  const [cx, cy, cw, ch, iw, ih] = M.DATA.crop[x.photo]; const pct = (v) => `${(v * 100).toFixed(2)}%`;
+  return h`<figure class="mp" style="--ar:${(cw / ch).toFixed(3)}"><div class="mp-pic"><span class="mp-crop" style="left:${pct(-cx / cw)};top:${pct(-cy / ch)};width:${pct(iw / cw)};height:${pct(ih / ch)}">${C.img(`vehicles/${x.photo}`, x.name, { eager: true, sizes: '(max-width: 960px) 100vw, 60vw', w: 960, h: 600 })}</span></div></figure>`;
+}
 // Machines without a photo show their products instead.
 const tiles = (m) => h`<ul class="mp-tiles">${m.points.filter((p) => p.product).filter((p, i, a) => a.findIndex((q) => q.product === p.product) === i).slice(0, 6).map((p) => h`<li><a href="${hrefOf(p)}"><span>${C.productVisual(M.product(p.product))}</span><small>${L(p.point)}</small><b>${nameOf(p)}</b></a></li>`)}</ul>`;
-module.exports = { photo, tiles, nameOf, hrefOf, labelFor };
+module.exports = { photo, plain, tiles, nameOf, hrefOf, labelFor };

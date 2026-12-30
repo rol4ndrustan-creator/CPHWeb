@@ -28,15 +28,14 @@ const SB = require('../lib/searchbox');
 
 function hero() {
   const loader = M.bySlug('wheel-loader');
-  const quick = ['excavator', 'wheel-loader', 'bulldozer', 'mining-tipper', 'cargo-truck', 'intercity-bus'].map(M.bySlug);
   return h`<section class="hero hx" aria-labelledby="hero-h"><div class="wrap hx-in">
   <div class="hx-copy">
+    <p class="hx-co"><b>PT Catur Putraharmonis</b><span>${s('home.co')}</span></p>
     <h1 id="hero-h">${s('home.h1')}</h1>
     <p class="lede">${s('home.lead2')}</p>
     ${SB.box()}
-    <nav class="hx-quick" aria-label="${s('home.pick')}"><ul>${quick.map((m) => h`<li><a href="${u(`machines/${m.slug}/`)}">${C.img(`vehicles/${m.models.find((x) => x.photo).photo}`, '', { sizes: '120px', w: 960, h: 600 })}<span>${L(m.short)}</span></a></li>`)}</ul></nav>
   </div>
-  <div class="hx-stage">${V.photo(loader, loader.models[0], { eager: true })}</div>
+  <div class="hx-stage">${V.plain(loader.models[0])}</div>
 </div>
 <div class="wrap"><div class="hero-strip n4">
   <div><b>1972</b><span>${s('home.f1')}</span></div>
@@ -46,34 +45,12 @@ function hero() {
 </div></div></section>`;
 }
 
-// Pick a machine; photo, labels and sizes change in place. Each panel links to the machine's page.
-function served() {
-  const list = M.groups.flatMap((g) => M.machines.filter((m) => m.group === g.key));
-  const start = list.find((m) => m.id === 'excavator');
-  return h`<section class="sec mc-sec" aria-labelledby="mc-h"><div class="wrap">
-  ${C.sectionHead(s('home.mcH'), s('home.mcLead'), { href: u('machines/'), label: s('nav.allMachines') }, null, 'mc-h')}
-  <div class="mc" data-mc>
-    <div class="mc-list" role="tablist" aria-labelledby="mc-h">${M.groups.map((g) => h`<div role="presentation" class="mc-g"><p role="presentation">${L(g.name)}</p>${M.machines.filter((m) => m.group === g.key).map((m) => h`<button type="button" role="tab" id="mt-${m.id}" data-mc-tab="${m.id}" aria-controls="mc-${m.id}" aria-selected="${m === start}"${m === start ? '' : raw(' tabindex="-1"')}>${L(m.short)}</button>`)}</div>`)}</div>
-    <div class="mc-stage">${list.map((m) => { const x = m.models.find((y) => y.photo) || m.models[0] || null; const sizes = [...new Set(m.models.flatMap((y) => y.sizes))].slice(0, 5); return h`<div class="mc-p" role="tabpanel" id="mc-${m.id}" aria-labelledby="mt-${m.id}"${m === start ? '' : raw(' hidden')}>
-      <div class="mc-head"><div><h3>${L(m.name)}</h3><p>${L(m.lead)}</p></div>${C.btn(s('mc.open', { n: ctx.lang === 'zh' ? L(m.short) : L(m.short).toLowerCase().replace('suv', 'SUV').replace('akap', 'AKAP') }), u(`machines/${m.slug}/`), 'red', 'arrow')}</div>
-      ${x && x.photo ? V.photo(m, x, { sizes: '(max-width: 960px) 100vw, 900px' }) : V.tiles(m)}
-      ${sizes.length ? h`<ul class="mc-sizes" aria-label="${s('find.s')}">${sizes.map((z) => h`<li class="mono">${z}</li>`)}</ul>` : ''}
-    </div>`; })}</div>
-  </div>
+// The extra tools have one section of their own, so the rest of the page stays about what CPH sells.
+function tools() {
+  return h`<section class="sec light2" aria-labelledby="tools-h"><div class="wrap">
+  <h2 class="h-l" id="tools-h">${s('home.toolsH')}</h2>
+  <ul class="tools3">${require('../../data/i18n/site.json').homeTools.map((x) => h`<li><a href="${u(x.href)}"><span class="tools3-img">${C.img(x.img, '', { sizes: '(max-width: 700px) 120px, 400px', w: 960, h: 600 })}</span><span><b class="tc">${L(x.t)}</b><small>${L(x.p)}</small></span></a></li>`)}</ul>
 </div></section>`;
-}
-
-// The tire opens as the page scrolls. Frames are rendered offline by tools/parts/tire.py.
-function part() {
-  const fs = require('fs'); const dir = require('path').join(__dirname, '../assets/img/parts/tire');
-  const count = (d) => (fs.existsSync(`${dir}/${d}`) ? fs.readdirSync(`${dir}/${d}`).filter((f) => f.endsWith('.webp')).length : 0);
-  return h`<section class="part dark" aria-labelledby="part-h" data-part data-src="${ctx.asset('img/parts/tire/')}" data-nd="${count('d')}" data-nm="${count('m')}"><div class="part-pin"><div class="wrap part-in">
-  <div class="part-copy"><h2 id="part-h">${s('home.partH')}</h2><p class="lede">${s('home.partLead')}</p>
-    <ol>${require('../../data/i18n/site.json').part.map((x, i) => h`<li data-step="${i}"${i ? '' : raw(' class="on"')}><b>${L(x.t)}</b><p>${L(x.p)}</p></li>`)}</ol>
-    ${C.btn(s('home.partBtn'), u('machines/wheel-loader/'), 'line', 'arrow')}
-  </div>
-  <figure class="part-fig">${C.img('parts/tire/still', L({ en: 'Cutaway of a radial loader tire: tread, steel belts, casing, liner and bead', id: 'Potongan ban loader radial: tapak, sabuk baja, karkas, liner dan bead', zh: '子午线装载机轮胎剖面：胎面、钢丝带束层、胎体、气密层和胎圈' }), { w: 1000, h: 900, sizes: '(max-width: 760px) 100vw, 55vw' })}<canvas aria-hidden="true" width="1000" height="900"></canvas><figcaption>${s('home.partNote')}</figcaption></figure>
-</div></div></section>`;
 }
 
 function story() {
@@ -170,7 +147,7 @@ module.exports = () => [{
   path: '',
   html: page({
     title: s('home.title'), description: s('home.desc'), path: '', section: 'home', hero: true,
-    body: h`${hero()}${served()}${part()}${chapters()}${clientWall()}${require('../lib/trophies').strip()}${brandWall()}${network()}${industriesSwitch()}${support()}${story()}`,
+    body: h`${hero()}${chapters()}${brandWall()}${story()}${network()}${clientWall()}${require('../lib/trophies').strip()}${industriesSwitch()}${support()}${tools()}`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

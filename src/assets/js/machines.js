@@ -68,13 +68,6 @@
     d.addEventListener('keydown', function (e) { if (panel.hidden ? (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(d.activeElement.tagName)) : e.key === 'Escape') { e.preventDefault(); toggle(panel.hidden); } });
   }
 
-  /* ---------- Homepage: pick a machine in place ---------- */
-  $$('[data-mc]').forEach(function (box) {
-    var tabs = $$('[data-mc-tab]', box);
-    function pick(b, focus) { tabs.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; $('#mc-' + x.getAttribute('data-mc-tab')).hidden = !on; }); if (focus) b.focus(); var l = b.parentNode.parentNode; if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: b.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' }); }
-    tabs.forEach(function (b, i) { b.addEventListener('click', function () { pick(b); }); b.addEventListener('keydown', function (e) { var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } }); });
-  });
-
   /* ---------- Machine page: model picker, kept in the address ---------- */
   $$('[data-machine]').forEach(function (box) {
     var btns = $$('[data-model]', box); if (!btns.length) return; var fab = $('[data-fab]');

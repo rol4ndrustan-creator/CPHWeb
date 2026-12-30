@@ -373,24 +373,9 @@
       "zh": "为您的设备和车队供应轮胎与润滑油"
     },
     "lead2": {
-      "en": "Search by machine, tire size or oil grade. See what fits, then send the list to our sales team on WhatsApp.",
-      "id": "Cari dari nama unit, ukuran ban atau grade oli. Lihat yang cocok, lalu kirim daftarnya ke tim sales kami lewat WhatsApp.",
-      "zh": "按设备、轮胎规格或油品牌号搜索，查看适配产品，再通过 WhatsApp 把清单发给我们的销售团队。"
-    },
-    "pick": {
-      "en": "Start with a machine",
-      "id": "Mulai dari unit",
-      "zh": "从设备开始"
-    },
-    "mcH": {
-      "en": "Machines We Serve",
-      "id": "Unit yang Kami Layani",
-      "zh": "我们服务的设备"
-    },
-    "mcLead": {
-      "en": "Pick a machine. Each point shows the product CPH supplies for it.",
-      "id": "Pilih unit. Setiap titik menunjukkan produk yang CPH pasok.",
-      "zh": "选择设备，每个标注点显示 CPH 供应的产品。"
+      "en": "Tires, lubricants, grease and batteries for mines, smelters and transport fleets in Sulawesi and Eastern Indonesia, supplied from five warehouses.",
+      "id": "Ban, pelumas, gemuk dan aki untuk tambang, smelter dan armada transportasi di Sulawesi dan Indonesia Timur, dipasok dari lima gudang.",
+      "zh": "从五个仓库为苏拉威西及印尼东部的矿山、冶炼厂和运输车队供应轮胎、润滑油、润滑脂和蓄电池。"
     },
     "partH": {
       "en": "Inside the Tire",
@@ -416,6 +401,16 @@
       "en": "Who Buys From Us, and Who Backs Us",
       "id": "Pelanggan dan Prinsipal Kami",
       "zh": "我们的客户与品牌伙伴"
+    },
+    "co": {
+      "en": "Tire and lubricant distributor, Makassar",
+      "id": "Distributor ban dan pelumas, Makassar",
+      "zh": "望加锡轮胎与润滑油经销商"
+    },
+    "toolsH": {
+      "en": "Tools to Help You Choose",
+      "id": "Alat Bantu Memilih",
+      "zh": "选型工具"
     }
   },
   "about": {
@@ -2789,11 +2784,6 @@
       "id": "Kirim daftar ini lewat WhatsApp",
       "zh": "通过 WhatsApp 发送清单"
     },
-    "open": {
-      "en": "Open {n}",
-      "id": "Buka {n}",
-      "zh": "打开{n}"
-    },
     "photo": {
       "en": "Photo: {n}",
       "id": "Foto: {n}",
@@ -2911,5 +2901,49 @@
       "id": "{n} hasil",
       "zh": "{n} 条结果"
     }
-  }
+  },
+  "homeTools": [
+    {
+      "img": "vehicles/pc200",
+      "href": "machines/",
+      "t": {
+        "en": "Find by Machine",
+        "id": "Cari per Unit",
+        "zh": "按设备查找"
+      },
+      "p": {
+        "en": "Pick your machine and see the tires, oils and grease for each point.",
+        "id": "Pilih unit Anda, lihat ban, oli dan gemuk untuk tiap titik.",
+        "zh": "选择设备，查看各部位适用的轮胎、油品和润滑脂。"
+      }
+    },
+    {
+      "img": "parts/tire/still",
+      "href": "resources/inside-the-tire/",
+      "t": {
+        "en": "Inside the Tire",
+        "id": "Di Dalam Ban",
+        "zh": "轮胎内部"
+      },
+      "p": {
+        "en": "Open a 29.5R25 loader tire in 3D, layer by layer.",
+        "id": "Buka ban loader 29.5R25 dalam 3D, lapis demi lapis.",
+        "zh": "以 3D 方式逐层查看 29.5R25 装载机轮胎。"
+      }
+    },
+    {
+      "img": "vehicles/innova",
+      "href": "about/retail/find-by-car/",
+      "t": {
+        "en": "Find by Car",
+        "id": "Cari per Mobil",
+        "zh": "按车型查找"
+      },
+      "p": {
+        "en": "Oil, tires, battery and parts for a passenger car or pickup.",
+        "id": "Oli, ban, aki dan suku cadang untuk mobil penumpang atau pickup.",
+        "zh": "轿车或皮卡适用的机油、轮胎、蓄电池和配件。"
+      }
+    }
+  ]
 }

@@ -81,19 +81,21 @@ test.describe('machine pages', () => {
 });
 
 test.describe('home', () => {
-  test('a machine can be picked in place and opened', async ({ page }) => {
-    await page.goto('en/'); await page.locator('[data-mc-tab="excavator"]').click();
-    const p = page.locator('#mc-excavator'); await expect(p).toBeVisible(); await expect(page.locator('#mc-dump')).toBeHidden();
-    await p.locator('a.btn').first().click(); await expect(page).toHaveURL(/machines\/excavator\//);
+  test('home says who CPH is and what it sells first; extras sit in one section', async ({ page }) => {
+    await page.goto('en/'); await expect(page.locator('.hero')).toContainText('PT Catur Putraharmonis');
+    const order = await page.locator('main > section').evaluateAll((e) => e.map((x) => x.getAttribute('aria-labelledby')));
+    expect(order.slice(0, 2)).toEqual(['hero-h', 'prod-h']); expect(await page.locator('[data-part]').count()).toBe(0);
+    const hrefs = await page.locator('.tools3 a').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(3);
+    for (const x of hrefs) expect((await page.request.get(x)).status(), x).toBe(200);
   });
   test('reduced motion gets the still tire, not the sequence', async ({ browser, baseURL }) => {
     const c = await browser.newContext({ baseURL, reducedMotion: 'reduce' }); const page = await c.newPage(); const seq = [];
     page.on('request', (r) => { if (/parts\/tire\/(d|m)\//.test(r.url())) seq.push(r.url()); });
-    await page.goto('en/'); await page.locator('[data-part]').scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+    await page.goto('en/resources/inside-the-tire/'); await page.locator('[data-part]').scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
     expect(seq).toEqual([]); await expect(page.locator('[data-part] img')).toBeVisible(); await c.close();
   });
   for (const w of [1440, 768, 390, 375]) test(`home and wheel loader do not overflow at ${w}px`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: 850 });
-    for (const lang of LANGS) for (const p of ['', 'machines/', 'machines/wheel-loader/']) { await page.goto(`${lang}/${p}`); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${lang}/${p}`).toBeLessThanOrEqual(0); }
+    for (const lang of LANGS) for (const p of ['', 'machines/', 'machines/wheel-loader/', 'resources/inside-the-tire/']) { await page.goto(`${lang}/${p}`); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${lang}/${p}`).toBeLessThanOrEqual(0); }
   });
 });
