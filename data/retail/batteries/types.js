@@ -1,9 +1,9 @@
-// Battery type codes shared by the GS Astra, INCOE and Aspira lines.
+// Battery type codes shared by the GS Astra, Incoe and Aspira lines.
 // - parseRows: turns a spec table copied from a catalogue into objects.
 // - key: one spelling for a type, so "NS 40ZL", "NS40ZL" and "36B20L" meet. Old JIS names
 //   (NS40ZL) are mapped to the new JIS code (36B20L) with the pairs printed in the GS Premium
-//   and INCOE Premium, Gold and MF tables; registerPairs() adds them as the lines load.
-// - decode: reads a new JIS code the way the INCOE catalogue explains it (page 7):
+//   and Incoe Premium, Gold and MF tables; registerPairs() adds them as the lines load.
+// - decode: reads a new JIS code the way the Incoe catalogue explains it (page 7):
 //   36 B 20 L (S) = performance rank, case size group (width x height), length in cm,
 //   terminal position (L left, R right), (S) large terminal.
 

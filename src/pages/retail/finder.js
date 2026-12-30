@@ -1,6 +1,6 @@
 // "Find by car": one search for a shop's customer's car that returns Mobil's recommended oil
 // (data/retail/mobil-1/cars.js), the Dunlop and Falken tyres listed for that car (dunlop.co.id
-// fitment in data/retail/dunlop-falken), the battery from the GS Astra and INCOE catalogue lists,
+// fitment in data/retail/dunlop-falken), the battery from the GS Astra and Incoe catalogue lists,
 // and the Aspira parts and battery types whose price-list line names the car (data/retail/aspira).
 // Cars are matched by make and model name (toks); battery and parts lists are matched on the
 // car's model word (modelWord), so a result can show several rows: each keeps its own model text.
@@ -53,7 +53,7 @@ const F = {
   tx: { mt: T('Manual', 'Manual', '手动'), at: T('Automatic', 'Otomatis', '自动'), cvt: 'CVT' },
   tableH: T('Mobil’s table by car', 'Tabel rekomendasi Mobil per mobil', '美孚按车型推荐表'),
   battery: T('Battery', 'Aki', '蓄电池'),
-  noBat: T('The GS Astra and INCOE lists do not name this car. Send us the code printed on the old battery.', 'Daftar GS Astra dan INCOE tidak mencantumkan mobil ini. Kirimkan kode yang tertulis di aki lama.', 'GS Astra 和 INCOE 清单未列出此车型。请把旧蓄电池上的代码发给我们。'),
+  noBat: T('The GS Astra and Incoe lists do not name this car. Send us the code printed on the old battery.', 'Daftar GS Astra dan Incoe tidak mencantumkan mobil ini. Kirimkan kode yang tertulis di aki lama.', 'GS Astra 和 Incoe 清单未列出此车型。请把旧蓄电池上的代码发给我们。'),
   batCol: { std: T('Standard', 'Standar', '标准'), up: T('Upgrade', 'Upgrade', '升级'), cal: T('Calcium', 'Calcium', 'Calcium') },
   batAspira: T('Aspira battery for this model', 'Aki Aspira untuk model ini', '适用此车型的 Aspira 蓄电池'),
   batCheck: T('Lists from the battery catalogues. Check the battery in the car: rows are by model and year.', 'Dari daftar katalog aki. Cek aki di mobil: baris disusun per model dan tahun.', '数据来自蓄电池目录。请核对车上的蓄电池：各行按车型和年份列出。'),
@@ -136,7 +136,7 @@ function data() {
   return { cars, oils, tyres, ts, tsAll, gear, M, D, extra: EXTRA };
 }
 
-// Batteries (GS Astra, INCOE) and Aspira parts per car. Rows are stored once (EXTRA) and cars point
+// Batteries (GS Astra, Incoe) and Aspira parts per car. Rows are stored once (EXTRA) and cars point
 // to them by index: c.bt battery rows, c.ab Aspira battery types, c.p Aspira part rows.
 const SKIP = new Set(['all', 'new', 'grand', 'the', 'great', 'next', 'bensin', 'solar', 'hybrid', 'diesel', 'ev', 'phev', 'gr', 'sport']);
 const modelWord = (make, model) => toks(model).filter((w) => w !== make.toLowerCase()).find((w) => !SKIP.has(w) && /[a-z]/.test(w) && w.length > 1) || '';

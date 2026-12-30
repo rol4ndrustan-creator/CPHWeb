@@ -12,7 +12,7 @@
   "requirements":{"tire":{"size":"29.5R25","status":"secondary","sources":["src-lectura-wa500-8"]}},
   "verified":"2026-12-05","notes":null},
  {"id":"cat-950gc","manufacturer":"caterpillar","model":"950 GC","category":"wheel-loader","generation":"GC","engine":null,"transmission":null,"configuration":"Medium wheel loader",
-  "requirements":{"tire":{"size":"23.5R25","status":"verified-oem","sources":["src-cat-950gc"],"note":"Cat states dimensions are based on MAXAM MS302 23.5R25 L3; offerings vary by region."}},
+  "requirements":{"tire":{"size":"23.5R25","status":"verified-oem","sources":["src-cat-950gc"],"note":"Cat states dimensions are based on Maxam MS302 23.5R25 L3; offerings vary by region."}},
   "verified":"2026-12-05","notes":null},
  {"id":"komatsu-gd535-5","manufacturer":"komatsu","model":"GD535-5","category":"motor-grader","generation":"-5","engine":"Komatsu SAA6D107E-1","transmission":null,"configuration":"Motor grader",
   "requirements":{"tire":{"size":null,"status":"missing","sources":["src-komatsu-gd535-5"],"note":"14.00-24 is common on Komatsu graders but not confirmed for GD535-5."}},

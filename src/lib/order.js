@@ -1,5 +1,5 @@
 // Brand display order per category (owner preference, 2026-12-13): fleet tires lead with
-// Westlake and MAXAM, then Hankook; Champoil always comes after Mobil.
+// Westlake and Maxam, then Hankook; Champoil always comes after Mobil.
 const BRAND_ORDER = {
   tires: ['westlake', 'maxam', 'hankook', 'dunlop', 'michelin', 'mrf', 'apollo', 'aeolus'],
   lubricants: ['mobil'],

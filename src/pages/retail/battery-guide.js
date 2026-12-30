@@ -1,6 +1,6 @@
-// "Know your battery": one guide shared by every battery line (GS Astra, INCOE). All of it comes from
+// "Know your battery": one guide shared by every battery line (GS Astra, Incoe). All of it comes from
 // the two catalogues: GS Astra 2020 pages 25 to 30 (function, sizes, terminals, code, handling,
-// charging, weak-battery signs, safety, genuine check) and INCOE 2019 pages 7, 38 and 39 (code,
+// charging, weak-battery signs, safety, genuine check) and Incoe 2019 pages 7, 38 and 39 (code,
 // fitting, charging, MF use, safety and first aid). The code decoder runs in retail.js ([data-jis]).
 const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
@@ -15,7 +15,7 @@ const IMG = 'retail/battery-guide';
 
 const G = {
   h1: T('Know your battery', 'Kenali aki', '认识蓄电池'),
-  lead: T('What a battery does, how to read its code, and how to fit, charge and handle it safely. Taken from the GS Astra and INCOE catalogues.', 'Fungsi aki, cara membaca kodenya, serta cara memasang, menyetrum dan menanganinya dengan aman. Diambil dari katalog GS Astra dan INCOE.', '蓄电池的作用、代码的读法，以及安全安装、充电和操作的方法。内容取自 GS Astra 和 INCOE 目录。'),
+  lead: T('What a battery does, how to read its code, and how to fit, charge and handle it safely. Taken from the GS Astra and Incoe catalogues.', 'Fungsi aki, cara membaca kodenya, serta cara memasang, menyetrum dan menanganinya dengan aman. Diambil dari katalog GS Astra dan Incoe.', '蓄电池的作用、代码的读法，以及安全安装、充电和操作的方法。内容取自 GS Astra 和 Incoe 目录。'),
   crumbs: T('Battery guide', 'Panduan aki', '蓄电池指南'),
   jump: T('On this page', 'Di halaman ini', '本页内容'),
   // what it does
@@ -42,8 +42,8 @@ const G = {
     rank: T('A higher number is a stronger battery in the same box.', 'Angka lebih tinggi berarti aki lebih kuat di kotak yang sama.', '数字越大，同尺寸蓄电池越强。'),
     group: T('Group {g}: about {w} × {h} mm in the catalogue tables.', 'Grup {g}: sekitar {w} × {h} mm di tabel katalog.', '{g} 组：目录表中约 {w} × {h} mm。'),
     len: T('{n} cm long.', 'Panjang {n} cm.', '长 {n} 厘米。'),
-    L: T('L: terminal position left (INCOE catalogue: “L (left)”).', 'L: posisi terminal kiri (katalog INCOE: “L (left)”).', 'L：端子位置在左（INCOE 目录：“L (left)”）。'),
-    R: T('R: terminal position right (INCOE catalogue: “R (right)”).', 'R: posisi terminal kanan (katalog INCOE: “R (right)”).', 'R：端子位置在右（INCOE 目录：“R (right)”）。'),
+    L: T('L: terminal position left (Incoe catalogue: “L (left)”).', 'L: posisi terminal kiri (katalog Incoe: “L (left)”).', 'L：端子位置在左（Incoe 目录：“L (left)”）。'),
+    R: T('R: terminal position right (Incoe catalogue: “R (right)”).', 'R: posisi terminal kanan (katalog Incoe: “R (right)”).', 'R：端子位置在右（Incoe 目录：“R (right)”）。'),
     big: T('(S): the large terminal version.', '(S): versi terminal besar.', '(S)：大端子版本。'),
     noBig: T('No (S): standard terminals.', 'Tanpa (S): terminal standar.', '无 (S)：标准端子。'),
   },

@@ -1,8 +1,8 @@
 // Industrial battery catalogue (products/batteries/): one card and one page per battery size used in
-// trucks, buses and heavy equipment, with every GS Astra and INCOE version of that size. Car-only and
+// trucks, buses and heavy equipment, with every GS Astra and Incoe version of that size. Car-only and
 // motorcycle sizes are left to the shop pages (about/retail/). Sizes kept: JIS D31 and larger
 // (E41, F51, G51, H52 = N70 to N200), DIN 100 Ah and up, and the D26 sizes the GS catalogue lists for
-// trucks (Hino, Fuso, Colt Diesel, ELF). Everything shown comes from the GS Astra 2020 and INCOE 2019
+// trucks (Hino, Fuso, Colt Diesel, ELF). Everything shown comes from the GS Astra 2020 and Incoe 2019
 // catalogues (data/retail/gs-astra, data/retail/incoe).
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
@@ -61,8 +61,8 @@ const X = {
 
 // ---- data ----
 const LINES = [['gs-astra', require('../../data/retail/gs-astra/index.js')], ['incoe', require('../../data/retail/incoe/index.js')]];
-const BRAND = { 'gs-astra': 'GS Astra', incoe: 'INCOE' };
-// Sub-tables some INCOE families carry next to their main rows.
+const BRAND = { 'gs-astra': 'GS Astra', incoe: 'Incoe' };
+// Sub-tables some Incoe families carry next to their main rows.
 const SUB = { mf: ' MF', premium: ' Premium' };
 // Industrial series pages for a shop family, where one exists.
 const SERIES_PAGE = { 'gs-astra/premium': 'gs-astra-premium', 'gs-astra/hybrid': 'gs-astra-hybrid', 'gs-astra/maintenance-free': 'gs-astra-maintenance-free', 'incoe/premium': 'incoe-premium', 'incoe/maintenance-free': 'incoe-maintenance-free' };
@@ -123,7 +123,7 @@ const ahText = (z) => (z.lo === z.hi ? `${num(z.lo)} Ah` : `${num(z.lo)}–${num
 const dimText = (r) => (r ? `${r.L} × ${r.W} × ${r.H}` : '—');
 const pathOf = (z) => `products/batteries/${z.slug}/`;
 const famUrl = (v) => ctx.url(`about/retail/${v.line}/${v.fam.slug}/`);
-// Product picture: a clean single-battery shot. GS Premium first, then INCOE HD; the INCOE Commercial
+// Product picture: a clean single-battery shot. GS Premium first, then Incoe HD; the Incoe Commercial
 // picture on file is a cropped banner, so it is used last.
 const PIC_ORDER = ['gs-astra/premium', 'incoe/heavy-duty', 'incoe/din', 'gs-astra/calcium', 'incoe/maintenance-free', 'incoe/premium'];
 const pic = (z) => {
@@ -140,7 +140,7 @@ const fitsLine = (z) => {
   return f(X.fits, { x: u.length > 3 ? f(X.fitsMore, { x: u.slice(0, 3).join(', '), n: u.length - 3 }) : u.join(', ') });
 };
 const band = (z) => X.bands.filter(([a, b]) => z.ah.some((x) => x >= a && x <= b)).map(([, , l]) => l);
-const seriesOf = (v) => v.name.replace(/^(GS|INCOE) /, '');
+const seriesOf = (v) => v.name.replace(/^(GS|Incoe) /, '');
 const msg = (z, path, kind = 'product') => wa.link([t('msg.hello'), t(kind === 'product' ? 'msg.product' : 'msg.availability'), `- ${f(X.msgSize, { x: title(z) })} (${ahText(z)})`, '', `${t('msg.page')}: ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]);
 const srcLine = () => f(X.src, { x: ['src-gs-astra-2020', 'src-incoe-2019'].map((id) => sources.find((x) => x.id === id)).filter(Boolean).map((x) => (x.titleL && x.titleL[ctx.lang]) || x.title).join('; ') });
 
@@ -171,7 +171,7 @@ function rankCard(it) {
   return h`<article class="pc hb-card" data-f='${raw(JSON.stringify(fd).replace(/'/g, '&#39;'))}' data-text="${text}">
   <div class="pc-media">${C.img(it.fam.img, '', { sizes: '(max-width: 600px) 50vw, 240px' })}<span class="hb-rank mono">#${it.i}</span></div>
   <div class="pc-body">
-    <p class="pc-brand">${BRAND[it.line]} · ${it.fam.name.replace(/^(GS|INCOE) /, '')}</p>
+    <p class="pc-brand">${BRAND[it.line]} · ${it.fam.name.replace(/^(GS|Incoe) /, '')}</p>
     <h3 class="pc-title"><a href="${it.href}">${it.e.label}</a></h3>
     <p class="pc-app">${units.length ? f(X.fits, { x: units.length > 3 ? f(X.fitsMore, { x: units.slice(0, 3).join(', '), n: units.length - 3 }) : units.join(', ') }) : L(X.noUnits)}</p>
     <dl class="pc-specs"><div><dt>JIS</dt><dd>${it.jis}</dd></div><div><dt>${L(X.cap)}</dt><dd>${num(it.r.ah)} Ah</dd></div></dl>

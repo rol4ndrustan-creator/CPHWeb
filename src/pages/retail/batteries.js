@@ -1,6 +1,6 @@
 // Battery brand guide for shops (kind "batteries" in data/retail/lines.json): a range page with a
 // family selector, one page per family with a type explorer (size drawn to scale, Ah and CCA, the
-// cars that take it) and the full spec table, and a "by vehicle" list. GS Astra and INCOE use it.
+// cars that take it) and the full spec table, and a "by vehicle" list. GS Astra and Incoe use it.
 // Everything shown comes from the line's data module (data/retail/<slug>/index.js and apps.json).
 const { h, raw } = require('../../lib/html');
 const ctx = require('../../lib/ctx');
@@ -102,7 +102,7 @@ const allRows = (fam) => [fam.rows, ...subTables(fam).map(([k]) => fam[k])].flat
 function vehicles(R) {
   const A = R.apps;
   const out = [];
-  if (R.brand === 'INCOE') A.cars.forEach(([k, m, s, sa, u, ua]) => out.push({ k, m, y: '', g: 'car', o: [{ c: 'std', t: s, ah: sa }, { c: 'up', t: u, ah: ua }].filter((x) => x.t) }));
+  if (R.brand === 'Incoe') A.cars.forEach(([k, m, s, sa, u, ua]) => out.push({ k, m, y: '', g: 'car', o: [{ c: 'std', t: s, ah: sa }, { c: 'up', t: u, ah: ua }].filter((x) => x.t) }));
   else {
     ['cars', 'commercial'].forEach((g) => (A[g] || []).forEach(([k, m, y, s, sa, u, ua, c, ca]) => out.push({ k, m, y, g: g === 'cars' ? 'car' : g, o: [{ c: 'std', t: s, ah: sa }, { c: 'up', t: u, ah: ua }, { c: 'cal', t: c, ah: ca }].filter((x) => x.t) })));
     (A.moto || []).forEach(([k, m, y, , s, sa, , u, ua, gold]) => out.push({ k, m, y, g: 'moto', gold, o: [{ c: 'std', t: s, ah: sa }, { c: 'up', t: u, ah: ua }].filter((x) => x.t) }));
@@ -165,7 +165,7 @@ module.exports = function batteries(line, R) {
     // catalogue's list names for it (the recommendation a shop needs at the counter).
     const BANDS = [[0, 10, '≤ 10 Ah'], [10.01, 45, '11–45 Ah'], [45.01, 70, '46–70 Ah'], [70.01, 100, '71–100 Ah'], [100.01, 1e9, '> 100 Ah']];
     const band = (ah) => (BANDS.find(([lo, hi]) => ah >= lo && ah <= hi) || [])[2];
-    const famShort = (fam) => fam.name.replace(/^(GS Astra|GS|INCOE) /, '');
+    const famShort = (fam) => fam.name.replace(/^(GS Astra|GS|Incoe) /, '');
     const types = new Map();
     R.FAMILIES.forEach((fam) => allRows(fam).forEach((r) => {
       const k = key(r.n);

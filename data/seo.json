@@ -126,7 +126,7 @@
   "products/tires/": {
    "en": "Tire distributor in Sulawesi: truck, bus, OTR and 4x4 tires from Westlake, Maxam, Hankook, Michelin and Dunlop. Warehouses in Makassar, Kendari, Palu and Morowali.",
    "id": "Distributor ban di Sulawesi: ban truk, bus, OTR dan 4x4 merek Westlake, Maxam, Hankook, Michelin, Dunlop. Gudang di Makassar, Kendari, Palu dan Morowali.",
-   "zh": "苏拉威西轮胎经销商：西湖、MAXAM、韩泰、米其林、邓禄普卡客车、工程机械与四驱轮胎。望加锡、肯达里、帕卢和莫罗瓦利设有仓库。"
+   "zh": "苏拉威西轮胎经销商：西湖、Maxam、韩泰、米其林、邓禄普卡客车、工程机械与四驱轮胎。望加锡、肯达里、帕卢和莫罗瓦利设有仓库。"
   },
   "products/lubricants/": {
    "en": "Lubricant distributor in Sulawesi: Mobil diesel engine, hydraulic, gear, turbine, gas engine and compressor oils for fleets, mines, factories and power plants.",
@@ -139,9 +139,9 @@
    "zh": "GS Astra 蓄电池车型对照表，适用于轿车、卡车、客车和摩托车。输入车型或选择品牌。PT Catur Putraharmonis，苏拉威西。"
   },
   "about/retail/incoe/by-vehicle/": {
-   "en": "INCOE battery list for cars, trucks, buses and motorcycles. Type the model or pick the make. PT Catur Putraharmonis, Sulawesi.",
-   "id": "Daftar aki INCOE untuk mobil, truk, bus dan motor. Ketik model kendaraan atau pilih mereknya. PT Catur Putraharmonis, Sulawesi.",
-   "zh": "INCOE 蓄电池车型对照表，适用于轿车、卡车、客车和摩托车。输入车型或选择品牌。PT Catur Putraharmonis，苏拉威西。"
+   "en": "Incoe battery list for cars, trucks, buses and motorcycles. Type the model or pick the make. PT Catur Putraharmonis, Sulawesi.",
+   "id": "Daftar aki Incoe untuk mobil, truk, bus dan motor. Ketik model kendaraan atau pilih mereknya. PT Catur Putraharmonis, Sulawesi.",
+   "zh": "Incoe 蓄电池车型对照表，适用于轿车、卡车、客车和摩托车。输入车型或选择品牌。PT Catur Putraharmonis，苏拉威西。"
   }
  },
  "word": {

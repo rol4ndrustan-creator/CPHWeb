@@ -359,7 +359,7 @@ test.describe('shop guides: batteries and parts', () => {
     await page.goto('en/products/batteries/');
     const cards = page.locator('.hb-card:not([hidden])');
     await expect(cards).toHaveCount(20);
-    await expect(cards.first()).toContainText('INCOE MF N100');
+    await expect(cards.first()).toContainText('Incoe MF N100');
     await expect(page.locator('.hb-card .hb-rank').first()).toHaveText('#1');
     await page.fill('#cq', 'pc400');
     await expect(cards).toHaveCount(2);
@@ -367,7 +367,7 @@ test.describe('shop guides: batteries and parts', () => {
     await cards.first().locator('.pc-title a').click();
     await expect(page).toHaveURL(/products\/batteries\/145g51\/$/);
     await expect(page.locator('h1')).toContainText('N150');
-    await expect(page.locator('.dtab-t').first()).toContainText('INCOE HD');
+    await expect(page.locator('.dtab-t').first()).toContainText('Incoe HD');
     await expect(page.locator('.dtab-t').nth(1)).toContainText('PC400');
   });
 
@@ -460,6 +460,31 @@ test.describe('knowledge and search tabs', () => {
     await page.selectOption('[data-ft-b]', { index: 1 });
     await expect(page.locator('[data-ft-out="battery"] li').first()).toBeVisible();
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe('Industry stage', () => {
+  test('shows machines with products, switches scenes and turns the 3D model', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('id/industries/mining-construction/#mining');
+    const st = page.locator('#mining [data-stage]'); await st.scrollIntoViewIfNeeded();
+    await expect(st.locator('[data-scene]:visible .mp-row a')).not.toHaveCount(0);
+    await st.locator('[data-st="1"]').click();
+    await expect(st.locator('[data-st="1"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(st.locator('.st-view.is-drawn')).toBeVisible({ timeout: 15000 });
+    await expect(st.locator('[data-st-pause]')).toHaveClass(/is-off/);
+    const shot = () => st.locator('canvas').evaluate((c) => c.toDataURL().length);
+    await st.locator('[data-turn-in]').fill('0'); const a = await shot(); await st.locator('[data-turn-in]').fill('100');
+    expect(await shot()).not.toBe(a);
+  });
+  test('power plants show the turbine and link to the power plant oil page; no motion when reduced', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('id/industries/plants-power/#power');
+    const st = page.locator('#power [data-stage]'); await st.scrollIntoViewIfNeeded();
+    await expect(st.locator('[data-st-pause]')).toBeHidden();
+    await expect(st.locator('.st-view img').first()).toBeVisible();
+    await expect(st.locator('a[href$="/products/lubricants/power-plant/"]')).toBeVisible();
+    await page.waitForTimeout(800); await expect(st.locator('.st-view.is-drawn')).toHaveCount(0);
   });
 });
 

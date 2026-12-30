@@ -15,6 +15,7 @@ const mocks = require('../lib/mocks');
 const SHOW = require('../../data/content/svc-show.json');
 const SG = require('../lib/svcgroups');
 const IG = require('../lib/indgroups');
+const ST = require('../lib/stage');
 const GROUPS = SG.GROUPS;
 const CASES = require('../../data/content/cases.json');
 // Service lists come either as {en:[...]} or as [{en:...}]
@@ -51,6 +52,7 @@ function indPanel(i, n) {
     <div class="svc-prob"><p class="k">${s('svc.probH')}</p><p>${L(i.environment)}</p></div>
     <p class="actions">${C.waBtn(s('ind.discuss'), msg, 'red')}</p>
   </div>
+  ${ST.stage(i.slug)}
   ${offer(i, items)}
   ${C.fold(s('ind.condH'), null, h`<div class="ind-cond"><ul class="ch-mini">${i.challenges.map((c) => h`<li><span class="ch-ic sm">${C.icon(chIcon(c.en))}</span><span>${L(c)}</span></li>`)}</ul>
     <div><p class="k">${s('ind.eqH')}</p><ul class="eq-chips">${L(i.equipment).map((e) => h`<li>${C.icon(IND_ICON[i.slug] || 'truck')}<span>${e}</span></li>`)}</ul></div></div>`)}
@@ -101,7 +103,7 @@ function industriesHub() {
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('ind.grpIdx'), null, null, '01')}
   <div class="grp-cards ind-grp">${IG.GROUPS.map((g, n) => h`<a class="grp-card rv rv-d${n + 1}" href="${u(`industries/${g.slug}/`)}">
-    <span class="ch-ic">${C.icon(g.icon)}</span>
+    ${ST.cover(g)}
     <h2>${L(g.name)}</h2>
     <p>${L(g.lead)}</p>
     <ul>${g.industries.map((x) => h`<li>${C.icon(IND_ICON[x])}<span>${L(industries.find((y) => y.slug === x).name)}</span></li>`)}</ul>

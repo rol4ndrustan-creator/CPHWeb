@@ -1,4 +1,4 @@
-// INCOE batteries for shops, from Katalog INCOE 2019 (src-incoe-2019), PT Century Batteries Indonesia.
+// Incoe batteries for shops, from Katalog Incoe 2019 (src-incoe-2019), PT Century Batteries Indonesia.
 // Spec tables are copied row by row from catalogue pages 11 to 37; the feature lists are translated
 // from the same pages. apps.json is the catalogue's battery-per-vehicle list (pages 22 to 33),
 // read from the PDF. Pictures are the catalogue's own section pictures.
@@ -12,7 +12,7 @@ const IMG = 'retail/incoe';
 const JIS_FULL = ['o', 'n', 'v', 'ah', 'cca', 'rc', 'L', 'W', 'H', 'TH'];
 const FAMILIES = [
   {
-    slug: 'premium', name: 'INCOE Premium', kind: 'conventional', use: 'car', page: 11, img: `${IMG}/jis`,
+    slug: 'premium', name: 'Incoe Premium', kind: 'conventional', use: 'car', page: 11, img: `${IMG}/jis`,
     tag: T('Conventional, filled with battery acid at the shop', 'Konvensional, diisi accu zuur di toko', '传统型，在门店加注电解液'),
     features: [
       T('Conventional battery of prime quality.', 'Aki konvensional dengan kualitas prima.', '优质传统蓄电池。'),
@@ -50,7 +50,7 @@ NX120-7 95D31R 12 80 653 125 306 173 204 225 17 14.0 5.2 1 A
 NX120-7L 95D31L 12 80 653 125 306 173 204 225 17 14.0 5.2 2 A`,
   },
   {
-    slug: 'gold', name: 'INCOE Gold', kind: 'hybrid', use: 'car', page: 12, img: `${IMG}/range`,
+    slug: 'gold', name: 'Incoe Gold', kind: 'hybrid', use: 'car', page: 12, img: `${IMG}/range`,
     tag: T('More power, filled at the factory', 'Tenaga lebih besar, terisi dari pabrik', '动力更强，出厂已加液'),
     features: [
       T('More power.', 'Tenaga lebih besar.', '动力更强。'),
@@ -91,7 +91,7 @@ NX120-7 95D31R 12 80 650 125 303 171 198 219 21.7 B7 1 A
 NX120-7L 95D31L 12 80 650 125 303 171 198 219 21.7 B7 2 A`,
   },
   {
-    slug: 'maintenance-free', name: 'INCOE Maintenance Free', kind: 'mf', use: 'car', page: 13, img: `${IMG}/range2`,
+    slug: 'maintenance-free', name: 'Incoe Maintenance Free', kind: 'mf', use: 'car', page: 13, img: `${IMG}/range2`,
     tag: T('No topping up, ready to fit', 'Tanpa tambah air, siap pakai', '免补水，即装即用'),
     features: [
       T('Ready to use.', 'Siap pakai.', '即装即用。'),
@@ -132,7 +132,7 @@ N70ZZ 105D31R 12 90 730 132 303 171 198 219 22.1 B7 1 A
 N70ZZL 105D31L 12 90 730 132 303 171 198 219 22.1 B7 2 A`,
   },
   {
-    slug: 'din', name: 'INCOE DIN', kind: 'din', use: 'car', page: 15, img: `${IMG}/din`,
+    slug: 'din', name: 'Incoe DIN', kind: 'din', use: 'car', page: 15, img: `${IMG}/din`,
     tag: T('European size (DIN), Premium and MF', 'Ukuran Eropa (DIN), Premium dan MF', '欧标尺寸（DIN），Premium 与 MF'),
     features: [
       T('Built to the German Institute for Standardization (DIN) specification, for European cars.', 'Sesuai spesifikasi German Institute for Standardization (DIN), untuk mobil Eropa.', '符合德国标准化学会（DIN）规格，适用于欧洲车型。'),
@@ -162,7 +162,7 @@ MF720-18 12 220 1250 950 517 274 214 234 56.4 4 A`,
     note: T('The MF table gives cold cranking amps by SAE and by DIN. The Premium table gives DIN only.', 'Tabel MF mencantumkan CCA menurut SAE dan DIN. Tabel Premium hanya DIN.', 'MF 表同时列出 SAE 与 DIN 冷启动电流，Premium 表仅列 DIN。'),
   },
   {
-    slug: 'commercial', name: 'INCOE Commercial', kind: 'conventional', use: 'truck', page: 17, img: `${IMG}/commercial`,
+    slug: 'commercial', name: 'Incoe Commercial', kind: 'conventional', use: 'truck', page: 17, img: `${IMG}/commercial`,
     tag: T('Trucks and buses, 100 to 200 Ah', 'Truk dan bus, 100 sampai 200 Ah', '卡车与客车，100 至 200 Ah'),
     features: [
       T('A trusted partner for running and growing your business.', 'Rekan tepercaya dalam menjalankan dan mengembangkan bisnis Anda.', '助力您经营和发展业务的可靠伙伴。'),
@@ -180,7 +180,7 @@ MFN150 MF145G51 12 150 980 240 508 222 213 257 38.0
 MFN200 MF190H52 12 200 1160 370 521 278 220 270 52.0`, [...JIS_FULL, 'kg']),
   },
   {
-    slug: 'heavy-duty', name: 'INCOE HD', kind: 'hd', use: 'heavy', page: 19, img: `${IMG}/hd`,
+    slug: 'heavy-duty', name: 'Incoe HD', kind: 'hd', use: 'heavy', page: 19, img: `${IMG}/hd`,
     tag: T('High durability for heavy equipment', 'Daya tahan tinggi untuk alat berat', '重型设备用高耐久蓄电池'),
     features: [
       T('High Durability batteries for heavy equipment, in Premium HD and Maintenance Free HD.', 'Aki High Durability untuk alat berat, dalam varian Premium HD dan Maintenance Free HD.', '重型设备用高耐久蓄电池，提供 Premium HD 和免维护 HD。'),
@@ -202,7 +202,7 @@ N150 12 160 1000 300 508 222 213 257 42.5
 N200 12 210 1550 400 521 278 220 270 59.3`, ['n', 'v', 'ah', 'cca', 'rc', 'L', 'W', 'H', 'TH', 'kg']),
   },
   {
-    slug: 'industrial', name: 'INCOE Industrial', kind: 'industrial', use: 'industrial', page: 35, img: `${IMG}/industrial`,
+    slug: 'industrial', name: 'Incoe Industrial', kind: 'industrial', use: 'industrial', page: 35, img: `${IMG}/industrial`,
     tag: T('Solar, UPS, telecom, golf cars and forklifts', 'Solar panel, UPS, telekomunikasi, mobil golf dan forklift', '太阳能、UPS、通信、高尔夫球车与叉车'),
     features: [
       T('Deep cycle (Premium, Maintenance Free, AGM and Gel): gives a small, steady current for a long time. It powers the system when the main supply fails, steadies the voltage when the power fluctuates, and bridges the switch from one power source to another.', 'Deep cycle (Premium, Maintenance Free, AGM dan Gel): menghasilkan arus listrik relatif kecil secara konstan untuk waktu lama. Memberi arus saat sumber daya utama tidak berfungsi, menstabilkan tegangan saat terjadi fluktuasi, dan menjadi tenaga cadangan saat berpindah dari satu pembangkit ke pembangkit lain.', '深循环（Premium、免维护、AGM 和胶体）：长时间稳定输出较小电流。主电源故障时供电，电压波动时稳压，并在电源切换时提供备用电力。'),
@@ -231,6 +231,6 @@ const FACTS = {
 
 module.exports = {
   SOURCE, SOURCE_IDS: { catalogue: SOURCE }, IMG, FAMILIES, FACTS, apps,
-  HERO: `${IMG}/cover`, brand: 'INCOE',
+  HERO: `${IMG}/cover`, brand: 'Incoe',
   bySlug: (s) => FAMILIES.find((f) => f.slug === s),
 };

@@ -133,7 +133,7 @@
   "manufacturer": "Caterpillar",
   "url": "https://www.cat.com/en_US/products/new/equipment/wheel-loaders/medium-wheel-loaders/1000029532.html",
   "type": "oem-web",
-  "covers": "Dimensions based on MAXAM MS302 23.5R25 L3 radial tires; tire offerings vary by region",
+  "covers": "Dimensions based on Maxam MS302 23.5R25 L3 radial tires; tire offerings vary by region",
   "accessed": "2026-12-05",
   "version": "web",
   "status": "official",
@@ -436,8 +436,8 @@
  },
  {
   "id": "src-maxam-2025",
-  "title": "MAXAM Tire Databook 2025",
-  "manufacturer": "MAXAM Tire",
+  "title": "Maxam Tire Databook 2025",
+  "manufacturer": "Maxam Tire",
   "url": null,
   "type": "manufacturer-catalog",
   "covers": "OTR, construction and industrial patterns, sizes and load data",
@@ -446,9 +446,9 @@
   "status": "primary-manufacturer",
   "public": false,
   "label": {
-   "en": "MAXAM Databook 2025",
-   "id": "Databook MAXAM 2025",
-   "zh": "MAXAM 轮胎手册 2025"
+   "en": "Maxam Databook 2025",
+   "id": "Databook Maxam 2025",
+   "zh": "Maxam 轮胎手册 2025"
   },
   "note": null
  },
@@ -750,20 +750,20 @@
  },
  {
   "id": "src-incoe-2019",
-  "title": "Katalog INCOE 2019: automotive, commercial, heavy-duty and industrial batteries, specification tables, battery per vehicle list, handling and safety",
-  "titleL": {"id": "Katalog INCOE 2019: aki otomotif, niaga, heavy-duty dan industri, tabel spesifikasi, daftar aki per kendaraan, penanganan dan keselamatan", "zh": "INCOE 2019 目录：汽车、商用、重型和工业蓄电池，规格表，各车型适配蓄电池清单，操作与安全"},
+  "title": "Katalog Incoe 2019: automotive, commercial, heavy-duty and industrial batteries, specification tables, battery per vehicle list, handling and safety",
+  "titleL": {"id": "Katalog Incoe 2019: aki otomotif, niaga, heavy-duty dan industri, tabel spesifikasi, daftar aki per kendaraan, penanganan dan keselamatan", "zh": "Incoe 2019 目录：汽车、商用、重型和工业蓄电池，规格表，各车型适配蓄电池清单，操作与安全"},
   "manufacturer": "PT Century Batteries Indonesia",
   "url": "https://www.aki.incoe-astra.com",
   "type": "manufacturer-catalog",
-  "covers": "INCOE Premium, Gold, Maintenance Free (JIS and DIN), commercial, HD, deep cycle, traction and telecom batteries with specifications and features; JIS code guide; battery per vehicle list; certifications; handling, charging and safety guidance; catalogue pictures",
+  "covers": "Incoe Premium, Gold, Maintenance Free (JIS and DIN), commercial, HD, deep cycle, traction and telecom batteries with specifications and features; JIS code guide; battery per vehicle list; certifications; handling, charging and safety guidance; catalogue pictures",
   "accessed": "2026-12-08",
   "version": "2019",
   "status": "primary-manufacturer",
   "public": true,
   "label": {
-   "en": "INCOE catalogue 2019",
-   "id": "Katalog INCOE 2019",
-   "zh": "INCOE 产品目录 2019"
+   "en": "Incoe catalogue 2019",
+   "id": "Katalog Incoe 2019",
+   "zh": "Incoe 产品目录 2019"
   }
  },
  {

@@ -4,7 +4,7 @@
 //   1. What it does   2. Read the code   3. Choose the right one   4. Care and when to replace   5. Go deeper
 // The thread through all four: every product carries a code, and reading that code is how a
 // shop picks the right replacement. Facts come from the brand guides already on the site
-// (Dunlop/Falken catalogue, Mobil 4W deck, GS Astra and INCOE catalogues, Aspira price list).
+// (Dunlop/Falken catalogue, Mobil 4W deck, GS Astra and Incoe catalogues, Aspira price list).
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
 const { L, s, t } = require('../lib/i18n');
@@ -34,7 +34,7 @@ const X = {
   ask: T('Still unsure? Send us the code from the old part on WhatsApp and we check it for you.', 'Masih ragu? Kirim kode dari part lama lewat WhatsApp, kami cek untuk Anda.', '仍不确定？通过 WhatsApp 发送旧件上的代码，我们帮您核对。'),
   askBtn: T('Ask on WhatsApp', 'Tanya lewat WhatsApp', '通过 WhatsApp 咨询'),
   askMsg: T('Hello CPH, I have a question about this code:', 'Halo CPH, saya mau tanya tentang kode ini:', '您好 CPH，我想咨询这个代码：'),
-  src: T('Sources: Dunlop and Falken catalogues, Mobil 4W presentation 2026, GS Astra catalogue 2020, INCOE catalogue 2019, Aspira price list, and the published standards for tyre markings (ETRTO/JATMA), engine oil (SAE, API) and battery codes (JIS). General points apply to most cars; the owner’s manual always comes first.', 'Sumber: katalog Dunlop dan Falken, presentasi Mobil 4W 2026, katalog GS Astra 2020, katalog INCOE 2019, daftar harga Aspira, serta standar resmi untuk tanda ban (ETRTO/JATMA), oli mesin (SAE, API) dan kode aki (JIS). Poin umum berlaku untuk kebanyakan mobil; buku manual pemilik selalu jadi acuan utama.', '来源：Dunlop 与 Falken 目录、Mobil 4W 2026 演示、GS Astra 2020 目录、INCOE 2019 目录、Aspira 价目表，以及轮胎标识（ETRTO/JATMA）、机油（SAE、API）和蓄电池代码（JIS）的公开标准。一般要点适用于大多数车辆；以车主手册为准。'),
+  src: T('Sources: Dunlop and Falken catalogues, Mobil 4W presentation 2026, GS Astra catalogue 2020, Incoe catalogue 2019, Aspira price list, and the published standards for tyre markings (ETRTO/JATMA), engine oil (SAE, API) and battery codes (JIS). General points apply to most cars; the owner’s manual always comes first.', 'Sumber: katalog Dunlop dan Falken, presentasi Mobil 4W 2026, katalog GS Astra 2020, katalog Incoe 2019, daftar harga Aspira, serta standar resmi untuk tanda ban (ETRTO/JATMA), oli mesin (SAE, API) dan kode aki (JIS). Poin umum berlaku untuk kebanyakan mobil; buku manual pemilik selalu jadi acuan utama.', '来源：Dunlop 与 Falken 目录、Mobil 4W 2026 演示、GS Astra 2020 目录、Incoe 2019 目录、Aspira 价目表，以及轮胎标识（ETRTO/JATMA）、机油（SAE、API）和蓄电池代码（JIS）的公开标准。一般要点适用于大多数车辆；以车主手册为准。'),
 };
 
 // ---- The four chapters ----

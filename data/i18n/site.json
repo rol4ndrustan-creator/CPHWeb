@@ -768,9 +768,9 @@
           "zh": "车队与重型设备蓄电池"
         },
         "p": {
-          "id": "Aki GS Astra dan INCOE dengan pilihan kapasitas dan ukuran sesuai spesifikasi unit.",
-          "en": "GS Astra and INCOE batteries in the capacity and size each unit specifies.",
-          "zh": "GS Astra 与 INCOE 蓄电池，按设备规格提供相应容量和尺寸。"
+          "id": "Aki GS Astra dan Incoe dengan pilihan kapasitas dan ukuran sesuai spesifikasi unit.",
+          "en": "GS Astra and Incoe batteries in the capacity and size each unit specifies.",
+          "zh": "GS Astra 与 Incoe 蓄电池，按设备规格提供相应容量和尺寸。"
         }
       },
       {
@@ -1038,9 +1038,9 @@
   },
   "catIntro": {
     "tires": {
-      "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Westlake, MAXAM, Hankook, Michelin, Dunlop, Maxima, Apollo and MRF.",
-      "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pikap dan van, serta ban off-the-road untuk dump truck, loader dan grader. Westlake, MAXAM, Hankook, Michelin, Dunlop, Maxima, Apollo dan MRF.",
-      "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括西湖（Westlake）、MAXAM、韩泰、米其林、邓禄普、Maxima、阿波罗和 MRF。"
+      "en": "Radial and bias truck and bus tires, light-truck tires, 4x4, SUV, pickup and van tires, and off-the-road tires for haul trucks, loaders and graders. Westlake, Maxam, Hankook, Michelin, Dunlop, Maxima, Apollo and MRF.",
+      "id": "Ban truk dan bus radial dan bias, ban truk ringan, ban 4x4, SUV, pikap dan van, serta ban off-the-road untuk dump truck, loader dan grader. Westlake, Maxam, Hankook, Michelin, Dunlop, Maxima, Apollo dan MRF.",
+      "zh": "子午线和斜交卡客车轮胎、轻卡轮胎、四驱车/SUV/皮卡/厢式车轮胎，以及用于自卸车、装载机和平地机的工程胎。品牌包括西湖（Westlake）、Maxam、韩泰、米其林、邓禄普、Maxima、阿波罗和 MRF。"
     },
     "lubricants": {
       "en": "Mobil engine, hydraulic, gear, turbine, gas engine, compressor and slideway oils for mobile fleets and fixed plant.",
@@ -1459,6 +1459,36 @@
       "en": "Site challenges and equipment",
       "id": "Tantangan dan unit di lapangan",
       "zh": "现场挑战与设备"
+    },
+    "turn": {
+      "en": "Drag to turn",
+      "id": "Geser untuk memutar",
+      "zh": "拖动旋转"
+    },
+    "drawn": {
+      "en": "CPH 3D illustration.",
+      "id": "Ilustrasi 3D CPH.",
+      "zh": "CPH 3D 示意图。"
+    },
+    "allFor": {
+      "en": "All products for {n}",
+      "id": "Semua produk untuk {n}",
+      "zh": "{n}的全部产品"
+    },
+    "stageL": {
+      "en": "Choose a machine",
+      "id": "Pilih unit",
+      "zh": "选择设备"
+    },
+    "play": {
+      "en": "Play slideshow",
+      "id": "Putar tayangan",
+      "zh": "播放"
+    },
+    "pause": {
+      "en": "Pause slideshow",
+      "id": "Hentikan tayangan",
+      "zh": "暂停"
     }
   },
   "svc": {
