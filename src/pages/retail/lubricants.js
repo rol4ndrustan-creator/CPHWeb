@@ -140,7 +140,7 @@ module.exports = function lubricants(line, R) {
   </div>`;
     return lineCatalog({
       line, path, h1: L(line.name), lead: f(X.lead, { p: engine.length, g: gear.length }).replace(/ (Type|Ketik|输入).*$/, ''),
-      heroImg: R.HERO, tabsList: TABS, facets, items, ask: lineAsk(path),
+      tabsList: TABS, facets, items, ask: lineAsk(path),
       searchPh: T('Product, viscosity or API, e.g. 5W-30', 'Produk, viskositas atau API, mis. 5W-30', '产品、黏度或 API，例如 5W-30'),
       extra: h`${extraFold(X.txH, X.txLead, tx)}${extraFold(X.cmpH, X.cmpLead, cmp)}`,
       sourcesHtml: sourceList(sources, [TX.notPromise]),
@@ -226,7 +226,7 @@ ${block('viscosity', X.viscH, X.viscText, [32], h`<div class="lb-dec" data-lb-de
 ${block('api', X.apiH, X.apiText, [29, 30], h`<h3 class="rt-h3">${L(X.apiOurs)}</h3><p>${plinks(engine.filter((p) => p.api.includes('API SQ')))}</p>`)}
 ${block('gearbox', X.gearH, X.gearText, [27, 20], h`<dl class="rt-defs">${R.TRANSMISSIONS.map((x) => h`<div><dt>${L(x.name)} · ${x.fluid}</dt><dd>${L(x.visc)}. ${L(X.txInt)} <span class="mono">${km(x.interval[0])} – ${km(x.interval[1])} km</span>. <a href="${url(x.product + '/')}">${R.bySlug(x.product).name}</a></dd></div>`)}</dl>`)}
 ${sourceList(sources)}`;
-    return linePage({ line, path, title: `${L(X.kH1)} · ${L(line.name)}`, description: L(X.kLead), head: { crumbs: crumbsFor(line, [{ label: L(X.kH1) }]), h1: L(X.kH1), lead: L(X.kLead), img: R.HERO }, tabsHtml: tabs(line, TABS, 'know-your-oil/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
+    return linePage({ line, path, title: `${L(X.kH1)} · ${L(line.name)}`, description: L(X.kLead), head: { crumbs: crumbsFor(line, [{ label: L(X.kH1) }]), h1: L(X.kH1), lead: L(X.kLead) }, tabsHtml: tabs(line, TABS, 'know-your-oil/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
   }
 
   return [overview(), know(), ...R.products.map(productPage)];

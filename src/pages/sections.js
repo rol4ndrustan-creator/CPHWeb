@@ -40,36 +40,28 @@ const IND_ICON = IG.ICON;
 
 function indPanel(i, n) {
   const items = products.filter((p) => p.industries.includes(i.slug));
-  const pick = ['tires', 'lubricants', 'grease', 'batteries'].map((c) => items.find((p) => p.category === c && p.image)).filter(Boolean)
-    .concat(items.filter((p) => p.image)).filter((p, k, arr) => arr.indexOf(p) === k).slice(0, 4);
   const svc = services.filter((x) => i.services.includes(x.slug));
   const br = i.branches.map((x) => branches.find((b) => b.slug === x)).filter(Boolean);
   const msg = wa.msg.industry(L(i.name), `industries/${IG.groupOf(i.slug).slug}/`);
-  return h`<div class="ind-panel svc-show" id="${i.slug}" role="tabpanel" aria-labelledby="tab-${i.slug}" data-ind-panel${n ? '' : raw(' data-first')}>
+  return h`<div class="ind-panel ind-one" id="${i.slug}" role="tabpanel" aria-labelledby="tab-${i.slug}" data-ind-panel${n ? '' : raw(' data-first')}>
   <div class="svc-show-copy">
     <p class="idx">${String(n + 1).padStart(2, '0')} · ${L(i.name)}</p>
     <h2 class="h-l" style="margin:18px 0 16px">${L(i.h1)}</h2>
     <p class="lede ind-intro">${L(i.intro)}</p>
     <div class="svc-prob"><p class="k">${s('svc.probH')}</p><p>${L(i.environment)}</p></div>
-    <ul class="ch-mini">${i.challenges.map((c) => h`<li><span class="ch-ic sm">${C.icon(chIcon(c.en))}</span><span>${L(c)}</span></li>`)}</ul>
-    <p class="k" style="margin:24px 0 10px">${s('ind.eqH')}</p>
-    <ul class="eq-chips">${L(i.equipment).map((e) => h`<li>${C.icon(IND_ICON[i.slug] || 'truck')}<span>${e}</span></li>`)}</ul>
-  </div>
-  <div class="mock-stage pkg-stage">
-    <div class="mock pkg">
-      <div class="mk-head" data-a style="--i:0"><div><p class="mk-t">${s('ind.pkgH', { name: L(i.name) })}</p><p class="mk-s">${L(i.equipment).slice(0, 3).join(' · ')}</p></div></div>
-      <p class="mk-l" data-a style="--i:1">${s('ind.svcPkg')}</p>
-      <ul class="pkg-svc">${svc.map((x, k) => h`<li data-a style="--i:${k + 2}"><a href="${SG.href(x.slug)}"><span class="ch-ic sm">${C.icon(svcIcon[x.slug] || 'wrench')}</span><span><strong>${L(x.name)}</strong><small>${L(SHOW[x.slug] ? SHOW[x.slug].h : x.summary)}</small></span>${C.icon('arrow')}</a></li>`)}</ul>
-      <p class="mk-l" data-a style="--i:5">${s('ind.needsH')}</p>
-      <ul class="pkg-needs" data-a style="--i:6">${L(i.needs).map((e) => h`<li>${C.icon('check')}<span>${e}</span></li>`)}</ul>
-      <div class="pkg-foot" data-a style="--i:7">
-        <div><p class="mk-l">${s('ind.servedFrom')}</p><p class="pkg-br">${br.map((b) => h`<span>${C.icon('pin')}${b.city}</span>`)}</p></div>
-        ${C.waBtn(s('ind.discuss'), msg, 'red')}
-      </div>
-    </div>
+    <p class="actions">${C.waBtn(s('ind.discuss'), msg, 'red')}</p>
   </div>
   ${offer(i, items)}
-  ${i.slug === 'mining' ? require('../lib/cases').caseStudies() : ''}
+  ${C.fold(s('ind.condH'), null, h`<div class="ind-cond"><ul class="ch-mini">${i.challenges.map((c) => h`<li><span class="ch-ic sm">${C.icon(chIcon(c.en))}</span><span>${L(c)}</span></li>`)}</ul>
+    <div><p class="k">${s('ind.eqH')}</p><ul class="eq-chips">${L(i.equipment).map((e) => h`<li>${C.icon(IND_ICON[i.slug] || 'truck')}<span>${e}</span></li>`)}</ul></div></div>`)}
+  ${C.fold(s('ind.pkgH', { name: L(i.name) }), null, h`<div class="ind-pkg">
+    <div><p class="k">${s('ind.svcPkg')}</p>
+      <ul class="pkg-svc">${svc.map((x) => h`<li><a href="${SG.href(x.slug)}"><span class="ch-ic sm">${C.icon(svcIcon[x.slug] || 'wrench')}</span><span><strong>${L(x.name)}</strong><small>${L(SHOW[x.slug] ? SHOW[x.slug].h : x.summary)}</small></span>${C.icon('arrow')}</a></li>`)}</ul></div>
+    <div><p class="k">${s('ind.needsH')}</p>
+      <ul class="pkg-needs">${L(i.needs).map((e) => h`<li>${C.icon('check')}<span>${e}</span></li>`)}</ul>
+      <p class="k">${s('ind.servedFrom')}</p><p class="pkg-br">${br.map((b) => h`<span>${C.icon('pin')}${b.city}</span>`)}</p></div>
+  </div>`)}
+  ${i.slug === 'mining' ? C.fold(s('svc.pubH'), null, require('../lib/cases').caseStudies({ head: false })) : ''}
 </div>`;
 }
 
@@ -96,16 +88,15 @@ function benefitsBlock() {
   const B = SITE.ind.ben;
   const cities = branches.map((b) => b.city).join(', ');
   const stats = [[nf(new Date().getFullYear() - company.origin.year), 'ind.stYears'], [nf(products.length), 'ind.stTotal'], [nf(branches.length), 'ind.stLoc'], [nf(industries.length), 'ind.stInd']];
-  return h`<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('ind.benH'), null, null, s('ind.benIdx'))}
-  <ul class="stat-row four">${stats.map(([n, k]) => h`<li class="rv"><b data-countup>${n}</b><span>${s(k)}</span></li>`)}</ul>
-  <ul class="ben-cards">${['stock', 'oem', 'data', 'oil'].map((k, n) => h`<li class="rv rv-d${n % 3 + 1}"><span class="ch-ic">${C.icon(B[k].icon)}</span><h3>${L(B[k].t)}</h3><p>${L(B[k].d).replace('{cities}', cities)}</p></li>`)}</ul>
+  return h`<section class="sec"><div class="wrap">${C.fold(s('ind.benH'), null, h`
+  <ul class="stat-row four">${stats.map(([n, k]) => h`<li><b>${n}</b><span>${s(k)}</span></li>`)}</ul>
+  <ul class="ben-cards">${['stock', 'oem', 'data', 'oil'].map((k) => h`<li><span class="ch-ic">${C.icon(B[k].icon)}</span><h3>${L(B[k].t)}</h3><p>${L(B[k].d).replace('{cities}', cities)}</p></li>`)}</ul>`)}
 </div></section>`;
 }
 
 function industriesHub() {
   const path = 'industries/';
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: path }], h1: s('home.industriesH'), lead: s('home.industriesLead'), photo: 'kendari-tire-yard', actions: C.waBtn(s('common.waTech'), wa.msg.general(path), 'red') })}
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: path }], h1: s('home.industriesH'), lead: s('home.industriesLead'), photo: 'kendari-tire-yard' })}
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('ind.grpIdx'), null, null, '01')}
   <div class="grp-cards ind-grp">${IG.GROUPS.map((g, n) => h`<a class="grp-card rv rv-d${n + 1}" href="${u(`industries/${g.slug}/`)}">
@@ -118,10 +109,7 @@ function industriesHub() {
   </a>`)}</div>
 </div></section>
 ${benefitsBlock()}
-<section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('ind.flowH'), null, null, s('ind.flowIdx'))}
-  <ol class="flow flow-4" data-flow>${SITE.ind.flow.map((f, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="flow-ic">${C.icon(f.icon)}</span><span class="flow-n">${String(k + 1).padStart(2, '0')}</span><h3>${L(f.t)}</h3><p>${L(f.d)}</p></li>`)}</ol>
-</div></section>
+<section class="sec"><div class="wrap">${C.fold(s('ind.flowH'), null, h`<ol class="flow flow-4" data-flow>${SITE.ind.flow.map((f, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="flow-ic">${C.icon(f.icon)}</span><span class="flow-n">${String(k + 1).padStart(2, '0')}</span><h3>${L(f.t)}</h3><p>${L(f.d)}</p></li>`)}</ol>`)}</div></section>
 <script>(function(){var m=${raw(JSON.stringify(Object.fromEntries(industries.map((i) => [i.slug, IG.href(i.slug)]))))},k=location.hash.slice(1);if(m[k])location.replace(m[k]);})();</script>`;
   return { path, html: page({ title: s('nav.industries'), description: s('home.industriesLead'), path, section: 'industries', body }) };
 }
@@ -188,16 +176,13 @@ function industryGroup(g, n) {
   const path = `industries/${g.slug}/`;
   const list = g.industries.map((x) => industries.find((y) => y.slug === x));
   const msg = wa.msg.industry(L(g.name), path);
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: 'industries/' }, { label: L(g.short), href: path }], h1: L(g.name), lead: L(g.lead), photo: list[0].photo, actions: h`${C.btn(s('ind.toolBtn'), '#tool', 'red', 'arrow')}${C.waBtn(s('common.waTech'), msg, 'line')}` })}
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: 'industries/' }, { label: L(g.short), href: path }], h1: L(g.name), lead: L(g.lead), photo: list[0].photo })}
 <section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('ind.inGroup'), null, null, String(list.length).padStart(2, '0'))}
+  <h2 class="sr-only">${s('ind.inGroup')}</h2>
   <div class="ind-tabs" role="tablist" aria-label="${s('ind.inGroup')}" data-ind-tabs>${list.map((i, k) => h`<a class="ind-tab" role="tab" id="tab-${i.slug}" href="#${i.slug}" aria-controls="${i.slug}" aria-selected="${k ? 'false' : 'true'}">${C.icon(IND_ICON[i.slug] || 'truck')}<span>${L(i.name)}</span></a>`)}</div>
   <div class="ind-panels">${list.map(indPanel)}</div>
 </div></section>
-<section class="sec dark grain" id="tool"><div class="wrap">
-  <div class="tool-head"><p class="idx rv">${s('svc.toolIdx')}</p><h2 class="h-l rv" style="margin:18px 0 14px">${L(g.toolH)}</h2><p class="lede rv" style="max-width:60ch">${L(g.toolLead)}</p></div>
-  ${indTool(g)}
-</div></section>
+<section class="sec dark grain" id="tool"><div class="wrap">${C.fold(L(g.toolH), L(g.toolLead), indTool(g))}</div></section>
 ${benefitsBlock()}`;
   return { path, html: page({ title: L(g.name), description: L(g.lead), path, section: 'industries', body, ctaMsg: msg }) };
 }
@@ -222,7 +207,7 @@ function industryStub(i) {
 function servicesHub() {
   const path = 'services/';
   const S = PG.solutions;
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: path }], h1: s('svc.h1'), lead: s('svc.lead'), photo: 'kendari-drum-hall', actions: C.waBtn(s('common.waTech'), wa.msg.general(path), 'red') })}
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: path }], h1: s('svc.h1'), lead: s('svc.lead'), photo: 'kendari-drum-hall' })}
 <section class="sec"><div class="wrap">
   ${C.sectionHead(s('svc.hubIdx'), null, null, '01')}
   <div class="grp-cards">${GROUPS.map((g, n) => h`<a class="grp-card rv rv-d${n + 1}" href="${u(`services/${g.slug}/`)}">
@@ -407,20 +392,14 @@ function serviceGroup(g, n) {
   const sv = g.services.map((x) => services.find((y) => y.slug === x));
   const msg = wa.msg.service(L(g.name), path);
   const msgBase = encodeURIComponent([t('msg.hello'), g.tool === 'oil' ? C2('msgOil') : C2('msgTire'), ''].join('\n'));
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: 'services/' }, { label: L(g.short), href: path }], h1: L(g.name), lead: L(g.lead), photo: sv[0].photo, actions: h`${C.btn(g.tool === 'request' ? s('svc.reqBtn') : s('svc.toolBtn'), '#tool', 'red', 'arrow')}${C.waBtn(s('common.waTech'), msg, 'line')}` })}
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: 'services/' }, { label: L(g.short), href: path }], h1: L(g.name), lead: L(g.lead), photo: sv[0].photo })}
 <section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('svc.inGroup'), null, null, String(sv.length).padStart(2, '0'))}
+  <h2 class="sr-only">${s('svc.inGroup')}</h2>
   <div class="ind-tabs" role="tablist" aria-label="${s('svc.inGroup')}" data-ind-tabs>${sv.map((x, k) => h`<a class="ind-tab" role="tab" id="tab-${x.slug}" href="#${x.slug}" aria-controls="${x.slug}" aria-selected="${k ? 'false' : 'true'}">${C.icon(svcIcon[x.slug] || 'wrench')}<span>${L(x.name)}</span></a>`)}</div>
   <div class="ind-panels">${sv.map(svcPanel)}</div>
 </div></section>
-${FIELD_BY_GROUP[g.slug] ? h`<section class="sec" aria-labelledby="fr-h" id="field"><div class="wrap">
-  ${C.sectionHead(s('fr.h'), s('fr.lead'), null, s('fr.idx'), 'fr-h')}
-  ${require('../lib/field').fieldReports({ only: FIELD_BY_GROUP[g.slug] })}
-</div></section>` : ''}
-<section class="sec dark grain" id="tool"><div class="wrap">
-  <div class="tool-head"><p class="idx rv">${s('svc.toolIdx')}</p><h2 class="h-l rv" style="margin:18px 0 14px">${L(g.toolH)}</h2><p class="lede rv" style="max-width:60ch">${L(g.toolLead)}</p></div>
-  ${tool(g, msgBase)}
-</div></section>`;
+${FIELD_BY_GROUP[g.slug] ? h`<section class="sec" id="field"><div class="wrap">${C.fold(s('fr.h'), s('fr.lead'), require('../lib/field').fieldReports({ only: FIELD_BY_GROUP[g.slug] }))}</div></section>` : ''}
+<section class="sec dark grain" id="tool"><div class="wrap">${C.fold(L(g.toolH), L(g.toolLead), tool(g, msgBase))}</div></section>`;
   return { path, html: page({ title: L(g.name), description: L(g.lead), path, section: 'services', body, ctaMsg: msg }) };
 }
 

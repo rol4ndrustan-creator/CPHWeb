@@ -110,7 +110,7 @@ module.exports = function parts(line, R) {
       { key: 'make', label: X.make, values: MAKES.map((m) => [m, m]) },
     ];
     return lineCatalog({
-      line, path, h1: L(line.name), lead: L(X.groupsLead), heroImg: `${R.IMG}/oil-filter`, tabsList: TABS, facets, items, ask: ask(path),
+      line, path, h1: L(line.name), lead: L(X.groupsLead), tabsList: TABS, facets, items, ask: ask(path),
       searchPh: X.qPh,
       sourcesHtml: sourceList([R.SOURCE]),
     });

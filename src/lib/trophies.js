@@ -17,7 +17,8 @@ const tile = (p, i, hidden = false) => h`<li class="tr-tile"${hidden ? raw(' ari
 
 const gallery = () => h`<div class="tr-gal" id="trophies">
   <div class="tr-head"><h3 class="h-m">${s('about.trophyH')}</h3><p class="muted">${s('about.trophyLead')}</p></div>
-  <ul class="tr-grid">${PHOTOS.map((p, i) => tile(p, i))}</ul>
+  <ul class="tr-grid">${PHOTOS.slice(0, 4).map((p, i) => tile(p, i))}</ul>
+  <details class="more"><summary>${s('about.trophyMore', { n: PHOTOS.length - 4 })}${C.icon('chev')}</summary><ul class="tr-grid">${PHOTOS.slice(4).map((p, i) => tile(p, i + 4))}</ul></details>
 </div>`;
 
 const strip = () => {

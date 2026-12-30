@@ -60,14 +60,13 @@ const guideHead = (line, head) => h`<header class="ph dark grain cat-ph rt-ph rt
       <h1 class="rise">${head.h1}</h1>
       ${head.lead ? h`<p class="lede rise rise-d1">${head.lead}</p>` : ''}
     </div>
-    ${head.img ? h`<div class="cat-hero-img rise rise-d2">${C.img(head.img, '', { eager: true, sizes: '320px' })}</div>` : ''}
   </div>
 </header>`;
-const linePage = ({ line, path, title, description, head, headHtml, tabsHtml, body, ctaMsg, scripts = [] }) => ({
+const linePage = ({ line, path, title, description, head, headHtml, tabsHtml, body, ctaMsg, waFab, scripts = [] }) => ({
   path,
   // Guide pages under a line's tabs (reading a tyre, technology, know your oil) get the same dark head as
   // the line's catalogue, so moving between tabs keeps one layout.
-  html: page({ title, description, path, section: 'partners', body: h`${headHtml || guideHead(line, head)}${tabsHtml}${body}`, ctaMsg, scripts }),
+  html: page({ title, description, path, section: 'partners', body: h`${headHtml || guideHead(line, head)}${tabsHtml}${body}`, ctaMsg, waFab, scripts }),
 });
 
 // ---- One catalogue layout for every brand line (same as products/: head with cut-out, line tabs,
@@ -97,7 +96,7 @@ const catFacets = (facets, items) => facets.map((fc) => {
     ${vals.map(([v, label]) => h`<label class="chk"><input type="checkbox" name="${fc.key}" value="${v}"><span>${label}</span><small>${n[v]}</small></label>`)}
   </fieldset>`;
 });
-const lineCatalog = ({ line, path, h1, lead, heroImg, heroPhoto = false, tabsList, facets, items, ask, extra = '', sourcesHtml = '', searchPh }) => {
+const lineCatalog = ({ line, path, h1, lead, tabsList, facets, items, ask, extra = '', sourcesHtml = '', searchPh }) => {
   const head = h`<header class="ph dark grain cat-ph rt-ph">
   <div class="ph-bg" data-parallax>${C.img(BG[line.kind] || 'kendari-tire-racks', '', { eager: true, sizes: '100vw' })}</div>
   <div class="wrap cat-hero">
@@ -105,9 +104,7 @@ const lineCatalog = ({ line, path, h1, lead, heroImg, heroPhoto = false, tabsLis
       ${C.crumbs(crumbsFor(line).slice(0, -1).concat([{ label: L(line.name), href: lineUrl(line) }]))}
       <h1 class="rise">${h1}</h1>
       <p class="lede rise rise-d1">${lead}</p>
-      <div class="actions rise rise-d2">${C.waBtn(s('common.waStock'), ask, 'red')}</div>
     </div>
-    <div class="cat-hero-img rise rise-d2${heroPhoto ? ' is-photo' : ''}">${C.img(heroImg, '', { eager: true, sizes: '(max-width: 960px) 62vw, 420px' })}</div>
   </div>
 </header>`;
   const body = h`<section class="sec sec-tight" data-catalog><div class="wrap">
@@ -135,7 +132,7 @@ const lineCatalog = ({ line, path, h1, lead, heroImg, heroPhoto = false, tabsLis
 </div></section>
 ${extra}
 ${sourcesHtml}`;
-  return linePage({ line, path, title: typeof h1 === 'string' ? h1 : L(line.name), description: String(lead).replace(/<[^>]+>/g, ''), headHtml: head, tabsHtml: tabs(line, tabsList, ''), body, ctaMsg: ask, scripts: ['catalog.js', 'retail.js'] });
+  return linePage({ line, path, title: typeof h1 === 'string' ? h1 : L(line.name), description: String(lead).replace(/<[^>]+>/g, ''), headHtml: head, tabsHtml: tabs(line, tabsList, ''), body, ctaMsg: ask, waFab: ask, scripts: ['catalog.js', 'retail.js'] });
 };
 // One head for every detail page of a brand line (pattern, oil, battery family, part group):
 // kicker and name, one line, WhatsApp, the product picture on the right, then a strip of key facts.

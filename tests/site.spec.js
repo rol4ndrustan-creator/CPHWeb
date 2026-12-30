@@ -83,8 +83,8 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
   });
 
-  test('industries, services, shops and the workshop each have their own heading, and the header fits', async ({ page }) => {
-    const HEADS = ['Tentang CPH', 'Produk', 'Industri', 'Layanan', 'Untuk Toko', 'Bengkel Mahaputra', 'Referensi', 'Kontak'];
+  test('five short menus, one language button, and the header fits', async ({ page }) => {
+    const HEADS = ['Tentang CPH', 'Produk', 'Industri', 'Layanan', 'Toko & Bengkel'];
     for (const lang of ['id', 'en', 'zh-cn']) for (const width of [1240, 1366, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 }); await page.goto(`${lang}/about/workshop/`);
       const r = await page.evaluate(() => { const q = (x) => document.querySelector(x).getBoundingClientRect(); return { logo: q('.hdr .logo').right, l: q('.nav-list').left, r: q('.nav-list').right, act: q('.hdr-act').left, end: q('.hdr-act').right, w: q('.hdr-in').right }; });
@@ -92,14 +92,40 @@ test.describe('navigation', () => {
     }
     await page.goto('id/about/workshop/');
     expect((await page.locator('.nav-link').allInnerTexts()).map((x) => x.trim())).toEqual(HEADS);
-    await expect(page.locator('.nav-link[aria-current]')).toHaveText('Bengkel Mahaputra');
+    await expect(page.locator('.nav-link[aria-current]')).toHaveText('Toko & Bengkel');
+    for (const n of await page.locator('.mega').evaluateAll((l) => l.map((m) => m.querySelectorAll('a').length))) expect(n).toBeLessThanOrEqual(6);
+    // The last drop-down stays on screen; every menu link opens.
+    await page.setViewportSize({ width: 1240, height: 900 }); await page.locator('.nav-item').last().hover(); await expect(page.locator('#mega-partners')).toBeVisible();
+    // Really on screen, not only "visible" to the browser: the last link is what a pointer would hit.
+    await expect.poll(() => page.locator('#mega-partners a').last().evaluate((x) => { const r = x.getBoundingClientRect(); return x.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
+    expect(await page.locator('#mega-partners').evaluate((e) => e.getBoundingClientRect().right)).toBeLessThanOrEqual(1240);
+    for (const href of await page.locator('.mega a').evaluateAll((l) => l.map((a) => a.href.split('#')[0]))) expect((await page.request.get(href)).status(), href).toBe(200);
     await page.setViewportSize({ width: 390, height: 700 }); await page.locator('[data-burger]').click();
     expect((await page.locator('.sheet-list > li').allInnerTexts()).map((x) => x.trim())).toEqual(['Beranda', ...HEADS]);
-    // One section open at a time; a workshop link closes the menu and lands on that branch.
-    await page.locator('.sheet summary').nth(2).click(); await page.locator('.sheet summary').nth(5).click();
+    // One section open at a time; a workshop link closes the menu and lands on the branches.
+    await page.locator('.sheet summary').nth(2).click(); await page.locator('.sheet summary').nth(4).click();
     await expect(page.locator('.sheet details[open]')).toHaveCount(1);
-    await page.locator('.sheet a[href$="#ws-hertasning"]').click();
-    await expect(page.locator('#sheet')).toBeHidden(); await expect(page.locator('#ws-hertasning')).toBeInViewport();
+    await page.locator('.sheet a[href$="#lokasi"]').click();
+    await expect(page.locator('#sheet')).toBeHidden(); await expect(page.locator('#lokasi')).toBeInViewport();
+  });
+
+  test('the language button lists three languages, switches, and closes with Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto('id/products/tires/?brand=maxam');
+    const m = page.locator('[data-lang-m]'); await expect(m.locator('.lang')).toBeHidden();
+    await m.locator('summary').click(); await expect(m.locator('.lang a')).toHaveCount(3); await expect(m.locator('.lang')).toBeInViewport();
+    await page.keyboard.press('Escape'); await expect(m.locator('.lang')).toBeHidden();
+    await m.locator('summary').click(); await m.locator('a[hreflang="en"]').click(); await expect(page).toHaveURL(/\/en\/products\/tires\/\?brand=maxam/);
+  });
+
+  test('products show on the first phone screen, and folded detail opens from its link', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const p of ['products/tires/', 'products/lubricants/', 'about/retail/dunlop-falken/']) {
+      await page.goto(`id/${p}`);
+      expect(await page.locator('.pc').evaluateAll((l) => l.filter((x) => x.offsetHeight && x.getBoundingClientRect().bottom < innerHeight).length), p).toBeGreaterThanOrEqual(3);
+    }
+    await page.goto('id/services/tires/#tool'); await expect(page.locator('#tool .calc')).toBeVisible();
+    await page.goto('id/services/tires/#cost-analysis'); await expect(page.locator('#cost-analysis')).toBeVisible();
+    await page.goto('id/industries/mining-construction/'); await expect(page.locator('#tool .calc')).toBeHidden(); await page.locator('#tool summary').click(); await expect(page.locator('#tool .calc')).toBeVisible();
   });
 
   test('mobile menu on a shop page does not open the catalogue viewer; thumbnails still do', async ({ page }) => {
@@ -131,7 +157,7 @@ test.describe('navigation', () => {
   test('language switch keeps the page and its filters', async ({ page }) => {
     await page.goto('en/products/tires/?brand=maxam');
     await expect(page.locator('[data-cat-count]')).toHaveText(/\b7\b/);
-    await page.locator('.hdr .lang a[hreflang="id"]').click();
+    await page.locator('[data-lang-m] summary').click(); await page.locator('.hdr .lang a[hreflang="id"]').click();
     await expect(page).toHaveURL(/\/id\/products\/tires\/\?brand=maxam/);
     await expect(page.locator('[data-cat-count]')).toHaveText(/\b7\b/);
   });

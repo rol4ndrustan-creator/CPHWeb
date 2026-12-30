@@ -199,7 +199,7 @@ module.exports = function batteries(line, R) {
       { key: 'ah', label: X.ahBand, values: BANDS.map(([, , b]) => [b, b]) },
     ];
     return lineCatalog({
-      line, path, h1: L(line.name), lead: L(line.summary), heroImg: R.FAMILIES[0].img, tabsList: TABS, facets, items, ask: ask(path),
+      line, path, h1: L(line.name), lead: L(line.summary), tabsList: TABS, facets, items, ask: ask(path),
       searchPh: X.typeSearch,
       extra: cmp ? extraFold(cmpT, cmpL, cmp) : '',
       sourcesHtml: sourceList([R.SOURCE]),

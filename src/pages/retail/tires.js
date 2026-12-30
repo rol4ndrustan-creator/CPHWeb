@@ -192,7 +192,7 @@ module.exports = function tires(line, R) {
   <p class="rt-note">${L(X.ladderNote)}</p>`;
     return lineCatalog({
       line, path, h1: L(line.name), lead: f(X.ovLead, { n: total, p: P.length }),
-      heroImg: (bySlug('sp-sport-maxx-050-plus') || P[0]).tire, tabsList: TABS, facets, items, ask: lineAsk(path),
+      tabsList: TABS, facets, items, ask: lineAsk(path),
       searchPh: T('Pattern or size, e.g. 185/65R15', 'Pola atau ukuran, mis. 185/65R15', '花纹或规格，例如 185/65R15'),
       extra: extraFold(X.ladderShort, X.ladderLead, ladder),
       sourcesHtml: sourceList(allSources, [TX.notPromise, X.photo]),

@@ -64,6 +64,21 @@ window.CPHpub = function (href) {
   if (burger) burger.addEventListener('click', function () { toggleMenu(!body.classList.contains('menu-open')); });
   $$('.sheet a').forEach(function (a) { a.addEventListener('click', function () { body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); if (lenis) lenis.start(); }); });
 
+  /* ---------- Folded blocks: a link to one, or to something inside it, opens it ---------- */
+  function openFold() {
+    var el = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); if (!el) return;
+    var own = el.matches('details') ? el : $('.wrap > .fold:only-child', el), up = el.closest('details');
+    [own, up].forEach(function (x) { if (x && !x.open) { x.open = true; el.scrollIntoView(); } });
+  }
+  w.addEventListener('hashchange', openFold); openFold();
+
+  /* ---------- Language list closes on a click elsewhere or Escape ---------- */
+  var langM = $('[data-lang-m]');
+  if (langM) {
+    d.addEventListener('click', function (e) { if (!langM.contains(e.target)) langM.open = false; });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && langM.open) { langM.open = false; $('summary', langM).focus(); } });
+  }
+
   /* ---------- Language links keep the query string (filters) ---------- */
   $$('[data-lang-link]').forEach(function (a) { if (location.search) a.href = a.href.split('?')[0] + location.search; });
 

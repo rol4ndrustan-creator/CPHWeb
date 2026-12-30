@@ -234,6 +234,11 @@
       "en": "Book a service",
       "id": "Pesan servis",
       "zh": "预约服务"
+    },
+    "lang": {
+      "en": "Language",
+      "id": "Bahasa",
+      "zh": "语言"
     }
   },
   "home": {
@@ -932,6 +937,21 @@
       "en": "Awards CPH has received from tire, lubricant and battery principals.",
       "id": "Penghargaan yang diterima CPH dari prinsipal ban, pelumas dan aki.",
       "zh": "轮胎、润滑油和蓄电池品牌方授予 CPH 的荣誉。"
+    },
+    "awOlder": {
+      "en": "{n} more awards",
+      "id": "{n} penghargaan lainnya",
+      "zh": "另有 {n} 项荣誉"
+    },
+    "trophyMore": {
+      "en": "{n} more photos",
+      "id": "{n} foto lainnya",
+      "zh": "另有 {n} 张照片"
+    },
+    "awOthers": {
+      "en": "{n} more companies and institutions",
+      "id": "{n} perusahaan dan lembaga lainnya",
+      "zh": "其他 {n} 家企业与机构"
     }
   },
   "common": {
@@ -1434,6 +1454,11 @@
       "id": "Lihat semua",
       "en": "See all",
       "zh": "查看全部"
+    },
+    "condH": {
+      "en": "Site challenges and equipment",
+      "id": "Tantangan dan unit di lapangan",
+      "zh": "现场挑战与设备"
     }
   },
   "svc": {
@@ -3168,6 +3193,28 @@
       "en": "Other Areas",
       "id": "Wilayah Lain",
       "zh": "其他地区"
+    }
+  },
+  "catShort": {
+    "tires": {
+      "en": "For trucks, buses, 4x4s and heavy equipment.",
+      "id": "Untuk truk, bus, 4x4 dan alat berat.",
+      "zh": "适用于卡客车、四驱车与工程机械。"
+    },
+    "lubricants": {
+      "en": "Engine, hydraulic, gear and industrial oils.",
+      "id": "Oli mesin, hidrolik, gear dan industri.",
+      "zh": "发动机油、液压油、齿轮油与工业用油。"
+    },
+    "grease": {
+      "en": "For pins, bushings, bearings and wheel hubs.",
+      "id": "Untuk pin, bushing, bearing dan hub roda.",
+      "zh": "用于销轴、衬套、轴承和轮毂。"
+    },
+    "batteries": {
+      "en": "For trucks, light vehicles and equipment.",
+      "id": "Untuk truk, kendaraan ringan dan alat berat.",
+      "zh": "适用于卡车、轻型车辆和设备。"
     }
   }
 }

@@ -45,7 +45,7 @@ function story() {
   <div>
     <h2 id="story-h" class="h-l">${s('home.storyH')}</h2>
     <p>${s('home.storyP')}</p>
-    <ul class="tags">${['overview', 'history', 'network', 'customers', 'awards'].map((k) => h`<li><a href="${u(k === 'overview' ? 'about/' : `about/${k}/`)}">${s('nav.' + k)}</a></li>`)}</ul>
+    <p style="margin-top:14px"><a class="link" href="${u('about/')}">${s('nav.about')}${C.icon('arrow')}</a></p>
   </div>
 </div></section>`;
 }

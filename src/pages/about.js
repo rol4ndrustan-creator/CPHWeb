@@ -28,8 +28,18 @@ const awardStats = () => h`<div class="award-stats rv">
   <div><b>MURI</b><span>${L(rec.muri)}</span></div>
 </div>`;
 const awardsShort = () => h`${awardStats()}<p class="rv" style="margin-top:28px"><a class="link" href="${u('about/awards/')}">${s('about.awAll')}${C.icon('arrow')}</a></p>`;
+// Newest three per brand; older ones open on tap.
+const awardRows = (r) => {
+  const all = [...r.awards].sort((a, b) => b.y - a.y);
+  const ul = (list) => h`<ul>${list.map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul>`;
+  return all.length > 4 ? h`${ul(all.slice(0, 3))}<details class="more"><summary>${s('about.awOlder', { n: all.length - 3 })}${C.icon('chev')}</summary>${ul(all.slice(3))}</details>` : ul(all);
+};
 function awards() {
-  return h`<div id="awards">${awardStats()}<div class="awards">${rec.items.map((r) => h`<div class="rv aw-card" style="--aw:${r.color};--aw-ink:${r.ink}"><h3>${r.logo ? h`<span class="aw-logo">${C.img(r.logo, '', { sizes: '120px' })}</span>` : h`<span class="aw-logo aw-ic">${C.icon('trophy')}</span>`}<span class="aw-by">${r.by}</span><small>${r.awards.length}</small></h3><ul>${[...r.awards].sort((a, b) => b.y - a.y).map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul></div>`)}</div>${require('../lib/trophies').gallery()}</div>`;
+  const card = (r) => h`<div class="rv aw-card" style="--aw:${r.color};--aw-ink:${r.ink}"><h3>${r.logo ? h`<span class="aw-logo">${C.img(r.logo, '', { sizes: '120px' })}</span>` : h`<span class="aw-logo aw-ic">${C.icon('trophy')}</span>`}<span class="aw-by">${r.by}</span><small>${r.awards.length}</small></h3>${awardRows(r)}</div>`;
+  const main = rec.items.filter((r) => r.awards.length > 2), rest = rec.items.filter((r) => r.awards.length <= 2);
+  return h`<div id="awards">${awardStats()}<div class="awards">${main.map(card)}</div>
+  <details class="more aw-rest"><summary>${s('about.awOthers', { n: rest.length })}${C.icon('chev')}</summary><div class="awards">${rest.map(card)}</div></details>
+  ${require('../lib/trophies').gallery()}</div>`;
 }
 
 function overview() {
@@ -38,7 +48,7 @@ function overview() {
 ${subnav(path)}
 <section class="sec ab-supply" aria-labelledby="ab-supply-h"><div class="wrap ab-sup">
   <header class="ab-sup-head">
-    <p class="idx rv">01 · ${s('about.whatH')}</p>
+    <p class="idx rv">${s('about.whatH')}</p>
     <h2 class="h-l rv" id="ab-supply-h">${s('about.supplyH')}</h2>
     <p class="lede rv rv-d1">${s('about.supplyLead')}</p>
   </header>
@@ -52,25 +62,21 @@ ${subnav(path)}
   </div>
   </div>
 </div></section>
-<section class="sec dark grain ab-dark" aria-labelledby="ab-vm-h"><div class="wrap">
-  <p class="idx rv">02 · ${s('about.vmH')}</p>
-  <h2 class="h-l rv" id="ab-vm-h">${s('about.vmH2')}</h2>
-  <dl class="ab-vm">
-    <div class="rv"><dt>${s('about.vision')}</dt><dd>${L(company.vision)}</dd></div>
-    <div class="rv rv-d1"><dt>${s('about.mission')}</dt><dd>${L(company.mission)}</dd></div>
-  </dl>
-  ${require('../lib/catur').block()}
+<section class="sec dark grain" aria-label="${s('about.vmH')}"><div class="wrap folds">
+  ${C.fold(s('about.vmH'), s('about.vmH2'), h`<dl class="ab-vm">
+    <div><dt>${s('about.vision')}</dt><dd>${L(company.vision)}</dd></div>
+    <div><dt>${s('about.mission')}</dt><dd>${L(company.mission)}</dd></div>
+  </dl>`)}
+  ${C.fold(s('about.cwH'), null, require('../lib/catur').block())}
 </div></section>
 <section class="sec"><div class="wrap">
   <div id="awards"></div>
-  ${C.sectionHead(s('about.recogH'), s('about.awardsLead'), null, '03')}
+  ${C.sectionHead(s('about.recogH'), s('about.awardsLead'), null)}
   ${awardsShort()}
 </div></section>
 <section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('about.more'), null, null, '04')}
-  <div class="res-grid">
-    ${[['about/history/', s('nav.history'), s('about.historyLead'), 'cph-mahaputra-frontage'], ['about/network/', s('nav.network'), s('about.networkLead'), 'kendari-tire-yard'], ['about/customers/', s('nav.customers'), s('about.customersLead'), 'morowali-office-exterior']].map(([href, label, lead, photo]) => h`<a class="res-card img-card rv" href="${u(href)}">${C.img(photo, '')}<span class="k">${s('nav.about')}</span><h3>${label}</h3><p>${lead}</p><span class="link">${s('common.learnMore')}${C.icon('arrow')}</span></a>`)}
-  </div>
+  ${C.sectionHead(s('about.more'))}
+  <ul class="lp-list ab-more">${[['history', 'about.historyLead'], ['network', 'about.networkLead'], ['customers', 'about.customersLead']].map(([k, lead]) => h`<li><a href="${u(`about/${k}/`)}"><b class="tc">${s('nav.' + k)}</b><span>${s(lead)}</span></a></li>`)}</ul>
 </div></section>`;
   return { path, html: page({ title: s('about.title'), description: s('about.lead'), path, section: 'about', body }) };
 }
@@ -109,10 +115,6 @@ ${subnav(path)}
     ${fig('morowali-office-exterior', s('about.hx3Cap'), 'hx-ph-tall', '(max-width: 900px) 100vw, 36vw')}
   </article>
   <p class="small muted hx-src">${s('about.hxSrc', { a: yrs('src-cph-profile-2025v3'), b: yrs('src-cph-profile') })}</p>
-</div></section>
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '')}
-  ${awardsShort()}
 </div></section>`;
   return { path, html: page({ title: s('about.historyH1'), description: s('about.historyIntro'), path, section: 'about', body }) };
 }
@@ -177,10 +179,6 @@ ${subnav(path)}
 <section class="sec light2"><div class="wrap">
   ${C.sectionHead(s('about.partnersH'), s('about.partnersLead'), { href: u('products/'), label: s('nav.allProducts') }, '')}
   <ul class="brand-wall rv">${brands.filter((b) => b.logo && b.status !== 'hold').map((b) => h`<li>${C.img(b.logo, b.name)}</li>`)}</ul>
-</div></section>
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('about.recogH'), s('about.recogLead'), null, '')}
-  ${awardsShort()}
 </div></section>`;
   return { path, html: page({ title: s('about.customersH1'), description: s('about.customersIntro'), path, section: 'about', body }) };
 }

@@ -4,7 +4,7 @@ const ctx = require('../lib/ctx');
 const { L, t, s } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
-const { page, catImg, catDims } = require('../lib/layout');
+const { page, catImg } = require('../lib/layout');
 const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 const categories = require('../../data/categories.json');
 const industries = require('../../data/industries.json');
@@ -58,7 +58,7 @@ const tabs = (current) => h`<nav class="cat-tabs" aria-label="${t('f.category')}
 
 // The filterable grid shared by the catalogue and each category page.
 function browser(scope, items, path) {
-  return h`<section class="sec" style="padding-top:clamp(32px,4vw,56px)" data-catalog><div class="wrap">
+  return h`<section class="sec" data-catalog><div class="wrap">
   ${tabs(scope)}
   <div class="cat-layout">
     <aside class="cat-filters" id="filters" aria-label="${t('btn.filters')}" data-filters>
@@ -95,32 +95,35 @@ ${browser('all', mixed(), path)}`;
 
 const SZ = require('../lib/sizes');
 const MC = require('../lib/machines');
+// Product knowledge chapter that belongs to a category.
+const GUIDE = { tires: 'tyres', lubricants: 'oil', grease: 'oil', batteries: 'battery' };
 function category(c) {
   const path = `products/${c.slug}/`;
   const items = products.filter((p) => p.category === c.slug);
   const brands = [...new Set(items.map((p) => C.brandName(p.brand)))];
-  const groups = c.groups.filter((g) => items.some((p) => p.group === g.key));
+  const ask = wa.link([t('msg.hello'), t('msg.availability'), `- ${L(c.name)}`, '', `${t('msg.page')}: ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]);
   const body = h`<header class="ph dark grain cat-ph">
   <div class="ph-bg" data-parallax>${C.img(c.photo || 'kendari-tire-racks', '', { eager: true, sizes: '100vw' })}</div>
   <div class="wrap cat-hero">
     <div>
       ${C.crumbs([{ label: s('nav.products'), href: 'products/' }, { label: L(c.name), href: path }])}
-      <p class="idx rise">${brands.join(' · ')}</p>
       <h1 class="rise">${L(c.name)}</h1>
-      <p class="lede rise rise-d1">${s('catIntro.' + c.slug)}</p>
-      ${PACKS[c.slug] ? h`<p class="cat-pack rise rise-d1"><span class="idx">${s('pack.k')}</span><strong>${c.slug === 'grease' ? 'Mobil · ' : ''}${packText(PACKS[c.slug])}</strong><span>${s(c.slug === 'grease' ? 'pack.leadGrease' : 'pack.leadLube')}</span></p>` : ''}
-      <div class="actions rise rise-d2">${C.waBtn(s('common.waStock'), wa.link([t('msg.hello'), t('msg.availability'), `- ${L(c.name)}`, '', `${t('msg.page')}: ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]), 'red')}</div>
+      <p class="lede rise rise-d1">${s('catShort.' + c.slug)}</p>
     </div>
-    <div class="cat-hero-img rise rise-d2"><img src="${catImg(c.slug)}" alt=""${catDims(c.slug)} fetchpriority="high"></div>
   </div>
 </header>
 ${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map((p) => C.productCard(p)), path) : browser(c.slug, items, path)}
+<section class="sec sec-tight cat-about"><div class="wrap">
+  <p>${s('catIntro.' + c.slug)}</p>
+  ${PACKS[c.slug] ? h`<p><b>${s('pack.k')}: ${c.slug === 'grease' ? 'Mobil · ' : ''}${packText(PACKS[c.slug])}.</b> ${s(c.slug === 'grease' ? 'pack.leadGrease' : 'pack.leadLube')}</p>` : ''}
+  <ul class="tags"><li><a href="${ctx.url(`resources/${GUIDE[c.slug]}/`)}">${s('nav.productGuides')}: ${L(c.name)}</a></li><li><a href="${ctx.url('machines/')}">${s('nav.findMachine')}</a></li></ul>
+</div></section>
 ${c.slug === 'tires' ? h`<section class="sec sec-tight light2"><div class="wrap"><h2 class="h-s">${s('sz.bySize')}</h2><ul class="tags">${SZ.LIST.map((x) => h`<li><a href="${SZ.href(x)}">${x}</a></li>`)}</ul></div></section>` : ''}
 ${c.slug === 'batteries' ? require('../lib/vehicles').strip() : ''}
-${c.slug === 'grease' ? h`<section class="sec light2"><div class="wrap">${require('../lib/cases').caseStudies({ cat: 'grease' })}</div></section>` : ''}
-${c.slug === 'lubricants' ? h`<section class="sec light2"><div class="wrap">${require('../lib/cases').caseStudies()}</div></section>` : ''}`;
+${c.slug === 'grease' ? h`<section class="sec light2"><div class="wrap">${C.fold(s('svc.pubH'), null, require('../lib/cases').caseStudies({ cat: 'grease', head: false }))}</div></section>` : ''}
+${c.slug === 'lubricants' ? h`<section class="sec light2"><div class="wrap">${C.fold(s('svc.pubH'), null, require('../lib/cases').caseStudies({ head: false }))}</div></section>` : ''}`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
-  return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug) }) };
+  return { path, html: page({ title: `${L(c.name)} · ${brands.slice(0, 4).join(', ')}`, description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug), waFab: ask }) };
 }
 
 // Source line and manufacturer data tables (typical properties, sizes, fitment).
@@ -157,7 +160,7 @@ function detail(p) {
   const cat = categories.find((c) => c.slug === p.category);
   const brand = C.brandName(p.brand);
   const sameGroup = products.filter((x) => x.category === p.category && x.group === p.group && x.id !== p.id);
-  const related = [...sameGroup, ...products.filter((x) => x.category === p.category && x.group !== p.group && x.id !== p.id)].slice(0, 4);
+  const related = [...sameGroup, ...products.filter((x) => x.category === p.category && x.group !== p.group && x.id !== p.id)].slice(0, 3);
   const tds = p.tds && sources.find((x) => x.id === p.tds);
   const apps = L(p.applications); const feats = L(p.features);
   const cr = [{ label: s('nav.products'), href: 'products/' }, { label: L(cat.name), href: `products/${cat.slug}/` }, { label: p.model, href: path }];
@@ -210,7 +213,7 @@ ${require('../lib/cases').CASES.some((x) => x.products.includes(p.slug)) ? h`<se
     ${p.industries.length ? h`<h2 class="h-s" style="margin:40px 0 16px">${t('pd.industries')}</h2><ul class="chips">${p.industries.map((i) => h`<li><a href="${require('../lib/indgroups').href(i)}">${L(industries.find((x) => x.slug === i).name)}</a></li>`)}</ul>` : ''}
   </aside>
 </div></section>
-${related.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHead(t('pd.related'), null, { href: ctx.url(`products/${cat.slug}/`), label: L(cat.name) })}<div class="pgrid">${related.map((r) => C.productCard(r))}</div></div></section>` : ''}`;
+${related.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHead(t('pd.related'), null, { href: ctx.url(`products/${cat.slug}/`), label: L(cat.name) })}<div class="pgrid rows">${related.map((r) => C.productCard(r))}</div></div></section>` : ''}`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: s('nav.home'), href: '' }, ...cr].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: ctx.abs(c.href) })) },
     { '@context': 'https://schema.org', '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: brand }, category: L(cat.name), description: L(p.label), url: ctx.abs(path), ...(p.image ? { image: ctx.site + ctx.asset('img/' + p.image.src) } : {}) },

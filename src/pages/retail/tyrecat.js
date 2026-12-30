@@ -81,7 +81,7 @@ function overview(line, D) {
   ];
   return lineCatalog({
     line, path, h1: L(line.name), lead: `${L(tx(D, 'lead'))} ${f(X.stat, { p: D.patterns.length, s: total })}.`,
-    heroImg: D.HERO || 'retail/hankook-laufenn/hk-k135', tabsList: TABS(), facets, items, ask: shopMsg(path, tx(D, 'askLine')),
+    tabsList: TABS(), facets, items, ask: shopMsg(path, tx(D, 'askLine')),
     searchPh: tx(D, 'searchPh'),
     sourcesHtml: sourceList(D.SOURCES || ['src-cph-stock-hankook-laufenn', 'src-hankook-id-web', 'src-hankook-us-catalog-2025', 'src-laufenn-id-web', 'src-laufenn-catalog-2024']),
   });
