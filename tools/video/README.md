@@ -21,3 +21,12 @@ python qc.py 2-tambang
 - Photo credits on screen are required by the Wikimedia licences. Do not remove them.
 - No prices, stock or delivery claims. Machine films end with the "saran" remark.
 - Rendered files are not kept in the repo.
+
+## Voice and Music
+
+Everything runs offline and free. Do not use a paid voice or music service (owner's rule, 2026-12-30).
+
+- `vo.json` holds the narration, one line per scene, and the voice (0 to 4 female, 5 to 9 male). `python vo.py 2-tambang` speaks it with Supertonic 3, checks each take with Whisper and writes `au/2-tambang.vo.wav`. Needs `pip install sherpa-onnx soundfile` and two models from the sherpa-onnx releases on GitHub, unpacked into `models/st/` (`sherpa-onnx-supertonic-3-tts-int8-2026-05-11`) and `models/wh/` (`sherpa-onnx-whisper-small`).
+- `python music.py 2-tambang:tegas` composes the bed. Styles: `korporat`, `tegas`, `santai`.
+- `bash mix.sh 2-tambang au/2-tambang.tegas.wav au/2-tambang.vo.wav OUT.mp4` lowers the music under the voice. `python hear.py OUT.mp4` transcribes the result.
+- Say "Catur Putraharmonis" without "PT" in front: the voice slurs "PT Catur".

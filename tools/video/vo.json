@@ -1,0 +1,114 @@
+{
+ "1-utama-cph": {
+  "voice": 6,
+  "music": "korporat",
+  "lines": [
+   "Catur Putraharmonis. Distributor ban dan pelumas untuk Indonesia Timur.",
+   "Di Makassar sejak seribu sembilan ratus tujuh puluh dua.",
+   "Kami memasok ban, pelumas, gemuk dan aki.",
+   "Dari merek yang sudah Anda kenal.",
+   "Lima gudang kami ada di Jakarta, Makassar, Kendari, Morowali dan Palu.",
+   "Luas totalnya lebih dari lima puluh ribu meter persegi.",
+   "Untuk tambang,",
+   "smelter,",
+   "pelabuhan,",
+   "dan perkebunan.",
+   "Termasuk ban besar untuk alat berat.",
+   "Tim teknis kami memeriksa ban dan oli di lokasi Anda.",
+   "Perusahaan ini sudah menjadi pelanggan kami.",
+   "Sebutkan unit, ukuran dan lokasi Anda lewat WhatsApp."
+  ]
+ },
+ "2-tambang": {
+  "voice": 6,
+  "music": "tegas",
+  "lines": [
+   "Ban dan pelumas untuk tambang, dari Catur Putraharmonis.",
+   "Untuk ekskavator: oli hidrolik, oli mesin, gemuk dan oli final drive dari Mobil.",
+   "Untuk wheel loader: ban Maxam, oli hidrolik, oli transmisi dan gemuk.",
+   "Ukuran bannya dua puluh sembilan setengah, ring dua lima.",
+   "Di dalam ban radial ada tapak, sabuk baja, karkas baja, dan lapisan dalam yang menahan angin.",
+   "Untuk tipper tambang: ban Westlake, oli mesin, oli hidrolik dan oli gardan.",
+   "Untuk motor grader: ban Maxam, oli hidrolik, oli transmisi dan aki.",
+   "Untuk bulldozer: oli mesin, hidrolik, transmisi dan gemuk.",
+   "Kami punya lima gudang, empat di antaranya di Sulawesi.",
+   "Sebutkan unit dan ukuran ban Anda lewat WhatsApp."
+  ]
+ },
+ "3-smelter": {
+  "voice": 6,
+  "music": "tegas",
+  "lines": [
+   "Smelter berjalan siang dan malam, dalam panas dan debu.",
+   "Untuk kiln dan konveyor, kami memasok gemuk bearing dan oli gearbox untuk beban berat.",
+   "Untuk motor listrik, hidrolik dan kompresor, ada pelumas khusus dari Mobil.",
+   "Ban dan oli untuk wheel loader juga dari kami.",
+   "Kondisi oli dipantau lewat analisis sampel.",
+   "Gudang kami di Morowali seluas delapan ribu meter persegi.",
+   "Perusahaan nikel ini sudah menjadi pelanggan kami.",
+   "Sebutkan mesin dan titik pelumasannya lewat WhatsApp."
+  ]
+ },
+ "4-bus-dan-truk": {
+  "voice": 6,
+  "music": "korporat",
+  "lines": [
+   "Ban, oli dan aki untuk bus dan truk Anda.",
+   "Untuk bus antarkota: ban, oli mesin, oli transmisi dan aki.",
+   "Pilihan bannya dari Westlake, Hankook dan Dunlop.",
+   "Untuk truk kargo: ban biasa atau radial, oli mesin dan oli gardan.",
+   "Untuk truk enam roda: ban, oli mesin, gemuk dan aki.",
+   "Juga untuk pikap dan angkutan kota.",
+   "Servis di Bengkel Mahaputra, lima lokasi di Makassar.",
+   "Sebutkan armada dan ukuran ban lewat WhatsApp."
+  ]
+ },
+ "5-untuk-toko": {
+  "voice": 0,
+  "music": "santai",
+  "lines": [
+   "Kami memasok toko dan bengkel.",
+   "Untuk ban, ada Dunlop, Falken, Hankook, Laufenn dan Michelin.",
+   "Oli Mobil untuk mesin bensin dan diesel.",
+   "Aki untuk mobil, motor, truk dan alat berat.",
+   "Suku cadang Aspira: rem, filter, suspensi dan penggerak.",
+   "Kirim nama toko, kota dan daftar barang. Kami konfirmasi stok dan harganya.",
+   "Barang dikirim atau diambil dari gudang kami.",
+   "Kirim daftar kebutuhan toko Anda lewat WhatsApp."
+  ]
+ },
+ "6-layanan": {
+  "voice": 0,
+  "music": "santai",
+  "lines": [
+   "Tim teknis kami datang ke lokasi kerja Anda.",
+   "Untuk ban, kami periksa tapak, tekanan angin dan biaya per kilometer.",
+   "Untuk oli, sampel diambil dari unit lalu diuji di laboratorium.",
+   "Hasilnya berupa tren yang mudah dibaca.",
+   "Kami juga melakukan inspeksi, studi pabrik dan dukungan lapangan.",
+   "Mekanik Anda juga bisa kami latih.",
+   "Mulai dengan menyebutkan unit dan lokasi. Setelah itu Anda menerima rekomendasi dan penawaran tertulis.",
+   "Minta kunjungan teknis lewat WhatsApp."
+  ]
+ },
+ "utama-f": {
+  "voice": 0,
+  "music": "korporat",
+  "lines": [
+   "Catur Putraharmonis. Distributor ban dan pelumas untuk Indonesia Timur.",
+   "Di Makassar sejak seribu sembilan ratus tujuh puluh dua.",
+   "Kami memasok ban, pelumas, gemuk dan aki.",
+   "Dari merek yang sudah Anda kenal.",
+   "Lima gudang kami ada di Jakarta, Makassar, Kendari, Morowali dan Palu.",
+   "Luas totalnya lebih dari lima puluh ribu meter persegi.",
+   "Untuk tambang,",
+   "smelter,",
+   "pelabuhan,",
+   "dan perkebunan.",
+   "Termasuk ban besar untuk alat berat.",
+   "Tim teknis kami memeriksa ban dan oli di lokasi Anda.",
+   "Perusahaan ini sudah menjadi pelanggan kami.",
+   "Sebutkan unit, ukuran dan lokasi Anda lewat WhatsApp."
+  ]
+ }
+}
