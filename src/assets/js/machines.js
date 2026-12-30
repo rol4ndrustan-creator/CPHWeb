@@ -111,7 +111,7 @@
     view.addEventListener('pointermove', function (e) { if (x0 !== null) set(p0 + (e.clientX - x0) / view.clientWidth); }); ['pointerup', 'pointercancel'].forEach(function (k) { view.addEventListener(k, function () { x0 = null; }); });
     return { go: function () { if (!reduce && !saver) load(sweep); }, stop: halt };
   }
-  $$('[data-stage]').forEach(function (st) {
+  $$('[data-ind-stage]').forEach(function (st) {
     var btn = $$('[data-st]', st), sc = $$('[data-scene]', st), pause = $('[data-st-pause]', st), cur = 0, timer = 0, on = false, auto = !reduce && !saver && sc.length > 1;
     var turns = sc.map(function (x) { var b = $('[data-turn]', x); return b ? turner(b) : null; });
     function next() { clearTimeout(timer); if (auto && on) timer = setTimeout(function () { show((cur + 1) % sc.length); }, 6500); }

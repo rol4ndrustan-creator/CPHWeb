@@ -50,7 +50,7 @@ function photo(slug, key) {
 }
 function stage(slug) {
   const list = SCENES[slug].map((x) => { const [kind, a, b] = x.split(':'); return { kind, name: kind === 'three' ? L(THREE[a].name) : L(M.bySlug(a).short || M.bySlug(a).name), body: kind === 'three' ? three(a) : photo(a, b) }; });
-  return h`<div class="stage" data-stage>
+  return h`<div class="stage" data-ind-stage>
   <div class="st-bar"><div class="st-tabs" role="group" aria-label="${s('ind.stageL')}">${list.map((x, k) => h`<button type="button" data-st="${k}" aria-pressed="${k ? 'false' : 'true'}">${x.name}</button>`)}</div><button class="st-pause" type="button" data-st-pause hidden data-play="${s('ind.play')}" data-stop="${s('ind.pause')}" aria-label="${s('ind.pause')}"><span aria-hidden="true"></span></button></div>
   ${list.map((x, k) => h`<div class="st-scene" data-scene${k ? raw(' hidden') : ''}>${x.body}</div>`)}
   <p class="st-rem">${s('mc.remark')}</p>

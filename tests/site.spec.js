@@ -467,7 +467,7 @@ test.describe('Industry stage', () => {
   test('shows machines with products, switches scenes and turns the 3D model', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('id/industries/mining-construction/#mining');
-    const st = page.locator('#mining [data-stage]'); await st.scrollIntoViewIfNeeded();
+    const st = page.locator('#mining .stage'); await st.scrollIntoViewIfNeeded();
     await expect(st.locator('[data-scene]:visible .mp-row a')).not.toHaveCount(0);
     await st.locator('[data-st="1"]').click();
     await expect(st.locator('[data-st="1"]')).toHaveAttribute('aria-pressed', 'true');
@@ -480,7 +480,7 @@ test.describe('Industry stage', () => {
   test('power plants show the turbine and link to the power plant oil page; no motion when reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('id/industries/plants-power/#power');
-    const st = page.locator('#power [data-stage]'); await st.scrollIntoViewIfNeeded();
+    const st = page.locator('#power .stage'); await st.scrollIntoViewIfNeeded();
     await expect(st.locator('[data-st-pause]')).toBeHidden();
     await expect(st.locator('.st-view img').first()).toBeVisible();
     await expect(st.locator('a[href$="/products/lubricants/power-plant/"]')).toBeVisible();
