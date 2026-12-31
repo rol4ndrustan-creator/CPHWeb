@@ -89,9 +89,9 @@ function benefits() {
 
 function industriesHub() {
   const path = 'industries/';
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.industries'), href: path }], h1: s('home.industriesH'), lead: s('home.industriesLead'), photo: 'kendari-tire-yard' })}
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('ind.grpIdx'), null, null, '01')}
+  const body = h`${slimHead([{ label: s('nav.industries'), href: path }], s('home.industriesH'), s('home.industriesLead'), [], 'kendari-tire-yard')}
+<section class="p3-sec ih-sec"><div class="wrap">
+  <h2 class="sr-only">${s('ind.grpIdx')}</h2>
   <div class="grp-cards ind-grp">${IG.GROUPS.map((g, n) => h`<a class="grp-card rv rv-d${n + 1}" href="${u(`industries/${g.slug}/`)}">
     ${ST.cover(g)}
     <h2>${L(g.name)}</h2>
@@ -100,8 +100,8 @@ function industriesHub() {
     <span class="grp-tool">${C.icon(g.tool === 'needs' ? 'chat' : 'gauge')}${L(g.toolH)}</span>
     <span class="link">${s('common.learnMore')}${C.icon('arrow')}</span>
   </a>`)}</div>
+  ${moreRow([['ih-ben', s('ind.benH'), benefits()], ['ih-flow', s('ind.flowH'), h`<ol class="flow flow-4" data-flow>${SITE.ind.flow.map((f, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="flow-ic">${C.icon(f.icon)}</span><span class="flow-n">${String(k + 1).padStart(2, '0')}</span><h3>${L(f.t)}</h3><p>${L(f.d)}</p></li>`)}</ol>`]])}
 </div></section>
-<section class="sec"><div class="wrap folds">${C.fold(s('ind.benH'), null, benefits())}${C.fold(s('ind.flowH'), null, h`<ol class="flow flow-4" data-flow>${SITE.ind.flow.map((f, k) => h`<li class="rv rv-d${k % 3 + 1}"><span class="flow-ic">${C.icon(f.icon)}</span><span class="flow-n">${String(k + 1).padStart(2, '0')}</span><h3>${L(f.t)}</h3><p>${L(f.d)}</p></li>`)}</ol>`)}</div></section>
 <script>(function(){var m=${raw(JSON.stringify(Object.fromEntries(industries.map((i) => [i.slug, IG.href(i.slug)]))))},k=location.hash.slice(1);if(m[k])location.replace(m[k]);})();</script>`;
   return { path, html: page({ title: s('nav.industries'), description: s('home.industriesLead'), path, section: 'industries', body }) };
 }
@@ -292,6 +292,8 @@ function proof(pf) {
   </aside>`;
 }
 
+// Services whose sample is our own drawing; the sample report opens below it.
+const DRAW = { 'lubricant-selection': require('../lib/drawings').lubePoints, 'tire-management': require('../lib/drawings').tirePoints };
 function svcPanel(x, n) {
   const S = PG.solutions;
   const sh = SHOW[x.slug], r = REAL[x.slug];
@@ -305,11 +307,11 @@ function svcPanel(x, n) {
     <ul class="svp-get">${r.get.map(([tt, dd]) => h`<li><strong>${L(tt)}</strong><small>${L(dd)}</small></li>`)}</ul>
     <p class="small muted"><strong>${L(S.limitsH)}:</strong> ${L(x.limits)}</p>
   </div>
-  <figure class="mock-stage" role="img" aria-label="${s('svc.sample')}: ${L(sh.h)}">
+  ${DRAW[x.slug] ? h`${DRAW[x.slug]()}<details class="more svp-ex"><summary>${s('svc.sample')}: ${L(sh.pts[1])}</summary>` : ''}<figure class="mock-stage" role="img" aria-label="${s('svc.sample')}: ${L(sh.h)}">
     <div aria-hidden="true">${raw(mocks(x.slug))}</div>
     <ol class="svc-pts svc-key">${sh.pts.map((pt, k) => h`<li data-pt="${k + 1}" tabindex="0"><span class="pt-n">${k + 1}</span><span>${L(pt)}</span></li>`)}</ol>
     <figcaption>${s('svc.sampleNote')}</figcaption>
-  </figure>
+  </figure>${DRAW[x.slug] ? raw('</details>') : ''}
   ${proof(r.proof)}
 </div>`;
 }

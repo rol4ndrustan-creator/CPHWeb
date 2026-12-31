@@ -747,3 +747,27 @@ test.describe('compact pages, step 5', () => {
     await page.locator('[data-bv-ms]').selectOption('Honda'); await expect(cards.first()).toContainText('Honda'); await expect(page).toHaveURL(/m=Honda/);
   });
 });
+
+// Our own drawings (src/lib/drawings.js): power plant, two services, three guides, industries overview.
+test.describe('drawings', () => {
+  for (const lang of ['id', 'en', 'zh-cn']) test(`${lang}: a point on the power plant opens its oil, and the full list stays on the page`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 800 }); await page.goto(`${lang}/products/lubricants/power-plant/`);
+    const st = page.locator('.dw-stage'); await expect(st.locator('.pp:visible')).toHaveCount(1);
+    for (const n of [2, 4, 6, 8]) { await st.locator(`.sg-dot[data-pt="${n}"]`).click(); await expect(st.locator(`#pw-${n}`)).toBeVisible(); await expect(st.locator('.pp:visible')).toHaveCount(1); await expect(st.locator('.dw-pic')).toHaveAttribute('data-on', String(n)); }
+    await page.locator('[aria-controls="pw-list"]').click(); await expect(page.locator('#pw-list .sl tbody tr').first()).toBeVisible();
+    expect(await page.locator('#pw-list .sl tbody tr').count()).toBeGreaterThan(8);
+  });
+  for (const [p, id] of [['services/lubrication/', 'lb'], ['services/tires/', 'tr']]) test(`${p}: six points change the text and the sample report opens`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(`id/${p}`);
+    const d = page.locator('.dw'); await expect(d.locator('.dw-c button')).toHaveCount(6);
+    for (const n of [3, 6]) { await d.locator(`.dw-c [data-pt="${n}"]`).click(); await expect(d.locator(`#${id}-${n}`)).toBeVisible(); await expect(d.locator('.pp-t.on')).toHaveCount(1); await expect(d.locator(`.sg-dot[data-pt="${n}"]`)).toHaveAttribute('aria-pressed', 'true'); }
+    const ex = page.locator('.svp-ex'); await expect(ex.locator('.mock-stage')).toBeHidden(); await ex.locator('summary').click(); await expect(ex.locator('.mock-stage')).toBeVisible();
+  });
+  test('guides show their figure and keep their text; industries overview opens its two blocks', async ({ page }) => {
+    await page.goto('en/resources/tire-inspection-checklist/'); await expect(page.locator('.fg-w li')).toHaveCount(3); await expect(page.locator('.ar-g')).toContainText('Tire life can only be compared');
+    await page.goto('en/resources/cheap-or-good-tires/'); await expect(page.locator('.fg-c li')).toHaveCount(3); await expect(page.locator('.fg')).toContainText('1.6'); await expect(page.locator('.ar-g')).toContainText('The result can also go the other way');
+    await page.goto('en/resources/engine-oil-api-categories/'); await expect(page.locator('.fg-l li')).toHaveCount(5); await expect(page.locator('.ar-g')).toContainText('The reverse is not true');
+    await page.goto('id/industries/'); await expect(page.locator('.grp-card')).toHaveCount(3);
+    for (const k of ['ih-ben', 'ih-flow']) { await page.locator(`[aria-controls="${k}"]`).click(); await expect(page.locator(`#${k}`)).toBeVisible(); }
+  });
+});

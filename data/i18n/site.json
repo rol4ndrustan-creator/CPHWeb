@@ -3585,7 +3585,9 @@
       "id": "Jenis unit, merek dan model",
       "zh": "设备类型、品牌和型号"
     },
-    "tableH": {
+    "fullH": { "en": "Full list of oils", "id": "Daftar lengkap oli", "zh": "完整油品清单" },
+   "alts": { "en": "Also for this", "id": "Pilihan lain", "zh": "其他选择" },
+   "tableH": {
       "en": "Oil by power plant equipment",
       "id": "Oli per peralatan pembangkit",
       "zh": "按电厂设备选油"

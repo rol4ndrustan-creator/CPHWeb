@@ -78,9 +78,14 @@ function article(a) {
   const msg = wa.link([t('msg.hello'), L(a.title), '', `${t('msg.page')}: ${ctx.pub(path)}`]);
   // The text is laid out as short blocks, one per heading, next to the other guides.
   const blocks = L(a.body).reduce((out, b) => { if (b.h || !out.length) out.push([]); out[out.length - 1].push(b); return out; }, []);
+  // Guides with a figure: it takes the place of the block(s) it draws.
+  const D = require('../lib/drawings'); const para = (b) => h`<p>${b.p}</p>`; let fig = '';
+  if (a.slug === 'tire-inspection-checklist') fig = D.wear(blocks.shift().map(para));
+  if (a.slug === 'engine-oil-api-categories') fig = D.ladder();
+  if (a.slug === 'cheap-or-good-tires') { const [intro, example] = blocks.splice(0, 2); fig = D.cost(intro.map(para), example.filter((b) => b.p).slice(1).map(para)); }
   const body = h`${require('./shared').slimHead([{ label: s('nav.resources'), href: 'resources/' }, { label: L(a.title), href: path }], L(a.title), L(a.summary), [], ART_PHOTO[a.topic])}
 <article class="p3-sec"><div class="wrap ar">
-  <div class="ar-g">${blocks.map((bs) => h`<section>${bs.map((b) => (b.h ? h`<h2>${b.h}</h2>` : b.list ? h`<ul>${b.list.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>${b.p}</p>`))}</section>`)}</div>
+  <div class="ar-g">${fig}${blocks.map((bs) => h`<section>${bs.map((b) => (b.h ? h`<h2>${b.h}</h2>` : b.list ? h`<ul>${b.list.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>${b.p}</p>`))}</section>`)}</div>
   <aside class="ar-s">
     <p>${C.waBtn(s('common.waTech'), msg, 'wa')}</p>
     <h2>${s('res.moreH')}</h2>

@@ -101,6 +101,11 @@
     view.addEventListener('pointermove', function (e) { if (x0 !== null) set(p0 + (e.clientX - x0) / view.clientWidth); }); ['pointerup', 'pointercancel'].forEach(function (k) { view.addEventListener(k, function () { x0 = null; }); });
     return { go: function () { if (!reduce && !saver) load(sweep); }, stop: halt };
   }
+  // Our own drawings: a point or its button lights up the part and opens its text.
+  $$('[data-dw]').forEach(function (x) { var pic = $('.dw-pic', x);
+    $$('[data-pt]', x).forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-pt'), id = b.getAttribute('aria-controls'); pic.setAttribute('data-on', n);
+      $$('[data-pt]', x).forEach(function (y) { y.setAttribute('aria-pressed', y.getAttribute('data-pt') === n); }); $$('.pp, .pp-t', x).forEach(function (y) { y.classList.toggle('on', y.id === id); }); }); });
+  });
   $$('[data-ind-stage]').forEach(function (st) {
     var btn = $$('[data-st]', st), sc = $$('[data-scene]', st), pause = $('[data-st-pause]', st), cur = 0, timer = 0, on = false, auto = !reduce && !saver && sc.length > 1;
     var turns = sc.map(function (x) { var b = $('[data-turn]', x); return b ? turner(b) : null; });

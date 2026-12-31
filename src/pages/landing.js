@@ -9,7 +9,7 @@ const M = require('../lib/machines');
 const SZ = require('../lib/sizes');
 const IG = require('../lib/indgroups');
 const { rank } = require('../lib/order');
-const { linkLine } = require('./shared');
+const { linkLine, moreRow } = require('./shared');
 const { page, catImg } = require('../lib/layout');
 const industries = require('../../data/industries.json');
 const categories = require('../../data/categories.json');
@@ -121,16 +121,18 @@ function powerPage() {
     jsonld: [crumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'ItemList', name: s('pw.h1'), itemListElement: all.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: C.fullName(p), url: ctx.site + C.productUrl(p) })) }],
     body: h`<header class="md lp dark"><div class="wrap md-in">
   <div class="md-copy">${C.crumbs(crumbs)}<h1>${s('pw.h1')}</h1><p class="lede">${s('pw.lead')}</p><div class="md-act">${send}</div></div>
-  <ul class="lp-pics" aria-hidden="true">${all.filter((p) => p.image).slice(0, 3).map((p) => h`<li>${C.img(p.image.src, '', { eager: true, sizes: '260px' })}</li>`)}</ul>
+  <ul class="lp-pics" aria-hidden="true">${rows.slice(0, 3).map((r) => r.list[0]).map((p) => h`<li>${C.img(p.image.src, '', { eager: true, sizes: '260px' })}</li>`)}</ul>
 </div></header>
 <section class="sec sec-tight" aria-labelledby="lp-h"><div class="wrap">
   <h2 id="lp-h" class="h-m">${s('pw.tableH')}</h2>
-  <div class="sl-wrap"><table class="sl"><thead><tr><th scope="col">${s('pw.thEq')}</th><th scope="col">${s('mc.thProduct')}</th><th scope="col">${s('sz.thUse')}</th></tr></thead><tbody>${rows.map((r) => r.list.map((p, i) => h`<tr><th scope="row">${i ? h`<span class="sr-only">${r.name}</span>` : r.name}</th><td><a class="sl-p" href="${C.productUrl(p)}"><span class="sl-img">${p.image ? C.img(p.image.src, '', { sizes: '64px' }) : ''}</span><b>${C.fullName(p)}</b></a></td><td class="sl-w">${L(p.label)}</td></tr>`))}</tbody></table></div>
-  <p class="small" style="margin-top:14px">${s('pw.other')}</p>
-  <div class="sl-foot"><p class="remark">${C.icon('info')}<span>${s('mc.remark')}</span></p>${send}</div>
+  ${require('../lib/stage').drawing('hall', 'pw', rows.map((r) => ({ cap: r.name, list: r.list })), s('pw.name'), path)}
+  ${moreRow([
+    ['pw-list', s('pw.fullH'), h`<div class="sl-wrap"><table class="sl"><thead><tr><th scope="col">${s('pw.thEq')}</th><th scope="col">${s('mc.thProduct')}</th><th scope="col">${s('sz.thUse')}</th></tr></thead><tbody>${rows.map((r) => r.list.map((p, i) => h`<tr><th scope="row">${i ? h`<span class="sr-only">${r.name}</span>` : r.name}</th><td><a class="sl-p" href="${C.productUrl(p)}"><span class="sl-img">${p.image ? C.img(p.image.src, '', { sizes: '64px' }) : ''}</span><b>${C.fullName(p)}</b></a></td><td class="sl-w">${L(p.label)}</td></tr>`))}</tbody></table></div>`],
+    ['pw-need', s('pw.needH'), h`<ul class="in-app">${L(ind.needs).map((x) => h`<li>${x}</li>`)}</ul><p>${send}</p>`],
+  ])}
+  <p class="small" style="margin:12px 0 0">${s('pw.other')}</p>
 </div></section>
 <section class="p3-sec md-links"><div class="wrap">
-  <div class="lp-rd"><h2>${s('pw.needH')}</h2><ul class="lp-need">${L(ind.needs).map((x) => h`<li>${x}</li>`)}</ul></div>
   ${linkLine(s('pw.relH'), [[IG.href('power'), L(ind.name)], [u('services/lubrication/'), s('pw.program')], [u('services/site-support/#field'), s('pw.field')], [u('resources/choosing-good-oil/'), s('pw.guideOil')]])}
   ${linkLine(s('mc.whH'), areaLinks())}
 </div></section>` }) };

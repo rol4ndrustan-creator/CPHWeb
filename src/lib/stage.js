@@ -42,6 +42,7 @@ function side(pts, id, on, about, path) {
       ${p ? h`<div class="pp-pic">${C.productVisual(p)}</div>` : h`<div class="pp-pic pp-none">${C.icon('gauge')}</div>`}
       <p class="pp-cap">${x.cap}</p><h3>${name}</h3>${p ? h`<p class="pp-lab">${L(p.label)}</p>` : ''}
       ${f.length ? h`<ul>${f.map((y) => h`<li>${y}</li>`)}</ul>` : ''}
+      ${x.alts && x.alts.length ? h`<p class="pp-alt"><b>${s('pw.alts')}:</b> ${x.alts.map((y) => h`<a href="${C.productUrl(y)}">${C.fullName(y)}</a>`)}</p>` : ''}
       <p class="pp-act">${C.waBtn(s('ind.ask'), link, 'wa')}${x.href ? h`<a class="btn btn-line" href="${x.href}"><span>${s('ind.detail')}</span></a>` : ''}</p>
     </article>`; })}</div>`;
 }
@@ -106,6 +107,13 @@ function stage(slug, path) {
   <p class="st-rem">${s('mc.remark')}</p>
 </div>`;
 }
+// One of our own drawings (drawings.js) as a stage. rows: { cap, list: [products] } in the order of its points.
+function drawing(key, id, rows, about, path) {
+  const D = require('./drawings');
+  const pts = rows.map((x, i) => ({ n: i + 1, cap: x.cap, p: x.list[0], alts: x.list.slice(1), href: C.productUrl(x.list[0]) }));
+  return h`<div class="stage dw-stage" data-dw><div class="st-scene"><div class="sg-l">${D.pic(key, id)}${chips(pts.map((x, i) => ({ ...x, cap: D.cap(key, i) })), id, 1)}</div>
+  ${side(pts, id, 1, about, path)}</div><p class="st-rem">${s('mc.remark')}</p></div>`;
+}
 // Picture on the industry group cards.
 const cover = (g) => { const k = { 'mining-construction': 'sany8x4', 'transport-plantation': 'ranger' }[g.slug]; return h`<span class="ig-pic" aria-hidden="true">${k ? V.plain({ photo: k, name: '' }) : C.img('parts/turbine/still', '', { w: 900, h: 576, sizes: '(max-width: 760px) 90vw, 30vw' })}</span>`; };
-module.exports = { stage, cover, SCENES, THREE };
+module.exports = { stage, drawing, cover, SCENES, THREE };
