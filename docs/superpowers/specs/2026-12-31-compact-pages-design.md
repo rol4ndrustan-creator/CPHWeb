@@ -26,3 +26,18 @@ Approved by the owner on 2026-12-31 from three sample pictures.
 - Awards (`about/awards/`): all trophy photos in one wall with a brand filter and a large photo. The large photo changes by itself, pauses on hover, stops when a visitor picks one and stands still under reduced motion. The full list stays, older awards open on tap.
 
 **Later:** Products, Bengkel Mahaputra and Resources, each with its own display.
+
+## Step 3: Products, brand pages, Bengkel Mahaputra, Resources, Customers, Contact
+
+Approved from samples on 2026-12-31. Each page answers one question in about one and a half laptop screens.
+
+| Page | Question | Display |
+|---|---|---|
+| Products | Do you have my size? | Dense grid, category chips, brand logos as filter; the chosen product beside it (phones: under its row) |
+| Brand page (new, 10) | What do you have from this brand? | One table: product, use, size or specification; the chosen product beside it |
+| Bengkel Mahaputra | How do I book? | Three steps: vehicle and service, workshop, message |
+| Resources | Where is the guide? | List of titles; the chosen one opens beside it (phones: under it) |
+| Customers | Do you serve my sector? | All logos on one still wall; a sector lights up its companies |
+| Contact | How do I ask? | Choices write the WhatsApp message; five offices beside it |
+
+Rules: nothing preselected on Contact; brand pages say "supplied by CPH", never "authorised distributor"; products without a photo say so; all pages show their content without JavaScript.

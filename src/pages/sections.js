@@ -5,6 +5,7 @@ const { L, t, s } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
 const { page } = require('../lib/layout');
+const { slimHead } = require('./shared');
 const PG = require('../../data/content/pages.json');
 const industries = require('../../data/industries.json');
 const services = require('../../data/services.json');
@@ -401,35 +402,44 @@ function serviceStub(x) {
 }
 
 // ---------------- Contact ----------------
+// Choices on the left write the WhatsApp message in the middle (data-msg-builder in site.js); offices on the right.
+const TC = (en, id, zh) => ({ en, id, zh });
+const KO = {
+  lead: TC('Pick what you need. The WhatsApp message writes itself; check it and send.', 'Pilih kebutuhan Anda. Pesan WhatsApp tersusun sendiri, tinggal cek dan kirim.', '选择您的需求，WhatsApp 消息会自动生成，核对后发送即可。'),
+  needH: TC('What Do You Need?', 'Apa yang Anda Butuhkan?', '您需要什么？'), msgH: TC('Your Message', 'Pesan Anda', '您的消息'), officeH: TC('Warehouses and Offices', 'Gudang dan Kantor', '仓库与办公室'),
+  prod: TC('Product', 'Produk', '产品'), use: TC('Used in', 'Dipakai di', '使用场所'), size: TC('Size or type, and quantity', 'Ukuran atau tipe, dan jumlah', '规格或型号及数量'), sizePh: TC('29.5R25, 4 tires', '29.5R25, 4 ban', '29.5R25，4 条'),
+  prods: [TC('Tires', 'Ban', '轮胎'), TC('Lubricants', 'Pelumas', '润滑油'), TC('Grease', 'Gemuk', '润滑脂'), TC('Batteries', 'Aki', '蓄电池'), TC('Technical service', 'Layanan teknis', '技术服务')],
+  uses: [TC('Mine', 'Tambang', '矿山'), TC('Smelter', 'Smelter', '冶炼厂'), TC('Trucks and buses', 'Truk dan bus', '卡车与客车'), TC('Port', 'Pelabuhan', '港口'), TC('Plantation', 'Perkebunan', '种植园'), TC('Shop', 'Toko', '门店')],
+  ask: TC('Please send availability and a quotation.', 'Mohon info ketersediaan dan penawaran.', '请告知供货情况并报价。'),
+  who: TC('Your name and company (optional)', 'Nama dan perusahaan (opsional)', '姓名和公司（可选）'),
+};
 function contact() {
   const K = PG.contact;
   const path = 'contact/';
   const dir = (b) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(['PT Catur Putraharmonis', ...b.address].join(', '))}`;
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.contact'), href: path }], h1: L(K.h1), lead: L(K.lead), photo: 'makassar-branch-frontage' })}
-<section class="sec"><div class="wrap contact">
-  <div style="display:grid;gap:40px;align-content:start">
-    <div class="wa-card grain rv">
-      <p class="idx">WhatsApp</p>
-      <p class="wa-num"><a href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${wa.display}</a></p>
-      <p style="margin:0;color:#B4B7BC">${s('contact.waLead')}</p>
-      <p class="actions">${C.waBtn(s('common.waDiscuss'), wa.msg.general(path), 'red')}</p>
-      <p class="small" style="margin:0;color:var(--mid)">${s('common.waNote')}</p>
-      <p style="margin:12px 0 0;border-top:1px solid var(--line-d);padding-top:16px"><span class="small" style="color:var(--mid)">${L(K.emailH)}</span><br><a href="mailto:${company.email.value}">${company.email.value}</a></p>
+  const opts = (name, type, list) => h`<div class="ko-o">${list.map((x) => h`<label><input type="${type}" name="${name}" value="${L(x)}"><span>${L(x)}</span></label>`)}</div>`;
+  const body = h`${slimHead([{ label: s('nav.contact'), href: path }], L(K.h1), L(KO.lead))}
+<section class="p3-sec"><div class="wrap">
+  <form class="ko" data-msg-builder novalidate data-wa="${wa.NUMBER}" data-hello="${t('msg.hello')}" data-ask="${L(KO.ask)}" data-l-prod="${L(KO.prod)}" data-l-use="${L(KO.use)}" data-l-need="${L(KO.size)}" data-l-company="${L(K.fCompany)}" data-l-name="${L(K.fName)}" data-l-site="${L(K.fSite)}">
+    <div class="ko-c"><h2>${L(KO.needH)}</h2>
+      <fieldset><legend>${L(KO.prod)}</legend>${opts('prod', 'checkbox', KO.prods)}</fieldset>
+      <fieldset><legend>${L(KO.use)}</legend>${opts('use', 'radio', KO.uses)}</fieldset>
+      <div class="p3-f"><label for="m-need">${L(KO.size)} <small class="muted">(${t('common.required')})</small></label><textarea id="m-need" name="need" rows="2" placeholder="${L(KO.sizePh)}" required aria-describedby="m-need-e"></textarea><p class="f-err" id="m-need-e" hidden>${L(K.fErr)}</p></div>
+      <div class="p3-f"><label for="m-site">${L(K.fSite)}</label><input id="m-site" name="site" placeholder="Morowali"></div>
+      <details class="ko-m"><summary>${L(KO.who)}${C.icon('plus')}</summary><div class="p3-f"><label for="m-name">${L(K.fName)}</label><input id="m-name" name="name" autocomplete="name"></div><div class="p3-f"><label for="m-co">${L(K.fCompany)}</label><input id="m-co" name="company" autocomplete="organization"></div></details>
     </div>
-    <form class="form rv" data-msg-builder novalidate data-wa="${wa.NUMBER}" data-hello="${t('msg.hello')}" data-l-company="${L(K.fCompany)}" data-l-name="${L(K.fName)}" data-l-site="${L(K.fSite)}">
-      <h2 class="h-m">${L(K.builderH)}</h2><p class="muted" style="margin:0">${L(K.builderLead)}</p>
-      <div class="f"><label for="m-need">${L(K.fNeed)} <small class="muted">(${t('common.required')})</small></label><textarea id="m-need" name="need" rows="4" placeholder="${L(K.fNeedPh)}" required aria-describedby="m-need-e"></textarea><p class="f-err" id="m-need-e" hidden>${L(K.fErr)}</p></div>
-      <div class="f"><label for="m-co">${L(K.fCompany)} <small class="muted">(${t('common.optional')})</small></label><input id="m-co" name="company" autocomplete="organization"></div>
-      <div class="f"><label for="m-name">${L(K.fName)} <small class="muted">(${t('common.optional')})</small></label><input id="m-name" name="name" autocomplete="name"></div>
-      <div class="f"><label for="m-site">${L(K.fSite)} <small class="muted">(${t('common.optional')})</small></label><input id="m-site" name="site"></div>
-      <p><button class="btn btn-wa" type="submit">${C.icon('chat')}<span>${L(K.fSend)}</span></button></p>
-    </form>
-  </div>
-  <aside>
-    <h2 class="h-m rv" style="margin-bottom:20px">${L(K.branchesH)}</h2>
-    <ul class="addr">${branches.map((b) => h`<li class="rv"><strong>${b.city}</strong><span class="muted">${L(b.role)}</span><span>${b.address.map((l) => l.replace(b.province.en, L(b.province))).join(', ')}</span><a class="link" href="${dir(b)}" target="_blank" rel="noopener">${s('about.directions')}${C.icon('ext')}</a></li>`)}</ul>
-    <figure class="rv-img" style="margin-top:32px">${C.img('morowali-office-exterior', L({ en: 'CPH Morowali office', id: 'Kantor CPH Morowali', zh: 'CPH 莫罗瓦利办公室' }))}</figure>
-  </aside>
+    <div class="ko-c"><h2>${L(KO.msgH)}</h2>
+      <div class="p3-chat"><p data-preview aria-live="polite">${t('msg.hello')}
+
+${L(KO.ask)}</p></div>
+      <button class="btn btn-wa" type="submit">${C.icon('chat')}<span>${L(K.fSend)}</span></button>
+      <p class="small muted">${s('common.waNote')}</p>
+      <p class="ko-n"><a href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>${wa.display}</a><a href="mailto:${company.email.value}">${company.email.value}</a></p>
+    </div>
+    <div class="ko-c"><h2>${L(KO.officeH)}</h2>
+      <ul class="ko-l">${branches.map((b) => h`<li><b>${b.city}</b><a href="${dir(b)}" target="_blank" rel="noopener" aria-label="${s('about.directions')}: ${b.city}">${s('about.directions')}</a><span>${L(b.role)}</span><address>${b.address.map((l) => l.replace(b.province.en, L(b.province))).join(', ')}</address></li>`)}</ul>
+    </div>
+  </form>
 </div></section>`;
   return { path, html: page({ title: L(K.title), description: L(K.lead), path, section: 'contact', body, noCta: true }) };
 }

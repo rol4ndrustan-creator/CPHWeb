@@ -114,7 +114,7 @@ test.describe('home', () => {
     const order = await page.locator('.hm section').evaluateAll((e) => e.map((x) => x.getAttribute('aria-labelledby')));
     expect(order.slice(0, 2)).toEqual(['hero-h', 'story-h']); expect(await page.locator('[data-part], .tools3, main [data-search]').count()).toBe(0);
     await page.goto('en/resources/');
-    const hrefs = await page.locator('.tools3 a').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(3);
+    const hrefs = await page.locator('.lx-a[aria-controls^="tool-"]').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(3);
     for (const x of hrefs) expect((await page.request.get(x)).status(), x).toBe(200);
   });
   test('reduced motion gets the still tire, not the sequence', async ({ browser, baseURL }) => {

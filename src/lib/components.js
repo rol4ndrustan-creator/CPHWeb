@@ -104,7 +104,7 @@ const specValue = (s) => {
 };
 
 // Product card. data-* attributes feed the client-side filter.
-const productCard = (p, { filterData = false } = {}) => {
+const productCard = (p, { filterData = false, more = null } = {}) => {
   const path = `products/${p.category}/${p.slug}/`;
   const key = p.specs.slice(0, 2);
   const fd = filterData ? raw(` data-category="${p.category}" data-f='${JSON.stringify({ brand: [p.brand], industry: p.industries, category: [p.category], ...Object.fromEntries(Object.entries(p.facets).filter(([, v]) => v).map(([k, v]) => [k, [v]])) }).replace(/'/g, '&#39;')}' data-text="${[p.model, brandName(p.brand), L(p.label), groupName(p), ...(p.sizes || [])].join(' ').toLowerCase().replace(/"/g, '')}"`) : '';
@@ -115,6 +115,7 @@ const productCard = (p, { filterData = false } = {}) => {
     <h3 class="pc-title"><a href="${productUrl(p)}">${p.model}</a></h3>
     <p class="pc-app">${L(p.label)}</p>
     ${key.length ? h`<dl class="pc-specs">${key.map((x) => h`<div><dt>${t('spec.' + x.key)}</dt><dd>${specValue(x)}</dd></div>`)}</dl>` : ''}
+    ${more && more.length ? h`<dl class="pc-more">${more.map(([k, v]) => h`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
   </div>
   <div class="pc-act">
     <a class="btn btn-line btn-sm" href="${productUrl(p)}"><span>${t('btn.details')}</span></a>

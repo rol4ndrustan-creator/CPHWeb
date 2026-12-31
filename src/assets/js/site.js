@@ -293,18 +293,59 @@ window.CPHpub = function (href) {
     }); });
   }
 
-  /* ---------- Contact message builder ---------- */
+  /* ---------- Customers: a sector lights up its companies ---------- */
+  var kx = $('[data-kx]');
+  if (kx) $$('[data-kx-f]', kx).forEach(function (b) { b.addEventListener('click', function () {
+    var g = b.getAttribute('data-kx-f');
+    $$('[data-kx-f]', kx).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    $$('.kx-w li', kx).forEach(function (x) { var on = x.getAttribute('data-g') === g; x.classList.toggle('dim', !!g && !on); x.classList.toggle('hi', !!g && on); });
+    $$('.kx-b', kx).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-kx-p') === g); });
+  }); });
+
+  /* ---------- Resources: a title in the list opens its text beside it; a link to the title opens it too ---------- */
+  var lx = $('[data-lx]');
+  if (lx) {
+    var lxA = $$('.lx-a', lx), lxN = w.matchMedia('(max-width: 959px)');
+    var lxOpen = function (id) { lxA.forEach(function (a) { var on = a.getAttribute('aria-controls') === id; a.setAttribute('aria-expanded', on); d.getElementById(a.getAttribute('aria-controls')).classList.toggle('on', on); }); };
+    lxA.forEach(function (a) { a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+      lxOpen(lxN.matches && a.getAttribute('aria-expanded') === 'true' ? '' : a.getAttribute('aria-controls'));
+      if (lxN.matches && a.getBoundingClientRect().top < 70) a.scrollIntoView();
+    }); });
+    var lxH = function () { var x = d.getElementById(location.hash.slice(1)); if (x && x.classList.contains('lx-p')) { lxOpen(x.id); (lxN.matches ? x.previousElementSibling : lx).scrollIntoView(); } };
+    if (lxN.matches) lxOpen(''); w.addEventListener('hashchange', lxH); lxH();
+  }
+
+  /* ---------- Brand pages: a row shows its product beside the table (wide screens); on phones the row opens the product ---------- */
+  var bp = $('[data-bp]');
+  if (bp) {
+    var bpAll = $('[data-bp-all]', bp); if (bpAll) { bp.classList.add('cut'); bpAll.addEventListener('click', function () { bp.classList.remove('cut'); bpAll.hidden = true; }); }
+    $$('[data-bp-row]', bp).forEach(function (r) { r.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || (e.target.closest('a') && !e.target.closest('th'))) return;
+      if (w.matchMedia('(max-width: 1023px)').matches) { if (!e.target.closest('a')) $('th a', r).click(); return; }
+      e.preventDefault();
+      $$('[data-bp-row]', bp).forEach(function (x) { x.classList.toggle('on', x === r); });
+      $$('.bp-p', bp).forEach(function (x) { x.classList.toggle('on', x.id === 'bp-' + r.getAttribute('data-bp-row')); });
+    }); });
+  }
+
+  /* ---------- Contact: choices write the WhatsApp message ---------- */
   var mb = $('[data-msg-builder]');
-  if (mb) mb.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = function (n) { return (mb.elements[n] && mb.elements[n].value || '').trim(); };
-    var err = $('#m-need-e');
-    if (!f('need')) { err.hidden = false; mb.elements.need.setAttribute('aria-invalid', 'true'); mb.elements.need.focus(); return; }
-    err.hidden = true; mb.elements.need.removeAttribute('aria-invalid');
-    var L = mb.dataset;
-    var lines = [L.hello, '', f('need'), '', f('company') ? L.lCompany + ': ' + f('company') : '', f('name') ? L.lName + ': ' + f('name') : '', f('site') ? L.lSite + ': ' + f('site') : ''].filter(function (x, i, a) { return x !== '' || (i > 0 && a[i - 1] !== ''); });
-    w.open('https://wa.me/' + L.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-  });
+  if (mb) {
+    var mbText = function () {
+      var L = mb.dataset, f = function (n) { return (mb.elements[n] && mb.elements[n].value || '').trim(); }, line = function (l, v) { return v ? l + ': ' + v : null; };
+      var prod = $$('[name=prod]:checked', mb).map(function (x) { return x.value; }).join(', ');
+      return [L.hello, '', line(L.lProd, prod), line(L.lUse, f('use')), line(L.lNeed, f('need')), line(L.lSite, f('site')), line(L.lName, f('name')), line(L.lCompany, f('company')), '', L.ask]
+        .filter(function (x) { return x !== null; }).filter(function (x, i, a) { return x !== '' || a[i - 1] !== ''; }).join('\n');
+    };
+    var mbDraw = function () { $('[data-preview]', mb).textContent = mbText(); if (mb.elements.need.value.trim()) { $('#m-need-e').hidden = true; mb.elements.need.removeAttribute('aria-invalid'); } };
+    mb.addEventListener('input', mbDraw); mb.addEventListener('change', mbDraw); mbDraw();
+    mb.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!mb.elements.need.value.trim()) { $('#m-need-e').hidden = false; mb.elements.need.setAttribute('aria-invalid', 'true'); mb.elements.need.focus(); return; }
+      w.open('https://wa.me/' + mb.dataset.wa + '?text=' + encodeURIComponent(mbText()), '_blank', 'noopener');
+    });
+  }
 })();
 
 /* =====================================================================

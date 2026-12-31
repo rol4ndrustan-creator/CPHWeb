@@ -285,7 +285,8 @@ test.describe('WhatsApp', () => {
     await page.locator('[data-ws-plan] button[type=submit]').click();
     await expect(page.locator('#ws-err')).toBeVisible();
     await page.locator('[data-ws-plan] input[name=svc]').first().check({ force: true });
-    await page.selectOption('#ws-branch', { label: 'Mahaputra Bandara' });
+    await page.locator('#ws-bandara label').click();
+    await expect(page.locator('[data-ws-plan] [data-preview]')).toContainText('Mahaputra Bandara'); await expect(page.locator('#ws-bandara a[href^="tel:"]')).toBeVisible();
     await page.locator('[data-ws-plan] button[type=submit]').click();
     const u = new URL(await page.evaluate(() => window.__u));
     expect(u.pathname).toBe('/6281524422887');
@@ -305,13 +306,15 @@ test.describe('WhatsApp', () => {
     await page.locator('[data-msg-builder] button[type=submit]').click();
     await expect(page.locator('#m-need-e')).toBeVisible();
     await page.locator('#m-need').fill('12 tires 11.00-20 for dump trucks');
-    await page.locator('#m-co').fill('PT Test');
+    await page.locator('[name=prod]').first().check({ force: true }); await page.locator('[name=use]').first().check({ force: true });
+    await expect(page.locator('[data-preview]')).toContainText('Product: Tires'); await expect(page.locator('[data-preview]')).toContainText('Used in: Mine');
+    await page.locator('.ko-m summary').click(); await page.locator('#m-co').fill('PT Test');
     // wa.me is not reached in tests: capture the URL the builder opens.
     await page.evaluate(() => { window.open = (u) => { window.__opened = u; }; });
     await page.locator('[data-msg-builder] button[type=submit]').click();
     const u = await page.evaluate(() => window.__opened);
     expect(u).toContain(WA);
-    expect(decodeURIComponent(u)).toContain('12 tires 11.00-20');
+    expect(decodeURIComponent(u)).toContain('12 tires 11.00-20'); expect(decodeURIComponent(u)).toContain('Company: PT Test');
   });
 });
 
@@ -523,7 +526,7 @@ test.describe('Industry stage', () => {
     }
   });
   test('iPad landscape: product filters open and close as a drawer', async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 768 }); await page.goto('id/products/');
+    await page.setViewportSize({ width: 1024, height: 768 }); await page.goto('id/products/tires/');
     const d = page.locator('[data-filters]'); await expect(d).not.toHaveClass(/open/);
     await page.locator('[data-filters-open]').click(); await expect(d).toHaveClass(/open/); await expect(d).toBeInViewport();
     await page.locator('[data-filters-close]').first().click(); await expect(d).not.toBeInViewport();
@@ -536,6 +539,58 @@ test.describe('Industry stage', () => {
     await expect(st.locator('.st-view img').first()).toBeVisible();
     await expect(st.locator('a[href$="/products/lubricants/power-plant/"]')).toBeVisible();
     await page.waitForTimeout(800); await expect(st.locator('.st-view.is-drawn')).toHaveCount(0);
+  });
+});
+
+test.describe('compact pages, step 3', () => {
+  test('products: a click fills the panel, chips and brands filter, filters come from the URL', async ({ page }) => {
+    const errors = watchErrors(page); await page.setViewportSize({ width: 1440, height: 800 }); await page.goto('id/products/');
+    const d = page.locator('[data-px-d]'); await expect(d).toContainText('MS405'); await expect(d).toContainText('29.5R25');
+    await expect(page.locator('.pc[data-f]:visible')).toHaveCount(18);
+    const c = page.locator('.px-grid .pc:visible').nth(4); const name = (await c.locator('.pc-title').innerText()).trim();
+    await c.click(); await expect(page).toHaveURL(/\/id\/products\/$/); await expect(d.locator('h2')).toHaveText(name);
+    expect(await d.locator('[data-wa]').getAttribute('href')).toBe(await c.locator('[data-wa]').getAttribute('href'));
+    await page.locator('input[name=brand][value=maxam]').check({ force: true }); await expect(page.locator('[data-cat-count]')).toHaveText(/\b7\b/); await expect(d).toContainText('Maxam');
+    // A category without this brand replaces it instead of showing an empty list.
+    await page.locator('input[name=category][value=batteries]').check({ force: true }); await expect(page.locator('[data-cat-count]')).toHaveText(/\b6\b/); await expect(page).toHaveURL(/\?category=batteries$/);
+    await page.goto('id/products/?category=tires&industry=ports'); await expect(page.locator('.px-bar select')).toHaveValue('ports');
+    await page.locator('.px-chips [data-clear]').click(); await expect(page.locator('.px-chips [data-clear]')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('[data-cat-count]')).toHaveText('');
+    expect(errors).toEqual([]);
+  });
+  test('products on a phone: the panel opens under the tapped row and closes again', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto('id/products/');
+    const d = page.locator('[data-px-d]'); await expect(d).toBeHidden(); const c = page.locator('.px-grid .pc:visible');
+    await expect(c).toHaveCount(8); await c.nth(2).click(); await expect(d).toBeVisible(); await page.locator('.px-grid .pc:visible').first().click(); await expect(d.locator('.pc-more')).toBeVisible(); await expect(d).toContainText('29.5R25'); await c.nth(2).click();
+    expect(await page.evaluate(() => { const v = [...document.querySelectorAll('.px-grid > *')].filter((x) => x.offsetHeight); return v.indexOf(document.querySelector('[data-px-d]')); })).toBe(4);
+    await c.nth(2).click(); await expect(d).toBeHidden();
+  });
+  test('brand pages: one per catalogue brand, a row changes the panel, no authorised-distributor claim', async ({ page, request }) => {
+    const slugs = [...new Set(require('../data/products.json').filter((p) => p.publish === 'live').map((p) => p.brand))]; expect(slugs.length).toBe(10);
+    for (const lang of LANGS) for (const b of slugs) { const r = await request.get(`${lang}/products/brand/${b}/`); expect(r.status(), `${lang} ${b}`).toBe(200); expect(await r.text()).not.toMatch(/authori[sz]ed (dealer|distributor)|distributor resmi|授权经销/i); }
+    await page.setViewportSize({ width: 1440, height: 800 }); await page.goto('id/products/brand/maxam/'); await expect(page).toHaveTitle(/Ban Maxam di Sulawesi/);
+    await page.locator('[data-bp-row=ms905] td').nth(1).click(); await expect(page.locator('.bp-p.on h2')).toHaveText('MS905');
+    await page.goto('id/products/brand/mobil/'); await expect(page.locator('[data-bp-row]:visible')).toHaveCount(8); await page.locator('[data-bp-all]').click(); await expect(page.locator('[data-bp-row]:visible')).toHaveCount(29);
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto('id/products/brand/maxam/'); await page.locator('[data-bp-row=ms405] td').nth(1).click(); await expect(page).toHaveURL(/products\/tires\/ms405\/$/);
+  });
+  test('resources: a title opens beside the list, on phones under the title, and by link', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 800 }); await page.goto('id/resources/'); await expect(page.locator('.lx-p.on')).toHaveCount(1);
+    for (const a of await page.locator('.lx-a').all()) { await a.click(); await expect(page.locator(`#${await a.getAttribute('aria-controls')}`)).toBeVisible(); await expect(page.locator('.lx-p:visible')).toHaveCount(1); }
+    await page.goto('id/resources/#data-sheets'); await expect(page.locator('#data-sheets')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto('id/contact/'); await page.goto('id/resources/'); await expect(page.locator('.lx-p:visible')).toHaveCount(0);
+    const a = page.locator('.lx-a').nth(2); await a.click(); await expect(page.locator('.lx-p:visible')).toHaveCount(1); await a.click(); await expect(page.locator('.lx-p:visible')).toHaveCount(0);
+  });
+  test('customers: a sector lights up its companies and shows its offer', async ({ page }) => {
+    await page.goto('id/about/customers/'); await expect(page.locator('.kx-w li')).toHaveCount(45);
+    const b = page.locator('[data-kx-f=logistics]'); await b.click(); await expect(b).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.kx-w .hi')).toHaveCount(10); await expect(page.locator('.kx-w .dim')).toHaveCount(35);
+    await expect(page.locator('.kx-b:visible')).toHaveCount(1); await expect(page.locator('.kx-b:visible a[href*="industry=logistics"]')).toBeVisible();
+    await page.locator('[data-kx-f=""]').click(); await expect(page.locator('.kx-w .dim')).toHaveCount(0);
+  });
+  test('without JavaScript the new pages still show their content', async ({ browser, baseURL }) => {
+    const c = await browser.newContext({ baseURL, javaScriptEnabled: false }); const page = await c.newPage();
+    await page.goto('id/products/'); await expect(page.locator('.px-grid .pc:visible')).toHaveCount(92);
+    await page.goto('id/resources/'); await expect(page.locator('#catalogue')).toBeVisible();
+    await page.goto('id/products/brand/mobil/'); await expect(page.locator('[data-bp-row]:visible')).toHaveCount(29); await c.close();
   });
 });
 

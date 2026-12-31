@@ -5,12 +5,11 @@ const { L, t, s } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
 const { page } = require('../lib/layout');
-const { networkMap, subnav } = require('./shared');
+const { networkMap, subnav, figures, slimHead: head } = require('./shared');
 const company = require('../../data/company.json');
 const branches = require('../../data/branches.json');
 const clients = require('../../data/clients.json');
 const coverage = require('../../data/coverage.json');
-const brands = require('../../data/brands.json');
 
 const u = (p) => ctx.url(p);
 const fmt = (n) => n.toLocaleString(ctx.lang === 'id' ? 'id-ID' : 'en-US');
@@ -21,11 +20,6 @@ const crumb = (label, href) => [{ label: s('nav.about'), href: 'about/' }, ...(h
 const rec = company.recognition;
 const TL = require('../../data/i18n/site.json').about.tl;
 const awardCount = rec.items.reduce((n, r) => n + r.awards.length, 0);
-const figures = (list) => h`<ul class="nx-k">${list.map(([n, l, href]) => h`<li>${href ? h`<a href="${u(href)}"><b>${n}</b><span>${l}</span></a>` : h`<b>${n}</b><span>${l}</span>`}</li>`)}</ul>`;
-const head = (cr, h1, lead, figs) => h`<header class="ph nx-ph"><div class="wrap">
-  ${C.crumbs(cr)}
-  <div class="nx-hd"><div><h1>${h1}</h1><p class="lede">${lead}</p></div>${figures(figs)}</div>
-</div></header>`;
 
 // Company history on one timeline: a year changes the photo and the story in place (data-hy in site.js).
 function timeline() {
@@ -111,21 +105,36 @@ ${subnav(path)}
   return { path, html: page({ title: s('about.networkH1'), description: s('about.networkIntro'), path, section: 'about', body }) };
 }
 
+// One wall of logos: a sector lights up its companies and shows what CPH supplies there (data-kx in site.js).
+const T3 = (en, id, zh) => ({ en, id, zh });
+const KX = {
+  lead: T3('Pick a sector to light up its companies. Some buy through contractors or site partners.', 'Pilih satu sektor, logo perusahaannya menyala. Sebagian membeli melalui kontraktor atau mitra site.', '选择行业，相关企业标志即会突出显示。部分企业通过承包商或现场合作方采购。'),
+  all: T3('All sectors', 'Semua sektor', '全部行业'), co: T3('companies', 'perusahaan', '家企业'), sec: T3('sectors', 'sektor', '个行业'),
+  see: T3('See products', 'Lihat produk', '查看产品'), wa: T3('Ask on WhatsApp', 'Tanya via WhatsApp', 'WhatsApp 咨询'),
+  allP: T3('Tires, oil, grease and batteries for mines, plants and fleets. Ask us for a reference in your sector.', 'Ban, oli, gemuk dan aki untuk tambang, pabrik dan armada. Tanyakan referensi di sektor Anda.', '为矿山、工厂和车队供应轮胎、润滑油、润滑脂和蓄电池。欢迎索取您所在行业的参考客户。'),
+  g: {
+    cn: ['smelters', T3('Nickel Parks', 'Kawasan Nikel', '镍工业园'), T3('Gear, hydraulic and turbine oils for the plant, and tires for the hauling fleet.', 'Oli gear, hidrolik dan turbin untuk pabrik, serta ban untuk armada hauling.', '工厂用齿轮油、液压油和汽轮机油，以及运输车队轮胎。')],
+    local: ['mining', T3('National Mines', 'Tambang Nasional', '本土矿业'), T3('Off-the-road and truck tires, diesel engine oil and grease for heavy equipment.', 'Ban OTR dan ban truk, oli mesin diesel dan gemuk untuk alat berat.', '工程轮胎和卡车轮胎、柴油机油，以及重型设备润滑脂。')],
+    logistics: ['logistics', T3('Transport and Logistics', 'Transportasi dan Logistik', '运输与物流'), T3('Truck and bus tires, diesel engine oil and batteries for road fleets.', 'Ban truk dan bus, oli mesin diesel dan aki untuk armada jalan raya.', '公路车队用卡客车轮胎、柴油机油和蓄电池。')],
+    rental: ['rental', T3('Rental and Fleets', 'Rental dan Armada', '租赁与车队'), T3('4x4, pickup and van tires, engine oil and batteries for rental vehicles.', 'Ban 4x4, pikap dan van, oli mesin dan aki untuk kendaraan rental.', '租赁车辆用四驱车、皮卡和厢式车轮胎，以及机油和蓄电池。')],
+    other: ['power', T3('Power, Cement and Agribusiness', 'Listrik, Semen dan Agribisnis', '电力、水泥与农业'), T3('Turbine, gas engine and gear oils, bearing grease and tires for site vehicles.', 'Oli turbin, mesin gas dan gear, gemuk bearing, serta ban untuk kendaraan site.', '汽轮机油、燃气发动机油、齿轮油、轴承润滑脂及现场车辆轮胎。')],
+  },
+};
 function customers() {
   const path = 'about/customers/';
   const total = clients.groups.reduce((a, g) => a + g.items.length, 0);
-  const body = h`${C.pageHead({ crumbs: crumb(s('nav.customers'), path), h1: s('about.customersH1'), lead: s('about.customersIntro'), photo: 'morowali-warehouse-interior' })}
+  const bar = (key, title, text, ind, name) => h`<div class="kx-b${key ? '' : ' on'}" data-kx-p="${key}"><div><h2>${title}</h2><p>${text}</p></div><p>${C.waBtn(L(KX.wa), wa.msg.industry(name, path))}<a class="btn btn-line" href="${u('products/')}${ind ? `?industry=${ind}` : ''}"><span>${L(KX.see)}</span></a></p></div>`;
+  const body = h`${head(crumb(s('nav.customers'), path), s('about.customersH1'), L(KX.lead), [[total, L(KX.co)], [clients.groups.length, L(KX.sec)]])}
 ${subnav(path)}
-<section class="sec"><div class="wrap">
-  <div class="logo-groups">${clients.groups.map((g, i) => h`<section class="logo-group" aria-labelledby="lg-${g.key}">
-    <h2 id="lg-${g.key}" class="rv"><small>0${i + 1}</small>${L(g.name)}<small>${g.items.length}</small></h2>
-    <ul class="logo-grid rv">${g.items.map((c) => h`<li>${C.img(c.logo, c.name)}<span>${c.name}</span></li>`)}</ul>
-  </section>`)}</div>
-  <p class="small muted" style="margin-top:32px">${s('common.logoNote')} ${s('about.customersCount', { n: total })}</p>
-</div></section>
-<section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('about.partnersH'), s('about.partnersLead'), { href: u('products/'), label: s('nav.allProducts') }, '')}
-  <ul class="brand-wall rv">${brands.filter((b) => b.logo && b.status !== 'hold').map((b) => h`<li>${C.img(b.logo, b.name)}</li>`)}</ul>
+<section class="p3-sec"><div class="wrap">
+  <div class="kx" data-kx>
+    <ul class="kx-s"><li><button type="button" data-kx-f="" aria-pressed="true"><span>${L(KX.all)}</span><b>${total}</b></button></li>${clients.groups.map((g) => h`<li><button type="button" data-kx-f="${g.key}" aria-pressed="false"><span>${L(KX.g[g.key][1])}</span><b>${g.items.length}</b></button></li>`)}</ul>
+    <ul class="kx-w">${clients.groups.map((g) => g.items.map((c) => h`<li data-g="${g.key}" title="${c.name}">${C.img(c.logo, c.name)}</li>`))}</ul>
+    <div class="kx-bs">${bar('', L(KX.all), L(KX.allP), '', L(KX.all))}${clients.groups.map((g) => bar(g.key, L(g.name), L(KX.g[g.key][2]), KX.g[g.key][0], L(g.name)))}</div>
+  </div>
+  <p class="small muted p3-note">${s('common.logoNote')}</p>
+  <h2 class="kx-h">${s('about.partnersH')}</h2>
+  ${require('./brands').wall()}
 </div></section>`;
   return { path, html: page({ title: s('about.customersH1'), description: s('about.customersIntro'), path, section: 'about', body }) };
 }

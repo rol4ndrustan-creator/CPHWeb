@@ -3,6 +3,7 @@ const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
 const { L, s } = require('../lib/i18n');
 const geo = require('../lib/geo');
+const C = require('../lib/components');
 
 const EQ_CATS = {
   'passenger-car': { en: 'Passenger cars', id: 'Mobil penumpang', zh: '乘用车' },
@@ -61,4 +62,17 @@ const partnersSubnav = (cur) => h`<nav class="subnav" id="sub" aria-label="${s('
   ${[['about/retail/', s('nav.retail')], ...(require('./retail').hasFinder() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : []), ['resources/', s('nav.productGuides')], ['about/workshop/', s('nav.workshop')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : href.split('/').length > 3 ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
 </ul></div></nav>`;
 
-module.exports = { networkMap, EQ_CATS, SERVED, subnav, partnersSubnav };
+const figures = (list) => h`<ul class="nx-k">${list.map(([n, l, href]) => h`<li>${href ? h`<a href="${ctx.url(href)}"><b>${n}</b><span>${l}</span></a>` : h`<b>${n}</b><span>${l}</span>`}</li>`)}</ul>`;
+// Slim page head: breadcrumb, title, one line and up to four figures.
+const slimHead = (cr, h1, lead, figs = [], photo = null) => h`<header class="ph nx-ph${photo ? ' has-bg' : ''}">${photo ? h`<div class="ph-bg">${C.img(photo, '', { eager: true, sizes: '100vw' })}</div>` : ''}<div class="wrap">
+  ${C.crumbs(cr)}
+  <div class="nx-hd"><div><h1>${h1}</h1><p class="lede">${lead}</p></div>${figs.length ? figures(figs) : ''}</div>
+</div></header>`;
+
+// A row of buttons, each opens one block below it (data-mr in site.js). Items: [id, title, content, dark].
+const moreRow = (items, links = []) => h`<div class="in-more" data-mr>
+  <ul class="mr-b">${items.map(([id, title]) => h`<li><button type="button" aria-expanded="false" aria-controls="${id}"><span class="tc">${title}</span>${C.icon('plus')}</button></li>`)}${links.map(([href, title]) => h`<li><a href="${href}"><span class="tc">${title}</span>${C.icon('arrow')}</a></li>`)}</ul>
+  ${items.map(([id, title, content]) => h`<div class="mr-p" id="${id}"><h2>${title}</h2>${content}</div>`)}
+</div>`;
+
+module.exports = { networkMap, EQ_CATS, SERVED, subnav, partnersSubnav, figures, slimHead, moreRow };

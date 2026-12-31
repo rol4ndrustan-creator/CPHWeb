@@ -5,6 +5,7 @@ const { L, t, s, SITE } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
 const { page } = require('../lib/layout');
+const { slimHead, moreRow } = require('./shared');
 
 const u = (p) => ctx.url(p);
 const crumb = (label, href) => [{ label: s('nav.partners'), href: 'about/retail/' }, { label, href }];
@@ -30,18 +31,16 @@ const WORKSHOPS = [
 const maps = (w) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Bengkel ${w.name.replace(/ \(.*\)/, '')}, ${w.address}`)}`;
 
 const WS = {
-  eyebrow: T('Since 1972 · Makassar', 'Sejak 1972 · Makassar', '始于1972年 · 望加锡'),
   h1a: T('Cars and trucks,', 'Mobil dan truk,', '轿车、卡车，'),
   h1b: T('serviced in one place.', 'beres di satu bengkel.', '一家店全搞定。'),
   lead: T('Bengkel Mahaputra is where CPH began. Five workshops in Makassar fit tires, change oil, replace batteries, service AC and repair cars and trucks, with parts and tires supplied straight from the CPH warehouse.',
     'Bengkel Mahaputra adalah awal mula CPH. Lima bengkel di Makassar melayani pasang ban, ganti oli, ganti aki, servis AC dan perbaikan mobil maupun truk, dengan ban dan suku cadang langsung dari gudang CPH.',
     'Mahaputra 汽修厂是 CPH 的起点。望加锡五家门店为轿车和卡车提供轮胎安装、换油、更换蓄电池、空调维修及综合维修，轮胎和配件直接来自 CPH 仓库。'),
-  book: T('Book on WhatsApp', 'Booking lewat WhatsApp', 'WhatsApp 预约'),
-  find: T('Find the nearest workshop', 'Cari bengkel terdekat', '查找最近门店'),
-  chips: [T('Tires', 'Ban', '轮胎'), T('Wheel alignment', 'Spooring', '四轮定位'), T('Oil change', 'Ganti oli', '换油'), T('Batteries', 'Aki', '蓄电池'), T('AC service', 'Servis AC', '空调'), T('Car wash', 'Cuci mobil', '洗车')],
-  stats: [['5', T('Workshops in Makassar', 'Bengkel di Makassar', '望加锡门店')], ['70+', T('Technicians', 'Teknisi', '技师')], ['100+', T('Professionals on the team', 'Tenaga profesional di tim', '专业人员')], ['MURI', T('Record: largest workshop company by floor area', 'Rekor perusahaan bengkel terluas', '纪录：占地面积最大的汽修企业')]],
-  marquee: [T('Tire fitting', 'Pasang ban', '轮胎安装'), T('3D wheel alignment for trucks', 'Spooring 3D truk', '卡车 3D 四轮定位'), T('Balancing', 'Balancing', '动平衡'), T('Nitrogen', 'Nitrogen', '充氮'), T('Oil change', 'Ganti oli', '换油'), T('Battery delivery', 'Antar aki', '蓄电池送货'), T('AC service', 'Servis AC', '空调维修'), T('Engine scanning', 'Scanning mesin', '发动机检测'), T('Tune-up', 'Tune-up', '发动机调校'), T('Brakes and clutch', 'Rem dan kopling', '制动与离合'), T('Car wash', 'Cuci mobil', '洗车'), T('Window film', 'Kaca film', '车窗贴膜')],
-  whyIdx: T('Why Mahaputra', 'Kenapa Mahaputra', '为何选择 Mahaputra'),
+  lead1: T('Bengkel Mahaputra is where CPH began. Five workshops in Makassar since 1972.', 'Bengkel Mahaputra, awal mula CPH. Lima bengkel di Makassar sejak 1972.', 'Mahaputra 汽修厂是 CPH 的起点，自1972年起服务望加锡，现有五家门店。'),
+  mSvc: T('Service:', 'Servis:', '服务：'),
+  kWs: T('workshops', 'bengkel', '家门店'), kTech: T('technicians', 'teknisi', '名技师'), kMuri: T('largest by floor area', 'bengkel terluas', '占地面积最大'),
+  s1: T('Vehicle and Service', 'Kendaraan dan Servis', '车辆与服务'), s2: T('Choose a Workshop', 'Pilih Bengkel', '选择门店'), s3: T('Send the Message', 'Kirim Pesan', '发送消息'),
+  svcAll: T('Full Service List', 'Daftar Layanan Lengkap', '完整服务清单'), msShort: T('Our Story since 1972', 'Perjalanan Sejak 1972', '1972年以来的历程'),
   whyH: T('Why drivers and fleets come back', 'Kenapa pelanggan dan pemilik armada terus kembali', '车主和车队为何一再光顾'),
   why: [
     ['wrench', T('Everything in one visit', 'Semua dalam satu kunjungan', '一次到店全搞定'), T('Tires, oil, batteries, AC, repair and a wash in one place, so you don\'t have to drive between shops.', 'Ban, oli, aki, AC, perbaikan dan cuci di satu tempat, jadi tidak perlu pindah-pindah bengkel.', '轮胎、机油、蓄电池、空调、维修和洗车都在一处完成，不用来回跑几家店。')],
@@ -51,8 +50,6 @@ const WS = {
     ['clipboard', T('Over 50 years of workshop work', 'Lebih dari 50 tahun pengalaman', '50余年维修经验'), T('Serving Makassar since 1972. The workshop grew into CPH, a distributor across Sulawesi.', 'Melayani Makassar sejak 1972. Bengkel ini tumbuh menjadi CPH, distributor di seluruh Sulawesi.', '自1972年起服务望加锡，并由此发展为覆盖苏拉威西的经销商 CPH。')],
     ['shield', T('Comfortable while you wait', 'Nyaman selama menunggu', '等候舒适'), T('Customer waiting room and prayer room (musala) on site.', 'Tersedia ruang tunggu pelanggan dan musala.', '设有客户休息室和祈祷室（musala）。')],
   ],
-  msIdx: T('Track record', 'Rekam jejak', '发展足迹'),
-  msH: T('Milestones of Bengkel Mahaputra', 'Tonggak perjalanan Bengkel Mahaputra', 'Mahaputra 汽修厂大事记'),
   msLead: T('Dates as listed in the CPH company profile.', 'Tahun sesuai profil perusahaan CPH.', '年份以 CPH 公司简介为准。'),
   ms: [
     ['1972', T('Opens in Makassar as a car workshop. CPH grows out of it.', 'Berdiri di Makassar sebagai bengkel mobil, cikal bakal CPH.', '在望加锡开业，最初是一家汽车修理厂，CPH 由此起步。')],
@@ -61,22 +58,14 @@ const WS = {
     ['2017', T('Appointed Ford RMA Service Partner (FRSP).', 'Ditunjuk sebagai Ford RMA Service Partner (FRSP).', '成为 Ford RMA 服务合作伙伴（FRSP）。')],
     ['2018', T('Becomes a Hyundai Authorized Workshop (AWS).', 'Menjadi bengkel resmi Hyundai (Authorized Workshop/AWS).', '成为现代（Hyundai）授权维修站（AWS）。')],
   ],
-  galH: T('Inside the workshops', 'Suasana bengkel', '门店实景'),
   gal: [['workshop/pitgo-frontage', T('Mahaputra Alauddin, Pit & Go', 'Mahaputra Alauddin, Pit & Go', 'Mahaputra Alauddin（Pit & Go）')], ['workshop/hertasning-entrance', T('Mahaputra Hertasning: service, oil and car wash', 'Mahaputra Hertasning: servis, oli dan cuci mobil', 'Mahaputra Hertasning：保养、换油、洗车')], ['workshop/service-yard', T('Service bays and forecourt', 'Area servis dan halaman depan', '维修工位与门前场地')], ['workshop/dunlop-showroom', T('Tire showroom', 'Showroom ban', '轮胎展厅')]],
-  prodIdx: T('What we fit', 'Yang kami pasang', '可安装产品'),
   prodH: T('Products we fit and sell', 'Produk yang kami pasang dan jual', '我们安装和销售的产品'),
   prodLead: T('A few of the tires, oils and batteries in stock. Ask the workshop for your size.', 'Sebagian ban, oli dan aki yang tersedia. Tanyakan ukuran Anda ke bengkel.', '部分在售轮胎、机油和蓄电池。请向门店咨询您需要的规格。'),
   prodAll: T('See the full catalog', 'Lihat katalog lengkap', '查看完整目录'),
-  planIdx: T('Plan your service', 'Rencanakan servis', '规划保养'),
-  planH: T('Get a time and an estimate in one message', 'Jadwal dan estimasi biaya dalam satu pesan', '一条消息，同时获取预约时间和费用估算'),
-  planLead: T('Choose your vehicle, the work you need and a workshop. We prepare a WhatsApp message to that workshop. Replacing tires? Send a photo of the size on the sidewall and we check stock and price.', 'Pilih kendaraan, pekerjaan yang dibutuhkan dan bengkel. Kami siapkan pesan WhatsApp untuk bengkel itu. Mau ganti ban? Kirim foto ukuran yang tertulis di dinding ban, nanti kami cek stok dan harganya.', '选择车辆、所需服务和门店，我们会生成发给该门店的 WhatsApp 消息。需要换胎？发送胎侧规格照片，我们为您查库存和价格。'),
-  perks: [T('Reply with an available time', 'Dibalas dengan jadwal yang tersedia', '回复可预约时间'), T('Estimate before work starts', 'Estimasi sebelum pekerjaan dimulai', '施工前先报价'), T('Tire size check from a photo', 'Cek ukuran ban dari foto', '凭照片核对轮胎规格')],
   fVeh: T('Vehicle', 'Kendaraan', '车辆'),
   veh: [T('Car / MPV', 'Mobil / MPV', '轿车 / MPV'), T('SUV / 4x4', 'SUV / 4x4', 'SUV / 四驱'), T('Pickup / van', 'Pick-up / van', '皮卡 / 厢式车'), T('Truck / bus', 'Truk / bus', '卡车 / 客车')],
   fModel: T('Make and model (optional)', 'Merek dan tipe (opsional)', '品牌和车型（可选）'),
   fSvc: T('What do you need?', 'Butuh servis apa?', '需要什么服务？'),
-  qH: T('What does your car need?', 'Mobil Anda perlu apa?', '您的车需要什么？'),
-  qLead: T('Pick a service, choose the workshop and send it on WhatsApp.', 'Pilih layanan, pilih bengkel, lalu kirim lewat WhatsApp.', '选择服务和门店，然后通过 WhatsApp 发送。'),
   svcOpt: [T('Tires', 'Ban', '轮胎'), T('Wheel alignment and balancing', 'Spooring dan balancing', '定位和动平衡'), T('Oil change', 'Ganti oli', '换油'), T('Battery', 'Aki', '蓄电池'), T('AC service', 'Servis AC', '空调'), T('General service / repair', 'Servis umum / perbaikan', '保养 / 维修'), T('Car wash', 'Cuci mobil', '洗车')],
   fWs: T('Workshop', 'Bengkel', '门店'),
   fDate: T('Preferred day', 'Hari yang diinginkan', '期望日期'),
@@ -87,11 +76,6 @@ const WS = {
   mHello: T('Hello Bengkel Mahaputra', 'Halo Bengkel Mahaputra', '您好，Mahaputra 汽修厂'),
   mWant: T('I would like to book a service.', 'Saya ingin booking servis.', '我想预约服务。'),
   mTyre: T('(I will send a photo of the tire size.)', '(Saya akan kirim foto ukuran ban.)', '（我会发送轮胎规格照片。）'),
-  locIdx: T('Locations', 'Lokasi', '门店'),
-  locH: T('Five workshops across Makassar', 'Lima bengkel di Makassar', '望加锡五家门店'),
-  locLead: T('Each workshop answers its own WhatsApp. Pick the nearest one.', 'Setiap bengkel punya nomor WhatsApp sendiri. Pilih yang paling dekat.', '每家门店有独立的 WhatsApp，请选择离您最近的门店。'),
-  waBranch: T('WhatsApp this workshop', 'WhatsApp bengkel ini', 'WhatsApp 联系该门店'),
-  call: T('Call', 'Telepon', '致电'),
   dir: T('Directions', 'Petunjuk arah', '路线'),
   faqH: T('Questions', 'Pertanyaan', '常见问题'),
   faq: [
@@ -101,8 +85,6 @@ const WS = {
     [T('Can I buy online?', 'Bisa beli online?', '可以网上购买吗？'), T('Bengkel Mahaputra also sells on Tokopedia.', 'Bengkel Mahaputra juga berjualan di Tokopedia.', 'Mahaputra 汽修厂也在 Tokopedia 开店。')],
   ],
   tokped: T('Open the Tokopedia store', 'Buka toko Tokopedia', '打开 Tokopedia 店铺'),
-  ctaH: T('Book your next service', 'Jadwalkan servis berikutnya', '预约下一次保养'),
-  ctaLead: T('Message the workshop team. We reply with a time.', 'Kirim pesan ke tim bengkel. Kami balas dengan jadwal.', '给门店团队发消息，我们会回复预约时间。'),
   note: T('Branch numbers and hours are from the CPH website; services and team size from the CPH company profile. Please confirm on WhatsApp before you visit.', 'Nomor dan jam buka cabang dari situs CPH; layanan dan jumlah tim dari profil perusahaan CPH. Mohon konfirmasi lewat WhatsApp sebelum datang.', '门店电话和营业时间来自 CPH 网站，服务项目和团队规模来自 CPH 公司简介。到店前请通过 WhatsApp 确认。'),
 };
 const FEATURED = ['tires/grandtrek-at5', 'tires/dynapro-mt2-rt05', 'tires/vantra-lt-ra18', 'tires/sp-lt-5', 'lubricants/mobil-delvac-modern-15w-40-super-defense', 'batteries/gs-astra-maintenance-free', 'batteries/incoe-premium', 'tires/ah35'];
@@ -114,73 +96,33 @@ function workshop() {
   const msg = (lines) => [L(WS.mHello), ...lines, '', pageLine(path)];
   const waMain = wa.to(WS_WA, msg([L(WS.mWant)]));
   const feat = FEATURED.map((id) => products.find((p) => p.id === id && p.publish === 'live')).filter(Boolean);
-  const body = h`<header class="ph ws-hero grain">
-  <div class="ph-bg" data-parallax>${C.img('workshop/pitgo-frontage', '', { eager: true, sizes: '100vw' })}</div>
-  <div class="wrap">
-    ${C.crumbs([{ label: s('nav.workshop'), href: path }])}
-    <div class="ws-brand rv"><img src="${ctx.asset('img/workshop/mahaputra-logo.webp')}" alt="" width="72" height="60"><span><strong>Bengkel Mahaputra</strong><small>${L(WS.eyebrow)}</small></span></div>
-    <h1>${L(WS.h1a)} <em>${L(WS.h1b)}</em></h1>
-    <p class="lede">${L(WS.lead)}</p>
-    <p class="actions">${C.waBtn(L(WS.book), waMain, 'red')}<a class="btn btn-line ws-line" href="#lokasi">${C.icon('pin')}<span>${L(WS.find)}</span></a></p>
-  </div>
-</header>
-<section class="sec-tight ws-quick" aria-labelledby="ws-q-h"><div class="wrap">
-  <div class="pf-hrow"><h2 class="pf-h" id="ws-q-h">${L(WS.qH)}</h2><p class="muted small">${L(WS.qLead)}</p></div>
-  <ul class="ws-tiles">${WS.svcOpt.map((v, i) => h`<li><a href="#booking" data-ws-pick="${i}"><span class="ws-tile-ic">${C.icon(WS_SVC_IC[i] || 'wrench')}</span><span>${L(v)}</span></a></li>`)}</ul>
-</div></section>
-<section class="sec-tight ws-branches" id="lokasi"><div class="wrap">
-  <div class="pf-hrow"><h2 class="pf-h">${L(WS.locH)}</h2><p class="muted small">${L(WS.locLead)}</p></div>
-  <div class="ws-locs">${WORKSHOPS.map((w, i) => h`<article id="ws-${w.key}" class="ws-loc rv rv-d${(i % 3) + 1}${w.photo ? ' has-photo' : ''}">
-    ${w.photo ? h`<figure>${C.img(w.photo, w.name, { sizes: '(max-width: 960px) 100vw, 33vw' })}</figure>` : h`<div class="ws-loc-ph" aria-hidden="true"><img src="${ctx.asset('img/workshop/mahaputra-logo.webp')}" alt="" width="56" height="47" loading="lazy"><span>${w.name.replace('Mahaputra ', '')}</span></div>`}
-    <div class="ws-loc-b">
-      <p class="role">${L(w.tag)}</p>
-      <h3>${w.name}</h3>
-      <address>${w.address}</address>
-      <p class="ws-hours">${C.icon('info')}${L(w.hours)}</p>
-      <p class="ws-loc-a">${C.waBtn(L(WS.waBranch), wa.to(w.wa, msg([L(WS.mWant), `- ${L(WS.fWs)}: ${w.name}`])), 'wa')}
-        <a class="btn btn-line" href="tel:${w.tel.replace(/\s/g, '')}"><span>${L(WS.call)} ${w.tel}</span></a>
-        <a class="link" href="${maps(w)}" target="_blank" rel="noopener">${L(WS.dir)}${C.icon('arrow')}</a></p>
-    </div>
-  </article>`)}</div>
-</div></section>
-<section class="sec dark grain" id="booking"><div class="wrap ws-plan">
-  <div>
-    <p class="idx rv">${L(WS.planIdx)}</p>
-    <h2 class="h-l rv" style="margin:20px 0 24px">${L(WS.planH)}</h2>
-    <p class="lede rv">${L(WS.planLead)}</p>
-    <ul class="ws-perks">${WS.perks.map((x) => h`<li class="rv">${C.icon('check')}${L(x)}</li>`)}</ul>
-  </div>
-  <form class="ws-form rv" data-ws-plan novalidate
+  const step = (n, id, title, body) => h`<section class="bk-s"${id ? raw(` id="${id}"`) : ''}><h2><i>${n}</i>${title}</h2>${body}</section>`;
+  const body = h`${slimHead([{ label: s('nav.workshop'), href: path }], `${L(WS.h1a)}${ctx.lang === 'zh' ? '' : ' '}${L(WS.h1b)}`.replace(/[.。]$/, ''), L(WS.lead1), [[5, L(WS.kWs)], ['70+', L(WS.kTech)], ['MURI', L(WS.kMuri)]], 'workshop/pitgo-frontage')}
+<section class="p3-sec" id="booking"><div class="wrap">
+  <form class="bk" data-ws-plan novalidate
     data-hello="${L(WS.mHello)}" data-want="${L(WS.mWant)}" data-tyre="${L(WS.mTyre)}" data-page="${pageLine(path)}"
-    data-l-veh="${L(WS.fVeh)}" data-l-model="${L(WS.fModel).replace(/ \(.*\)/, '')}" data-l-svc="${L(WS.fSvc)}" data-l-date="${L(WS.fDate)}" data-l-name="${L(WS.fName)}">
-    <fieldset class="ws-seg"><legend>${L(WS.fVeh)}</legend>${WS.veh.map((v, i) => h`<label><input type="radio" name="veh" value="${L(v)}"${i === 0 ? ' checked' : ''}><span>${L(v)}</span></label>`)}</fieldset>
-    <div class="f"><label for="ws-model">${L(WS.fModel)}</label><input id="ws-model" name="model" type="text" autocomplete="off" placeholder="Toyota Avanza 2019"></div>
-    <fieldset class="ws-svc" aria-describedby="ws-err"><legend>${L(WS.fSvc)}</legend>${WS.svcOpt.map((v, i) => h`<label><input type="checkbox" name="svc" value="${L(v)}"${i === 0 ? raw(' data-tyre') : ''}><span>${L(v)}</span></label>`)}<p id="ws-err" class="ws-err" hidden>${L(WS.fErr)}</p></fieldset>
-    <div class="ws-row">
-      <div class="f"><label for="ws-branch">${L(WS.fWs)}</label><select id="ws-branch" name="branch">${WORKSHOPS.map((w) => h`<option value="${w.wa}">${w.name}</option>`)}</select></div>
-      <div class="f"><label for="ws-date">${L(WS.fDate)}</label><input id="ws-date" name="date" type="date"></div>
-    </div>
-    <div class="f"><label for="ws-name">${L(WS.fName)}</label><input id="ws-name" name="name" type="text" autocomplete="name"></div>
-    <button class="btn btn-red" type="submit">${C.icon('chat')}<span>${L(WS.fBtn)}</span></button>
-    <p class="small muted" style="margin:12px 0 0">${L(WS.fNote)}</p>
+    data-l-veh="${L(WS.fVeh)}" data-l-svc="${L(WS.mSvc)}" data-l-date="${L(WS.fDate)}">
+    ${step(1, '', L(WS.s1), h`<fieldset class="bk-o"><legend class="sr-only">${L(WS.fVeh)}</legend>${WS.veh.map((v, i) => h`<label><input type="radio" name="veh" value="${L(v)}"${i === 0 ? ' checked' : ''}><span>${L(v)}</span></label>`)}</fieldset>
+    <fieldset class="bk-o" aria-describedby="ws-err"><legend>${L(WS.fSvc)}</legend>${WS.svcOpt.map((v, i) => h`<label><input type="checkbox" name="svc" value="${L(v)}"${i === 0 ? raw(' data-tyre') : ''}><span>${C.icon(WS_SVC_IC[i] || 'wrench')}${L(v)}</span></label>`)}<p id="ws-err" class="ws-err" hidden>${L(WS.fErr)}</p></fieldset>
+    <div class="p3-f"><label for="ws-model">${L(WS.fModel)}</label><input id="ws-model" name="model" type="text" autocomplete="off" placeholder="Toyota Avanza 2019"></div>`)}
+    ${step(2, 'lokasi', L(WS.s2), h`<fieldset class="bk-w"><legend class="sr-only">${L(WS.fWs)}</legend>${WORKSHOPS.map((w, i) => h`<div class="ws-loc" id="ws-${w.key}"><label><input type="radio" name="branch" value="${w.wa}" data-name="${w.name}"${i === 0 ? ' checked' : ''}><b>${w.name}</b><em>${L(w.tag)}</em><span>${w.address.replace(/,? Makassar \d+$/, '')}</span><small>${L(w.hours)}</small></label>
+      <p><a href="tel:${w.tel.replace(/\s/g, '')}">${w.tel}</a><a href="${maps(w)}" target="_blank" rel="noopener">${L(WS.dir)}</a><a href="${wa.to(w.wa, msg([L(WS.mWant), `- ${L(WS.fWs)}: ${w.name}`]))}" target="_blank" rel="noopener" data-wa>WhatsApp</a></p></div>`)}</fieldset>`)}
+    ${step(3, '', L(WS.s3), h`<div class="bk-2"><div class="p3-f"><label for="ws-date">${L(WS.fDate)}</label><input id="ws-date" name="date" type="date"></div>
+    <div class="p3-f"><label for="ws-name">${L(WS.fName)}</label><input id="ws-name" name="name" type="text" autocomplete="name"></div></div>
+    <div class="p3-chat"><p data-preview aria-live="polite">${L(WS.mHello)}, ${L(WS.mWant)}</p></div>
+    <button class="btn btn-wa" type="submit">${C.icon('chat')}<span>${L(WS.fBtn)}</span></button>
+    <p class="small muted">${L(WS.fNote)}</p>`)}
   </form>
-</div></section>
-<section class="sec dark ws-stats"><div class="wrap">
-  <div class="hero-strip" style="margin:0">${WS.stats.map(([n, l]) => h`<div><b>${n}</b><span>${L(l)}</span></div>`)}</div>
-</div></section>
-<section class="sec-tight"><div class="wrap">${C.fold(L(WS.whyH), null, h`<ul class="ws-why">${WS.why.map(([ic, t1, t2]) => h`<li><span class="ws-ic">${C.icon(ic)}</span><h3>${L(t1)}</h3><p>${L(t2)}</p></li>`)}</ul>`)}</div></section>
-<section class="sec-tight"><div class="wrap">${C.fold(s('biz.svcH'), s('biz.svcLead'), h`<div class="awards biz-svc">${SITE.biz.svc.map((g, i) => h`<div><span class="ws-ic">${C.icon(SVC_ICONS[i])}</span><h3>${L(g.h)}</h3><ul>${g.items.map((x) => h`<li>${C.icon('check')}${L(x)}</li>`)}</ul></div>`)}</div>`)}</div></section>
-<section class="sec-tight"><div class="wrap">${C.fold(L(WS.msH), L(WS.msLead), h`<ol class="ws-ms">${WS.ms.map(([y, tx]) => h`<li><b>${y}</b><p>${L(tx)}</p></li>`)}</ol><div class="ws-gal" style="margin-top:20px">${WS.gal.map(([src, cap]) => h`<figure>${C.img(src, L(cap))}<figcaption>${L(cap)}</figcaption></figure>`)}</div>`)}</div></section>
-<section class="sec-tight"><div class="wrap">${C.fold(L(WS.prodH), L(WS.prodLead), h`<div class="pgrid ws-prod">${feat.map((p) => C.productCard(p))}</div><p style="margin:14px 0 0"><a class="link" href="${u('products/')}">${L(WS.prodAll)}${C.icon('arrow')}</a></p>`)}</div></section>
-<section class="sec light2"><div class="wrap two">
-  <div><h2 class="h-l rv" style="margin-top:20px">${L(WS.faqH)}</h2></div>
-  <div class="ws-faq">${WS.faq.map(([q, a], i) => h`<details class="rv"${i === 0 ? raw(' open') : ''}><summary>${L(q)}${C.icon('plus')}</summary><p>${L(a)}${i === 3 ? h` <a class="link" href="https://www.tokopedia.com/bengkelmahaputra" target="_blank" rel="noopener">${L(WS.tokped)}${C.icon('ext')}</a>` : ''}</p></details>`)}</div>
-</div></section>
-<section class="cta ws-cta"><div class="wrap"><div class="cta-card rv">
-  <div class="cta-copy"><p class="idx">Bengkel Mahaputra</p><h2>${L(WS.ctaH)}</h2><p>${L(WS.ctaLead)}</p>
-    <p class="actions" style="margin-top:24px">${C.waBtn(L(WS.book), waMain, 'wa')}<a class="btn btn-line ws-line" href="#booking"><span>${L(WS.planIdx)}</span></a></p></div>
-  <p class="small" style="opacity:.7;align-self:end">${L(WS.note)}</p>
-</div></div></section>`;
+  <ul class="bk-g">${WS.gal.map(([src, cap]) => h`<li>${C.img(src, '', { sizes: '(max-width: 760px) 50vw, 25vw' })}<span>${L(cap)}</span></li>`)}</ul>
+  ${moreRow([
+    ['why', L(WS.whyH), h`<ul class="ws-why">${WS.why.map(([ic, t1, t2]) => h`<li><span class="ws-ic">${C.icon(ic)}</span><h3>${L(t1)}</h3><p>${L(t2)}</p></li>`)}</ul>`],
+    ['services', L(WS.svcAll), h`<p class="mr-l">${s('biz.svcLead')}</p><div class="awards biz-svc">${SITE.biz.svc.map((g, i) => h`<div><span class="ws-ic">${C.icon(SVC_ICONS[i])}</span><h3>${L(g.h)}</h3><ul>${g.items.map((x) => h`<li>${C.icon('check')}${L(x)}</li>`)}</ul></div>`)}</div>`],
+    ['milestones', L(WS.msShort), h`<p class="mr-l">${L(WS.msLead)}</p><ol class="ws-ms">${WS.ms.map(([y, tx]) => h`<li><b>${y}</b><p>${L(tx)}</p></li>`)}</ol>`],
+    ['products', L(WS.prodH), h`<p class="mr-l">${L(WS.prodLead)}</p><div class="pgrid ws-prod">${feat.map((p) => C.productCard(p))}</div><p style="margin:14px 0 0"><a class="link" href="${u('products/')}">${L(WS.prodAll)}${C.icon('arrow')}</a></p>`],
+    ['faq', L(WS.faqH), h`<div class="ws-faq">${WS.faq.map(([q, a], i) => h`<details${i === 0 ? raw(' open') : ''}><summary>${L(q)}${C.icon('plus')}</summary><p>${L(a)}${i === 3 ? h` <a class="link" href="https://www.tokopedia.com/bengkelmahaputra" target="_blank" rel="noopener">${L(WS.tokped)}${C.icon('ext')}</a>` : ''}</p></details>`)}</div>`],
+  ])}
+  <p class="small muted p3-note">${L(WS.note)}</p>
+</div></section>`;
   return { path, html: page({ title: s('biz.wsTitle'), description: L(WS.lead), path, section: 'workshop', body, noCta: true, waFab: waMain, scripts: ['workshop.js'] }) };
 }
 

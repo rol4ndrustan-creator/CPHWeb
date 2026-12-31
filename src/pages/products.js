@@ -5,6 +5,7 @@ const { L, t, s } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
 const { page, catImg } = require('../lib/layout');
+const { slimHead } = require('./shared');
 const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 const categories = require('../../data/categories.json');
 const industries = require('../../data/industries.json');
@@ -13,7 +14,6 @@ const sources = require('../../data/sources.json');
 // Facets per scope. A facet is shown only when it has two or more values and
 // covers at least half the products in that scope (so filters never look empty).
 const FACETS = {
-  all: ['category', 'brand', 'industry'],
   tires: ['brand', 'construction', 'terrain', 'vehicle', 'industry'],
   lubricants: ['brand', 'type', 'viscosity', 'base', 'industry'],
   grease: ['brand', 'type', 'thickener', 'industry'],
@@ -84,12 +84,55 @@ function browser(scope, items, path) {
 </div></section>`;
 }
 
+// products/: a dense grid; the chosen product shows its sizes, specs and WhatsApp button beside it (catalog.js).
+const T = (en, id, zh) => ({ en, id, zh });
+const PX = {
+  lead: T('Pick a product to see its sizes and specifications. Our sales team confirms availability.', 'Pilih produk, lihat ukuran dan spesifikasinya. Ketersediaan dikonfirmasi oleh tim sales.', '选择产品即可查看规格和参数，供货情况由销售团队确认。'),
+  kProd: T('products', 'produk', '款产品'), kBrand: T('brands', 'merek', '个品牌'), kCat: T('categories', 'kategori', '个类别'),
+  search: T('Search size or type, e.g. 11.00R20', 'Cari ukuran atau tipe, mis. 11.00R20', '搜索规格或型号，如 11.00R20'),
+  allInd: T('All industries', 'Semua industri', '全部行业'), sizes: T('Sizes', 'Ukuran', '规格'), rim: T('Rim', 'Pelek', '轮辋'), od: T('Outer diameter', 'Diameter luar', '外径'),
+  wa: T('Ask on WhatsApp', 'Tanya via WhatsApp', 'WhatsApp 咨询'), brandPages: T('Brand pages', 'Halaman merek', '品牌页面'), more: T('{n} more', '{n} ukuran lain', '另有 {n} 种'),
+};
+const moreRows = (p) => {
+  const z = p.sizes || []; const tb = p.tables && p.tables.find((x) => x.title === 'sizes' && x.rows.length === 1); const at = (k) => tb && tb.cols.includes(k) && tb.rows[0][tb.cols.indexOf(k)];
+  const od = at('od');
+  return [
+    ...(z.length ? [[L(PX.sizes), h`${z.slice(0, 5).map((x) => h`<span>${x}</span>`)}${z.length > 5 ? h`<span class="muted">+ ${L(PX.more).replace('{n}', z.length - 5)}</span>` : ''}`]] : []),
+    ...(at('rim') ? [[L(PX.rim), cell(at('rim'))]] : []),
+    ...(od && /^\d+$/.test(od) ? [[L(PX.od), `${Number(od).toLocaleString(ctx.lang === 'id' ? 'id-ID' : 'en-US')} mm`]] : []),
+    ...p.specs.filter((x) => p.category !== 'tires' || !z.length).map((x) => [t('spec.' + x.key), C.specValue(x)]),
+  ];
+};
+function allBrowser(items) {
+  const B = require('./brands'); const inds = industries.filter((i) => items.some((p) => p.industries.includes(i.slug)));
+  return h`<section class="p3-sec" data-catalog data-single><div class="wrap">
+  <div data-filters>
+    <div class="px-bar">
+      <ul class="px-chips"><li><button type="button" data-clear data-all-btn aria-pressed="true">${t('common.all')}<small>${items.length}</small></button></li>${categories.map((c) => h`<li><label><input type="checkbox" name="category" value="${c.slug}"><span>${L(c.name)}<small>${items.filter((p) => p.category === c.slug).length}</small></span></label></li>`)}</ul>
+      <select name="industry" aria-label="${t('f.industry')}"><option value="">${L(PX.allInd)}</option>${inds.map((i) => h`<option value="${i.slug}">${L(i.name)}</option>`)}</select>
+      <div class="search"><label class="sr-only" for="cq">${L(PX.search)}</label>${C.icon('search')}<input id="cq" type="search" placeholder="${L(PX.search)}" autocomplete="off" data-q></div>
+    </div>
+    <ul class="px-brands">${B.SLUGS.map((b) => h`<li><label title="${C.brandName(b)}"><input type="checkbox" name="brand" value="${b}" aria-label="${C.brandName(b)}"><span>${B.logo(b)}</span></label></li>`)}</ul>
+  </div>
+  <p class="px-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
+  <div class="px" data-px data-wa="${L(PX.wa)}" data-more="${t('btn.details')}">
+    <div><div class="px-grid" data-grid data-first="18,8" data-all="${t('catalog.all', { n: '{n}' })}">${items.map((p) => C.productCard(p, { filterData: true, more: moreRows(p) }))}</div></div>
+    <aside class="px-d" data-px-d aria-live="polite" hidden></aside>
+  </div>
+  <div class="empty" data-empty hidden>
+    <h2 class="h-m">${t('catalog.empty')}</h2><p class="muted">${t('catalog.emptyHelp')}</p>
+    <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub('products/')}`]), 'wa')}</p>
+  </div>
+  <p class="px-foot small"><b>${L(PX.brandPages)}:</b> ${B.SLUGS.map((b) => h`<a href="${ctx.url(B.pathOf(b))}">${C.brandName(b)}</a>`)}<span class="muted">${t('catalog.notStock')}</span></p>
+</div></section>`;
+}
+
 // All products: one of each category in turn, so the first rows show the whole range.
-const mixed = () => { const by = categories.map((c) => products.filter((p) => p.category === c.slug)); const out = []; for (let i = 0; out.length < products.length; i++) by.forEach((l) => { if (l[i]) out.push(l[i]); }); return out; };
+const mixed = () => { const rank = (p) => (p.id === 'tires/ms405' ? 0 : p.image && (p.category !== 'tires' || (p.sizes || []).length) ? 1 : 2); const by = categories.map((c) => products.filter((p) => p.category === c.slug).sort((a, b) => rank(a) - rank(b))); const out = []; for (let i = 0; out.length < products.length; i++) by.forEach((l) => { if (l[i]) out.push(l[i]); }); return out; };
 function catalog() {
   const path = 'products/';
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.products'), href: path }], h1: t('catalog.title'), lead: t('catalog.intro'), photo: 'kendari-tire-racks', cls: 'dark' })}
-${browser('all', mixed(), path)}`;
+  const body = h`${slimHead([{ label: s('nav.products'), href: path }], t('catalog.title'), L(PX.lead), [[products.length, L(PX.kProd)], [new Set(products.map((p) => p.brand)).size, L(PX.kBrand)], [categories.length, L(PX.kCat)]])}
+${allBrowser(mixed())}`;
   return { path, html: page({ title: t('catalog.title'), description: t('catalog.intro'), path, section: 'products', body, scripts: ['catalog.js'] }) };
 }
 

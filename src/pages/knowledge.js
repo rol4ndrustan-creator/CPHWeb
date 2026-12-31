@@ -210,25 +210,4 @@ function chapter(c, n) {
   return { path, html: page({ title: `${L(c.name)} · ${L(X.hubH)}`, description: L(c.lead), path, section: 'resources', body, ctaMsg: msg }) };
 }
 
-// Hub block for resources/: the course at a glance.
-function hubBlock() {
-  return h`${knNav(null)}
-<header class="kn-head kn-hub"><div class="wrap">
-  ${C.crumbs([{ label: s('nav.resources'), href: 'resources/' }])}
-  <h1>${L(X.hubH)}</h1>
-  <p class="kn-lead">${L(X.hubLead)}</p>
-  <p class="kn-thread">${C.icon('search')}<span>${L(X.thread)}</span></p>
-</div></header>
-<section class="sec-tight kn-path"><div class="wrap">
-  <ol class="kn-chs">${CH.map((c, i) => h`<li><a href="${u(chUrl(c))}">
-    <span class="kn-chs-n mono">${String(i + 1).padStart(2, '0')}</span>
-    <span class="kn-chs-img${c.fit ? ' kn-fit-cover' : ''}">${C.img(c.img, '', { sizes: '120px' })}</span>
-    <strong>${L(c.name)}</strong>
-    <code class="mono">${c.code.sample.split(' → ')[0]}</code>
-    <small>${L(c.lead)}</small>
-    <span class="kn-chs-go">${C.icon('arrow')}</span>
-  </a></li>`)}</ol>
-</div></section>`;
-}
-
-module.exports = Object.assign(() => CH.map(chapter), { hubBlock, knNav, DEEP, CH });
+module.exports = Object.assign(() => CH.map(chapter), { knNav, DEEP, CH, X, decoder });
