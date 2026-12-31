@@ -83,11 +83,11 @@ test.describe('compact pages', () => {
     await page.goto('en/'); await page.click('.hm-net a[href$="#fac-palu"]'); await expect(shown).toHaveAttribute('id', 'fac-palu');
   });
 
-  test('services: a row shows its working; five buttons each open one block', async ({ page }) => {
+  test('services: a row shows its working; three buttons each open one block', async ({ page }) => {
     await page.goto('en/services/'); await expect(page.locator('.sx tbody tr')).toHaveCount(6); await expect(page.locator('.sx')).toContainText('not a measured result');
     await page.click('[data-case=plant-study] button'); await expect(page.locator('.sx-d:visible')).toHaveCount(1); await expect(page.locator('.sx-d:visible')).toContainText(/electric arc/i);
     await expect(page.locator('.mr-p:visible')).toHaveCount(0);
-    for (const id of ['field', 'act', 'deliv', 'pub', 'calc']) { await page.click(`[aria-controls=${id}]`); await expect(page.locator('.mr-p:visible')).toHaveCount(1); await expect(page.locator(`#${id}`)).toBeVisible(); }
+    for (const id of ['act', 'pub', 'calc']) { await page.click(`[aria-controls=${id}]`); await expect(page.locator('.mr-p:visible')).toHaveCount(1); await expect(page.locator(`#${id}`)).toBeVisible(); }
     await page.goto('en/services/#pub'); await expect(page.locator('#pub')).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 }); await page.goto('en/services/'); await expect(page.locator('.sx-d:visible')).toHaveCount(0);
     await page.click('[data-case=field-support] button'); await expect(page.locator('[data-case=field-support] + .sx-in .sx-d')).toBeVisible();
@@ -774,5 +774,90 @@ test.describe('drawings', () => {
     await page.goto('en/resources/engine-oil-api-categories/'); await expect(page.locator('.fg-l li')).toHaveCount(5); await expect(page.locator('.ar-g')).toContainText('The reverse is not true');
     await page.goto('id/industries/'); await expect(page.locator('.grp-card')).toHaveCount(3);
     for (const k of ['ih-ben', 'ih-flow']) { await page.locator(`[aria-controls="${k}"]`).click(); await expect(page.locator(`#${k}`)).toBeVisible(); }
+  });
+});
+
+test.describe('one place for each block', () => {
+
+  test('shared blocks appear once and other pages link to them', async ({ page }) => {
+    for (const p of ['mining-construction', 'plants-power', 'transport-plantation']) { await page.goto(`id/industries/${p}/`); await expect(page.locator('#ih-ben, #ben, #pub')).toHaveCount(0); }
+    await page.goto('id/industries/mining-construction/'); const pub = page.locator('.in-more a[href$="services/#pub"]'); await expect(pub).toBeVisible();
+    await page.locator('#tab-construction').click(); await expect(pub).toBeHidden(); await page.locator('#tab-mining').click();
+    await pub.click(); await expect(page.locator('#pub')).toBeVisible();
+    for (const p of ['lubricants', 'grease']) { await page.goto(`id/products/${p}/`); await expect(page.locator('.cs-card')).toHaveCount(0); await expect(page.locator('main a[href$="services/#pub"]')).toHaveCount(1); }
+    await page.goto('id/about/customers/'); await expect(page.locator('.p3-brands')).toHaveCount(0);
+    await page.goto('id/products/'); await page.click('[aria-controls=px-more]'); await expect(page.locator('#px-more a')).toHaveCount(22);
+    await page.goto('id/industries/'); await page.click('[aria-controls=ih-ben]'); await expect(page.locator('#ih-ben')).toContainText('gudang di Sulawesi dan Jakarta');
+  });
+  test('footer: headings are links; contact details only where the page has no contact bar', async ({ page }) => {
+    await page.goto('id/products/'); expect(await page.locator('.ftr h3 a').evaluateAll((l) => l.map((a) => a.getAttribute('href').split('/id/')[1]))).toEqual(['about/', 'products/', 'industries/', 'services/']);
+    await expect(page.locator('.ftr')).not.toContainText('Semua '); await expect(page.locator('.ftr a[href^="mailto:"]')).toHaveCount(0);
+    await page.goto('id/contact/'); await expect(page.locator('.ftr a[href^="mailto:"]')).toHaveCount(1);
+  });
+});
+
+test.describe("What's New", () => {
+  test('list: newest first, drafts and broken posts left out, category filter, show more', async ({ page }) => {
+    await page.goto('id/whats-new/'); const shown = page.locator('.nw-g > li:visible');
+    await expect(shown.first()).toContainText('Contoh Uji Hanya Bahasa Indonesia'); await expect(page.locator('main')).not.toContainText(/draf/i);
+    await expect(page.locator('.nw-g > li')).toHaveCount(9); await expect(page.locator('.nw-m')).toBeHidden();
+    await page.click('[data-nw-f=field]'); await expect(shown).toHaveCount(7); await page.locator('.nw-g > li:visible a').first().click(); await expect(page.locator('#field-haul-road-tires')).toBeVisible();
+    expect((await page.goto('id/whats-new/2026-12-22-draf/')).status()).toBe(404);
+  });
+  test('post: text is escaped, headings and lists work, other languages fall back', async ({ page }) => {
+    await page.goto('id/whats-new/2026-12-20-contoh-uji/'); await expect(page.locator('h1')).toContainText('<b>'); await expect(page.locator('.nw-b li').nth(1)).toHaveText('Poin <script>alert(1)</script>'); await expect(page.locator('.nw-b script')).toHaveCount(0);
+    await expect(page.locator('.nw-b a')).toHaveAttribute('href', 'https://example.com/a'); expect(await page.locator('.nw-ph img').first().evaluate((i) => i.naturalWidth)).toBe(1600);
+    await page.goto('en/whats-new/2026-12-20-contoh-uji/'); await expect(page.locator('.nw-b h2')).toHaveText('What We Did');
+    await page.goto('en/whats-new/2026-12-21-hanya-indonesia/'); await expect(page.locator('article')).toHaveAttribute('lang', 'id'); await expect(page.locator('article')).toContainText('available in Indonesian');
+  });
+  test('accessible and fits every width', async ({ page }) => {
+    const { AxeBuilder } = require('@axe-core/playwright');
+    for (const w of [1440, 768, 390, 375]) for (const p of ['id/whats-new/', 'id/whats-new/2026-12-20-contoh-uji/', 'admin/']) { await page.setViewportSize({ width: w, height: 844 }); await page.goto(p); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p + w).toBeLessThanOrEqual(0); if (w === 1440 || w === 390) expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations.map((v) => v.id), p + w).toEqual([]); }
+  });
+
+  // The GitHub API is replaced by a small stand-in, so these tests never write anywhere.
+  const gh = async (page, { files = {}, deny = false, conflict = 0 } = {}) => {
+    const st = { files: { ...files }, blobs: {}, commits: [], n: 0, conflict, auth: new Set() }; let tree = null;
+    Object.entries(files).forEach(([p, v]) => { st.blobs['b' + p] = v; });
+    await page.route('https://raw.githubusercontent.com/**', (r) => r.fulfill({ status: 200, contentType: 'image/jpeg', body: require('fs').readFileSync('tests/fixtures/news/2026-12-20-contoh-uji/p-1-s.jpg') }));
+    await page.route('https://api.github.com/**', async (r) => {
+      const q = r.request(), u = new URL(q.url()).pathname.replace('/repos/rol4ndrustan-creator/CPHWeb', ''), b = q.postDataJSON && q.method() !== 'GET' ? q.postDataJSON() : null; const h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+      const ok = (j, status = 200) => r.fulfill({ status, headers: h, json: j }); if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: h });
+      st.auth.add(q.headers().authorization); if (deny) return ok({ message: 'Bad credentials' }, 401);
+      if (u.startsWith('/git/ref/')) return ok({ object: { sha: 'c' + st.commits.length } });
+      if (q.method() === 'GET' && u.startsWith('/git/commits/')) return ok({ tree: { sha: 't' } });
+      if (q.method() === 'GET' && u.startsWith('/git/trees/')) return ok({ tree: Object.keys(st.files).map((p) => ({ path: p, type: 'blob', sha: 'b' + p })) });
+      if (q.method() === 'GET' && u.startsWith('/git/blobs/')) return ok({ content: Buffer.from(st.blobs[decodeURIComponent(u.slice(11))]).toString('base64') });
+      if (u === '/git/blobs') { const sha = 'n' + st.n++; st.blobs[sha] = b.encoding === 'base64' ? Buffer.from(b.content, 'base64') : b.content; return ok({ sha }); }
+      if (u === '/git/trees') { tree = b; return ok({ sha: 'nt' }); }
+      if (u === '/git/commits') { st.last = b; return ok({ sha: 'nc' }); }
+      if (q.method() === 'PATCH') { if (st.conflict-- > 0) return ok({ message: 'not a fast forward' }, 422); st.commits.push({ ...st.last, tree, force: b.force, ref: u }); return ok({}); }
+      return ok({}, 404);
+    });
+    return st;
+  };
+  const login = async (page) => { await page.goto('admin/'); await page.fill('#token', 'kode-uji'); await page.click('#login button'); };
+  test('admin: a new post with a photo is saved as one commit in the format the site builds', async ({ page }) => {
+    const st = await gh(page, { conflict: 1 }); await login(page); await page.click('#new');
+    await page.setInputFiles('#files', 'src/assets/img/kendari-drum-hall.jpg'); await expect(page.locator('#photos li')).toHaveCount(1);
+    await page.click('#pub'); await expect(page.locator('#msg')).toContainText('judul');
+    await page.fill('#date', '2026-12-31'); await page.fill('#title', 'Pelatihan Pelumasan di Kendari'); await page.fill('#summary', 'Ringkas.'); await page.fill('#body', 'Satu.\n\n## Dua\n- tiga'); await expect(page.locator('#prev h2')).toHaveText('Dua');
+    await page.click('#pub'); await expect(page.locator('#msg')).toContainText('Centang'); expect(st.commits).toHaveLength(0);
+    await page.click('[data-l=en]'); await page.fill('#title', 'Training'); await page.check('#ok'); await page.click('#pub'); await expect(page.locator('#msg')).toContainText('English belum lengkap'); await page.fill('#title', '');
+    await page.click('#pub'); await expect(page.locator('#d-h')).toHaveText('Sedang Diterbitkan'); expect(st.commits).toHaveLength(1);
+    const c = st.commits[0]; expect(c.force).toBe(false); expect(c.ref).toBe('/git/refs/heads/claude/cph-v2'); expect(c.tree.base_tree).toBe('t'); expect(c.tree.tree).toHaveLength(3); expect([...st.auth]).toEqual(['Bearer kode-uji']);
+    const slug = '2026-12-31-pelatihan-pelumasan-di-kendari'; expect(c.tree.tree.every((f) => f.path.startsWith(`news/${slug}/`))).toBe(true);
+    const fs = require('fs'), dir = fs.mkdtempSync(require('os').tmpdir() + '/news-'); fs.mkdirSync(`${dir}/${slug}`); c.tree.tree.forEach((f) => fs.writeFileSync(`${dir}/${f.path.slice(5)}`, st.blobs[f.sha]));
+    const out = require('child_process').execFileSync('node', ['-e', "const p=require('./src/lib/news').posts();console.log(JSON.stringify([p.length,p[0].slug,p[0].title,p[0].photos[0].w]))"], { env: { ...process.env, NEWS_DIR: dir } }).toString(); fs.rmSync(dir, { recursive: true });
+    expect(JSON.parse(out)).toEqual([1, slug, { id: 'Pelatihan Pelumasan di Kendari' }, 840]);
+    expect(await page.locator('#cap').inputValue()).toContain(`/id/whats-new/${slug}/`); expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('kode-uji');
+  });
+  test('admin: edit, delete, wrong code and someone else saving first', async ({ page }) => {
+    const p = 'news/2026-12-20-contoh-uji/', files = { [p + 'post.json']: require('fs').readFileSync(`tests/fixtures/${p}post.json`, 'utf8'), [p + 'p-1.jpg']: 'x', [p + 'p-1-s.jpg']: 'x' };
+    const st = await gh(page, { files }); await login(page); await expect(page.locator('#posts b')).toHaveText('Contoh uji: pelatihan pelumasan <b>');
+    await page.click('[data-ed]'); await page.fill('#title', 'Judul baru'); await page.check('#ok'); await page.click('#pub'); await expect(page.locator('#d-h')).toHaveText('Sedang Diterbitkan'); expect(st.commits[0].tree.tree.map((f) => f.path)).toEqual([p + 'post.json']);
+    await page.click('#d-back'); await page.click('[data-ed]'); await page.check('#ok'); const own = st.files; st.files = {}; await page.click('#pub'); await expect(page.locator('#msg')).toContainText('diubah orang lain'); st.files = own;
+    page.on('dialog', (d) => d.accept()); await page.click('#back'); await page.click('[data-rm]'); await expect(page.locator('#msg')).toContainText('Terhapus'); expect(st.commits[1].tree.tree).toHaveLength(3); expect(st.commits[1].tree.tree.every((f) => f.sha === null)).toBe(true);
+    await page.unroute('https://api.github.com/**'); await gh(page, { deny: true }); await page.click('#out'); await login(page); await expect(page.locator('#msg')).toContainText('Kode akses salah'); await expect(page.locator('#v-login')).toBeVisible();
   });
 });

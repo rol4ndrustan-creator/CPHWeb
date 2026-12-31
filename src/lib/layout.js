@@ -38,7 +38,7 @@ const NAV = [
 const navLabel = (n) => s('nav.' + (n.label || n.key));
 const SB = require('./searchbox');
 const SUB = {
-  about: () => [['about/', s('nav.profile')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')]],
+  about: () => [['about/', s('nav.profile')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')], ['whats-new/', s('nav.news')]],
   tools: () => [['machines/', s('nav.findMachine')], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : [])],
 };
 
@@ -107,18 +107,19 @@ const cta = (path, msg) => h`<section class="cta" aria-labelledby="cta-h"><div c
   <p class="cta-b">${C.waBtn(`WhatsApp ${wa.display}`, msg || wa.msg.general(path), 'wa', ` title="${s('common.waNote')}"`)}<a class="btn btn-line" href="mailto:${company.email.value}">${C.icon('mail')}<span>${company.email.value}</span></a></p>
 </div></section>`;
 
-const footer = (path, fab) => h`<footer class="ftr">
+// The contact bar above already gives WhatsApp and email, so the footer repeats them only on pages without that bar.
+const footer = (path, fab, noCta) => h`<footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
       <div class="ftr-id">
         <a class="logo" href="${u('')}"><img src="${ctx.asset('img/cph-logo.webp')}" alt="PT Catur Putraharmonis" width="380" height="223" loading="lazy"></a>
         <p>${t('foot.about')}</p>
-        <p><a href="mailto:${company.email.value}">${company.email.value}</a><br><a href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>WhatsApp ${wa.display}</a></p>
+        ${noCta ? h`<p><a href="mailto:${company.email.value}">${company.email.value}</a><br><a href="${wa.msg.general(path)}" target="_blank" rel="noopener" data-wa>WhatsApp ${wa.display}</a></p>` : ''}
       </div>
-      <nav aria-label="${s('nav.about')}"><h3>${s('nav.about')}</h3><ul>${SUB.about().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}<li><a href="${u('about/workshop/')}">${s('nav.workshop')}</a></li><li><a href="${u('contact/')}">${s('nav.contact')}</a></li></ul></nav>
-      <nav aria-label="${s('nav.products')}"><h3>${s('nav.products')}</h3><ul>${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}">${L(c.name)}</a></li>`)}<li><a href="${u('products/')}">${s('nav.allProducts')}</a></li><li><a href="${u('about/retail/')}">${s('nav.partners')}</a></li></ul></nav>
-      <nav aria-label="${s('nav.industries')}"><h3>${s('nav.industries')}</h3><ul>${IG.GROUPS.map((g) => h`<li><a href="${u(`industries/${g.slug}/`)}">${L(g.short)}</a></li>`)}<li><a href="${u('industries/')}">${s('nav.allIndustries')}</a></li></ul></nav>
-      <nav aria-label="${s('nav.services')}"><h3>${s('nav.services')}</h3><ul>${SG.GROUPS.map((g) => h`<li><a href="${u(`services/${g.slug}/`)}">${L(g.name)}</a></li>`)}<li><a href="${u('services/')}">${s('nav.allServices')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.about')}"><h3><a href="${u('about/')}">${s('nav.about')}</a></h3><ul>${SUB.about().map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}<li><a href="${u('about/workshop/')}">${s('nav.workshop')}</a></li><li><a href="${u('contact/')}">${s('nav.contact')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.products')}"><h3><a href="${u('products/')}">${s('nav.products')}</a></h3><ul>${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}">${L(c.name)}</a></li>`)}<li><a href="${u('about/retail/')}">${s('nav.partners')}</a></li></ul></nav>
+      <nav aria-label="${s('nav.industries')}"><h3><a href="${u('industries/')}">${s('nav.industries')}</a></h3><ul>${IG.GROUPS.map((g) => h`<li><a href="${u(`industries/${g.slug}/`)}">${L(g.short)}</a></li>`)}</ul></nav>
+      <nav aria-label="${s('nav.services')}"><h3><a href="${u('services/')}">${s('nav.services')}</a></h3><ul>${SG.GROUPS.map((g) => h`<li><a href="${u(`services/${g.slug}/`)}">${L(g.name)}</a></li>`)}</ul></nav>
       <nav class="keep" aria-label="${s('nav.resources')}"><h3>${s('nav.resources')}</h3><ul>${[['resources/', s('nav.productGuides')], ...SUB.tools()].map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}</ul></nav>
     </div>
     <div class="ftr-legal">
@@ -168,7 +169,7 @@ ${header(section, path)}
 ${body}
 ${noCta ? '' : cta(path, ctaMsg)}
 </main>
-${footer(path, waFab)}
+${footer(path, waFab, noCta)}
 <script src="${ctx.asset('vendor/gsap.min.js')}" defer></script>
 <script src="${ctx.asset('vendor/ScrollTrigger.min.js')}" defer></script>
 <script src="${ctx.asset('vendor/lenis.min.js')}" defer></script>

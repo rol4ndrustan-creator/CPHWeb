@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "date": "2026-12-21",
+  "category": "notice",
+  "place": "Kendari",
+  "title": {
+    "id": "Contoh uji hanya bahasa Indonesia"
+  },
+  "summary": {
+    "id": "Ringkasan uji."
+  },
+  "body": {
+    "id": "Paragraf uji."
+  },
+  "photos": [],
+  "created": "2026-12-20T00:00:00Z",
+  "updated": "2026-12-20T01:00:00Z"
+}

@@ -133,8 +133,6 @@ ${subnav(path)}
     <div class="kx-bs">${bar('', L(KX.all), L(KX.allP), '', L(KX.all))}${clients.groups.map((g) => bar(g.key, L(g.name), L(KX.g[g.key][2]), KX.g[g.key][0], L(g.name)))}</div>
   </div>
   <p class="small muted p3-note">${s('common.logoNote')}</p>
-  <h2 class="kx-h">${s('about.partnersH')}</h2>
-  ${require('./brands').wall()}
 </div></section>`;
   return { path, html: page({ title: s('about.customersH1'), description: s('about.customersIntro'), path, section: 'about', body }) };
 }

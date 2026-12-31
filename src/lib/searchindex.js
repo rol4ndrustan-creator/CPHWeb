@@ -27,6 +27,7 @@ module.exports = () => {
   M.PRODUCTS.forEach((p) => add('p', C.fullName(p), L(p.label), `products/${p.category}/${p.slug}/`, [every(p.label), every(cats.find((c) => c.slug === p.category).name), C.groupName(p), (p.sizes || []).join(' '), p.specs.map((x) => x.value).join(' '), [...(points[p.id] || [])].join(' ')]));
   require('../pages/hdbatteries').SIZES().forEach((z) => add('p', [z.old, z.id].filter(Boolean).join(' / '), s('mc.batterySize'), `products/batteries/${z.slug}/`, ['aki battery 蓄电池', z.old]));
   require('../../data/services.json').forEach((x) => { const g = require('./svcgroups').groupOf(x.slug); if (g) add('v', L(x.name), s('nav.services'), `services/${g.slug}/#${x.slug}`, [every(x.name)]); });
+  require('./news').posts().forEach((x) => { const N = require('./news'); add('n', N.pick(x.title), `${s('nav.news')} · ${N.date(x.date)}`, `whats-new/${x.slug}/`, [every(x.title)]); });
   const R = require('../pages/retail'); if (R.hasFinder()) { const F = require('../pages/retail/finder'); F.data().cars.forEach((c) => add('c', `${c.k} ${c.m}`, s('nav.findCarShort'), `${F.FIND_PATH}?car=${encodeURIComponent(`${c.k}|${c.m}`)}`, ['mobil car 汽车'])); }
   return out;
 };

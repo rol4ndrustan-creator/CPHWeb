@@ -60,7 +60,7 @@ const PX = {
   kProd: T('products', 'produk', '款产品'), kBrand: T('brands', 'merek', '个品牌'), kCat: T('categories', 'kategori', '个类别'),
   search: T('Search size or type, e.g. 11.00R20', 'Cari ukuran atau tipe, mis. 11.00R20', '搜索规格或型号，如 11.00R20'),
   allInd: T('All industries', 'Semua industri', '全部行业'), sizes: T('Sizes', 'Ukuran', '规格'), rim: T('Rim', 'Pelek', '轮辋'), od: T('Outer diameter', 'Diameter luar', '外径'),
-  wa: T('Ask on WhatsApp', 'Tanya via WhatsApp', 'WhatsApp 咨询'), brandPages: T('Brand pages', 'Halaman merek', '品牌页面'), more: T('{n} more', '{n} ukuran lain', '另有 {n} 种'),
+  wa: T('Ask on WhatsApp', 'Tanya via WhatsApp', 'WhatsApp 咨询'), pages: T('All product pages', 'Semua halaman produk', '全部产品页面'), catPages: T('Categories', 'Kategori', '类别'), brandPages: T('Brand pages', 'Halaman merek', '品牌页面'), more: T('{n} more', '{n} ukuran lain', '另有 {n} 种'),
 };
 const moreRows = (p) => {
   const z = p.sizes || []; const tb = p.tables && p.tables.find((x) => x.title === 'sizes' && x.rows.length === 1); const at = (k) => tb && tb.cols.includes(k) && tb.rows[0][tb.cols.indexOf(k)];
@@ -73,7 +73,7 @@ const moreRows = (p) => {
   ];
 };
 function allBrowser(items) {
-  const B = require('./brands'); const inds = industries.filter((i) => items.some((p) => p.industries.includes(i.slug)));
+  const B = require('./brands'); const CH = require('./choose'); const inds = industries.filter((i) => items.some((p) => p.industries.includes(i.slug)));
   return h`<section class="p3-sec" data-catalog data-single><div class="wrap">
   <div data-filters>
     <div class="px-bar">
@@ -92,9 +92,11 @@ function allBrowser(items) {
     <h2 class="h-m">${t('catalog.empty')}</h2><p class="muted">${t('catalog.emptyHelp')}</p>
     <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub('products/')}`]), 'wa')}</p>
   </div>
-  <p class="px-foot small"><a href="${ctx.url(require('./choose').ROOT)}"><b>${L(require('./choose').X.h1)}</b></a> ${require('./choose').NEEDS.map((n) => h`<a href="${ctx.url(require('./choose').pathOf(n))}">${L(n.h1)}</a>`)}</p>
-  ${linkLine(s('nav.products'), [...categories.map((x) => [ctx.url(`products/${x.slug}/`), L(x.name)]), [ctx.url('machines/'), s('nav.findMachine')]])}
-  <p class="px-foot small"><b>${L(PX.brandPages)}:</b> ${B.SLUGS.map((b) => h`<a href="${ctx.url(B.pathOf(b))}">${C.brandName(b)}</a>`)}<span class="muted">${t('catalog.notStock')}</span></p>
+  ${moreRow([['px-more', L(PX.pages), h`
+    ${linkLine(L(CH.X.h1), CH.NEEDS.map((n) => [ctx.url(CH.pathOf(n)), L(n.h1)]))}
+    ${linkLine(L(PX.catPages), categories.map((x) => [ctx.url(`products/${x.slug}/`), L(x.name)]))}
+    ${linkLine(L(PX.brandPages), B.SLUGS.map((b) => [ctx.url(B.pathOf(b)), C.brandName(b)]))}`]], [[ctx.url(CH.ROOT), L(CH.X.h1)], [ctx.url('machines/'), s('nav.findMachine')]])}
+  <p class="px-foot small"><span class="muted">${t('catalog.notStock')}</span></p>
 </div></section>`;
 }
 
@@ -120,7 +122,6 @@ function category(c) {
   const brands = [...new Set(items.map((p) => C.brandName(p.brand)))];
   const ask = wa.link([t('msg.hello'), t('msg.availability'), `- ${L(c.name)}`, '', `${t('msg.page')}: ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company')]);
   const CH = require('./choose'); const guide = (x) => [ctx.url(`resources/${GUIDE[c.slug]}/`), s('nav.productGuides')];
-  const cases = c.slug === 'grease' ? { cat: 'grease', head: false } : c.slug === 'lubricants' ? { head: false } : null;
   const HB = c.slug === 'batteries' && require('./hdbatteries');
   // The 20 best sellers come first on the battery page; the other categories list their products.
   const list = [...items].sort((x, y) => !!y.image - !!x.image);
@@ -134,8 +135,7 @@ ${HB ? HB.grid(ask) : pxCatalog({ facets: facets(c.slug, items), cards: list.map
   ${moreRow([
     ['about-cat', L({ en: 'About This Range', id: 'Tentang Produk Ini', zh: '产品说明' }), h`<p class="mr-l">${s('catIntro.' + c.slug)}</p>${PACKS[c.slug] ? h`<p><b>${s('pack.k')}: ${c.slug === 'grease' ? 'Mobil · ' : ''}${packText(PACKS[c.slug])}.</b> ${s(c.slug === 'grease' ? 'pack.leadGrease' : 'pack.leadLube')}</p>` : ''}`],
     ...(HB ? [['other-sizes', L(HB.X.otherSizes), HB.sizeChips()], ['series', L(HB.X.seriesH), h`<div class="mn mn-in"><ul>${items.map((p) => h`<li><a href="${C.productUrl(p)}"><span class="mn-i">${C.productVisual(p)}</span><span><b>${p.model}</b><small>${L(p.label)}</small></span></a></li>`)}</ul></div>`]] : []),
-    ...(cases ? [['cases', s('svc.pubH'), require('../lib/cases').caseStudies(cases)]] : []),
-  ])}
+  ], ['lubricants', 'grease'].includes(c.slug) ? [[`${ctx.url('services/')}#pub`, s('svc.pubH')]] : [])}
 </div></section>`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L(c.name), url: ctx.abs(path), hasPart: items.map((p) => ({ '@type': 'Product', name: C.fullName(p), brand: { '@type': 'Brand', name: C.brandName(p.brand) }, url: ctx.abs(`products/${p.category}/${p.slug}/`) })) };
   return { path, html: page({ title: L(c.name), description: s('catIntro.' + c.slug), path, section: 'products', body, scripts: ['catalog.js'], jsonld: [ld], ogImage: ctx.site + catImg(c.slug), waFab: ask }) };

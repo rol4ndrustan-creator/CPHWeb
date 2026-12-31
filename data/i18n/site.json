@@ -244,6 +244,11 @@
       "en": "Choose by need",
       "id": "Pilih menurut kebutuhan",
       "zh": "按需求选择"
+    },
+    "news": {
+      "en": "What's new",
+      "id": "Kabar terbaru",
+      "zh": "最新动态"
     }
   },
   "home": {
@@ -1680,9 +1685,9 @@
       "zh": "款目录产品"
     },
     "stLoc": {
-      "id": "lokasi di Sulawesi",
-      "en": "locations in Sulawesi",
-      "zh": "个苏拉威西网点"
+      "id": "gudang di Sulawesi dan Jakarta",
+      "en": "warehouses in Sulawesi and Jakarta",
+      "zh": "个仓库，位于苏拉威西和雅加达"
     },
     "stInd": {
       "id": "industri yang kami layani",
@@ -3585,9 +3590,17 @@
       "id": "Jenis unit, merek dan model",
       "zh": "设备类型、品牌和型号"
     },
-    "fullH": { "en": "Full list of oils", "id": "Daftar lengkap oli", "zh": "完整油品清单" },
-   "alts": { "en": "Also for this", "id": "Pilihan lain", "zh": "其他选择" },
-   "tableH": {
+    "fullH": {
+      "en": "Full list of oils",
+      "id": "Daftar lengkap oli",
+      "zh": "完整油品清单"
+    },
+    "alts": {
+      "en": "Also for this",
+      "id": "Pilihan lain",
+      "zh": "其他选择"
+    },
+    "tableH": {
       "en": "Oil by power plant equipment",
       "id": "Oli per peralatan pembangkit",
       "zh": "按电厂设备选油"

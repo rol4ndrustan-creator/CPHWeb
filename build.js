@@ -17,7 +17,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 // Phase 2 (equipment advisor, comparison, calculators) is kept in the repo but not
 // published until its data is verified. Build it locally with PHASE2=1.
 const PHASE2 = process.env.PHASE2 === '1';
-const gens = ['home', 'machines', 'part', 'landing', 'products', 'brands', 'choose', 'about', 'business', 'retail', 'sections', 'resources', 'knowledge', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
+const gens = ['home', 'machines', 'part', 'landing', 'products', 'brands', 'choose', 'about', 'business', 'retail', 'sections', 'resources', 'knowledge', 'news', ...(PHASE2 ? ['tools'] : [])].map((n) => require(`./src/pages/${n}`));
 let total = 0; let ROUTES = []; const STUBS = new Set();
 for (const lang of Object.keys(ctx.LANGS)) {
   ctx.lang = lang;
@@ -60,6 +60,9 @@ fs.writeFileSync(path.join(OUT, '404.html'), `<!doctype html><html lang="id"><he
 </div></main></body></html>`);
 
 fs.cpSync(path.join(__dirname, 'src/assets'), path.join(OUT, 'assets'), { recursive: true, filter: (s) => (!s.endsWith('.jpg') || s.endsWith('share.jpg')) && (PHASE2 || !/js[\\/](advisor|compare|calc|calc-core|contact|resources)\.js$/.test(s)) });
+require('./src/lib/news').copyPhotos(OUT);
+// Admin page for What's New (not linked, not indexed). It writes posts to the deploy branch through the GitHub API.
+fs.cpSync(path.join(__dirname, 'src/admin'), path.join(OUT, 'admin'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'assets/data'), { recursive: true });
 for (const lang of Object.keys(ctx.LANGS)) { ctx.lang = lang; fs.writeFileSync(path.join(OUT, `assets/data/search-${lang}.json`), JSON.stringify(require('./src/lib/searchindex')())); }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

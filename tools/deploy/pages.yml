@@ -1,0 +1,66 @@
+name: Deploy site to GitHub Pages
+
+# Live site: the Phase 1 redesign from claude/bold-keller-gf3rop, built at the
+# site root with indexing on. Earlier versions (v1 in claude/sharp-dijkstra-ago4fe,
+# V2 in this branch's sources) are kept in git but no longer served.
+# The github-pages environment only accepts this branch, so deploys run here:
+# to publish, write the redesign commit to deploy into DEPLOY_SOURCE and push here
+# (or run this workflow by hand from the Actions tab).
+on:
+  push:
+    branches: [claude/cph-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: deploy
+      - name: Read the commit to publish
+        id: src
+        run: echo "sha=$(tr -d '[:space:]' < deploy/DEPLOY_SOURCE)" >> "$GITHUB_OUTPUT"
+      # What's New posts, written here by the admin page. Kept aside because the next checkout clears the folder.
+      - name: Keep the news posts
+        run: |
+          mkdir -p "$RUNNER_TEMP/news"
+          if [ -d deploy/news ]; then cp -r deploy/news/. "$RUNNER_TEMP/news/"; fi
+      - name: Check out the redesign
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.src.outputs.sha || 'claude/bold-keller-gf3rop' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the live site
+        run: |
+          npm ci --ignore-scripts
+          node build.js
+          touch dist/.nojekyll
+        env:
+          BASE: /${{ github.event.repository.name }}/
+          INDEX: "1"
+          NEWS_DIR: ${{ runner.temp }}/news
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

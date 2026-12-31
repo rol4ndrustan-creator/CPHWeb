@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Kabar Terbaru | CPH</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="../assets/img/cph-mark.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top"><img src="../assets/img/cph-logo.webp" alt="PT Catur Putraharmonis" width="380" height="223"><b>Admin Kabar Terbaru</b><span></span><a href="../id/whats-new/" target="_blank" rel="noopener">Lihat halaman</a><button type="button" id="out" class="ghost" hidden>Keluar</button></header>
+<main>
+<noscript><p>Halaman ini memerlukan JavaScript.</p></noscript>
+<p id="msg" class="msg" role="status" aria-live="polite" hidden></p>
+
+<section id="v-login" hidden>
+  <h1>Masuk</h1>
+  <p>Tempel kode akses yang Anda terima dari pengelola situs.</p>
+  <form id="login" class="card narrow"><label for="user" class="sr">Nama</label><input id="user" class="sr" type="text" autocomplete="username" value="admin-cph" tabindex="-1" readonly><label for="token">Kode akses</label><input id="token" type="password" autocomplete="current-password" required spellcheck="false"><button class="red">Masuk</button><p class="hint">Kode hanya disimpan selama tab ini terbuka. Jangan kirim kode ini ke grup atau orang lain.</p></form>
+</section>
+
+<section id="v-list" hidden>
+  <div class="row"><h1>Semua Kabar</h1><button type="button" class="red" id="new">+ Buat kabar baru</button></div>
+  <ul id="posts" class="posts"></ul>
+</section>
+
+<section id="v-edit" hidden>
+  <div class="row"><h1 id="e-h">Kabar Baru</h1><button type="button" class="ghost" id="back">← Kembali ke daftar</button></div>
+  <div class="cols">
+    <form id="form" novalidate>
+      <fieldset class="card"><legend>1. Foto</legend>
+        <label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple><b>Pilih atau tarik foto ke sini</b><small>Maksimal 8 foto. Foto pertama menjadi sampul. Ukuran dikecilkan otomatis dan data lokasi di foto dihapus.</small></label>
+        <ul id="photos" class="photos"></ul></fieldset>
+      <fieldset class="card"><legend>2. Isi</legend>
+        <div class="two"><div><label for="category">Jenis kabar</label><select id="category"><option value="event">Kegiatan</option><option value="field">Kerja lapangan</option><option value="award">Penghargaan</option><option value="product">Produk</option><option value="notice">Pengumuman</option></select></div><div><label for="date">Tanggal kegiatan</label><input id="date" type="date" required></div></div>
+        <label for="place">Lokasi (boleh kosong)</label><input id="place" maxlength="80" placeholder="Contoh: Morowali">
+        <div class="tabs" role="tablist" aria-label="Bahasa"><button type="button" role="tab" data-l="id" aria-selected="true">Indonesia (wajib)</button><button type="button" role="tab" data-l="en" aria-selected="false">English</button><button type="button" role="tab" data-l="zh" aria-selected="false">中文</button></div>
+        <p class="hint" id="l-hint" hidden>Boleh kosong. Kalau kosong, pengunjung melihat teks Indonesia. Kalau diisi, isi ketiganya: judul, ringkasan dan cerita.</p>
+        <label for="title">Judul</label><input id="title" maxlength="110" placeholder="Contoh: Pelatihan Pelumasan untuk Tim Maintenance di Kendari"><small class="cnt" data-cnt="title"></small>
+        <label for="summary">Ringkasan, satu atau dua kalimat</label><textarea id="summary" rows="2" maxlength="220"></textarea><small class="cnt" data-cnt="summary"></small>
+        <label for="body">Cerita lengkap</label><div class="tools"><button type="button" data-ins="## ">Subjudul</button><button type="button" data-ins="- ">Poin</button><button type="button" id="outline">Isi kerangka</button></div><textarea id="body" rows="12"></textarea>
+        <p class="hint">Baris kosong memulai paragraf baru.</p></fieldset>
+      <fieldset class="card"><legend>3. Periksa dan simpan</legend>
+        <label class="chk"><input type="checkbox" id="ok"><span>Saya sudah cek: orang dan pelanggan di foto mengizinkan, dan tidak ada harga, klaim penghematan tanpa sumber, atau data rahasia.</span></label>
+        <p class="hint">Draf tidak tampil di situs, tetapi tersimpan di GitHub yang terbuka untuk umum. Jangan tulis hal rahasia, termasuk di draf.</p>
+        <div class="acts"><button type="submit" class="red" id="pub">Terbitkan</button><button type="button" id="draft">Simpan sebagai draf</button></div></fieldset>
+    </form>
+    <aside><p class="k">Pratinjau</p><article id="prev" class="card"></article></aside>
+  </div>
+</section>
+
+<section id="v-done" hidden>
+  <h1 id="d-h">Tersimpan</h1><p id="d-p"></p>
+  <div class="card" id="share"><label for="cap">Teks untuk WhatsApp dan Instagram</label><textarea id="cap" rows="9" readonly></textarea><div class="acts"><button type="button" class="red" id="copy">Salin teks</button><a id="open" class="btn" target="_blank" rel="noopener">Buka kabar</a></div></div>
+  <p><button type="button" class="ghost" id="d-back">← Kembali ke daftar</button></p>
+</section>
+</main>
+<script src="../assets/js/newsfmt.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

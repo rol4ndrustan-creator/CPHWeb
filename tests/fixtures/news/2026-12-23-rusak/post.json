@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "date": "kemarin",
+  "category": "event",
+  "place": "Kendari",
+  "title": {
+    "id": "Contoh Uji: Pelatihan"
+  },
+  "summary": {
+    "id": "Ringkasan uji."
+  },
+  "body": {
+    "id": "Paragraf uji."
+  },
+  "photos": [],
+  "created": "2026-12-20T00:00:00Z",
+  "updated": "2026-12-20T01:00:00Z"
+}

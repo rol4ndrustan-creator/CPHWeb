@@ -69,3 +69,7 @@ It also saves screenshots to `test-results/screens/`.
 - Products, branches, industries, services and copy are JSON in `data/`. Edit, run `npm run build` (validation runs first), commit and push.
 - New photos go to `src/assets/img/` as WebP, max 1600 px wide. Add an 800 px variant named `<name>-800.webp` and the site serves it to phones automatically.
 - After product changes, run `node scripts/registers.js` to refresh the CSV registers.
+
+## What's New posts
+
+Posts are in `news/` on `claude/cph-v2`, written by the admin page. Keep that folder when deploying. The workflow passes it to the build as `NEWS_DIR`; a copy of the workflow is in `tools/deploy/pages.yml`. See `docs/WHATS_NEW_ADMIN.md`.

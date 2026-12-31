@@ -206,7 +206,6 @@ const HUB = {
   catH: T('What we supply to shops', 'Yang kami pasok untuk toko', '我们为门店供应的产品'),
   guidesH: T('Full guides', 'Panduan lengkap', '完整指南'),
   guidesLead: T('General know-how, one page each.', 'Pengetahuan umum, satu halaman per topik.', '通用知识，每个主题一页。'),
-  knLead: T('A short course for you and your customers: what each product does, how to read its code, how to choose it.', 'Kursus singkat untuk Anda dan pelanggan: fungsi produk, cara membaca kodenya, cara memilihnya.', '为您和顾客准备的简短课程：产品作用、代码读法和选择方法。'),
 };
 function categories() {
   const K = require('./retail/catalog');
@@ -225,22 +224,14 @@ function guides() {
   <ul class="hub-guides">${G.map(([href, title, sub, icon]) => h`<li><a href="${u(href)}">${C.icon(icon)}<span><strong>${L(title)}</strong><small>${L(sub)}</small></span></a></li>`)}</ul>
 </div></section>`;
 }
-// One row to the product knowledge course (resources/): the four chapters, nothing else.
-function knowledgeRow() {
-  const K = require('./knowledge');
-  return h`<section class="sec sec-tight pf-alt" aria-labelledby="hub-kn"><div class="wrap">
-  <div class="pf-hrow"><h2 class="pf-h" id="hub-kn"><a href="${u('resources/')}">${s('nav.productGuides')}</a></h2><p class="muted small">${L(HUB.knLead)}</p></div>
-  <ul class="hub-guides">${K.CH.map((c) => h`<li><a href="${u(`resources/${c.slug}/`)}">${C.icon(c.icon)}<span><strong>${L(c.name)}</strong><small>${L(c.lead)}</small></span></a></li>`)}</ul>
-</div></section>`;
-}
 function retail() {
   const path = 'about/retail/';
   const waLink = wa.link([t('msg.hello'), s('biz.waRt'), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${s('biz.items')}: `, '', pageLine(path)]);
   const body = h`${require('./shared').slimHead(crumb(s('nav.retail'), path), s('biz.rtH1'), s('biz.rtLead'), [], 'makassar-tire-stacks')}
 ${categories()}
 <section class="p3-sec" id="join" aria-labelledby="join-h"><div class="wrap sx-how"><div><h2 id="join-h">${s('biz.howH')}</h2><p>${s('biz.rtCtaLead')}</p><p class="actions">${C.waBtn(s('biz.rtBtn'), waLink, 'wa')}</p></div><ol>${s('biz.how').map((x) => h`<li>${L(x)}</li>`)}</ol></div></section>
-${knowledgeRow()}`;
+<section class="p3-sec"><div class="wrap">${linkLine(s('nav.productGuides'), require('./knowledge').CH.map((c) => [u(`resources/${c.slug}/`), L(c.name)]))}</div></section>`;
   return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink, scripts: ['retail.js'] }) };
 }
 
-module.exports = Object.assign(() => [workshop(), workshopLocations(), workshopBooking(), retail()], { guidesBlock: guides, catsBlock: categories, findBlock, knowledgeRow, WORKSHOPS });
+module.exports = Object.assign(() => [workshop(), workshopLocations(), workshopBooking(), retail()], { guidesBlock: guides, catsBlock: categories, findBlock, WORKSHOPS });

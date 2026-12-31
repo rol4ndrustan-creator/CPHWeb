@@ -9,7 +9,7 @@ module.exports = defineConfig({
   reporter: [['list'], ['json', { outputFile: 'test-results/results.json' }]],
   use: { baseURL: `http://localhost:${PORT}/CPHWeb/v3/`, trace: 'off', viewport: { width: 1440, height: 900 } },
   webServer: {
-    command: `BASE=/CPHWeb/v3/ node build.js && PREFIX=/CPHWeb/v3 PORT=${PORT} node serve.js`,
+    command: `NEWS_DIR=tests/fixtures/news BASE=/CPHWeb/v3/ node build.js && PREFIX=/CPHWeb/v3 PORT=${PORT} node serve.js`,
     url: `http://localhost:${PORT}/CPHWeb/v3/en/`,
     reuseExistingServer: false,
     timeout: 120000,

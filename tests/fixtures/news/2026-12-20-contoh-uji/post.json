@@ -1,0 +1,37 @@
+{
+  "status": "published",
+  "date": "2026-12-20",
+  "category": "event",
+  "place": "Kendari",
+  "title": {
+    "id": "Contoh uji: pelatihan pelumasan <b>",
+    "en": "Test post: lubrication training",
+    "zh": "测试：润滑培训"
+  },
+  "summary": {
+    "id": "Ringkasan uji untuk tes otomatis.",
+    "en": "A summary for the automated tests.",
+    "zh": "自动测试摘要。"
+  },
+  "body": {
+    "id": "Paragraf satu.\n\n## Yang kami lakukan\n- Poin satu\n- Poin <script>alert(1)</script>\n\nTautan https://example.com/a.",
+    "en": "One paragraph.\n\n## What we did\n- Point one",
+    "zh": "一段文字。"
+  },
+  "photos": [
+    {
+      "f": "p-1.jpg",
+      "s": "p-1-s.jpg",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "f": "p-1.jpg",
+      "s": "p-1-s.jpg",
+      "w": 1600,
+      "h": 1067
+    }
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "updated": "2026-12-20T01:00:00Z"
+}

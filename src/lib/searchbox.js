@@ -11,5 +11,5 @@ const box = () => { const id = `sb${++n}`; return h`<form class="sb" role="searc
   <div class="sb-out" data-search-out hidden></div><p class="sr-only" role="status" data-search-n></p>
 </form>`; };
 // Texts the browser code needs, once per page.
-const cfg = () => ({ src: ctx.asset(`data/search-${ctx.lang}.json`), root: ctx.url(''), wa: `https://wa.me/${wa.NUMBER}?text=`, hello: t('msg.hello'), msg: s('find.msg'), site: t('msg.site'), company: t('msg.company'), lang: ctx.lang.toUpperCase(), g: { m: s('find.m'), s: s('find.s'), p: s('find.p'), v: s('find.v'), c: s('find.c') }, also: s('find.also'), none: s('find.none'), ask: s('find.ask'), err: s('find.err'), found: s('find.found') });
+const cfg = () => ({ src: ctx.asset(`data/search-${ctx.lang}.json`), root: ctx.url(''), wa: `https://wa.me/${wa.NUMBER}?text=`, hello: t('msg.hello'), msg: s('find.msg'), site: t('msg.site'), company: t('msg.company'), lang: ctx.lang.toUpperCase(), g: { m: s('find.m'), s: s('find.s'), p: s('find.p'), v: s('find.v'), n: s('nav.news'), c: s('find.c') }, also: s('find.also'), none: s('find.none'), ask: s('find.ask'), err: s('find.err'), found: s('find.found') });
 module.exports = { box, cfg };
