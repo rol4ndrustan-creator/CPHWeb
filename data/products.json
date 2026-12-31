@@ -6551,11 +6551,7 @@
     "认可：Siemens TLV 9013 04 与 05；Mitsubishi Power MS04-MA-CL003（824）"
    ]
   },
-  "image": {
-   "src": "products/lubricants/mobil-shc-800.webp",
-   "source": "src-pds-mobil-shc-800",
-   "alt": null
-  },
+  "image": null,
   "tds": "src-pds-mobil-shc-800",
   "facets": {
    "type": "turbine",

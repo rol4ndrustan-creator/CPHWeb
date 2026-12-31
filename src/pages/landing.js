@@ -121,7 +121,7 @@ function powerPage() {
     jsonld: [crumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'ItemList', name: s('pw.h1'), itemListElement: all.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: C.fullName(p), url: ctx.site + C.productUrl(p) })) }],
     body: h`<header class="md lp dark"><div class="wrap md-in">
   <div class="md-copy">${C.crumbs(crumbs)}<h1>${s('pw.h1')}</h1><p class="lede">${s('pw.lead')}</p><div class="md-act">${send}</div></div>
-  <ul class="lp-pics" aria-hidden="true">${rows.slice(0, 3).map((r) => r.list[0]).map((p) => h`<li>${C.img(p.image.src, '', { eager: true, sizes: '260px' })}</li>`)}</ul>
+  <ul class="lp-pics" aria-hidden="true">${rows.map((r) => r.list[0]).filter((p) => p.image).slice(0, 3).map((p) => h`<li>${C.img(p.image.src, '', { eager: true, sizes: '260px' })}</li>`)}</ul>
 </div></header>
 <section class="sec sec-tight" aria-labelledby="lp-h"><div class="wrap">
   <h2 id="lp-h" class="h-m">${s('pw.tableH')}</h2>
