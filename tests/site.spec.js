@@ -486,6 +486,12 @@ test.describe('Industry stage', () => {
       expect(covered, g).toEqual([]);
     }
   });
+  test('iPad landscape: product filters open and close as a drawer', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 }); await page.goto('id/products/');
+    const d = page.locator('[data-filters]'); await expect(d).not.toHaveClass(/open/);
+    await page.locator('[data-filters-open]').click(); await expect(d).toHaveClass(/open/); await expect(d).toBeInViewport();
+    await page.locator('[data-filters-close]').first().click(); await expect(d).not.toBeInViewport();
+  });
   test('power plants show the turbine and link to the power plant oil page; no motion when reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('id/industries/plants-power/#power');

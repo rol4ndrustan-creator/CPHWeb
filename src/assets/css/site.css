@@ -3729,3 +3729,12 @@ html { font-size: 93.75%; } /* 15px base */
 @keyframes cw-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cw-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cw-scene, .cw-scene.on { transition: none; } }
+/* iPad landscape (960-1199): filters open as a drawer, so the product grid gets the full width */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .cat-layout { grid-template-columns: minmax(0, 1fr); }
+  .cat-filters { position: fixed; inset: 0; z-index: 120; max-height: none; background: var(--paper); padding: 24px var(--gut); overflow-y: auto; transform: translateX(-100%); transition: transform .45s var(--ease-io); }
+  .cat-filters.open { transform: none; }
+  .cf-open { display: inline-flex; }
+  .cf-close { display: grid; }
+  .cf-apply { display: flex; }
+}
