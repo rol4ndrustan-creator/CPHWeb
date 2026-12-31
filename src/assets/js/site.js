@@ -329,6 +329,24 @@ window.CPHpub = function (href) {
     }); });
   }
 
+  /* ---------- Choose by need: a column (size, grade or use) brings its products to the top ---------- */
+  var nd = $('[data-nq]');
+  if (nd) {
+    var ndB = $('tbody', nd), ndR = $$('tr', ndB), ndAll = $('[data-nq-all]', nd), ndN = w.matchMedia('(max-width: 859px)'), ndKey = nd.getAttribute('data-nq');
+    var ndDraw = function (key, open) {
+      ndKey = key; var hit = function (r) { return r.getAttribute('data-nq-r').split(' ').indexOf(key) > -1; };
+      var on = ndR.filter(hit), off = ndR.filter(function (r) { return !hit(r); }), max = ndN.matches ? on.length : Math.max(8, on.length);
+      on.concat(off).forEach(function (r, i) { ndB.appendChild(r); r.classList.toggle('on', i < on.length); r.toggleAttribute('data-late', i >= max); });
+      $$('[data-c]', nd).forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-c') === key); });
+      $$('[data-nq-c]', nd).forEach(function (b) { var y = b.getAttribute('data-nq-c') === key; b.setAttribute('aria-pressed', y); b.parentNode.classList.toggle('on', y); });
+      $$('[data-nq-p]', nd).forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-nq-p') === key); });
+      nd.classList.toggle('cut', !open); ndAll.hidden = open || ndR.length <= max;
+    };
+    $$('[data-nq-c]', nd).forEach(function (b) { b.addEventListener('click', function () { ndDraw(b.getAttribute('data-nq-c')); }); });
+    ndAll.addEventListener('click', function () { ndDraw(ndKey, true); });
+    ndN.addEventListener('change', function () { ndDraw(ndKey); }); ndDraw(ndKey);
+  }
+
   /* ---------- Contact: choices write the WhatsApp message ---------- */
   var mb = $('[data-msg-builder]');
   if (mb) {

@@ -123,6 +123,7 @@ function allBrowser(items) {
     <h2 class="h-m">${t('catalog.empty')}</h2><p class="muted">${t('catalog.emptyHelp')}</p>
     <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub('products/')}`]), 'wa')}</p>
   </div>
+  <p class="px-foot small"><a href="${ctx.url(require('./choose').ROOT)}"><b>${L(require('./choose').X.h1)}</b></a> ${require('./choose').NEEDS.map((n) => h`<a href="${ctx.url(require('./choose').pathOf(n))}">${L(n.h1)}</a>`)}</p>
   <p class="px-foot small"><b>${L(PX.brandPages)}:</b> ${B.SLUGS.map((b) => h`<a href="${ctx.url(B.pathOf(b))}">${C.brandName(b)}</a>`)}<span class="muted">${t('catalog.notStock')}</span></p>
 </div></section>`;
 }
@@ -162,7 +163,7 @@ ${c.slug === 'batteries' ? require('./hdbatteries').grid(tabs(c.slug), items.map
 <section class="sec sec-tight cat-about"><div class="wrap">
   <p>${s('catIntro.' + c.slug)}</p>
   ${PACKS[c.slug] ? h`<p><b>${s('pack.k')}: ${c.slug === 'grease' ? 'Mobil · ' : ''}${packText(PACKS[c.slug])}.</b> ${s(c.slug === 'grease' ? 'pack.leadGrease' : 'pack.leadLube')}</p>` : ''}
-  <ul class="tags"><li><a href="${ctx.url(`resources/${GUIDE[c.slug]}/`)}">${s('nav.productGuides')}: ${L(c.name)}</a></li><li><a href="${ctx.url('machines/')}">${s('nav.findMachine')}</a></li>${(MORE[c.slug] || []).map(([href, key]) => h`<li><a href="${ctx.url(href)}">${s(key)}</a></li>`)}</ul>
+  <ul class="tags"><li><a href="${ctx.url(`resources/${GUIDE[c.slug]}/`)}">${s('nav.productGuides')}: ${L(c.name)}</a></li><li><a href="${ctx.url('machines/')}">${s('nav.findMachine')}</a></li>${(MORE[c.slug] || []).map(([href, key]) => h`<li><a href="${ctx.url(href)}">${s(key)}</a></li>`)}${require('./choose').linksFor(c.slug).map(([href, label]) => h`<li><a href="${ctx.url(href)}">${label}</a></li>`)}</ul>
 </div></section>
 ${c.slug === 'tires' ? h`<section class="sec sec-tight light2"><div class="wrap"><h2 class="h-s">${s('sz.bySize')}</h2><ul class="tags">${SZ.LIST.map((x) => h`<li><a href="${SZ.href(x)}">${x}</a></li>`)}</ul></div></section>` : ''}
 ${c.slug === 'batteries' ? require('../lib/vehicles').strip() : ''}

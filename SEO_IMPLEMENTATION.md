@@ -59,5 +59,6 @@ Titles and descriptions for search results live in `data/seo.json` and are appli
 | ban murah, ban bagus | `resources/cheap-or-good-tires/` (cost per km, no price claims) |
 | oli bagus | `resources/choosing-good-oil/` |
 | oli power plant, oli pembangkit listrik | `products/lubricants/power-plant/` (generator `powerPage` in `src/pages/landing.js`) |
+| ban truk, ban bus, ban bias, ban alat berat, ban loader, ban 4x4, oli diesel, oli hidrolik, oli gardan, oli transmisi, gemuk alat berat | `products/choose/<need>/` (generator `src/pages/choose.js`, titles and leads in `NEEDS`) |
 
 Not measured: search volume and current ranking. Check both in Google Search Console once access is available. Never add "cheapest", "best", prices, stock or authorised-distributor claims to win a search word.

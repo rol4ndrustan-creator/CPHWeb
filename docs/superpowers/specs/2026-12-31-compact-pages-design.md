@@ -41,3 +41,7 @@ Approved from samples on 2026-12-31. Each page answers one question in about one
 | Contact | How do I ask? | Choices write the WhatsApp message; five offices beside it |
 
 Rules: nothing preselected on Contact; brand pages say "supplied by CPH", never "authorised distributor"; products without a photo say so; all pages show their content without JavaScript.
+
+## Step 4: Choose by Need (request: "create more pages")
+
+Buyers search by need ("oli hidrolik", "ban dump truck"). `products/choose/` lists nine needs; eight new pages each show one table (products against sizes, grades or uses). Choosing a column brings its products to the top and shows machines and a WhatsApp message beside it. On phones the columns are chips and only matching products show. Without JavaScript the full table stays readable. Built for review, not deployed.

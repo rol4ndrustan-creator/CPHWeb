@@ -647,3 +647,35 @@ test.describe('compact pages, step 2', () => {
     await expect(page.locator('[aria-controls="cond-mining"]')).toBeHidden(); await page.locator('[aria-controls="cond-construction"]').click(); await expect(page.locator('#cond-construction')).toBeVisible();
   });
 });
+
+test.describe('choose by need', () => {
+  const NEEDS = ['truck-bus-tires', 'truck-bias-tires', 'heavy-equipment-tires', '4x4-pickup-tires', 'diesel-engine-oil', 'hydraulic-oil', 'gear-oil', 'grease'];
+  test('overview links to every need and to the power plant page', async ({ page }) => {
+    await page.goto('id/products/choose/');
+    for (const n of [...NEEDS, 'power-plant']) await expect(page.locator(`main .nq-hub a[href*="/${n}/"]`)).toHaveCount(1);
+  });
+  for (const n of NEEDS) test(`${n}: every column shows its own products and message`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`en/products/choose/${n}/`);
+    const cols = page.locator('[data-nq-c]');
+    for (let i = 0; i < await cols.count(); i += 1) {
+      const key = await cols.nth(i).getAttribute('data-nq-c'); await cols.nth(i).click();
+      await expect(cols.nth(i)).toHaveAttribute('aria-pressed', 'true');
+      const panel = page.locator('[data-nq-p].on'); await expect(panel).toHaveCount(1); await expect(panel).toHaveAttribute('data-nq-p', key);
+      const rows = page.locator('[data-nq-r].on'); const c = await rows.count(); expect(c).toBeGreaterThan(0);
+      for (let r = 0; r < c; r += 1) { await expect(rows.nth(r)).toBeVisible(); expect((await rows.nth(r).getAttribute('data-nq-r')).split(' ')).toContain(key); }
+      await expect(panel).toContainText(`${c} matching`);
+      const msg = new URL(await panel.locator('a.btn').first().getAttribute('href')).searchParams.get('text');
+      expect(msg).toContain('I need:'); expect(msg).toContain(`products/choose/${n}/`);
+    }
+  });
+  test('phone shows only matching products until "show all"', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('id/products/choose/truck-bus-tires/');
+    await page.locator('[data-nq-c="12.00R24"]').click();
+    const on = await page.locator('[data-nq-r].on').count();
+    await expect(page.locator('[data-nq-r]:visible')).toHaveCount(on);
+    await page.locator('[data-nq-all]').click();
+    await expect(page.locator('[data-nq-r]:visible')).toHaveCount(22);
+  });
+});

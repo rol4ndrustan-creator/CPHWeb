@@ -23,6 +23,7 @@ module.exports = () => {
   const points = {}; M.machines.forEach((m) => m.points.forEach((x) => { if (x.product) (points[x.product] = points[x.product] || new Set()).add(every(x.point)).add(every(x.grade)); }));
   const cats = require('../../data/categories.json');
   add('p', s('pw.name'), s('pw.lead'), 'products/lubricants/power-plant/', ['oli pembangkit listrik power plant oil PLTU PLTD PLTG PLTMG PLTA PLTMH turbin turbine genset generator 电厂']);
+  { const N = require('../pages/choose'); N.NEEDS.forEach((n) => add('p', L(n.h1), L(n.lead), N.pathOf(n), [every(n.h1), every(n.title), every(n.noun)])); }
   M.PRODUCTS.forEach((p) => add('p', C.fullName(p), L(p.label), `products/${p.category}/${p.slug}/`, [every(p.label), every(cats.find((c) => c.slug === p.category).name), C.groupName(p), (p.sizes || []).join(' '), p.specs.map((x) => x.value).join(' '), [...(points[p.id] || [])].join(' ')]));
   require('../pages/hdbatteries').SIZES().forEach((z) => add('p', [z.old, z.id].filter(Boolean).join(' / '), s('mc.batterySize'), `products/batteries/${z.slug}/`, ['aki battery 蓄电池', z.old]));
   require('../../data/services.json').forEach((x) => { const g = require('./svcgroups').groupOf(x.slug); if (g) add('v', L(x.name), s('nav.services'), `services/${g.slug}/#${x.slug}`, [every(x.name)]); });
