@@ -1,0 +1,183 @@
+# Michelin motorcycle sizes CPH stocks, from the Michelin 2W shop price list (June 2026, src-cph-stock-michelin).
+# Prices and sourcing columns are left out on purpose: never publish them.
+# size<TAB>pattern<TAB>position (F front, R rear, blank both)<TAB>TL/TT<TAB>REINF
+120/70-13	pilot-street	F	TL	
+140/70-13	pilot-street	R	TL	
+80/80-14	pilot-street		TL	REINF
+90/80-14	pilot-street		TL	REINF
+100/80-14	pilot-street		TL/TT	
+110/80-14	pilot-street		TL	REINF
+80/90-14	pilot-street		TL/TT	REINF
+90/90-14	pilot-street		TL/TT	REINF
+70/90-14	pilot-street		TL/TT	REINF
+80/80-17	pilot-street		TL	REINF
+90/80-17	pilot-street	F	TL/TT	
+70/90-17	pilot-street		TL/TT	REINF
+80/90-17	pilot-street		TL/TT	REINF
+110/70-11	city-grip	F	TL	
+120/70-11	city-grip		TL	REINF
+120/70-12	city-grip	F	TL	
+130/70-12	city-grip	R	TL	REINF
+100/90-12	city-grip		TL	REINF
+110/90-12	city-grip		TL	
+130/70-13	city-grip	R	TL	REINF
+110/70-14	city-grip	F	TL	
+90/90-12	city-grip-2		TL	REINF
+110/70-12	city-grip-2		TL	
+120/70-10	city-grip-2		TL	
+120/70-12	city-grip-2		TL	REINF
+130/70-12	city-grip-2		TL	REINF
+130/70-13	city-grip-2		TL	REINF
+140/70-14	city-grip-2		TL	REINF
+110/70-13	city-grip-2		TL	
+110/80-14	city-grip-2		TL	REINF
+120/70-15	city-grip-2		TL	
+150/70-14	city-grip-2	R	TL	
+3.50-10	city-grip-saver		TL/TT	REINF
+70/90-14	city-grip-pro		TL	REINF
+80/90-17	city-grip-pro		TL	REINF
+110/70-13	pilot-street-2	F	TL	
+130/70-13	pilot-street-2	R	TL	REINF
+120/70-13	pilot-street-2		TL	
+140/70-13	pilot-street-2	R	TL	
+120/70-14	pilot-street-2	R	TL	REINF
+80/80-14	pilot-street-2	F	TL	REINF
+90/80-14	pilot-street-2		TL	REINF
+100/80-14	pilot-street-2		TL	
+110/80-14	pilot-street-2		TL	REINF
+70/90-14	pilot-street-2	F	TL	REINF
+80/90-14	pilot-street-2		TL	REINF
+90/90-14	pilot-street-2		TL	REINF
+110/70-17	pilot-street-2	F	TL	
+120/70-17	pilot-street-2		TL	
+130/70-17	pilot-street-2	R	TL	
+140/70-17	pilot-street-2	R	TL	
+80/80-17	pilot-street-2	F	TL	REINF
+90/80-17	pilot-street-2		TL	
+100/80-17	pilot-street-2		TL	
+70/90-17	pilot-street-2		TL	REINF
+80/90-17	pilot-street-2		TL	REINF
+90/80-14	pilot-moto-gp		TL	REINF
+100/80-14	pilot-moto-gp		TL	
+70/90-14	pilot-moto-gp		TL	REINF
+80/90-14	pilot-moto-gp		TL	REINF
+90/90-14	pilot-moto-gp		TL	REINF
+100/90-14	pilot-moto-gp		TL	REINF
+90/80-17	pilot-moto-gp		TL	
+100/80-17	pilot-moto-gp		TL	
+70/90-17	pilot-moto-gp		TL	REINF
+80/90-17	pilot-moto-gp		TL	REINF
+180/55R17	pilot-street-radial	R	TL	
+150/60R17	pilot-street-radial	R	TL/TT	
+160/60R17	pilot-street-radial	R	TL/TT	
+110/70R17	pilot-street-radial	F	TL/TT	
+120/70R17	pilot-street-radial	F	TL/TT	
+130/70R17	pilot-street-radial	R	TL/TT	
+140/70R17	pilot-street-radial	R	TL/TT	
+150/70R17	pilot-road-4	R	TL	
+150/70R17	road-5	R	TL	
+160/60R17	road-5	R	TL	
+190/50R17	road-5	R	TL	
+110/70R17	power-6	F	TL	
+120/70R17	power-6	F	TL	
+150/60R17	power-6	R	TL	
+160/60R17	power-6	R	TL	
+180/55R17	power-6	R	TL	
+190/50R17	power-6	R	TL	
+190/55R17	power-6	R	TL	
+200/55R17	power-6	R	TL	
+240/45R17	power-6	R		
+180/55R17	pilot-power-2ct	R	TL	
+120/60R17	pilot-power-2ct	F	TL	
+160/60R17	pilot-power-2ct	R	TL	
+110/70R17	pilot-power-2ct	F	TL	
+120/70R17	pilot-power-2ct	F	TL	
+150/60R17	power-cup-evo	R	TL	
+160/60R17	power-cup-evo	R	TL	
+110/70R17	power-cup-evo	F	TL	
+120/70R17	power-cup-evo	F	TL	
+140/70R17	power-cup-evo	R	TL	
+180/55R17	power-cup-2	R	TL	
+190/55R17	power-cup-2	R	TL	
+200/55R17	power-cup-2	R	TL	
+120/70R17	power-cup-2	F	TL	
+180/65B16	commander-iii-touring	R	TL/TT	REINF
+130/80B17	commander-iii-touring	F	TL/TT	
+180/55B18	commander-iii-touring	R	TL/TT	REINF
+130/60B19	commander-iii-touring	F	TL/TT	
+150/80B16	commander-iii-cruiser	R	TL/TT	REINF
+140/75R17	commander-iii-cruiser	F	TL	
+200/55R17	commander-iii-cruiser	R	TL	
+180/65B16	scorcher-31	R	TL/TT	
+180/70B16	scorcher-31	R	TL	
+150/80B16	scorcher-31	R	TL/TT	
+130/90B16	scorcher-31	F	TL/TT	
+130/80B17	scorcher-31	F	TL/TT	
+130/70B18	scorcher-31	F	TL/TT	
+130/60B19	scorcher-31	F	TL/TT	
+100/90B19	scorcher-31	F	TL/TT	
+110/90B19	scorcher-31	F	TL	
+240/40R18	scorcher-11	R	TL	
+120/70R18	scorcher-11	F	TL	
+120/70R19	scorcher-11	F	TL/TT	
+130/60B21	scorcher-11	F	TL	
+120/70-17	power-gp2		TL	
+160/60-17	power-gp2		TL	
+180/55-17	power-gp2		TL	
+190/50-17	power-gp2		TL	
+190/55-17	power-gp2		TL	
+200/55-17	power-gp2		TL	
+130/70-13	anakee-street		TL	
+80/80-14	anakee-street		TL	REINF
+90/80-14	anakee-street		TL	REINF
+100/80-14	anakee-street		TL	
+110/80-14	anakee-street		TL	REINF
+80/90-14	anakee-street		TL	REINF
+90/90-14	anakee-street		TL	REINF
+80/80-17	anakee-street		TL	REINF
+90/80-17	anakee-street		TL	REINF
+180/55-17	anakee-adventure	R	TL/TT	
+160/60-17	anakee-adventure	R	TL/TT	
+170/60-17	anakee-adventure	R	TL/TT	
+120/70-17	anakee-adventure	F	TL/TT	
+150/70-17	anakee-adventure	R	TL/TT	
+150/70-18	anakee-adventure	R	TL/TT	
+110/80-18	anakee-adventure	F	TL/TT	
+120/70-19	anakee-adventure	F	TL/TT	
+110/80-19	anakee-adventure	F	TL/TT	
+90/90-21	anakee-adventure	F	TL/TT	
+90/90-21	anakee-adventure-2	F	TL/TT	
+110/80R18	anakee-adventure-2	F	TL/TT	
+110/80R19	anakee-adventure-2	F	TL/TT	
+120/70R19	anakee-adventure-2	F	TL/TT	
+120/70R17	anakee-adventure-2	F	TL/TT	
+150/70R17	anakee-adventure-2	R	TL/TT	
+170/60R17	anakee-adventure-2	R	TL/TT	
+150/70R18	anakee-adventure-2	R	TL/TT	
+180/55R17	anakee-adventure-2	R	TL/TT	
+120/70-12	city-extra		TL	
+130/70-12	city-extra		TL	
+90/90-12	city-extra		TL	
+110/70-13	city-extra		TL	
+120/70-13	city-extra		TL	
+130/70-13	city-extra		TL	
+140/70-13	city-extra		TL	
+80/80-14	city-extra		TL	
+100/80-14	city-extra		TL	
+110/80-14	city-extra		TL	
+70/90-14	city-extra		TL	
+80/90-14	city-extra		TL	
+90/90-14	city-extra		TL	
+70/90-17	city-extra		TL	
+80/90-17	city-extra		TL	
+190/50-17	road-6	R	TL	
+180/55-17	road-6	R	TL	
+190/55-17	road-6	R	TL	
+120/60-17	road-6	F	TL	
+160/60-17	road-6	R	TL	
+170/60-17	road-6	R	TL	
+120/70-17	road-6	F	TL	
+150/70-17	road-6	R	TL	
+120/70-19	road-6	F	TL	
+140/80-18	enduro-medium	R	TT	
+90/90-21	enduro-medium	F	TT	

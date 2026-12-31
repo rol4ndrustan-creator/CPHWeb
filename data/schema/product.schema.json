@@ -1,0 +1,22 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","title":"CPH product record","type":"object",
+ "required":["id","slug","category","group","brand","model","publish","label","applications","features","industries","facets","specs","source"],
+ "properties":{
+  "id":{"type":"string","pattern":"^(tires|lubricants|grease|batteries)/[a-z0-9-]+$"},
+  "slug":{"type":"string","pattern":"^[a-z0-9-]+$"},
+  "category":{"enum":["tires","lubricants","grease","batteries"]},
+  "group":{"type":"string"},"brand":{"type":"string"},"model":{"type":"string","minLength":1},
+  "publish":{"enum":["live","hold"]},
+  "label":{"$ref":"#/definitions/i18n"},
+  "applications":{"$ref":"#/definitions/i18nList"},"features":{"$ref":"#/definitions/i18nList"},
+  "industries":{"type":"array","items":{"type":"string"}},
+  "facets":{"type":"object"},
+  "specs":{"type":"array","items":{"type":"object","required":["key","value","source"],"properties":{"key":{"type":"string"},"value":{"type":"string"},"source":{"type":"string"}}}},
+  "image":{"type":["object","null"],"required":["src","alt"]},
+  "tds":{"type":["string","null"]},
+  "internal":{"type":"object"},
+  "source":{"type":"object","required":["id","page"]}
+ },
+ "definitions":{
+  "i18n":{"type":"object","required":["en","id","zh"],"properties":{"en":{"type":"string","minLength":1},"id":{"type":"string","minLength":1},"zh":{"type":"string","minLength":1}}},
+  "i18nList":{"type":"object","required":["en","id","zh"],"properties":{"en":{"type":"array"},"id":{"type":"array"},"zh":{"type":"array"}}}
+ }}

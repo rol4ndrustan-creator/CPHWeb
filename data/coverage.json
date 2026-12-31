@@ -1,0 +1,83 @@
+[
+ {
+  "name": {
+   "en": "South Sulawesi",
+   "id": "Sulawesi Selatan",
+   "zh": "南苏拉威西"
+  },
+  "branches": [
+   "makassar"
+  ]
+ },
+ {
+  "name": {
+   "en": "Southeast Sulawesi",
+   "id": "Sulawesi Tenggara",
+   "zh": "东南苏拉威西"
+  },
+  "branches": [
+   "kendari"
+  ]
+ },
+ {
+  "name": {
+   "en": "Central Sulawesi",
+   "id": "Sulawesi Tengah",
+   "zh": "中苏拉威西"
+  },
+  "branches": [
+   "palu",
+   "morowali"
+  ]
+ },
+ {
+  "name": {
+   "en": "West Sulawesi",
+   "id": "Sulawesi Barat",
+   "zh": "西苏拉威西"
+  },
+  "branches": []
+ },
+ {
+  "name": {
+   "en": "North Sulawesi",
+   "id": "Sulawesi Utara",
+   "zh": "北苏拉威西"
+  },
+  "branches": []
+ },
+ {
+  "name": {
+   "en": "Gorontalo",
+   "id": "Gorontalo",
+   "zh": "哥伦打洛"
+  },
+  "branches": []
+ },
+ {
+  "name": {
+   "en": "North Maluku",
+   "id": "Maluku Utara",
+   "zh": "北马鲁古"
+  },
+  "branches": []
+ },
+ {
+  "name": {
+   "en": "Maluku",
+   "id": "Maluku",
+   "zh": "马鲁古"
+  },
+  "branches": []
+ },
+ {
+  "name": {
+   "en": "DKI Jakarta",
+   "id": "DKI Jakarta",
+   "zh": "雅加达"
+  },
+  "branches": [
+   "jakarta"
+  ]
+ }
+]

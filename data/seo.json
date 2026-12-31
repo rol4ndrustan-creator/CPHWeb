@@ -1,0 +1,174 @@
+{
+ "note": "Search titles and descriptions per page. Pages not listed use their own title. No price, stock or authorised-distributor claims here.",
+ "titles": {
+  "": {
+   "en": "Tire and Oil Distributor in Sulawesi | PT Catur Putraharmonis",
+   "id": "Distributor Ban dan Oli di Sulawesi | PT Catur Putraharmonis",
+   "zh": "苏拉威西轮胎与润滑油经销商 | PT Catur Putraharmonis"
+  },
+  "products/": {
+   "en": "Tire, Oil, Grease and Battery Catalogue",
+   "id": "Katalog Ban, Oli, Gemuk dan Aki",
+   "zh": "轮胎、润滑油、润滑脂和蓄电池目录"
+  },
+  "products/tires/": {
+   "en": "Tire Distributor in Sulawesi: Truck, Bus and OTR Tires",
+   "id": "Distributor Ban di Sulawesi: Ban Truk, Bus, OTR",
+   "zh": "苏拉威西轮胎经销商：卡客车与工程机械轮胎"
+  },
+  "products/lubricants/": {
+   "en": "Lubricant Distributor in Sulawesi: Engine and Industrial Oil",
+   "id": "Distributor Oli di Sulawesi: Oli Mesin dan Industri",
+   "zh": "苏拉威西润滑油经销商：发动机油与工业用油"
+  },
+  "products/grease/": {
+   "en": "Industrial and Heavy Equipment Grease in Sulawesi",
+   "id": "Gemuk (Grease) untuk Industri dan Alat Berat",
+   "zh": "工业与工程机械润滑脂"
+  },
+  "products/batteries/": {
+   "en": "Truck and Heavy Equipment Batteries: GS Astra, Incoe",
+   "id": "Aki Truk dan Alat Berat: GS Astra dan Incoe",
+   "zh": "卡车与工程机械蓄电池：GS Astra、Incoe"
+  },
+  "about/": {
+   "en": "About PT Catur Putraharmonis, Makassar Distributor",
+   "id": "Profil PT Catur Putraharmonis, Distributor di Makassar",
+   "zh": "关于 PT Catur Putraharmonis（望加锡经销商）"
+  },
+  "about/awards/": {
+   "en": "Awards from Tire, Oil and Battery Brands",
+   "id": "Penghargaan dari Merek Ban, Oli dan Aki",
+   "zh": "轮胎、润滑油与蓄电池品牌授予的奖项"
+  },
+  "about/customers/": {
+   "en": "CPH Customers: Mines, Smelters and Fleets",
+   "id": "Pelanggan CPH: Tambang, Smelter dan Armada",
+   "zh": "CPH 客户：矿山、冶炼厂与车队"
+  },
+  "about/history/": {
+   "en": "CPH History: from a Makassar Workshop in 1972",
+   "id": "Sejarah CPH: dari Bengkel Mahaputra Makassar, 1972",
+   "zh": "CPH 发展历程：1972 年始于望加锡修理厂"
+  },
+  "about/network/": {
+   "en": "CPH Warehouses: Makassar, Kendari, Palu, Morowali, Jakarta",
+   "id": "Gudang CPH: Makassar, Kendari, Palu, Morowali, Jakarta",
+   "zh": "CPH 仓库：望加锡、肯达里、帕卢、莫罗瓦利、雅加达"
+  },
+  "about/retail/": {
+   "en": "Tires, Oil and Batteries for Shops in Sulawesi",
+   "id": "Pasokan Ban, Oli dan Aki untuk Toko di Sulawesi",
+   "zh": "为苏拉威西门店供应轮胎、机油和蓄电池"
+  },
+  "contact/": {
+   "en": "Contact CPH: Tires and Oil in Makassar and Sulawesi",
+   "id": "Kontak CPH: Ban dan Oli di Makassar dan Sulawesi",
+   "zh": "联系 CPH：望加锡及苏拉威西的轮胎与润滑油"
+  },
+  "industries/": {
+   "en": "Tires and Lubricants for Industry in Sulawesi",
+   "id": "Ban dan Oli untuk Industri di Sulawesi",
+   "zh": "面向苏拉威西各行业的轮胎与润滑油"
+  },
+  "industries/mining-construction/": {
+   "en": "Tires and Oil for Mining, Construction, Heavy Equipment",
+   "id": "Ban dan Oli Tambang, Konstruksi dan Alat Berat",
+   "zh": "矿山、建筑与工程机械用轮胎和润滑油"
+  },
+  "industries/plants-power/": {
+   "en": "Industrial Oil for Smelters, Factories and Power Plants",
+   "id": "Oli Industri untuk Smelter, Pabrik dan Pembangkit",
+   "zh": "冶炼厂、工厂与电厂用工业润滑油"
+  },
+  "industries/transport-plantation/": {
+   "en": "Tires and Oil for Trucks, Ports and Plantations",
+   "id": "Ban dan Oli untuk Truk, Pelabuhan dan Perkebunan",
+   "zh": "卡车、港口与种植园用轮胎和润滑油"
+  },
+  "services/": {
+   "en": "Tire and Lubrication Services in Sulawesi",
+   "id": "Layanan Teknis Ban dan Pelumas di Sulawesi",
+   "zh": "苏拉威西轮胎与润滑技术服务"
+  },
+  "services/tires/": {
+   "en": "Fleet Tire Management and Tire Cost per km",
+   "id": "Manajemen Ban Armada dan Biaya Ban per km",
+   "zh": "车队轮胎管理与每公里轮胎成本"
+  },
+  "services/lubrication/": {
+   "en": "Lubrication Programme and Oil Analysis for Industry",
+   "id": "Program Pelumasan dan Analisis Oli untuk Industri",
+   "zh": "工业润滑管理与油液分析"
+  },
+  "resources/": {
+   "en": "Guides to Choosing Tires, Oil and Batteries",
+   "id": "Panduan Memilih Ban, Oli dan Aki",
+   "zh": "轮胎、润滑油与蓄电池选用指南"
+  },
+  "products/lubricants/power-plant/": {
+   "en": "Power Plant Oil: Turbine, Gas Engine and Genset Oils",
+   "id": "Oli Pembangkit Listrik: Oli Turbin, Mesin Gas, Genset",
+   "zh": "电厂润滑油：涡轮机油、燃气发动机油与发电机组用油"
+  },
+  "about/retail/mobil-1/delvac1-5w40/": {
+   "en": "Mobil Delvac 1 5W-40 Oil for Shops and Workshops",
+   "id": "Oli Mobil Delvac 1 5W-40 untuk Toko dan Bengkel",
+   "zh": "美孚 Delvac 1 5W-40 机油（门店与维修厂）"
+  },
+  "about/retail/mobil-1/mobilube-hd/": {
+   "en": "Mobilube HD 80W-90 Oil for Shops and Workshops",
+   "id": "Oli Mobilube HD 80W-90 untuk Toko dan Bengkel",
+   "zh": "Mobilube HD 80W-90 齿轮油（门店与维修厂）"
+  }
+ },
+ "descriptions": {
+  "products/tires/": {
+   "en": "Tire distributor in Sulawesi: truck, bus, OTR and 4x4 tires from Westlake, Maxam, Hankook, Michelin and Dunlop. Warehouses in Makassar, Kendari, Palu and Morowali.",
+   "id": "Distributor ban di Sulawesi: ban truk, bus, OTR dan 4x4 merek Westlake, Maxam, Hankook, Michelin, Dunlop. Gudang di Makassar, Kendari, Palu dan Morowali.",
+   "zh": "苏拉威西轮胎经销商：西湖、Maxam、韩泰、米其林、邓禄普卡客车、工程机械与四驱轮胎。望加锡、肯达里、帕卢和莫罗瓦利设有仓库。"
+  },
+  "products/lubricants/": {
+   "en": "Lubricant distributor in Sulawesi: Mobil diesel engine, hydraulic, gear, turbine, gas engine and compressor oils for fleets, mines, factories and power plants.",
+   "id": "Distributor oli di Sulawesi: oli mesin diesel, hidrolik, gear, turbin, mesin gas dan kompresor merek Mobil untuk armada, tambang, pabrik dan pembangkit listrik.",
+   "zh": "苏拉威西润滑油经销商：美孚柴油机油、液压油、齿轮油、涡轮机油、燃气发动机油和压缩机油，服务车队、矿山、工厂与电厂。"
+  },
+  "about/retail/gs-astra/by-vehicle/": {
+   "en": "GS Astra battery list for cars, trucks, buses and motorcycles. Type the model or pick the make. PT Catur Putraharmonis, Sulawesi.",
+   "id": "Daftar aki GS Astra untuk mobil, truk, bus dan motor. Ketik model kendaraan atau pilih mereknya. PT Catur Putraharmonis, Sulawesi.",
+   "zh": "GS Astra 蓄电池车型对照表，适用于轿车、卡车、客车和摩托车。输入车型或选择品牌。PT Catur Putraharmonis，苏拉威西。"
+  },
+  "about/retail/incoe/by-vehicle/": {
+   "en": "Incoe battery list for cars, trucks, buses and motorcycles. Type the model or pick the make. PT Catur Putraharmonis, Sulawesi.",
+   "id": "Daftar aki Incoe untuk mobil, truk, bus dan motor. Ketik model kendaraan atau pilih mereknya. PT Catur Putraharmonis, Sulawesi.",
+   "zh": "Incoe 蓄电池车型对照表，适用于轿车、卡车、客车和摩托车。输入车型或选择品牌。PT Catur Putraharmonis，苏拉威西。"
+  }
+ },
+ "word": {
+  "tires": {
+   "en": "{n} Tire",
+   "id": "Ban {n}",
+   "zh": "{n} 轮胎"
+  },
+  "lubricants": {
+   "en": "{n} Oil",
+   "id": "Oli {n}",
+   "zh": "{n} 润滑油"
+  },
+  "grease": {
+   "en": "{n} Grease",
+   "id": "Gemuk {n}",
+   "zh": "{n} 润滑脂"
+  },
+  "batteries": {
+   "en": "{n} Battery",
+   "id": "Aki {n}",
+   "zh": "{n} 蓄电池"
+  }
+ },
+ "tail": {
+  "en": "PT Catur Putraharmonis, tire, oil and battery distributor in Sulawesi.",
+  "id": "PT Catur Putraharmonis, distributor ban, oli dan aki di Sulawesi.",
+  "zh": "PT Catur Putraharmonis，苏拉威西轮胎、润滑油和蓄电池经销商。"
+ }
+}
