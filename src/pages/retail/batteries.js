@@ -113,6 +113,7 @@ function vehicles(R) {
 const nice = (x) => (x === x.toUpperCase() ? x.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\b(Abs|Cbs|Esp|Iss|Fi|Cw|Sp|Cbr|Cb|Vixion|Gp|Mx|Nmax|Xmax|Pcx|Adv|Klx|Ktm|Rr|Gt|Ss)\b/g, (w) => (w === 'Vixion' ? w : w.toUpperCase())) : x);
 const vName = (v) => `${v.k} ${nice(v.m)}${v.y ? ` (${v.y})` : ''}`;
 
+const { panes, minis } = require('../shared');
 module.exports = function batteries(line, R) {
   const url = (p = '') => ctx.url(lineUrl(line, p));
   const TABS = [['', X.range], ['by-vehicle/', X.byVehicle], [guide.PATH, X.know]];
@@ -248,19 +249,19 @@ module.exports = function batteries(line, R) {
 <tbody>${list.map((r) => h`<tr>${cols.map((c, i) => (i === 0 ? h`<th scope="row" class="mono">${r[c] || '—'}</th>` : h`<td class="${c === 'o' ? 'mono' : 'num'}">${r[c] !== undefined ? num(r[c]) : '—'}</td>`))}</tr>`)}</tbody></table></div>`;
     const colsOf = (list) => Object.keys(COL).filter((c) => list.some((r) => r[c] !== undefined));
     const others = R.FAMILIES.filter((x) => x !== fam);
-    const body = h`<section class="sec rt"><div class="wrap bt-why">
+    const why = h`<section class="sec rt"><div class="wrap bt-why">
   <h2 class="bt-h">${L(X.featH)}</h2><ul class="bt-why-l">${fam.features.map((x, i) => h`<li class="rv" style="--j:${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><p>${L(x)}</p></li>`)}</ul>${fam.note ? h`<p class="rt-note">${L(fam.note)}</p>` : ''}
 </div></section>
 ${fam.pics ? h`<section class="sec sec-tight rt"><div class="wrap"><ul class="bt-pics">${fam.pics.map((p) => h`<li>${C.img(p, '')}</li>`)}</ul></div></section>` : ''}
-${rows.every((r) => r.L && r.H) ? ex : ''}
-${fam.extra ? h`<section class="sec sec-tight rt"><div class="wrap"><figure class="bt-chart bt-chart-c">${C.img(fam.extra, fam.name)}</figure></div></section>` : ''}
-<section class="sec rt bt-tables" aria-labelledby="h-tbl"><div class="wrap">
+${fam.extra ? h`<section class="sec sec-tight rt"><div class="wrap"><figure class="bt-chart bt-chart-c">${C.img(fam.extra, fam.name)}</figure></div></section>` : ''}`;
+    const table = h`<section class="sec rt bt-tables" aria-labelledby="h-tbl"><div class="wrap">
   <h2 class="bt-h" id="h-tbl">${L(X.tableH)}</h2><p class="rt-note">${f(X.tableSub, { b: B, p: fam.page })}</p>
   ${tbl(rows, colsOf(rows), fam.name)}
   ${subTables(fam).map(([k, label]) => h`<h3 class="bt-sub">${L(label)}</h3>${tbl(fam[k], colsOf(fam[k]), L(label))}`)}
   <p class="rt-note">${L(TX.notPromise)}</p>
-</div></section>
-<section class="sec sec-tight rt"><div class="wrap"><h2 class="bt-others-h">${f(X.others, { b: B })}</h2><ul class="bt-others">${others.map((x) => h`<li><a href="${url(`${x.slug}/`)}">${C.img(x.img, '')}<span><strong>${x.name}</strong><small>${L(x.tag)}</small></span></a></li>`)}</ul></div></section>
+</div></section>`;
+    const body = h`<section class="p3-sec rt"><div class="wrap">${panes([['pn-types', L(X.exH), rows.every((r) => r.L && r.H) ? ex : ''], ['pn-why', L(X.featH), why], ['pn-table', L(X.tableH), table]])}
+${minis(f(X.others, { b: B }), others.map((x) => [url(`${x.slug}/`), C.img(x.img, ''), x.name, L(x.tag)]))}</div></section>
 ${sourceList([R.SOURCE])}`;
     const headHtml = detailHead({
       line, crumbs: [{ label: fam.name }], kicker: `${B} · ${L(X.use[fam.use])}`, h1: fam.name, lede: L(fam.tag),
@@ -298,11 +299,12 @@ ${sourceList([R.SOURCE])}`;
     </li>`;
     const segBtn = (g, n) => h`<button type="button" class="bv-seg-b" data-bv-g="${g}" aria-pressed="${g ? 'false' : 'true'}">${g ? C.icon(gIcon[g]) : ''}<span>${g ? L(X.grp[g]) : L(X.all)}</span><small class="mono">${n}</small></button>`;
     const body = h`<section class="sec rt bv-sec"><div class="wrap">
-  <div class="bv" data-bv data-page="24" data-count-t="${L(X.count)}" data-shown-t="${L(X.shown)}" data-more-t="${L(X.showMore)}">
+  <div class="bv" data-bv data-page="12" data-count-t="${L(X.count)}" data-shown-t="${L(X.shown)}" data-more-t="${L(X.showMore)}">
     <div class="bv-bar">
       ${groups.length > 1 ? h`<div class="bv-seg" role="group" aria-label="${L(X.segLabel)}">${segBtn('', V.length)}${groups.map((g) => segBtn(g, V.filter((v) => v.g === g).length))}</div>` : ''}
       <div class="bv-q"><label class="sr-only" for="bv-q">${L(X.q)}</label>${C.icon('search')}<input id="bv-q" type="search" placeholder="${L(X.qPh)}" autocomplete="off" data-bv-q></div>
     </div>
+    <div class="bv-ms"><select aria-label="${L(X.makeLabel)}" data-bv-ms><option value="">${L(X.allMakes)}</option>${makes.map((m) => h`<option value="${m}">${m} (${makeN.get(m)})</option>`)}</select></div>
     <div class="bv-makes" role="group" aria-label="${L(X.makeLabel)}"><button type="button" class="bv-chip" data-bv-m="" aria-pressed="true">${L(X.allMakes)}</button>${makes.map((m) => h`<button type="button" class="bv-chip" data-bv-m="${m}" data-gs="${makeGroups(m)}" aria-pressed="false">${m}<small>${makeN.get(m)}</small></button>`)}</div>
     <p class="bv-count mono" data-bv-count aria-live="polite">${f(X.count, { n: V.length })}</p>
     <h2 class="sr-only">${L(X.q)}</h2>

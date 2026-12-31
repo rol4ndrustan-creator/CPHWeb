@@ -75,4 +75,51 @@ const moreRow = (items, links = []) => h`<div class="in-more" data-mr>
   ${items.map(([id, title, content]) => h`<div class="mr-p" id="${id}"><h2>${title}</h2>${content}</div>`)}
 </div>`;
 
-module.exports = { networkMap, EQ_CATS, SERVED, subnav, partnersSubnav, figures, slimHead, moreRow };
+// Tabs over blocks of one page: the first block is open, a button swaps it in place. Items: [id, title, content]; empty blocks are left out.
+const panes = (items, label = '') => {
+  const list = items.filter((x) => x && x[2] && String(x[2]).trim());
+  if (!list.length) return '';
+  return stack(h`<div class="pn" data-mr="tabs"${label ? raw(` aria-label="${label}"`) : ''}>
+  ${list.length > 1 ? h`<ul class="mr-b">${list.map(([id, title], i) => h`<li><button type="button" aria-expanded="${i ? 'false' : 'true'}" aria-controls="${id}"><span class="tc">${title}</span></button></li>`)}</ul>` : ''}
+  ${list.map(([id, title, content], i) => h`<div class="mr-p${i ? '' : ' on'}" id="${id}">${content}</div>`)}
+</div>`);
+};
+// One line of plain links with its label in front.
+const linkLine = (label, links) => (links.length ? h`<p class="px-foot small"><b>${label}:</b> ${links.map(([href, text]) => h`<a href="${href}">${text}</a>`)}</p>` : '');
+// Small picture tiles in one row: [href, picture, title, note].
+const minis = (title, list) => (list.length ? h`<div class="mn"><h2>${title}</h2><ul>${list.map(([href, pic, name, note]) => h`<li><a href="${href}"><span class="mn-i">${pic}</span><span><b>${name}</b>${note ? h`<small>${note}</small>` : ''}</span></a></li>`)}</ul></div>` : '');
+
+// Catalogue: short filter row, dense grid, the chosen product beside it (catalog.js data-px).
+// facets: [{ key, label, vals: [[value, text, count]] }]; the first one shows as buttons when it is short, the rest as lists.
+const pxCatalog = ({ facets, cards, search, ask, note = '', first = '18,8' }) => {
+  const { t } = require('../lib/i18n');
+  const use = facets.filter((f) => f.vals.length > 1); const chips = use.length && use[0].vals.length <= 7 ? use[0] : null; const picks = use.filter((f) => f !== chips);
+  return h`<section class="p3-sec" data-catalog data-single><div class="wrap">
+  <div data-filters>
+    <div class="px-bar">
+      ${chips ? h`<ul class="px-chips"><li><button type="button" data-clear data-all-btn aria-pressed="true">${t('common.all')}<small>${cards.length}</small></button></li>${chips.vals.map(([v, text, n]) => h`<li><label><input type="checkbox" name="${chips.key}" value="${v}"><span>${text}<small>${n}</small></span></label></li>`)}</ul>` : ''}
+      <div class="search"><label class="sr-only" for="cq">${search}</label>${C.icon('search')}<input id="cq" type="search" placeholder="${search}" autocomplete="off" data-q></div>
+      ${picks.length ? h`<button type="button" class="px-fb" data-px-f aria-expanded="false" aria-controls="px-picks">${C.icon('filter')}<span>${t('btn.filters')}</span></button><div class="px-picks" id="px-picks">${picks.map((f) => h`<select name="${f.key}" aria-label="${f.label}"><option value="">${f.label}</option>${f.vals.map(([v, text, n]) => h`<option value="${v}">${text} (${n})</option>`)}</select>`)}${chips ? '' : h`<button type="button" class="link" data-clear>${t('btn.clear')}</button>`}</div>` : ''}
+    </div>
+  </div>
+  <p class="px-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
+  <div class="px" data-px data-wa="${L({ en: 'Ask on WhatsApp', id: 'Tanya via WhatsApp', zh: 'WhatsApp 咨询' })}" data-more="${t('btn.details')}">
+    <div><div class="px-grid" data-grid data-first="${first}" data-all="${t('catalog.all', { n: '{n}' })}">${cards}</div></div>
+    <aside class="px-d" data-px-d aria-live="polite" hidden></aside>
+  </div>
+  <div class="empty" data-empty hidden>
+    <h2 class="h-m">${t('catalog.empty')}</h2><p class="muted">${t('catalog.emptyHelp')}</p>
+    <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), ask, 'wa')}</p>
+  </div>
+  ${note ? h`<p class="px-foot small"><span>${note}</span></p>` : ''}
+</div></section>`;
+};
+
+// Wide tables read as short entries on phones: every cell carries its column name (`data-l`, styles `.stk` in compact.css).
+const stack = (html) => raw(String(html).replace(/<table class="([^"]*\b(?:dtab-t|ap-table|bt-table|rt-sizes)\b[^"]*)"([^>]*)>([\s\S]*?)<\/table>/g, (all, cls, rest, inner) => {
+  const head = [...((inner.match(/<thead>[\s\S]*?<\/thead>/) || [''])[0]).matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  if (head.length < 2 || /(col|row)span=/.test(inner) || cls.includes('stk')) return all;
+  const rows = inner.replace(/(<tbody[^>]*>)([\s\S]*?)(<\/tbody>)/g, (x, a, body, z) => a + body.replace(/<tr\b[\s\S]*?<\/tr>/g, (tr) => { let k = 0; return tr.replace(/<(td|th)\b/g, (c) => `${c} data-l="${head[k++] || ''}"`); }) + z);
+  return `<table class="${cls} stk"${rest}>${rows}</table>`;
+}));
+module.exports = { stack, panes, linkLine, minis, pxCatalog, networkMap, EQ_CATS, SERVED, subnav, partnersSubnav, figures, slimHead, moreRow };

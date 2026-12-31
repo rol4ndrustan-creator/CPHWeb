@@ -74,18 +74,21 @@ function credits() {
 function article(a) {
   const path = `resources/${a.slug}/`;
   const src = a.sources.map((x) => sources.find((y) => y.id === x)).filter((x) => x && x.public && x.url);
-  const others = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+  const others = articles.filter((x) => x.slug !== a.slug).slice(0, 6);
   const msg = wa.link([t('msg.hello'), L(a.title), '', `${t('msg.page')}: ${ctx.pub(path)}`]);
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.resources'), href: 'resources/' }, { label: L(a.title), href: path }], h1: L(a.title), lead: L(a.summary), photo: ART_PHOTO[a.topic] })}
-<article class="sec"><div class="wrap prose">
-  ${L(a.body).map((b) => (b.h ? h`<h2>${b.h}</h2>` : b.list ? h`<ul>${b.list.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>${b.p}</p>`))}
-  ${src.length ? h`<div class="src"><p><strong>${t('spec.source')}</strong></p><ul>${src.map((x) => h`<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a></li>`)}</ul></div>` : ''}
-  <p class="actions" style="margin-top:40px">${C.waBtn(s('common.waTech'), msg, 'red')}</p>
-</div></article>
-<section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('res.moreH'), null, { href: u('resources/'), label: s('nav.resources') })}
-  <div class="res-grid">${others.map((x) => h`<a class="res-card rv" href="${u(`resources/${x.slug}/`)}"><span class="k">${topic(x)}</span><h3>${L(x.title)}</h3><p>${L(x.summary)}</p><span class="link">${s('common.readArticle')}${C.icon('arrow')}</span></a>`)}</div>
-</div></section>`;
+  // The text is laid out as short blocks, one per heading, next to the other guides.
+  const blocks = L(a.body).reduce((out, b) => { if (b.h || !out.length) out.push([]); out[out.length - 1].push(b); return out; }, []);
+  const body = h`${require('./shared').slimHead([{ label: s('nav.resources'), href: 'resources/' }, { label: L(a.title), href: path }], L(a.title), L(a.summary), [], ART_PHOTO[a.topic])}
+<article class="p3-sec"><div class="wrap ar">
+  <div class="ar-g">${blocks.map((bs) => h`<section>${bs.map((b) => (b.h ? h`<h2>${b.h}</h2>` : b.list ? h`<ul>${b.list.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>${b.p}</p>`))}</section>`)}</div>
+  <aside class="ar-s">
+    <p>${C.waBtn(s('common.waTech'), msg, 'wa')}</p>
+    <h2>${s('res.moreH')}</h2>
+    <ul>${others.map((x) => h`<li><a href="${u(`resources/${x.slug}/`)}"><b>${L(x.title)}</b><small>${topic(x)}</small></a></li>`)}</ul>
+    <p><a class="link" href="${u('resources/')}">${s('nav.resources')}${C.icon('arrow')}</a></p>
+    ${src.length ? h`<p class="small"><strong>${t('spec.source')}:</strong> ${src.map((x) => h`<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a> `)}</p>` : ''}
+  </aside>
+</div></article>`;
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: L(a.title), description: L(a.summary), inLanguage: ctx.LANGS[ctx.lang].html, publisher: { '@type': 'Organization', name: 'PT Catur Putraharmonis' }, mainEntityOfPage: ctx.abs(path) };
   return { path, html: page({ title: L(a.title), description: L(a.summary), path, section: 'resources', body, jsonld: [ld], ctaMsg: msg }) };
 }

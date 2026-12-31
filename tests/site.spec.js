@@ -176,7 +176,7 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
     // The catalogue thumbnails still open the viewer.
     await page.goto('id/about/retail/dunlop-falken/sp-sport-lm705/');
-    const thumb = page.locator('a[data-zoom]').first();
+    await page.locator('[aria-controls="pn-sheet"]').click(); const thumb = page.locator('#pn-sheet a[data-zoom]').first();
     await thumb.scrollIntoViewIfNeeded();
     await thumb.click();
     await expect(page.locator('dialog.sv[open] img')).toHaveAttribute('src', /\.webp/);
@@ -212,11 +212,11 @@ test.describe('catalogue', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('en/products/tires/');
     const cards = page.locator('.pc[data-f]'); const shown = page.locator('.pc[data-f]:visible'); const total = await cards.count();
-    await expect(shown).toHaveCount(10);
+    await expect(shown).toHaveCount(8);
     // A product outside the first rows is still found.
-    const last = await cards.last().locator('.pc-title').textContent();
-    await page.locator('[data-q]').fill(last.trim()); await expect(cards.last()).toBeVisible();
-    await page.locator('[data-q]').fill(''); await expect(shown).toHaveCount(10);
+    const far = cards.filter({ hasText: 'MS405' }).first(); await expect(far).toBeHidden();
+    await page.locator('[data-q]').fill('MS405'); await expect(far).toBeVisible();
+    await page.locator('[data-q]').fill(''); await expect(shown).toHaveCount(8);
     await page.locator('[data-show-all]').click(); await expect(shown).toHaveCount(total);
     await expect(page.locator('[data-show-all]')).toBeHidden();
   });
@@ -225,7 +225,7 @@ test.describe('catalogue', () => {
     await page.goto('en/products/tires/');
     const count = page.locator('[data-cat-count]');
     await expect(count).toHaveText('');
-    await page.locator('input[name="brand"][value="maxam"]').check();
+    await page.locator('input[name="brand"][value="maxam"]').check({ force: true });
     await expect(count).toHaveText(/\b7\b/);
     await expect(page).toHaveURL(/brand=maxam/);
     await page.locator('[data-q]').fill('ms4');
@@ -244,13 +244,14 @@ test.describe('catalogue', () => {
     expect(await cards.evaluateAll((els) => els.every((e) => JSON.parse(e.dataset.f).industry.includes('mining')))).toBe(true);
   });
 
-  test('mobile filter drawer opens and closes', async ({ page }) => {
+  test('phone: the Filter button opens the lists, and a choice narrows the grid', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('en/products/lubricants/');
-    await page.locator('[data-filters-open]').click();
-    await expect(page.locator('[data-filters]')).toHaveClass(/open/);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('[data-filters]')).not.toHaveClass(/open/);
+    const b = page.locator('[data-px-f]'); const lists = page.locator('#px-picks select');
+    await expect(lists.first()).toBeHidden(); await b.click();
+    await expect(b).toHaveAttribute('aria-expanded', 'true'); await expect(lists.first()).toBeVisible();
+    const all = await page.locator('.pc[data-f]').count(); await lists.first().selectOption({ index: 1 });
+    await expect(page.locator('[data-cat-count]')).toHaveText(/\d/); expect(await page.locator('.pc[data-f]:not([hidden])').count()).toBeLessThan(all);
   });
 
   test('every product detail route returns 200 in all languages', async ({ request }) => {
@@ -372,14 +373,14 @@ test.describe('shop guides: batteries and parts', () => {
     await expect(page.locator('.bx-p:not([hidden]) .bx-name')).toContainText('95E41R');
     await expect(page.locator('.bx-box')).toHaveAttribute('data-side', 'R');
     await page.goto('en/about/retail/battery-guide/');
-    await page.fill('[data-jis-q]', 'NS60L');
+    await page.locator('[aria-controls="pn-code"]').click(); await page.fill('[data-jis-q]', 'NS60L');
     await expect(page.locator('.jis-old')).toContainText('46B24L');
     await expect(page.locator('.jis-where a').first()).toBeVisible();
     await page.goto('en/about/retail/gs-astra/by-vehicle/');
     const cards = page.locator('.bv-card:not([hidden])');
-    await expect(cards).toHaveCount(24);
+    await expect(cards).toHaveCount(12);
     await page.click('[data-bv-more]');
-    await expect(cards).toHaveCount(48);
+    await expect(cards).toHaveCount(24);
     await page.click('[data-bv-g="moto"]');
     await expect(page.locator('.bv-card:not([hidden])[data-g="car"]')).toHaveCount(0);
     await page.click('[data-bv-g=""]');
@@ -403,7 +404,7 @@ test.describe('shop guides: batteries and parts', () => {
     await page.fill('#cq', 'pc400');
     await expect(cards).toHaveCount(2);
     await expect(cards.first()).toContainText('145G51');
-    await cards.first().locator('.pc-title a').click();
+    await cards.first().click(); await page.locator('[data-px-d] .btn-line').click();
     await expect(page).toHaveURL(/products\/batteries\/145g51\/$/);
     await expect(page.locator('h1')).toContainText('N150');
     await expect(page.locator('.dtab-t').first()).toContainText('Incoe HD');
@@ -430,7 +431,7 @@ test.describe('tyres: Hankook & Laufenn', () => {
     const hits = page.locator('[data-catalog] .pc:not([hidden])');
     await expect.poll(() => hits.count()).toBeLessThan(all);
     expect(await hits.count()).toBeGreaterThan(1);
-    await page.evaluate(() => { const i = document.querySelector('[data-filters] input[name="brand"][value="Laufenn"]'); i.checked = true; i.dispatchEvent(new Event('change')); });
+    await page.locator('select[name="brand"]').selectOption('Laufenn');
     await expect(hits).toHaveCount(1);
     await expect(hits.first()).toContainText('G FIT AS');
     await page.fill('#cq', '999999');
@@ -477,7 +478,7 @@ test.describe('knowledge and search tabs', () => {
     const errors = watchErrors(page);
     await page.goto('id/resources/tyres/');
     await expect(page.locator('.kn-nav [aria-current]')).toContainText('Ban');
-    await page.locator('[data-kd-i="4"]').click();
+    await page.locator('[aria-controls="s-1"]').click(); await page.locator('[data-kd-i="4"]').click();
     await expect(page.locator('[data-kd-p="4"]')).toBeVisible();
     await expect(page.locator('[data-kd-p="4"]')).toContainText('670 kg');
     await expect(page.locator('.kn-next')).toHaveAttribute('href', /resources\/oil\//);
@@ -525,11 +526,9 @@ test.describe('Industry stage', () => {
       expect(covered, g).toEqual([]);
     }
   });
-  test('iPad landscape: product filters open and close as a drawer', async ({ page }) => {
+  test('iPad landscape: product filters show in one row above the grid', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 }); await page.goto('id/products/tires/');
-    const d = page.locator('[data-filters]'); await expect(d).not.toHaveClass(/open/);
-    await page.locator('[data-filters-open]').click(); await expect(d).toHaveClass(/open/); await expect(d).toBeInViewport();
-    await page.locator('[data-filters-close]').first().click(); await expect(d).not.toBeInViewport();
+    await expect(page.locator('[data-px-f]')).toBeHidden(); await expect(page.locator('#px-picks select').first()).toBeInViewport(); await expect(page.locator('.pc').first()).toBeInViewport();
   });
   test('power plants show the turbine and link to the power plant oil page; no motion when reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -677,5 +676,54 @@ test.describe('choose by need', () => {
     await expect(page.locator('[data-nq-r]:visible')).toHaveCount(on);
     await page.locator('[data-nq-all]').click();
     await expect(page.locator('[data-nq-r]:visible')).toHaveCount(22);
+  });
+});
+
+test.describe('compact pages, step 5', () => {
+  const R = 'about/retail';
+  const PAGES = ['products/tires/ms405/', 'products/grease/mobilgrease-xhp/', 'products/batteries/145g51/', 'resources/oil/', `${R}/battery-guide/`, `${R}/dunlop-falken/blue-response-tg/`, `${R}/dunlop-falken/reading-a-tyre/`, `${R}/dunlop-falken/technology/`, `${R}/incoe/premium/`, `${R}/mobil-1/aiop-0w20/`, `${R}/mobil-1/know-your-oil/`, `${R}/hankook-laufenn/hankook-ventus-prime4/`];
+  test('tabs: the first block is open, every button opens its own block', async ({ page }) => {
+    for (const p of PAGES) {
+      await page.goto(`en/${p}`); const open = page.locator('.pn > .mr-p:visible');
+      await expect(open, p).toHaveCount(1);
+      for (const b of await page.locator('.pn > .mr-b button').all()) {
+        await b.click(); await expect(open, p).toHaveCount(1); await expect(open).toHaveAttribute('id', await b.getAttribute('aria-controls'));
+        expect((await open.innerText()).trim().length + await open.locator('img').count(), p).toBeGreaterThan(0);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(1);
+    }
+  });
+  test('a link to a place inside a closed tab opens that tab', async ({ page }) => {
+    await page.goto(`id/${R}/mobil-1/know-your-oil/#api`); await expect(page.locator('#api')).toBeVisible();
+    await page.goto(`id/${R}/battery-guide/#h-safe`); await expect(page.locator('#pn-safe')).toBeVisible();
+    await page.goto('id/services/site-support/#field'); await expect(page.locator('#field')).toBeVisible();
+  });
+  test('without JavaScript every block shows', async ({ browser, baseURL }) => {
+    const c = await browser.newContext({ baseURL, javaScriptEnabled: false }); const page = await c.newPage();
+    for (const p of [`${R}/battery-guide/`, 'products/tires/ms405/', `${R}/aspira/engine/`]) {
+      await page.goto(`id/${p}`); for (const x of await page.locator('.pn > .mr-p, .ap-cat').all()) await expect(x).toBeVisible();
+    }
+    await c.close();
+  });
+  test('Aspira tables: one group at a time, short first, search looks through all', async ({ page }) => {
+    await page.goto(`id/${R}/aspira/engine/`); const rows = page.locator('[data-tf-group] tbody tr:visible, .ap-cat tbody tr:visible');
+    await expect(page.locator('.ap-cat:visible')).toHaveCount(1); await expect(rows).toHaveCount(12);
+    await page.locator('[data-tf-all]:visible').click(); expect(await rows.count()).toBeGreaterThan(12);
+    await page.locator('[data-tf-cat]').nth(2).click(); await expect(page.locator('.ap-cat:visible')).toHaveCount(1); await expect(page.locator('[data-tf-cat]').nth(2)).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('input[type=search]:visible').first().fill('avanza'); await expect.poll(() => page.locator('.ap-cat:visible').count()).toBeGreaterThan(1);
+  });
+  test('phones: tables read as entries, nothing has to be moved sideways', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    for (const p of [`${R}/aspira/engine/`, `${R}/aspira/battery/`, 'products/tires/ms405/', 'products/batteries/145g51/', 'services/lubrication/']) {
+      await page.goto(`id/${p}`);
+      expect(await page.locator('main *').evaluateAll((l) => l.filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX)).map((e) => e.className)), p).toEqual([]);
+    }
+    await page.goto(`id/${R}/aspira/engine/`);
+    const box = await page.locator('.ap-cat:visible td[data-l="Nomor Aspira"]').first().boundingBox(); expect(box.x + box.width).toBeLessThanOrEqual(375);
+  });
+  test('battery by vehicle on a phone: makes are a list', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(`id/${R}/gs-astra/by-vehicle/`);
+    const cards = page.locator('.bv-card:not([hidden])'); await expect(cards).toHaveCount(8);
+    await page.locator('[data-bv-ms]').selectOption('Honda'); await expect(cards.first()).toContainText('Honda'); await expect(page).toHaveURL(/m=Honda/);
   });
 });

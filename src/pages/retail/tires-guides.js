@@ -145,6 +145,7 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
   const f = (o, vars = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
   const head = (title, lead, extra = {}) => ({ crumbs: crumbsFor(line, [{ label: L(title) }]), h1: L(title), lead: L(lead), img: 'retail/dunlop-falken/tire/sp-sport-maxx-050-plus', ...extra });
 
+  const { panes } = require('../shared');
   function reading() {
     const path = lineUrl(line, 'reading-a-tyre/');
     const cols = [[33, 59], [60, 86], [87, 113], [114, 123]];
@@ -157,8 +158,7 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
       <div class="xp-keys" role="tablist" aria-labelledby="${id}">${list.map(([k], i) => h`<button type="button" role="tab" class="mono" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? '-1' : '0'}" data-xp-k="${i}">${k}</button>`)}</div>
       <div class="xp-panels">${list.map(([k, v], i) => h`<div class="xp-p" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" data-xp-p="${i}"><b class="mono">${k}</b><p>${L(v)}</p></div>`)}</div>
     </div>`;
-    const body = h`
-<section class="sec rt dec-sec" aria-labelledby="r-dec"><div class="wrap">
+    const parts0 = h`<section class="sec rt dec-sec" aria-labelledby="r-dec"><div class="wrap">
   <div class="rt-head"><h2 id="r-dec">${L(G.decH)}</h2><p>${L(G.decLead)}</p></div>
   <div class="dec" data-dec="${dec}">
     <div class="dec-vis">
@@ -189,8 +189,8 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
   </div>
   <noscript><dl class="rt-defs rt-defs-code">${G.size.map(([k, v]) => h`<div><dt class="mono">${k}</dt><dd>${L(v)}</dd></div>`)}</dl></noscript>
   <p class="rt-note">${L(G.sizeSrc)}</p>
-</div></section>
-<section class="sec sec-tight rt" aria-labelledby="r-li"><div class="wrap rt-two">
+</div></section>`;
+    const look = h`<section class="sec sec-tight rt" aria-labelledby="r-li"><div class="wrap rt-two">
   <div class="look" data-li-look>
     <h2 id="r-li" class="rt-h2">${L(G.liTry)}</h2>
     <p>${L(G.liLead)}</p>
@@ -211,13 +211,13 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
     <div><h3 class="rt-h3">${L(G.liH)}</h3><div class="rt-li">${cols.map(([a, b]) => h`<table class="rt-table"><thead><tr><th scope="col">LI</th><th scope="col" class="num">kg</th></tr></thead><tbody>${Object.entries(LI).filter(([k]) => +k >= a && +k <= b).map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td class="num mono">${v}</td></tr>`)}</tbody></table>`)}</div><p class="rt-note">${L(G.liNote)}</p></div>
     <div><h3 class="rt-h3">${L(G.spH)}</h3><table class="rt-table rt-speed"><thead><tr><th scope="col">${L(G.spH)}</th><th scope="col" class="num">km/h</th></tr></thead><tbody>${SPEED.map(([k, v]) => h`<tr><th scope="row" class="mono">${k}</th><td class="num mono">${v}</td></tr>`)}</tbody></table></div>
   </div>
-</details></div></section>
-<section class="sec sec-tight rt" aria-label="${L(G.marksH)}"><div class="wrap rt-two">
+</details></div></section>`;
+    const marks = h`<section class="sec sec-tight rt" aria-label="${L(G.marksH)}"><div class="wrap rt-two">
   ${xp('r-marks', G.marksH, G.marksLead, G.marks)}
   <div>${xp('r-fmt', G.fmtH, null, G.fmt)}
     <p class="rt-note">${L(G.truckLink)} <a href="${ctx.url('resources/reading-tire-sizes/')}">${ctx.lang === 'zh' ? '如何读懂卡车和工程胎尺寸' : ctx.lang === 'id' ? 'Cara membaca ukuran ban truk dan OTR' : 'How to read truck and OTR tire sizes'}</a>.</p></div>
-</div></section>
-<section class="sec sec-tight rt" aria-labelledby="r-calc"><div class="wrap rt-two">
+</div></section>`;
+    const calc = h`<section class="sec sec-tight rt" aria-labelledby="r-calc"><div class="wrap rt-two">
   <div>
     <h2 id="r-calc" class="rt-h2">${L(G.calcH)}</h2>
     <p>${L(G.calc1)}</p>
@@ -229,6 +229,7 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
     <output class="rt-out" data-out aria-live="polite"></output>
   </form>
 </div></section>`;
+    const body = h`<section class="p3-sec rt"><div class="wrap">${panes([['pn-dec', L(G.decH), parts0], ['pn-li', `${L(G.liH)} · ${L(G.spH)}`, look], ['pn-marks', L(G.marksH), marks], ['pn-calc', L(G.calcH), calc]])}</div></section>`;
     return linePage({ line, path, title: `${L(G.rH1)} · ${L(line.name)}`, description: L(G.rLead), head: head(G.rH1, G.rLead), tabsHtml: tabs(line, TABS, 'reading-a-tyre/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
   }
 
@@ -261,8 +262,7 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
       <g class="ly ly-band" data-ly="band"><rect x="80" y="67" width="240" height="7" rx="3"/></g>
       <g class="ly ly-tread" data-ly="tread"><path d="M 66 66 L 66 46 Q 68 30 84 30 L 316 30 Q 332 30 334 46 L 334 66 Z"/><g class="gr"><rect x="118" y="30" width="10" height="20"/><rect x="168" y="30" width="10" height="20"/><rect x="222" y="30" width="10" height="20"/><rect x="272" y="30" width="10" height="20"/></g></g>
     </svg>`;
-    const body = h`
-<section class="sec rt an-sec" aria-labelledby="t-an"><div class="wrap">
+    const inside = h`<section class="sec rt an-sec" aria-labelledby="t-an"><div class="wrap">
   <div class="rt-head"><h2 id="t-an">${L(G.anH)}</h2><p>${L(G.anLead)}</p></div>
   <div class="an" data-an data-on="tread">
     <div class="an-vis">
@@ -277,15 +277,16 @@ module.exports = function guides(line, R, { X, TABS, url, plink, lineAsk, allSou
       </div>`)}
     </div>
   </div>
-</div></section>
-<section class="sec sec-tight rt" aria-labelledby="t-other"><div class="wrap">
+</div></section>`;
+    const rest = h`<section class="sec sec-tight rt" aria-labelledby="t-other"><div class="wrap">
   <div class="rt-head"><h2 id="t-other">${L(G.otherH)}</h2></div>
   <div class="an-list an-list-2">${[...byGroup('moto'), ...byGroup('buying')].map(item)}</div>
-</div></section>
-<section class="sec sec-tight rt rt-band" aria-labelledby="h-sheets"><div class="wrap">
+</div></section>`;
+    const cat = h`<section class="sec sec-tight rt rt-band" aria-labelledby="h-sheets"><div class="wrap">
   <div class="rt-head"><h2 id="h-sheets">${L(G.sheetsH)}</h2><p>${L(G.sheetsLead)}</p></div>
   ${sheets([...R.TECH_SHEETS, ...['maxx050-1', 'blue-2', 'enasave-1', 'at5-1', 'direzza-1', 'mx34-2'].map((x) => `retail/dunlop-falken/sheet/${x}`)], G.sheetsH)}
-</div></section>
+</div></section>`;
+    const body = h`<section class="p3-sec rt"><div class="wrap">${panes([['pn-in', L(G.anH), inside], ['pn-other', L(G.otherH), rest], ['pn-cat', L(G.sheetsH), cat]])}</div></section>
 ${sourceList(allSources.filter((x) => x !== 'src-cph-retail-stock' && x !== 'src-dunlop-website'))}`;
     return linePage({ line, path, title: `${L(G.tH1)} · ${L(line.name)}`, description: L(G.tLead), head: head(G.tH1, G.tLead), tabsHtml: tabs(line, TABS, 'technology/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
   }

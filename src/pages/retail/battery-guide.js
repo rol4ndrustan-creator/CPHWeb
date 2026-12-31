@@ -142,6 +142,7 @@ const G = {
 };
 const f = (o, v = {}) => String(L(o)).replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
 
+const { panes } = require('../shared');
 function buildPage(lines) {
   const path = PATH;
   const { key, GROUP, OLD } = require('../../../data/retail/batteries/types');
@@ -169,17 +170,16 @@ function buildPage(lines) {
       <h1 class="rise">${L(G.h1)}</h1>
       <p class="lede rise rise-d1">${L(G.lead)}</p>
     </div>
-    <nav class="bg-toc rise rise-d2" aria-label="${L(G.jump)}"><p class="mono">${L(G.jump)}</p><ol>${toc.map(([id, x], i) => h`<li><a href="#${id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${L(x)}</a></li>`)}</ol></nav>
   </div>
 </header>`;
 
   const body = h`${hero}
-<section class="sec rt" aria-labelledby="h-do"><div class="wrap">
+<section class="p3-sec rt"><div class="wrap">${panes([
+['pn-do', L(G.doH), h`<section class="sec rt" aria-labelledby="h-do"><div class="wrap">
   <div class="sh sh-split"><div><h2 id="h-do">${L(G.doH)}</h2></div><div><p class="lede">${L(G.doLead)}</p></div></div>
   <ul class="bg-does">${G.does.map(([img, x, d], i) => h`<li class="rv" style="--j:${i}">${C.img(`${IMG}/${img}`, '')}<h3>${L(x)}</h3><p>${L(d)}</p></li>`)}</ul>
-</div></section>
-
-<section class="sec rt nd-sec" aria-labelledby="h-code"><div class="wrap">
+</div></section>`],
+['pn-code', L(G.codeH), h`<section class="sec rt nd-sec" aria-labelledby="h-code"><div class="wrap">
   <div class="sh sh-split"><div><h2 id="h-code">${L(G.codeH)}</h2></div><div><p class="lede">${L(G.codeLead)}</p></div></div>
   <div class="jis" data-jis>
     <div class="jis-in">
@@ -199,9 +199,8 @@ function buildPage(lines) {
     </div>
   </div>
   <script type="application/json" data-jis-data>${raw(json)}</script>
-</div></section>
-
-<section class="sec rt" aria-labelledby="h-size"><div class="wrap rt-two">
+</div></section>`],
+['pn-size', L(G.sizeH), h`<section class="sec rt" aria-labelledby="h-size"><div class="wrap rt-two">
   <div>
     <h2 class="bt-h" id="h-size">${L(G.sizeH)}</h2>
     <p class="lede">${L(G.sizeLead)}</p>
@@ -222,14 +221,12 @@ function buildPage(lines) {
     </ul>
     <p class="rt-note">${L(G.termNote)}</p>
   </div>
-</div></section>
-
-<section class="sec rt bg-kinds-sec" aria-labelledby="h-kinds"><div class="wrap">
+</div></section>`],
+['pn-kinds', L(G.kindsH), h`<section class="sec rt bg-kinds-sec" aria-labelledby="h-kinds"><div class="wrap">
   <div class="sh sh-split"><div><h2 id="h-kinds">${L(G.kindsH)}</h2></div><div><p class="lede">${L(G.kindsLead)}</p></div></div>
   <ul class="bg-kinds">${kindsLive.map(({ k, fams }, i) => h`<li class="rv" style="--j:${i % 3}"><h3>${L(G.kinds[k][0])}</h3><p>${L(G.kinds[k][1])}</p><p class="bg-kind-links">${fams.map(([n, p]) => h`<a href="${ctx.url(p)}">${n}</a>`)}</p></li>`)}</ul>
-</div></section>
-
-<section class="sec rt nd-sec" aria-labelledby="h-fit"><div class="wrap">
+</div></section>`],
+['pn-fit', L(G.fitH), h`<section class="sec rt nd-sec" aria-labelledby="h-fit"><div class="wrap">
   <div class="sh sh-split"><div><h2 id="h-fit">${L(G.fitH)}</h2></div><div><p class="lede">${L(G.fitLead)}</p></div></div>
   <div class="bg-fit" data-fit>
     <div class="bg-fit-draw" aria-hidden="true"><div class="bg-bat"><span class="bg-bat-pos">+</span><span class="bg-bat-neg">−</span></div><span class="bg-clamp bg-clamp-pos"></span><span class="bg-clamp bg-clamp-neg"></span></div>
@@ -238,26 +235,22 @@ function buildPage(lines) {
       <div><h3>${L(G.fit)}</h3>${steps('fit', G.fitSteps)}</div>
     </div>
   </div>
-</div></section>
-
-<section class="sec rt" aria-labelledby="h-ch"><div class="wrap rt-two">
+</div></section>`],
+['pn-ch', L(G.chH), h`<section class="sec rt" aria-labelledby="h-ch"><div class="wrap rt-two">
   <div><h2 class="bt-h" id="h-ch">${L(G.chH)}</h2><p class="lede">${L(G.chLead)}</p></div>
   <ol class="bg-num">${G.chSteps.map((x, i) => h`<li class="rv" style="--j:${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><p>${L(x)}</p></li>`)}</ol>
-</div></section>
-
-<section class="sec rt rt-band" aria-labelledby="h-care"><div class="wrap bg-three">
+</div></section>`],
+['pn-care', L(G.careH), h`<section class="sec rt rt-band" aria-labelledby="h-care"><div class="wrap bg-three">
   <div><h2 id="h-care">${L(G.careH)}</h2><ul class="rt-list">${G.care.map((x) => h`<li>${L(x)}</li>`)}</ul><h3 class="bg-h3">${L(G.mfH)}</h3><ul class="rt-list">${G.mf.map((x) => h`<li>${L(x)}</li>`)}</ul></div>
   <div><h2>${L(G.signsH)}</h2><dl class="rt-defs">${G.signs.map(([x, d]) => h`<div><dt>${L(x)}</dt><dd>${L(d)}</dd></div>`)}</dl></div>
   <div><h2>${L(G.genH)}</h2><p>${L(G.gen)}</p></div>
-</div></section>
-
-<section class="sec rt" aria-labelledby="h-safe"><div class="wrap">
+</div></section>`],
+['pn-safe', L(G.safeH), h`<section class="sec rt" aria-labelledby="h-safe"><div class="wrap">
   <h2 class="bt-h" id="h-safe">${L(G.safeH)}</h2>
   <ul class="bg-safe">${G.safe.map(([ic, x, d], i) => h`<li class="rv" style="--j:${i}"><span class="bg-safe-ic">${C.icon(ic)}</span><h3>${L(x)}</h3><p>${L(d)}</p></li>`)}</ul>
   <div class="bg-aid"><h3>${L(G.aidH)}</h3><ul class="rt-list">${G.aid.map((x) => h`<li>${L(x)}</li>`)}</ul></div>
-</div></section>
-
-<section class="sec-tight rt" id="h-pages"><div class="wrap">${C.fold(L(G.pagesH), L(G.pagesLead), sheets([...['25', '26', '27', '28', '29', '30'].map((n) => `${IMG}/gs-${n}`), ...['7', '38', '39'].map((n) => `${IMG}/incoe-${n}`)], G.page))}</div></section>
+</div></section>`],
+['pn-pages', L(G.pagesH), h`<section class="sec-tight rt" id="h-pages"><div class="wrap"><p>${L(G.pagesLead)}</p>${sheets([...['25', '26', '27', '28', '29', '30'].map((n) => `${IMG}/gs-${n}`), ...['7', '38', '39'].map((n) => `${IMG}/incoe-${n}`)], G.page)}</div></section>`]])}</div></section>
 ${sourceList(['src-gs-astra-2020', 'src-incoe-2019'])}`;
   const ctaMsg = wa.link([t('msg.hello'), L(G.askLine), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, '', pageLine(path)]);
   return { path, html: page({ title: L(G.h1), description: L(G.lead), path, section: 'resources', body: h`${require('../knowledge').knNav('battery')}${body}`, ctaMsg, scripts: ['retail.js'] }) };

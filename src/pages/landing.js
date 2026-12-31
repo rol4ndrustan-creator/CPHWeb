@@ -9,6 +9,7 @@ const M = require('../lib/machines');
 const SZ = require('../lib/sizes');
 const IG = require('../lib/indgroups');
 const { rank } = require('../lib/order');
+const { linkLine } = require('./shared');
 const { page, catImg } = require('../lib/layout');
 const industries = require('../../data/industries.json');
 const categories = require('../../data/categories.json');
@@ -27,7 +28,7 @@ const AREAS = {
 // Chinese place names, as used in data/branches.json.
 const ZH = { morowali: '莫罗瓦利', kendari: '肯达里', palu: '帕卢', makassar: '望加锡' };
 const cityOf = (b) => (ctx.lang === 'zh' ? ZH[b.slug] : b.city);
-const areaTags = () => tags(Object.keys(AREAS).map((k) => [u(`areas/${k}/`), cityOf(branches.find((b) => b.slug === k))]));
+const areaLinks = () => Object.keys(AREAS).map((k) => [u(`areas/${k}/`), cityOf(branches.find((b) => b.slug === k))]);
 
 // Load and speed index printed in the brand's table for this size, where the brand gives one.
 function indexOf(p, size) {
@@ -60,14 +61,11 @@ function sizePage(size) {
     <td>${/to confirm/.test(p.label.en) ? C.groupName(p) : L(p.label)}</td><td class="mono">${p.sizes.filter((x) => M.sizeOf(x) === size).join(', ')}</td>${hasIx ? h`<td class="mono">${ix.length ? h`<small class="sl-cap">${s('sz.thIndex')}</small>${ix.join(', ')}` : ''}</td>` : ''}</tr>`; })}</tbody></table></div>
   <div class="sl-foot"><p class="remark">${C.icon('info')}<span>${s('mc.remark')}</span></p>${send}</div>
 </div></section>
-<section class="sec sec-tight light2"><div class="wrap lp-two">
-  ${by.size ? h`<div><h2 class="h-s">${s('sz.machinesH', { n: size })}</h2><ul class="lp-list">${[...by].map(([m, xs]) => h`<li><a href="${u(`machines/${m.slug}/?size=${xs[0].key}`)}"><b>${L(m.name)}</b><span>${L(m.lead)}</span></a></li>`)}</ul></div>` : ''}
-  <div><h2 class="h-s">${s('sz.readH', { n: size })}</h2><dl class="lp-read"><div><dt class="mono">${width}</dt><dd>${s('sz.width')}</dd></div><div><dt class="mono">${build}</dt><dd>${s(build === 'R' ? 'sz.radial' : 'sz.bias')}</dd></div><div><dt class="mono">${rim}</dt><dd>${s('sz.rim')}</dd></div></dl>
-    ${other ? h`<p class="small"><a class="link" href="${SZ.href(other)}">${s('sz.other', { n: other })}${C.icon('arrow')}</a></p>` : ''}</div>
-</div></section>
-<section class="sec sec-tight"><div class="wrap lp-two">
-  <div><h2 class="h-s">${s('sz.moreH')}</h2>${tags(SZ.LIST.filter((x) => x !== size).map((x) => [SZ.href(x), x]))}</div>
-  <div><h2 class="h-s">${s('mc.whH')}</h2>${areaTags()}</div>
+<section class="p3-sec md-links"><div class="wrap">
+  <div class="lp-rd"><h2>${s('sz.readH', { n: size })}</h2><dl><div><dt class="mono">${width}</dt><dd>${s('sz.width')}</dd></div><div><dt class="mono">${build}</dt><dd>${s(build === 'R' ? 'sz.radial' : 'sz.bias')}</dd></div><div><dt class="mono">${rim}</dt><dd>${s('sz.rim')}</dd></div></dl></div>
+  ${linkLine(s('sz.machinesH', { n: size }), [...by].map(([m, xs]) => [u(`machines/${m.slug}/?size=${xs[0].key}`), L(m.name)]))}
+  ${linkLine(s('sz.moreH'), [...(other ? [[SZ.href(other), s('sz.other', { n: other })]] : []), ...SZ.LIST.filter((x) => x !== size && x !== other).map((x) => [SZ.href(x), x])])}
+  ${linkLine(s('mc.whH'), areaLinks())}
 </div></section>` }) };
 }
 
@@ -92,11 +90,11 @@ function areaPage(slug) {
   <h2 id="lp-h" class="h-m">${s('home.productsH')}</h2>
   <ul class="lp-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><img src="${catImg(c.slug)}" alt="" loading="lazy"><span><b class="tc">${L(c.name)}</b><small>${brandList(live.filter((p) => p.category === c.slug))}</small></span></a></li>`)}</ul>
 </div></section>
-<section class="sec sec-tight light2"><div class="wrap lp-two">
-  <div><h2 class="h-s">${s('ar.machinesH')}</h2>${tags(ms.map((m) => [u(`machines/${m.slug}/`), L(m.name)]))}</div>
-  ${sizes.length ? h`<div><h2 class="h-s">${s('ar.sizesH')}</h2>${tags(sizes.map((x) => [SZ.href(x), x]))}</div>` : ''}
-  <div><h2 class="h-s">${s('nav.industries')}</h2>${tags(A.industries.map((x) => [IG.href(x), L(industries.find((i) => i.slug === x).name)]))}</div>
-  <div><h2 class="h-s">${s('ar.otherH')}</h2>${tags(Object.keys(AREAS).filter((k) => k !== slug).map((k) => [u(`areas/${k}/`), cityOf(branches.find((x) => x.slug === k))]))}</div>
+<section class="p3-sec md-links"><div class="wrap">
+  ${linkLine(s('ar.machinesH'), ms.map((m) => [u(`machines/${m.slug}/`), L(m.name)]))}
+  ${linkLine(s('ar.sizesH'), sizes.map((x) => [SZ.href(x), x]))}
+  ${linkLine(s('nav.industries'), A.industries.map((x) => [IG.href(x), L(industries.find((i) => i.slug === x).name)]))}
+  ${linkLine(s('ar.otherH'), Object.keys(AREAS).filter((k) => k !== slug).map((k) => [u(`areas/${k}/`), cityOf(branches.find((x) => x.slug === k))]))}
 </div></section>` }) };
 }
 // Oil for power plants: one row per kind of equipment, products from data/products.json.
@@ -130,10 +128,10 @@ function powerPage() {
   <p class="small" style="margin-top:14px">${s('pw.other')}</p>
   <div class="sl-foot"><p class="remark">${C.icon('info')}<span>${s('mc.remark')}</span></p>${send}</div>
 </div></section>
-<section class="sec sec-tight light2"><div class="wrap lp-two">
-  <div><h2 class="h-s">${s('pw.needH')}</h2><ul class="lp-need">${L(ind.needs).map((x) => h`<li>${x}</li>`)}</ul></div>
-  <div><h2 class="h-s">${s('pw.relH')}</h2>${tags([[IG.href('power'), L(ind.name)], [u('services/lubrication/'), s('pw.program')], [u('services/site-support/#field'), s('pw.field')], [u('resources/choosing-good-oil/'), s('pw.guideOil')]])}
-    <h2 class="h-s" style="margin-top:20px">${s('mc.whH')}</h2>${areaTags()}</div>
+<section class="p3-sec md-links"><div class="wrap">
+  <div class="lp-rd"><h2>${s('pw.needH')}</h2><ul class="lp-need">${L(ind.needs).map((x) => h`<li>${x}</li>`)}</ul></div>
+  ${linkLine(s('pw.relH'), [[IG.href('power'), L(ind.name)], [u('services/lubrication/'), s('pw.program')], [u('services/site-support/#field'), s('pw.field')], [u('resources/choosing-good-oil/'), s('pw.guideOil')]])}
+  ${linkLine(s('mc.whH'), areaLinks())}
 </div></section>` }) };
 }
 module.exports = () => [powerPage(), ...SZ.LIST.map(sizePage), ...Object.keys(AREAS).map(areaPage)];

@@ -10,6 +10,7 @@ const { L, t, s } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
 const { page } = require('../lib/layout');
+const { panes, linkLine, minis, pxCatalog } = require('./shared');
 const sources = require('../../data/sources.json');
 const { key, oldName } = require('../../data/retail/batteries/types');
 
@@ -174,7 +175,7 @@ function rankCard(it) {
     <p class="pc-brand">${BRAND[it.line]} · ${it.fam.name.replace(/^(GS|Incoe) /, '')}</p>
     <h3 class="pc-title"><a href="${it.href}">${it.e.label}</a></h3>
     <p class="pc-app">${units.length ? f(X.fits, { x: units.length > 3 ? f(X.fitsMore, { x: units.slice(0, 3).join(', '), n: units.length - 3 }) : units.join(', ') }) : L(X.noUnits)}</p>
-    <dl class="pc-specs"><div><dt>JIS</dt><dd>${it.jis}</dd></div><div><dt>${L(X.cap)}</dt><dd>${num(it.r.ah)} Ah</dd></div></dl>
+    <dl class="pc-more"><div><dt>JIS</dt><dd>${it.jis}</dd></div><div><dt>${L(X.cap)}</dt><dd>${num(it.r.ah)} Ah</dd></div>${it.r.L ? h`<div><dt>${L(X.size)}</dt><dd>${it.r.L} × ${it.r.W} × ${it.r.H}</dd></div>` : ''}${it.r.cca ? h`<div><dt>CCA</dt><dd>${it.r.cca} A</dd></div>` : ''}</dl>
   </div>
   <div class="pc-act">
     <a class="btn btn-line btn-sm" href="${it.href}"><span>${L(X.details)}</span></a>
@@ -184,80 +185,12 @@ function rankCard(it) {
 }
 function rankFacets(items) {
   const defs = [['brand', X.brand, Object.keys(BRAND).map((b) => [b, BRAND[b]]), (it) => [it.line]], ['series', X.series, [...new Set(items.map((it) => it.fam.name))].map((x) => [x, x.replace(/^GS /, 'GS Astra ')]), (it) => [it.fam.name]], ['cap', X.cap, X.bands.map(([, , l]) => [l, l]), rankBand]];
-  return defs.map(([k, label, vals, get]) => {
-    const counted = vals.map(([v, l]) => [v, l, items.filter((it) => get(it).includes(v)).length]).filter((x) => x[2]);
-    if (counted.length < 2) return '';
-    return h`<fieldset class="facet" data-facet="${k}"><legend>${L(label)}</legend>${counted.map(([v, l, n]) => h`<label class="chk"><input type="checkbox" name="${k}" value="${v}"><span>${l}</span><small>${n}</small></label>`)}</fieldset>`;
-  });
+  return defs.map(([key, label, vals, get]) => ({ key, label: L(label), vals: vals.map(([v, l]) => [v, l, items.filter((it) => get(it).includes(v)).length]).filter((x) => x[2]) }));
 }
 
-// ---- category grid (replaces the generic grid on products/batteries/) ----
-function sizeCard(z) {
-  const path = pathOf(z);
-  const fd = { brand: [...new Set(z.versions.map((v) => v.line))], series: [...new Set(z.versions.map(seriesOf))], use: z.use, cap: band(z) };
-  const text = [z.id, z.old, title(z), ...z.versions.flatMap((v) => [v.name, ...v.rows.flatMap((r) => [r.n, r.o])]), ...unitNames(z)].filter(Boolean).join(' ').toLowerCase().replace(/"/g, '');
-  return h`<article class="pc hb-card" data-f='${raw(JSON.stringify(fd).replace(/'/g, '&#39;'))}' data-text="${text}">
-  <div class="pc-media">${C.img(pic(z), '', { sizes: '(max-width: 600px) 50vw, 240px' })}<span class="hb-g mono">${z.g === 'DIN' ? 'DIN' : `JIS ${z.g}`}</span></div>
-  <div class="pc-body">
-    <p class="pc-brand">${[...new Set(z.versions.map((v) => v.brand))].join(' · ')}</p>
-    <h3 class="pc-title"><a href="${ctx.url(path)}">${title(z)}</a></h3>
-    <p class="pc-app">${fitsLine(z)}</p>
-    <dl class="pc-specs"><div><dt>${L(X.cap)}</dt><dd>${ahText(z)}</dd></div><div><dt>${L(X.size)}</dt><dd>${dimText(z.dim)}</dd></div></dl>
-    <ul class="hb-vers">${Object.keys(BRAND).map((b) => { const ser = [...new Set(z.versions.filter((v) => v.line === b).map(seriesOf))]; return ser.length ? h`<li><b>${BRAND[b]}</b> ${ser.join(' · ')}</li>` : ''; })}</ul>
-  </div>
-  <div class="pc-act">
-    <a class="btn btn-line btn-sm" href="${ctx.url(path)}"><span>${L(X.details)}</span></a>
-    <a class="btn btn-wa btn-sm btn-icon" href="${msg(z, path)}" target="_blank" rel="noopener" data-wa aria-label="WhatsApp: ${title(z)}">${C.icon('chat')}</a>
-  </div>
-</article>`;
-}
-
-function facetsHtml(list) {
-  const defs = [
-    ['use', X.use, Object.keys(X.g).map((g) => [g, L(X.g[g])])],
-    ['brand', X.brand, Object.keys(BRAND).map((b) => [b, BRAND[b]])],
-    ['series', X.series, [...new Set(list.flatMap((z) => z.versions.map(seriesOf)))].map((x) => [x, x])],
-    ['cap', X.cap, X.bands.map(([, , l]) => [l, l])],
-  ];
-  return defs.map(([k, label, vals]) => {
-    const counted = vals.map(([v, l]) => [v, l, list.filter((z) => (k === 'use' ? z.use : k === 'brand' ? z.versions.map((x) => x.line) : k === 'series' ? z.versions.map(seriesOf) : band(z)).includes(v)).length]).filter((x) => x[2]);
-    if (counted.length < 2) return '';
-    return h`<fieldset class="facet" data-facet="${k}"><legend>${L(label)}</legend>${counted.map(([v, l, n]) => h`<label class="chk"><input type="checkbox" name="${k}" value="${v}"><span>${l}</span><small>${n}</small></label>`)}</fieldset>`;
-  });
-}
-
-// The size grid, filters and search; uses catalog.js like every other category.
-function grid(tabsHtml, seriesCards, path) {
-  const list = SIZES();
-  const items = rankItems();
-  return h`<section class="sec" style="padding-top:clamp(32px,4vw,56px)" data-catalog><div class="wrap">
-  ${tabsHtml}
-  <div class="hb-intro"><h2 class="h-m">${L(X.sizesH)}</h2><p class="muted">${L(X.sizesLead)}</p></div>
-  <div class="cat-layout">
-    <aside class="cat-filters" id="filters" aria-label="${t('btn.filters')}" data-filters>
-      <div class="cf-head"><h2>${t('btn.filters')}</h2><button type="button" class="link" data-clear>${t('btn.clear')}</button><button type="button" class="cf-close" data-filters-close aria-label="${s('nav.close')}">${C.icon('close')}</button></div>
-      ${rankFacets(items)}
-      <button type="button" class="btn btn-red cf-apply" data-filters-close><span>${t('btn.applyFilters')}</span></button>
-    </aside>
-    <div>
-      <div class="cat-bar">
-        <div class="search"><label class="sr-only" for="cq">${t('catalog.search')}</label>${C.icon('search')}<input id="cq" type="search" placeholder="${L(X.search)}" autocomplete="off" data-q></div>
-        <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
-        <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
-      </div>
-      <div class="pgrid" data-grid data-all="${t('catalog.all', { n: '{n}' })}">${items.map(rankCard)}</div>
-      <div class="empty" data-empty hidden>
-        <h2 class="h-m">${t('catalog.empty')}</h2>
-        <p class="muted">${t('catalog.emptyHelp')}</p>
-        <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub(path)}`]), 'wa')}</p>
-      </div>
-      <p class="small muted" style="margin-top:20px">${L(X.rankNote)} ${t('catalog.notStock')} ${srcLine()}</p>
-      <h3 class="h-s" style="margin:36px 0 14px">${L(X.otherSizes)}</h3>
-      <ul class="chips hb-other">${list.map((o) => h`<li><a href="${ctx.url(pathOf(o))}">${title(o)} <small>${ahText(o)}</small></a></li>`)}</ul>
-    </div>
-  </div>
-</div></section>`;
-}
+// ---- category grid on products/batteries/: the best sellers in sales order ----
+const sizeChips = (cur) => h`<ul class="chips hb-other">${SIZES().map((o) => h`<li><a href="${ctx.url(pathOf(o))}"${o === cur ? raw(' aria-current="page"') : ''}>${title(o)} <small>${ahText(o)}</small></a></li>`)}</ul>`;
+const grid = (ask) => { const items = rankItems(); return pxCatalog({ facets: rankFacets(items), cards: items.map(rankCard), search: L(X.search), ask, note: h`${L(X.rankNote)} ${t('catalog.notStock')} ${srcLine()}`, first: '24,8' }); };
 
 // ---- one page per size ----
 function detail(z, i, list) {
@@ -272,10 +205,9 @@ function detail(z, i, list) {
   const uses = z.use.map((u) => L(X.g[u]).toLowerCase());
   const lede = f(X.lede, { ah: ahText(z), sz: dimText(z.dim), v: [...new Set(z.versions.map((v) => v.brand))].join(' & ') + (uses.length ? ` · ${uses.join(', ')}` : '') });
   const seriesLinks = [...new Set(z.versions.map((v) => `${v.line}/${v.fam.slug}`))].map((k) => SERIES_PAGE[k]).filter(Boolean);
-  const body = h`<section class="wrap pd hb-pd">
+  const body = h`<section class="pdx-h"><div class="wrap pd hb-pd">
   <div class="pd-media">
-    <figure class="pd-stage rv-img">
-      <span class="ghost" aria-hidden="true">${z.id}</span>
+    <figure class="pd-stage">
       ${C.img(pic(z), title(z), { eager: true })}
     </figure>
   </div>
@@ -284,12 +216,8 @@ function detail(z, i, list) {
     <p class="pd-brand">${L(X.kicker)} · ${z.g === 'DIN' ? 'DIN' : `JIS ${z.g}`}</p>
     <h1 class="pd-title">${title(z)}</h1>
     <p class="lede">${lede}</p>
-    <div class="actions" style="margin-bottom:32px">
-      ${C.waBtn(s('common.waQuote'), msg(z, path), 'red')}
-      ${C.waBtn(s('common.waStock'), msg(z, path, 'availability'), 'line')}
-    </div>
     <table class="spec">
-      <caption>${t('spec.title')}</caption>
+      <caption class="sr-only">${t('spec.title')}</caption>
       <tbody>
         ${z.old ? h`<tr><th scope="row">${L(X.old)}</th><td>${z.old}</td></tr>` : ''}
         <tr><th scope="row">${L(X.cap)}</th><td>${ahText(z)}</td></tr>
@@ -299,11 +227,14 @@ function detail(z, i, list) {
         <tr><th scope="row">${L(X.avail)}</th><td>${uniqNames(z).join(', ')}</td></tr>
       </tbody>
     </table>
+    <div class="actions">
+      ${C.waBtn(s('common.waQuote'), msg(z, path), 'red')}
+      ${C.waBtn(s('common.waStock'), msg(z, path, 'availability'), 'line')}
+    </div>
     <p class="pd-note">${t('spec.onRequestList')} ${t('wa.note')}</p>
   </div>
-</section>
-<section class="sec pd-data"><div class="wrap">
-  <div class="dtab rv">
+</div></section>
+<section class="p3-sec"><div class="wrap">${panes([['versions', L(X.vH), h`<div class="dtab">
     <h2 class="h-m">${L(X.vH)}</h2>
     <div class="dtab-scroll" tabindex="0" role="region" aria-label="${L(X.vH)}">
       <table class="dtab-t">
@@ -312,8 +243,7 @@ function detail(z, i, list) {
       </table>
     </div>
     <p class="small muted">${L(X.vNote)} ${srcLine()}</p>
-  </div>
-  ${z.units.length ? h`<div class="dtab rv">
+  </div>`], ['units', L(X.uH), z.units.length ? h`<div class="dtab">
     <h2 class="h-m">${L(X.uH)}</h2>
     <div class="dtab-scroll" tabindex="0" role="region" aria-label="${L(X.uH)}">
       <table class="dtab-t">
@@ -322,13 +252,9 @@ function detail(z, i, list) {
       </table>
     </div>
     <p class="small muted">${L(X.uNote)}</p>
-  </div>` : ''}
-</div></section>
-<section class="sec sec-tight"><div class="wrap">
-  <h2 class="h-s" style="margin-bottom:16px">${L(X.otherH)}</h2>
-  <ul class="chips hb-other">${list.map((o) => h`<li><a href="${ctx.url(pathOf(o))}"${o === z ? raw(' aria-current="page"') : ''}>${title(o)} <small>${ahText(o)}</small></a></li>`)}</ul>
-</div></section>
-${seriesLinks.length ? h`<section class="sec light2"><div class="wrap">${C.sectionHead(L(X.seriesH), null, { href: ctx.url('products/batteries/'), label: cr[1].label })}<div class="pgrid">${seriesLinks.map((sl) => require('../../data/products.json').find((p) => p.slug === sl && p.publish === 'live')).filter(Boolean).map((p) => C.productCard(p))}</div></div></section>` : ''}`;
+  </div>` : ''], ['sizes', L(X.otherH), sizeChips(z)]])}
+${minis(L(X.seriesH), seriesLinks.map((sl) => require('../../data/products.json').find((p) => p.slug === sl && p.publish === 'live')).filter(Boolean).map((p) => [C.productUrl(p), C.productVisual(p), p.model, L(p.label)]))}
+</div></section>`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ label: s('nav.home'), href: '' }, ...cr].map((c, n) => ({ '@type': 'ListItem', position: n + 1, name: c.label, item: ctx.abs(c.href) })) },
     { '@context': 'https://schema.org', '@type': 'Product', name: `${L(X.kicker)} ${title(z)}`, description: lede, url: ctx.abs(path), brand: [...new Set(z.versions.map((v) => v.brand))].map((b) => ({ '@type': 'Brand', name: b })) },
@@ -338,4 +264,4 @@ ${seriesLinks.length ? h`<section class="sec light2"><div class="wrap">${C.secti
 
 const pages = () => { const list = SIZES(); return list.map((z, i) => detail(z, i, list)); };
 
-module.exports = { grid, pages, SIZES };
+module.exports = { grid, pages, SIZES, X, sizeChips };

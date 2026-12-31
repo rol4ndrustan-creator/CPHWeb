@@ -7,6 +7,7 @@ const C = require('../lib/components');
 const M = require('../lib/machines');
 const V = require('../lib/machineview');
 const { page } = require('../lib/layout');
+const { linkLine, slimHead } = require('./shared');
 const IG = require('../lib/indgroups');
 const industries = require('../../data/industries.json');
 const branches = require('../../data/branches.json');
@@ -65,10 +66,10 @@ function detail(m) {
   </table></div>
   <div class="sl-foot"><p class="remark">${C.icon('info')}<span>${s('mc.remark')}</span></p>${send('')}</div>
 </div></section>
-<section class="sec sec-tight light2"><div class="wrap md-rel">
-  <div><h2 class="h-s">${s('mc.whH')}</h2><ul class="tags">${branches.map((b) => h`<li><a href="${ctx.url(b.slug === 'jakarta' ? 'about/network/' : `areas/${b.slug}/`)}">${b.city}</a></li>`)}</ul></div>
-  <div><h2 class="h-s">${s('nav.industries')}</h2><ul class="tags">${inds.map((x) => h`<li><a href="${IG.href(x)}">${L(industries.find((i) => i.slug === x).name)}</a></li>`)}</ul></div>
-  <div><h2 class="h-s">${s('mc.related')}</h2><ul class="tags">${M.machines.filter((x) => x !== m && x.group === m.group).map((x) => h`<li><a href="${ctx.url(pathOf(x))}">${L(x.name)}</a></li>`)}</ul></div>
+<section class="p3-sec md-links"><div class="wrap">
+  ${linkLine(s('mc.related'), M.machines.filter((x) => x !== m && x.group === m.group).map((x) => [ctx.url(pathOf(x)), L(x.name)]))}
+  ${linkLine(s('nav.industries'), inds.map((x) => [IG.href(x), L(industries.find((i) => i.slug === x).name)]))}
+  ${linkLine(s('mc.whH'), branches.map((b) => [ctx.url(b.slug === 'jakarta' ? 'about/network/' : `areas/${b.slug}/`), b.city]))}
 </div></section></div>`,
     }),
   };
@@ -83,8 +84,8 @@ function hub() {
     path: 'machines/',
     html: page({
       title: s('mc.hubH1'), description: s('mc.hubLead'), path: 'machines/', section: 'machines',
-      body: h`<header class="md md-hub dark"><div class="wrap">${C.crumbs([{ label: s('nav.machines'), href: 'machines/' }])}<h1>${s('mc.hubH1')}</h1><p class="lede">${s('mc.hubLead')}</p>${require('../lib/searchbox').box()}</div></header>
-${M.groups.map((g) => h`<section class="sec sec-tight" aria-labelledby="g-${g.key}"><div class="wrap"><h2 class="h-m" id="g-${g.key}">${L(g.name)}</h2><ul class="mgrid">${M.machines.filter((m) => m.group === g.key).map((m) => { const pic = M.picOf(m, m.models[0]); return h`<li><a href="${ctx.url(pathOf(m))}"><span class="mgrid-img${pic ? '' : ' is-prod'}">${pic ? C.img(`vehicles/${pic.photo}`, '', { sizes: '300px', w: 960, h: 600 }) : C.productVisual(cover(m))}</span><b class="tc">${L(m.name)}</b><small>${m.models.slice(0, 3).map((x) => x.name).join(' · ') || L(m.lead)}</small></a></li>`; })}</ul></div></section>`)}`,
+      body: h`${slimHead([{ label: s('nav.machines'), href: 'machines/' }], s('mc.hubH1'), s('mc.hubLead'))}
+${M.groups.map((g) => h`<section class="p3-sec mg-sec" aria-labelledby="g-${g.key}"><div class="wrap"><h2 class="h-s" id="g-${g.key}">${L(g.name)}</h2><ul class="mgrid">${M.machines.filter((m) => m.group === g.key).map((m) => { const pic = M.picOf(m, m.models[0]); return h`<li><a href="${ctx.url(pathOf(m))}"><span class="mgrid-img${pic ? '' : ' is-prod'}">${pic ? C.img(`vehicles/${pic.photo}`, '', { sizes: '300px', w: 960, h: 600 }) : C.productVisual(cover(m))}</span><b class="tc">${L(m.name)}</b><small>${m.models.slice(0, 3).map((x) => x.name).join(' · ') || L(m.lead)}</small></a></li>`; })}</ul></div></section>`)}`,
     }),
   };
 }

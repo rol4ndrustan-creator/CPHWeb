@@ -93,6 +93,8 @@
     if (v) { var f = drawer.querySelector('input,button'); if (f) f.focus(); } else opener.focus();
   }
   if (opener) opener.addEventListener('click', function () { setDrawer(true); });
+  var fb = root.querySelector('[data-px-f]'); // phones: the filter lists open under their button
+  if (fb) { fb.addEventListener('click', function () { var on = fb.getAttribute('aria-expanded') !== 'true'; fb.setAttribute('aria-expanded', on); }); if (picks.some(function (i) { return i.value; })) fb.setAttribute('aria-expanded', 'true'); }
   $$('[data-filters-close]').forEach(function (b) { b.addEventListener('click', function () { setDrawer(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
 

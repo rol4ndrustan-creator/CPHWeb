@@ -5,7 +5,7 @@ const { L, t, s } = require('../lib/i18n');
 const wa = require('../lib/wa');
 const C = require('../lib/components');
 const { page } = require('../lib/layout');
-const { slimHead } = require('./shared');
+const { slimHead, moreRow } = require('./shared');
 const PG = require('../../data/content/pages.json');
 const industries = require('../../data/industries.json');
 const services = require('../../data/services.json');
@@ -295,16 +295,15 @@ function proof(pf) {
 function svcPanel(x, n) {
   const S = PG.solutions;
   const sh = SHOW[x.slug], r = REAL[x.slug];
-  return h`<div class="ind-panel svc-show svc-real" id="${x.slug}" role="tabpanel" aria-labelledby="tab-${x.slug}" data-ind-panel data-show>
-  <div class="svc-show-copy">
-    <p class="idx">${String(n + 1).padStart(2, '0')} · ${L(x.name)}</p>
-    <h2 class="h-l" style="margin:18px 0 24px">${L(sh.h)}</h2>
-    <div class="svc-prob"><p class="k">${s('svc.probH')}</p><p>${L(sh.p)}</p></div>
-    <p class="k svc-k">${s('svc.doH')}</p>
-    <ol class="svc-do">${r.do.map((d, k) => h`<li style="--i:${k}"><span class="pt-n">${k + 1}</span><span>${L(d)}</span></li>`)}</ol>
-    <p class="k svc-k">${s('svc.getH')}</p>
-    <ul class="svc-get">${r.get.map(([tt, dd], k) => h`<li style="--i:${k}"><span class="ch-ic sm">${C.icon('doc')}</span><span><strong>${L(tt)}</strong><small>${L(dd)}</small></span></li>`)}</ul>
-    <p class="small muted" style="margin-top:20px"><strong>${L(S.limitsH)}:</strong> ${L(x.limits)}</p>
+  return h`<div class="ind-panel svc-show svc-real svp" id="${x.slug}" role="tabpanel" aria-labelledby="tab-${x.slug}" data-ind-panel data-show>
+  <div class="svp-a">
+    <h2>${L(sh.h)}</h2>
+    <p class="svp-p"><b>${s('svc.probH')}:</b> ${L(sh.p)}</p>
+    <h3>${s('svc.doH')}</h3>
+    <ol class="svp-do">${r.do.map((d) => h`<li>${L(d)}</li>`)}</ol>
+    <h3>${s('svc.getH')}</h3>
+    <ul class="svp-get">${r.get.map(([tt, dd]) => h`<li><strong>${L(tt)}</strong><small>${L(dd)}</small></li>`)}</ul>
+    <p class="small muted"><strong>${L(S.limitsH)}:</strong> ${L(x.limits)}</p>
   </div>
   <figure class="mock-stage" role="img" aria-label="${s('svc.sample')}: ${L(sh.h)}">
     <div aria-hidden="true">${raw(mocks(x.slug))}</div>
@@ -383,14 +382,16 @@ function serviceGroup(g, n) {
   const sv = g.services.map((x) => services.find((y) => y.slug === x));
   const msg = wa.msg.service(L(g.name), path);
   const msgBase = encodeURIComponent([t('msg.hello'), g.tool === 'oil' ? C2('msgOil') : C2('msgTire'), ''].join('\n'));
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: 'services/' }, { label: L(g.short), href: path }], h1: L(g.name), lead: L(g.lead), photo: sv[0].photo })}
-<section class="sec light2"><div class="wrap">
+  const body = h`${slimHead([{ label: s('nav.services'), href: 'services/' }, { label: L(g.short), href: path }], L(g.name), L(g.lead), [], sv[0].photo)}
+<section class="p3-sec"><div class="wrap">
   <h2 class="sr-only">${s('svc.inGroup')}</h2>
   <div class="ind-tabs" role="tablist" aria-label="${s('svc.inGroup')}" data-ind-tabs>${sv.map((x, k) => h`<a class="ind-tab" role="tab" id="tab-${x.slug}" href="#${x.slug}" aria-controls="${x.slug}" aria-selected="${k ? 'false' : 'true'}">${C.icon(svcIcon[x.slug] || 'wrench')}<span>${L(x.name)}</span></a>`)}</div>
   <div class="ind-panels">${sv.map(svcPanel)}</div>
-</div></section>
-${FIELD_BY_GROUP[g.slug] ? h`<section class="sec" id="field"><div class="wrap">${C.fold(s('fr.h'), s('fr.lead'), require('../lib/field').fieldReports({ only: FIELD_BY_GROUP[g.slug] }))}</div></section>` : ''}
-<section class="sec dark grain" id="tool"><div class="wrap">${C.fold(L(g.toolH), L(g.toolLead), tool(g, msgBase))}</div></section>`;
+  ${moreRow([
+    ...(FIELD_BY_GROUP[g.slug] ? [['field', s('fr.h'), h`<p class="mr-l">${s('fr.lead')}</p>${require('../lib/field').fieldReports({ only: FIELD_BY_GROUP[g.slug] })}`]] : []),
+    ['tool', L(g.toolH), h`<p class="mr-l">${L(g.toolLead)}</p>${tool(g, msgBase)}`],
+  ])}
+</div></section>`;
   return { path, html: page({ title: L(g.name), description: L(g.lead), path, section: 'services', body, ctaMsg: msg }) };
 }
 

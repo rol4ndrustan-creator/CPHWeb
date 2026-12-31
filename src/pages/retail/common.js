@@ -80,7 +80,7 @@ const catCard = (x) => h`<article class="pc" data-f='${raw(JSON.stringify(x.f ||
     <p class="pc-brand">${x.kicker}</p>
     <h3 class="pc-title"><a href="${x.href}">${x.title}</a></h3>
     ${x.sub ? h`<p class="pc-app">${x.sub}</p>` : ''}
-    ${x.specs && x.specs.length ? h`<dl class="pc-specs">${x.specs.map(([k, v]) => h`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
+    ${x.specs && x.specs.length ? h`<dl class="pc-more">${x.specs.map(([k, v]) => h`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
   </div>
   <div class="pc-act">
     <a class="btn btn-line btn-sm" href="${x.href}"><span>${t('btn.details')}</span></a>
@@ -90,11 +90,7 @@ const catCard = (x) => h`<article class="pc" data-f='${raw(JSON.stringify(x.f ||
 const catFacets = (facets, items) => facets.map((fc) => {
   const n = {};
   items.forEach((x) => ((x.f || {})[fc.key] || []).forEach((v) => { n[v] = (n[v] || 0) + 1; }));
-  const vals = fc.values.filter(([v]) => n[v]);
-  if (vals.length < 2) return '';
-  return h`<fieldset class="facet" data-facet="${fc.key}"><legend>${L(fc.label)}</legend>
-    ${vals.map(([v, label]) => h`<label class="chk"><input type="checkbox" name="${fc.key}" value="${v}"><span>${label}</span><small>${n[v]}</small></label>`)}
-  </fieldset>`;
+  return { key: fc.key, label: L(fc.label), vals: fc.values.filter(([v]) => n[v]).map(([v, label]) => [v, label, n[v]]) };
 });
 const lineCatalog = ({ line, path, h1, lead, tabsList, facets, items, ask, extra = '', sourcesHtml = '', searchPh }) => {
   const head = h`<header class="ph dark grain cat-ph rt-ph">
@@ -107,29 +103,7 @@ const lineCatalog = ({ line, path, h1, lead, tabsList, facets, items, ask, extra
     </div>
   </div>
 </header>`;
-  const body = h`<section class="sec sec-tight" data-catalog><div class="wrap">
-  <div class="cat-layout">
-    <aside class="cat-filters" id="filters" aria-label="${t('btn.filters')}" data-filters>
-      <div class="cf-head"><h2>${t('btn.filters')}</h2><button type="button" class="link" data-clear>${t('btn.clear')}</button><button type="button" class="cf-close" data-filters-close aria-label="${s('nav.close')}">${C.icon('close')}</button></div>
-      ${catFacets(facets, items)}
-      <button type="button" class="btn btn-red cf-apply" data-filters-close><span>${t('btn.applyFilters')}</span></button>
-    </aside>
-    <div>
-      <div class="cat-bar">
-        <div class="search"><label class="sr-only" for="cq">${t('catalog.search')}</label>${C.icon('search')}<input id="cq" type="search" placeholder="${searchPh ? L(searchPh) : t('catalog.search')}" autocomplete="off" data-q></div>
-        <button type="button" class="btn btn-line cf-open" data-filters-open aria-controls="filters" aria-expanded="false">${C.icon('filter')}<span>${t('btn.filters')}</span><small data-active></small></button>
-        <p class="cat-count" role="status" aria-live="polite" data-cat-count data-tpl="${t('catalog.count', { n: '{n}' })}"></p>
-      </div>
-      <div class="pgrid" data-grid data-all="${t('catalog.all', { n: '{n}' })}">${items.map(catCard)}</div>
-      <div class="empty" data-empty hidden>
-        <h2 class="h-m">${t('catalog.empty')}</h2>
-        <p class="muted">${t('catalog.emptyHelp')}</p>
-        <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), ask, 'wa')}</p>
-      </div>
-      <p class="small muted" style="margin-top:16px">${L(TX.notPromise)}</p>
-    </div>
-  </div>
-</div></section>
+  const body = h`${require('../shared').pxCatalog({ facets: catFacets(facets, items), cards: items.map(catCard), search: searchPh ? L(searchPh) : t('catalog.search'), ask, note: L(TX.notPromise) })}
 ${extra}
 ${sourcesHtml}`;
   return linePage({ line, path, title: typeof h1 === 'string' ? h1 : L(line.name), description: String(lead).replace(/<[^>]+>/g, ''), headHtml: head, tabsHtml: tabs(line, tabsList, ''), body, ctaMsg: ask, waFab: ask, scripts: ['catalog.js', 'retail.js'] });

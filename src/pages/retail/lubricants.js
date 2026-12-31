@@ -87,6 +87,7 @@ const km = (n) => n.toLocaleString(ctx.lang === 'id' ? 'id-ID' : 'en-US');
 const fuels = (p) => p.fuel ? p.fuel.map((x) => L(X[x])).join(' · ') : '';
 const baseName = (p) => (p.kind !== 'engine' ? L(X.gear) : L(X[p.base]));
 
+const { panes, minis } = require('../shared');
 module.exports = function lubricants(line, R) {
   const url = (p = '') => ctx.url(lineUrl(line, p));
   const TABS = [['', X.range], ['know-your-oil/', X.know]];
@@ -161,7 +162,7 @@ module.exports = function lubricants(line, R) {
       ${C.crumbs(crumbsFor(line, [{ label: p.name }]))}
       <h1 class="rise"><small class="rt-brand">${p.kind === 'engine' ? h`${L(X.tier[p.tier])} · ${baseName(p)}` : L(X.tier[p.tier])}</small> ${p.name}</h1>
       <p class="lede rise rise-d1">${p.fits ? L(p.fits) : L(p.points[0])}</p>
-      <div class="actions rise rise-d2">${C.waBtn(L(X.ask), ask, 'wa')}${cars.length ? h`<a class="btn btn-line" href="#p-cars"><span>${L(X.carsH)}</span></a>` : ''}</div>
+      <div class="actions rise rise-d2">${C.waBtn(L(X.ask), ask, 'wa')}${cars.length ? h`<a class="btn btn-line" href="#p-cars-h"><span>${L(X.carsH)}</span></a>` : ''}</div>
     </div>
     <div class="lb-phead-img">${bottle(p, true)}</div>
   </div>
@@ -172,8 +173,7 @@ module.exports = function lubricants(line, R) {
   ${p.fuel ? h`<div><dt>${L(X.fuel)}</dt><dd>${fuels(p)}</dd></div>` : ''}
   ${p.pack ? h`<div><dt>${L(X.pack)}</dt><dd class="mono">${p.pack.join(' / ')}</dd></div>` : ''}
 </dl></div></div>`;
-    const body = h`
-<section class="sec sec-tight rt" aria-labelledby="p-why"><div class="wrap rt-two">
+    const why = h`<section class="sec sec-tight rt" aria-labelledby="p-why"><div class="wrap rt-two">
   <div>
     <h2 class="rt-h3" id="p-why">${L(X.whatH)}</h2>
     <ul class="rt-list lb-points">${p.points.map((x) => h`<li>${L(x)}</li>`)}</ul>
@@ -185,20 +185,18 @@ module.exports = function lubricants(line, R) {
     ${p.makers ? h`<h2 class="rt-h3">${L(X.makersH)}</h2><ul class="rt-list lb-makers">${p.makers.map((x) => { const [a, b] = String(L(x)).split(/:\s(.+)/); return h`<li><strong>${a}</strong> ${b}</li>`; })}</ul>` : ''}
     ${p.hybrids ? h`<h2 class="rt-h3">${L(X.hybridsH)}</h2><ul class="lb-std">${p.hybrids.map((x) => h`<li>${x}</li>`)}</ul>` : ''}
   </div>
-</div></section>
-<section class="sec sec-tight rt rt-band" aria-labelledby="p-slide"><div class="wrap">
+</div></section>`;
+    const slide = h`<section class="sec sec-tight rt rt-band" aria-labelledby="p-slide"><div class="wrap">
   <div class="rt-head"><h2 id="p-slide">${L(X.slideH)}</h2><p>${L(X.slideLead)}</p></div>
   ${sheets([p.slide], X.slideH)}
-</div></section>
-${cars.length ? h`<section class="sec sec-tight rt" id="p-cars" aria-labelledby="p-cars-h"><div class="wrap">
+</div></section>`;
+    const carList = cars.length ? h`<section class="sec sec-tight rt" id="p-cars" aria-labelledby="p-cars-h"><div class="wrap">
   <div class="rt-head"><h2 id="p-cars-h">${L(X.carsH)}</h2><p>${f(X.carsLead, { n: cars.length })}</p></div>
   <div class="rt-fitgrid lb-cars">${makes.map((m) => h`<div><h3>${m}</h3><ul>${cars.filter((c) => c.make === m).map((c) => h`<li><a href="${ctx.url(finder.FIND_PATH)}?car=${encodeURIComponent(`${c.make}|${c.model}`)}"><i class="lb-dot${c.rank === 1 ? ' on' : ''}" aria-label="${c.rank === 1 ? L(finder.F.first) : L(finder.F.second)}"></i>${c.model}</a></li>`)}</ul></div>`)}</div>
-</div></section>` : ''}
-${sibs.length ? h`<section class="sec sec-tight rt rt-band" aria-labelledby="p-fam"><div class="wrap">
-  <div class="rt-head"><h2 id="p-fam">${L(X.family)}</h2></div>
-  <ul class="lb-cards lb-cards-sm">${sibs.map(card)}</ul>
-</div></section>` : ''}
-<section class="sec sec-tight rt" aria-label="${L(TX.sources)}"><div class="wrap rt-foot">
+</div></section>` : '';
+    const body = h`<section class="p3-sec rt"><div class="wrap">${panes([['pn-why', L(X.whatH), why], ['pn-cars', L(X.carsH), carList], ['pn-slide', L(X.slideH), slide]])}
+${minis(L(X.family), sibs.map((x) => [url(x.slug + '/'), bottle(x), x.name, x.fuel ? fuels(x) : '']))}</div></section>
+<section class="rt-end" aria-label="${L(TX.sources)}"><div class="wrap rt-foot">
   <p class="rt-note">${f(X.page, { x: p.source.page })}</p>
   <p><a class="link" href="${url()}">${L(X.backAll)}${C.icon('arrow')}</a></p>
 </div></section>`;
@@ -214,17 +212,17 @@ ${sibs.length ? h`<section class="sec sec-tight rt rt-band" aria-labelledby="p-f
   <div><h2 id="k-${id}">${L(title)}</h2><p class="lb-know-text">${L(text)}</p>${extra}</div>
   <div>${sheets(pics.map(R.slide), X.slidesH)}</div>
 </div></section>`;
-    const body = h`
-${block('base', X.baseH, X.baseText, [1], h`<h3 class="rt-h3">${L(X.baseOurs)}</h3><dl class="rt-defs">${['full', 'tech', 'mineral'].map((b) => h`<div><dt>${L(X[b])}</dt><dd>${plinks(engine.filter((p) => p.base === b))}</dd></div>`)}</dl>`)}
-${block('additives', X.addH, X.addText, [2], h`<ul class="lb-add">${X.add.map(([a, b]) => h`<li><strong>${L(a)}</strong><span>${L(b)}</span></li>`)}</ul>`)}
-${block('viscosity', X.viscH, X.viscText, [32], h`<div class="lb-dec" data-lb-dec>
+    const body = h`<section class="p3-sec rt"><div class="wrap">${panes([
+['pn-base', L(X.baseH), block('base', X.baseH, X.baseText, [1], h`<h3 class="rt-h3">${L(X.baseOurs)}</h3><dl class="rt-defs">${['full', 'tech', 'mineral'].map((b) => h`<div><dt>${L(X[b])}</dt><dd>${plinks(engine.filter((p) => p.base === b))}</dd></div>`)}</dl>`)],
+['pn-additives', L(X.addH), block('additives', X.addH, X.addText, [2], h`<ul class="lb-add">${X.add.map(([a, b]) => h`<li><strong>${L(a)}</strong><span>${L(b)}</span></li>`)}</ul>`)],
+['pn-viscosity', L(X.viscH), block('viscosity', X.viscH, X.viscText, [32], h`<div class="lb-dec" data-lb-dec>
   <ul class="lb-dec-grades">${grades.map((g, i) => h`<li><button type="button" aria-pressed="${i ? 'false' : 'true'}" data-grade="${g}">${g}</button></li>`)}</ul>
   <div class="lb-dec-out" aria-live="polite"><p class="lb-dec-big mono"><b data-dec-cold>${grades[0].split('W')[0]}W</b>-<b data-dec-hot>${grades[0].split('-')[1]}</b></p>
   <dl class="rt-defs"><div><dt>${L(X.cold)}</dt><dd>${L(X.coldText)}</dd></div><div><dt>${L(X.hot)}</dt><dd>${L(X.hotText)}</dd></div></dl></div>
 </div>
-<h3 class="rt-h3">${L(X.regionH)}</h3><dl class="rt-defs">${R.REGIONS.map((r) => h`<div><dt>${L(r.name)}</dt><dd>${L(r.oil)} <span class="rt-muted">${r.makes.join(', ')}</span></dd></div>`)}</dl>`)}
-${block('api', X.apiH, X.apiText, [29, 30], h`<h3 class="rt-h3">${L(X.apiOurs)}</h3><p>${plinks(engine.filter((p) => p.api.includes('API SQ')))}</p>`)}
-${block('gearbox', X.gearH, X.gearText, [27, 20], h`<dl class="rt-defs">${R.TRANSMISSIONS.map((x) => h`<div><dt>${L(x.name)} · ${x.fluid}</dt><dd>${L(x.visc)}. ${L(X.txInt)} <span class="mono">${km(x.interval[0])} – ${km(x.interval[1])} km</span>. <a href="${url(x.product + '/')}">${R.bySlug(x.product).name}</a></dd></div>`)}</dl>`)}
+<h3 class="rt-h3">${L(X.regionH)}</h3><dl class="rt-defs">${R.REGIONS.map((r) => h`<div><dt>${L(r.name)}</dt><dd>${L(r.oil)} <span class="rt-muted">${r.makes.join(', ')}</span></dd></div>`)}</dl>`)],
+['pn-api', L(X.apiH), block('api', X.apiH, X.apiText, [29, 30], h`<h3 class="rt-h3">${L(X.apiOurs)}</h3><p>${plinks(engine.filter((p) => p.api.includes('API SQ')))}</p>`)],
+['pn-gearbox', L(X.gearH), block('gearbox', X.gearH, X.gearText, [27, 20], h`<dl class="rt-defs">${R.TRANSMISSIONS.map((x) => h`<div><dt>${L(x.name)} · ${x.fluid}</dt><dd>${L(x.visc)}. ${L(X.txInt)} <span class="mono">${km(x.interval[0])} – ${km(x.interval[1])} km</span>. <a href="${url(x.product + '/')}">${R.bySlug(x.product).name}</a></dd></div>`)}</dl>`)]])}</div></section>
 ${sourceList(sources)}`;
     return linePage({ line, path, title: `${L(X.kH1)} · ${L(line.name)}`, description: L(X.kLead), head: { crumbs: crumbsFor(line, [{ label: L(X.kH1) }]), h1: L(X.kH1), lead: L(X.kLead) }, tabsHtml: tabs(line, TABS, 'know-your-oil/'), body, ctaMsg: lineAsk(path), scripts: ['retail.js'] });
   }

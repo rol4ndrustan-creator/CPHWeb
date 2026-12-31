@@ -90,6 +90,7 @@ function overview(line, D) {
 // Rating names on laufenn.com/id.
 const BAR = { Basah: T('Wet', 'Basah', '湿地'), Kering: T('Dry', 'Kering', '干地'), Kenyamanan: T('Comfort', 'Kenyamanan', '舒适性'), Kebisingan: T('Noise', 'Kebisingan', '噪音'), Pengendalian: T('Handling', 'Pengendalian', '操控性'), Pengereman: T('Braking', 'Pengereman', '制动'), Traksi: T('Traction', 'Traksi', '牵引力'), 'Umur pemakaian': T('Tread life', 'Umur pemakaian', '使用寿命'), 'Efisiensi bahan bakar': T('Fuel efficiency', 'Efisiensi bahan bakar', '燃油效率'), 'Jarak tempuh': T('Mileage', 'Jarak tempuh', '行驶里程') };
 
+const { panes, minis } = require('../shared');
 function patternPage(line, D, p) {
   const path = lineUrl(line, `${p.slug}/`);
   const byRim = p.rims.map((r) => [r, p.sizes.filter((z) => z.rim === r)]);
@@ -98,17 +99,18 @@ function patternPage(line, D, p) {
   const msg = shopMsg(path, tx(D, 'askLine'), [`${p.brand} ${p.name}${codes(p)}`, `${L(X.size)}: `]);
   const stock = D.STOCK_SRC || 'src-cph-stock-hankook-laufenn';
   const about = p.pts || p.bars || p.note;
-  const body = h`${about ? h`<section class="pf-sec"><div class="wrap rt-two">
+  const what = about ? h`<section class="pf-sec"><div class="wrap rt-two">
   <div>${p.pts ? h`<ul class="pd2-pts">${p.pts.map((x) => h`<li>${C.icon('check')}<span>${L(x)}</span></li>`)}</ul>` : ''}${p.note ? h`<p class="pd2-codes">${L(p.note)}</p>` : ''}</div>
   <div>${p.bars ? h`<div class="pd2-bars" data-bars><p>${L(X.bars)}</p><ul>${p.bars.map(([k, v]) => h`<li><span>${L(BAR[k] || k)}</span><i style="--v:${v}%"></i><b class="mono">${v}</b></li>`)}</ul><small>${L(X.barsNote)}</small></div>` : ''}</div>
-</div></section>` : h`<section class="pf-sec"><div class="wrap"><p class="pd2-tag">${L(X.noText)}</p></div></section>`}
-<section class="pf-sec pf-alt"><div class="wrap">
+</div></section>` : h`<section class="pf-sec"><div class="wrap"><p class="pd2-tag">${L(X.noText)}</p></div></section>`;
+  const sizes = h`<section class="pf-sec pf-alt"><div class="wrap">
   <h2 class="pf-h">${L(X.sizes)} <span class="mono">${p.sizes.length}</span></h2>
   <dl class="pf-sizes">${byRim.map(([r, zs]) => h`<div><dt class="mono">R${r}</dt><dd>${zs.map((z) => h`<span class="mono">${z.size}${z.ss ? h` <small>${z.xl ? 'XL ' : ''}${z.ss}</small>` : ''}${z.pos ? h` <em>${L(POS[z.pos])}</em>` : ''}</span>`)}</dd></div>`)}</dl>
   ${p.brand === 'Laufenn' ? h`<p class="rt-note">${L(X.xl)}. ${L(TX.notPromise)}</p>` : h`<p class="rt-note">${L(TX.notPromise)}</p>`}
-  ${cars.length ? h`<details class="pf-fits"><summary>${L(X.fits)} <span class="mono">${cars.length}</span></summary><p>${cars.join(' · ')}</p><small>${L(X.fitsNote)}</small></details>` : ''}
-</div></section>
-${others.length ? h`<section class="pf-sec"><div class="wrap"><h2 class="pf-h">${f(X.others, { u: L(D.USE[p.use]) })}</h2><div class="pgrid">${others.map((x) => catCard(item(line, D, x, path)))}</div></div></section>` : ''}
+</div></section>`;
+  const fits = cars.length ? h`<p>${cars.join(' · ')}</p><small>${L(X.fitsNote)}</small>` : '';
+  const body = h`<section class="p3-sec rt"><div class="wrap">${panes([['pn-sizes', L(X.sizes), sizes], ['pn-about', L(T('About This Tire', 'Tentang Ban Ini', '产品特点')), about ? what : ''], ['pn-fit', L(X.fits), fits]])}${about ? '' : what}
+${minis(f(X.others, { u: L(D.USE[p.use]) }), others.map((x) => [ctx.url(lineUrl(line, `${x.slug}/`)), visual(x), x.name, `${x.brand} · ${rimRange(x)}`]))}</div></section>
 ${p.sourceId ? sourceList([stock, p.sourceId]) : sourceList([stock])}`;
   return linePage({
     line, path, title: `${p.brand} ${p.name}`, description: p.tag ? L(p.tag) : `${p.brand} ${p.name}: ${f(X.sizesN, { n: p.sizes.length })}`,

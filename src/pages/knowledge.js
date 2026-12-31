@@ -176,6 +176,7 @@ const lineCards = (key) => {
   return h`<ul class="kn-lines">${cat.lines.map((x) => h`<li><a href="${u(x.href)}"><span class="kn-lines-img">${C.img((x.line && x.line.photo) || x.photo, '', { sizes: '64px' })}</span><span><strong>${x.line ? L(x.line.name) : L(x.label)}</strong>${x.line ? h`<small>${L(x.line.category)}</small>` : ''}</span>${C.icon('arrow')}</a></li>`)}</ul>`;
 };
 
+const { panes } = require('./shared');
 function chapter(c, n) {
   const path = chUrl(c);
   const prev = CH[n - 1];
@@ -190,16 +191,16 @@ function chapter(c, n) {
     <p class="kn-k mono">${f(X.ch, { n: n + 1 })}</p>
     <h1>${L(c.name)}</h1>
     <p class="kn-lead">${L(c.lead)}</p>
-    <ol class="kn-toc">${X.steps.map((x, i) => h`<li><a href="#st-${i}"><span class="mono">${i + 1}</span>${L(x)}</a></li>`)}</ol>
   </div>
   <figure class="kn-head-img${c.fit ? ' kn-fit-cover' : ''}">${C.img(c.img, '', { eager: true, sizes: '(max-width: 760px) 40vw, 260px' })}</figure>
 </div></header>
 <div class="wrap kn-body">
-  ${step(0, h`<ul class="kn-fn">${c.fn.map(([ic, t1, t2]) => h`<li>${C.icon(ic)}<span><strong>${L(t1)}</strong><small>${L(t2)}</small></span></li>`)}</ul>`)}
-  ${step(1, decoder(c), 'kn-step-code')}
-  ${step(2, h`<ol class="kn-list">${c.choose.map((x) => h`<li>${L(x)}</li>`)}</ol>${hasFinder ? h`<p class="kn-act"><a class="btn btn-red btn-sm" href="${u(FIND)}?tab=${c.tab}">${C.icon('search')}<span>${L(X.find)}</span></a></p>` : ''}`)}
-  ${step(3, h`<ul class="kn-list kn-check">${c.care.map((x) => h`<li>${C.icon('check')}<span>${L(x)}</span></li>`)}</ul>`)}
-  ${step(4, h`${deep.length ? h`<p class="kn-sub">${L(X.guides)}</p><ul class="kn-deep">${deep.map(([href, title]) => h`<li><a href="${u(href)}">${C.icon('book')}<span>${L(title)}</span>${C.icon('arrow')}</a></li>`)}</ul>` : ''}<p class="kn-sub">${L(X.lines)}</p>${lineCards(c.cat)}`)}
+  ${panes([[0, h`<ul class="kn-fn">${c.fn.map(([ic, t1, t2]) => h`<li>${C.icon(ic)}<span><strong>${L(t1)}</strong><small>${L(t2)}</small></span></li>`)}</ul>`],
+    [1, decoder(c)],
+    [2, h`<ol class="kn-list">${c.choose.map((x) => h`<li>${L(x)}</li>`)}</ol>${hasFinder ? h`<p class="kn-act"><a class="btn btn-red btn-sm" href="${u(FIND)}?tab=${c.tab}">${C.icon('search')}<span>${L(X.find)}</span></a></p>` : ''}`],
+    [3, h`<ul class="kn-list kn-check">${c.care.map((x) => h`<li>${C.icon('check')}<span>${L(x)}</span></li>`)}</ul>`],
+    [4, h`${deep.length ? h`<p class="kn-sub">${L(X.guides)}</p><ul class="kn-deep">${deep.map(([href, title]) => h`<li><a href="${u(href)}">${C.icon('book')}<span>${L(title)}</span>${C.icon('arrow')}</a></li>`)}</ul>` : ''}<p class="kn-sub">${L(X.lines)}</p>${lineCards(c.cat)}`],
+  ].map(([k, content]) => [`s-${k}`, `${k + 1}. ${L(X.steps[k])}`, step(k, content, k === 1 ? 'kn-step-code' : '')]))}
   <div class="kn-ask"><p>${L(X.ask)}</p>${C.waBtn(L(X.askBtn), msg, 'wa')}</div>
   <nav class="kn-pn" aria-label="${L(X.all)}">
     ${prev ? h`<a class="kn-prev" href="${u(chUrl(prev))}"><small>${L(X.prev)}</small><strong>${L(prev.name)}</strong></a>` : h`<a class="kn-prev" href="${u('resources/')}"><small>${L(X.all)}</small><strong>${L(X.hubH)}</strong></a>`}

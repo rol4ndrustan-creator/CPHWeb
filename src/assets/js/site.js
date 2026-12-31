@@ -255,7 +255,7 @@ window.CPHpub = function (href) {
   $$('[data-mr]').forEach(function (mr) {
     var bs = $$('.mr-b button', mr);
     var open = function (id) { bs.forEach(function (b) { var on = b.getAttribute('aria-controls') === id; b.setAttribute('aria-expanded', on); d.getElementById(b.getAttribute('aria-controls')).classList.toggle('on', on); }); if (w.ScrollTrigger) w.ScrollTrigger.refresh(); };
-    bs.forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('aria-expanded') === 'true' ? '' : b.getAttribute('aria-controls')); }); });
+    bs.forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('aria-expanded') === 'true' && mr.getAttribute('data-mr') !== 'tabs' ? '' : b.getAttribute('aria-controls')); }); });
     var hash = function () { var el = location.hash.length > 1 && d.getElementById(location.hash.slice(1)), p = el && el.closest('.mr-p'); if (p && mr.contains(p)) { open(p.id); el.scrollIntoView(); } };
     w.addEventListener('hashchange', hash); hash();
   });

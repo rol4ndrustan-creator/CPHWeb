@@ -509,7 +509,8 @@
     const chips = [...root.querySelectorAll('[data-bv-m]')];
     const q = root.querySelector('[data-bv-q]'); const count = root.querySelector('[data-bv-count]');
     const empty = root.querySelector('[data-bv-empty]'); const more = root.querySelector('[data-bv-more]');
-    const step = Number(root.dataset.page) || 24;
+    const step = matchMedia('(max-width: 699px)').matches ? 8 : Number(root.dataset.page) || 24;
+    const ms = root.querySelector('[data-bv-ms]'); // phones: a list instead of the row of makes
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const st = { g: '', m: '', q: '', n: step };
     const norm = (x) => x.toLowerCase().replace(/\s+/g, ' ').trim();
@@ -519,6 +520,7 @@
       chips.forEach((c) => { const ok = !c.dataset.bvM || !st.g || c.dataset.gs.split(' ').includes(st.g); c.hidden = !ok; if (!ok && st.m === c.dataset.bvM) st.m = ''; });
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.bvM === st.m)));
       segs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bvG === st.g)));
+      if (ms) { ms.value = st.m; [...ms.options].forEach((o) => { const c = chips.find((x) => x.dataset.bvM === o.value); o.hidden = !!c && c.hidden; }); }
       const hits = cards.filter((c) => (!st.g || c.dataset.g === st.g) && (!st.m || c.dataset.make === st.m) && terms.every((x) => c.dataset.text.includes(x)));
       const before = new Set(cards.filter((c) => !c.hidden));
       cards.forEach((c) => { c.hidden = true; c.classList.remove('bv-in'); });
@@ -539,6 +541,7 @@
     };
     segs.forEach((b) => b.addEventListener('click', () => { st.g = b.dataset.bvG; st.n = step; run(); }));
     chips.forEach((c) => c.addEventListener('click', () => { st.m = st.m === c.dataset.bvM ? '' : c.dataset.bvM; st.n = step; run(); }));
+    if (ms) ms.addEventListener('change', () => { st.m = ms.value; st.n = step; run(); });
     let tm; q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { st.q = q.value; st.n = step; run(); }, 120); });
     more.addEventListener('click', () => { st.n += step; run(true); });
     const p = new URLSearchParams(location.search);
@@ -555,16 +558,30 @@
     const rows = [...scope.querySelectorAll('[data-tf-list] tbody tr')];
     const groups = [...scope.querySelectorAll('[data-tf-group]')];
     const count = ctl.querySelector('[data-tf-count]'); const empty = scope.querySelector('[data-tf-empty]');
+    const cats = [...scope.querySelectorAll('[data-tf-cat]')]; let cat = cats.length ? cats[0].dataset.tfCat : ''; const open = new Set();
     const norm = (x) => x.toLowerCase().replace(/\s+/g, ' ').trim();
     const run = () => {
       const terms = norm(q.value).split(' ').filter(Boolean); const m = mk ? mk.value : '';
       let n = 0;
       rows.forEach((r) => { const ok = (!m || r.dataset.make.split('|').includes(m)) && terms.every((x) => r.dataset.text.includes(x)); r.hidden = !ok; n += ok; });
-      groups.forEach((g) => { g.hidden = !g.querySelector('tbody tr:not([hidden])'); });
+      // No search: one group at a time (its button), first rows only. A search or a make looks through every group.
+      const free = !terms.length && !m;
+      cats.forEach((b) => b.setAttribute('aria-pressed', String(free && b.dataset.tfCat === cat)));
+      groups.forEach((g) => {
+        const vis = [...g.querySelectorAll('tbody tr:not([hidden])')];
+        g.hidden = !vis.length || (free && cats.length > 1 && g.id !== cat);
+        const btn = g.querySelector('[data-tf-all]'); const cutIt = !!btn && !open.has(g) && vis.length > 12;
+        if (btn) { vis.forEach((r, i) => r.classList.toggle('late', cutIt && i >= 12)); btn.hidden = !cutIt; btn.textContent = fill(btn.dataset.tfAll, { n: vis.length }); }
+      });
       count.textContent = fill(ctl.dataset.countT, { n });
       if (empty) empty.hidden = n > 0;
     };
     q.addEventListener('input', run); if (mk) mk.addEventListener('change', run);
+    const pick = (id) => { cat = id; q.value = ''; if (mk) mk.value = ''; run(); };
+    cats.forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); pick(b.dataset.tfCat); }));
+    groups.forEach((g) => { const b = g.querySelector('[data-tf-all]'); if (b) b.addEventListener('click', () => { open.add(g); run(); }); });
+    const at = location.hash.slice(1); if (cats.some((b) => b.dataset.tfCat === at)) cat = at;
+    run();
     const p = new URLSearchParams(location.search).get('q');
     if (p) { q.value = p; run(); }
   });

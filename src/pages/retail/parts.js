@@ -31,6 +31,7 @@ const X = {
   batLead: T('Three ranges in the common JIS sizes, from NS40 to N200, with the vehicles the price list names for each type.', 'Tiga rangkaian dalam ukuran JIS yang umum, dari NS40 sampai N200, dengan kendaraan yang disebut di daftar harga untuk tiap tipe.', '三个系列，覆盖 NS40 至 N200 常用 JIS 尺寸，并列出价目表中每个型号的适用车型。'),
   batGo: T('See the battery types', 'Lihat tipe aki', '查看蓄电池型号'),
   // group page
+  showAll: T('Show all ({n})', 'Tampilkan semua ({n})', '显示全部（{n}）'),
   jump: T('In this group', 'Di grup ini', '本组内容'),
   feat: T('From the Aspira poster', 'Dari poster Aspira', '来自 Aspira 海报'),
   poster: T('Aspira poster', 'Poster Aspira', 'Aspira 海报'),
@@ -73,6 +74,7 @@ const readable = (x) => String(x || '').replace(/[A-Z][A-Z'-]*/g, (w) => {
 });
 const makesOf = (k) => (k ? k.split(/\s*&\s*/) : []);
 
+const { moreRow, minis, stack } = require('../shared');
 module.exports = function parts(line, R) {
   const url = (p = '') => ctx.url(lineUrl(line, p));
   const TABS = [['', X.range], ['battery/', X.battery], [guide.PATH, X.know]];
@@ -130,27 +132,24 @@ module.exports = function parts(line, R) {
 <tbody>${list.map((p) => h`<tr data-make="${makesOf(p.k).join('|')}" data-text="${[p.k, p.m, p.o, p.s, p.g].join(' ').toLowerCase()}">${hasMake ? h`<td>${p.k || '—'}</td>` : ''}<th scope="row">${readable(p.m)}${p.g ? h`<small class="ap-sub">${readable(p.g)}</small>` : ''}</th>${hasOe ? h`<td class="mono">${p.o || '—'}</td>` : ''}<td class="mono">${p.s}</td></tr>`)}</tbody></table></div>`;
     };
     const posters = g.posters.map((x) => `${R.IMG}/sheet/${x}`);
-    const body = h`<section class="sec sec-tight rt"><div class="wrap">
-  <nav class="ap-jump" aria-label="${L(X.jump)}"><ul>${cats.map((c) => h`<li><a href="#c-${c}">${L(R.CATS[c].name)} <span class="mono">${rows.filter((p) => p.c === c).length}</span></a></li>`)}</ul></nav>
-  <div class="ap-intro rt-two">
-    <div>${cats.filter((c) => g.features[c]).filter((c, i, a) => a.findIndex((d) => g.features[d] === g.features[c]) === i).map((c) => h`<div class="ap-feat"><h2 class="bt-sub">${L(X.feat)}: ${cats.filter((d) => g.features[d] === g.features[c]).map((d) => L(R.CATS[d].name)).join(', ')}</h2><ul class="rt-list">${g.features[c].map((x) => h`<li>${L(x)}</li>`)}</ul></div>`)}
-</div>
-    <dl class="rt-defs ap-what">${cats.map((c) => h`<div><dt>${L(R.CATS[c].name)}</dt><dd>${L(R.CATS[c].what)}</dd></div>`)}</dl>
-  </div>
-  <div class="ap-posters"><p class="bt-sub">${L(X.poster)}</p>${sheets(posters, X.poster)}</div>
-</div></section>
-<section class="sec rt" aria-label="${L(g.name)}"><div class="wrap">
+    const body = stack(h`<section class="p3-sec rt ap" aria-label="${L(g.name)}"><div class="wrap">
+  <nav class="ap-jump" aria-label="${L(X.jump)}"><ul>${cats.map((c) => h`<li><a href="#c-${c}" role="button" data-tf-cat="c-${c}">${L(R.CATS[c].name)} <span class="mono">${rows.filter((p) => p.c === c).length}</span></a></li>`)}</ul></nav>
   <div class="rt-filter" data-tf data-count-t="${L(X.count)}">
     <div class="rt-field rt-field-q"><label for="tf-q">${L(X.q)}</label><input id="tf-q" type="search" placeholder="${L(X.qPh)}" autocomplete="off" data-tf-q></div>
     ${makes.length > 1 ? h`<div class="rt-field"><label for="tf-m">${L(X.make)}</label><select id="tf-m" data-tf-make><option value="">${L(X.allMakes)}</option>${makes.map((m) => h`<option value="${m}">${m}</option>`)}</select></div>` : ''}
     <p class="rt-count mono" data-tf-count aria-live="polite">${f(X.count, { n: rows.length })}</p>
   </div>
-  ${cats.map((c) => h`<div class="ap-cat" id="c-${c}" data-tf-group><h2>${L(R.CATS[c].name)}</h2><p class="ap-cat-what">${L(R.CATS[c].what)}</p>${table(c)}</div>`)}
+  ${cats.map((c) => h`<div class="ap-cat" id="c-${c}" data-tf-group><h2>${L(R.CATS[c].name)}</h2><p class="ap-cat-what">${L(R.CATS[c].what)}</p>${table(c)}<button type="button" class="btn btn-line btn-sm" data-tf-all="${L(X.showAll)}" hidden></button></div>`)}
   <p class="rt-empty" data-tf-empty hidden>${L(X.empty)}</p>
   <p class="rt-note">${L(X.pNote)} ${L(TX.notPromise)}</p>
+  ${moreRow([['pn-about', L(X.feat), h`<div class="ap-intro rt-two">
+    <div>${cats.filter((c) => g.features[c]).filter((c, i, a) => a.findIndex((d) => g.features[d] === g.features[c]) === i).map((c) => h`<div class="ap-feat"><h2 class="bt-sub">${L(X.feat)}: ${cats.filter((d) => g.features[d] === g.features[c]).map((d) => L(R.CATS[d].name)).join(', ')}</h2><ul class="rt-list">${g.features[c].map((x) => h`<li>${L(x)}</li>`)}</ul></div>`)}
+</div>
+    <dl class="rt-defs ap-what">${cats.map((c) => h`<div><dt>${L(R.CATS[c].name)}</dt><dd>${L(R.CATS[c].what)}</dd></div>`)}</dl>
+  </div>`], ['pn-poster', L(X.poster), sheets(posters, X.poster)]])}
+  ${minis(L(X.other), R.GROUPS.filter((x) => x !== g).map((x) => [url(`${x.slug}/`), C.img(x.img, ''), L(x.name)]))}
 </div></section>
-<section class="sec sec-tight rt"><div class="wrap"><h2 class="bt-others-h">${L(X.other)}</h2><ul class="ap-groups ap-groups-s">${R.GROUPS.filter((x) => x !== g).map((x) => h`<li><a href="${url(`${x.slug}/`)}"><span class="ap-g-img">${C.img(x.img, '', { sizes: '(max-width: 760px) 50vw, 25vw' })}</span><span class="ap-g-txt"><strong>${L(x.name)}</strong></span></a></li>`)}</ul></div></section>
-${sourceList([R.SOURCE])}`;
+${sourceList([R.SOURCE])}`);
     return linePage({
       line, path, title: `Aspira: ${L(g.name)}`, description: `${cats.map((c) => L(R.CATS[c].name)).join(', ')}. ${L(X.groupsLead)}`,
       headHtml: detailHead({
@@ -167,26 +166,23 @@ ${sourceList([R.SOURCE])}`;
     const path = lineUrl(line, 'battery/');
     const { key } = require('../../../data/retail/batteries/types');
     const rangeCards = h`<ul class="ap-rcards">${Object.entries(R.BAT_RANGES).map(([k, r], i) => h`<li class="rv" style="--j:${i}"><p class="mono">${r.code}</p><h3>${r.name}</h3><p>${L(r.tag)}</p><p class="bt-nd-meta mono">${f(X.typesN, { n: R.BAT.filter((b) => b.ranges.includes(k)).length })}</p></li>`)}</ul>`;
-    const body = h`<section class="sec rt" aria-labelledby="h-ranges"><div class="wrap">
-  <h2 id="h-ranges">${L(X.rangesH)}</h2>
-  ${rangeCards}
-  <div class="rt-two ap-batfeat">
-    <div><h3 class="bt-sub">${L(X.convH)}</h3><ul class="rt-list">${R.BAT_FEATURES.conventional.map((x) => h`<li>${L(x)}</li>`)}</ul>${sheets([`${R.IMG}/sheet/battery`], X.poster)}</div>
-    <div><h3 class="bt-sub">${L(X.mfH)}</h3><ul class="rt-list">${R.BAT_FEATURES.mf.map((x) => h`<li>${L(x)}</li>`)}</ul>${sheets([`${R.IMG}/sheet/battery-mf`], X.poster)}</div>
-  </div>
-</div></section>
-<section class="sec rt" aria-labelledby="h-types"><div class="wrap">
+    const body = stack(h`<section class="p3-sec rt ap" aria-labelledby="h-types"><div class="wrap">
   <h2 id="h-types">${L(X.typesH)}</h2>
   <div class="rt-filter" data-tf data-count-t="${L(X.typesN)}">
     <div class="rt-field rt-field-q"><label for="tf-q">${L(X.vehicle)}</label><input id="tf-q" type="search" placeholder="${L({ en: 'For example Avanza or NS60', id: 'Misalnya Avanza atau NS60', zh: '例如 Avanza 或 NS60' })}" autocomplete="off" data-tf-q></div>
     <p class="rt-count mono" data-tf-count aria-live="polite">${f(X.typesN, { n: R.BAT.length })}</p>
   </div>
   <div data-tf-group><div class="rt-scroll"><table class="rt-table ap-table" data-tf-list><thead><tr><th scope="col">${L(X.type)}</th><th scope="col">${L(X.newCode)}</th><th scope="col" class="num">${L(X.ah)}</th>${Object.values(R.BAT_RANGES).map((r) => h`<th scope="col">${r.name.replace('Aspira ', '')}</th>`)}<th scope="col">${L(X.for)}</th></tr></thead>
-  <tbody>${R.BAT.map((b) => h`<tr data-make="" data-text="${[b.type, key(b.type), b.apps, ...b.skus].join(' ').toLowerCase()}"><th scope="row" class="mono">${b.type}</th><td class="mono">${key(b.type) !== b.type ? key(b.type) : '—'}</td><td class="num">${b.ah}</td>${Object.keys(R.BAT_RANGES).map((k) => h`<td>${b.ranges.includes(k) ? h`<span class="ap-yes" title="11-${R.BAT_RANGES[k].code}-${b.type}">${C.icon('check')}<span class="sr-only">11-${R.BAT_RANGES[k].code}-${b.type}</span></span>` : '—'}</td>`)}<td>${b.apps || '—'}</td></tr>`)}</tbody></table></div></div>
+  <tbody>${R.BAT.map((b) => h`<tr data-make="" data-text="${[b.type, key(b.type), b.apps, ...b.skus].join(' ').toLowerCase()}"><th scope="row" class="mono">${b.type}</th><td class="mono">${key(b.type) !== b.type ? key(b.type) : '—'}</td><td class="num">${b.ah}</td>${Object.keys(R.BAT_RANGES).map((k) => h`<td>${b.ranges.includes(k) ? h`<span class="ap-yes" title="11-${R.BAT_RANGES[k].code}-${b.type}">${C.icon('check')}<span class="sr-only">11-${R.BAT_RANGES[k].code}-${b.type}</span></span>` : '—'}</td>`)}<td>${b.apps || '—'}</td></tr>`)}</tbody></table></div><button type="button" class="btn btn-line btn-sm" data-tf-all="${L(X.showAll)}" hidden></button></div>
   <p class="rt-empty" data-tf-empty hidden>${L(X.empty)}</p>
   <p class="rt-note">${L(TX.notPromise)}</p>
+  ${moreRow([['pn-ranges', L(X.rangesH), h`${rangeCards}
+  <div class="rt-two ap-batfeat">
+    <div><h3 class="bt-sub">${L(X.convH)}</h3><ul class="rt-list">${R.BAT_FEATURES.conventional.map((x) => h`<li>${L(x)}</li>`)}</ul>${sheets([`${R.IMG}/sheet/battery`], X.poster)}</div>
+    <div><h3 class="bt-sub">${L(X.mfH)}</h3><ul class="rt-list">${R.BAT_FEATURES.mf.map((x) => h`<li>${L(x)}</li>`)}</ul>${sheets([`${R.IMG}/sheet/battery-mf`], X.poster)}</div>
+  </div>`]])}
 </div></section>
-${sourceList([R.SOURCE])}`;
+${sourceList([R.SOURCE])}`);
     return linePage({
       line, path, title: L(X.bH1), description: L(X.bLead),
       headHtml: detailHead({

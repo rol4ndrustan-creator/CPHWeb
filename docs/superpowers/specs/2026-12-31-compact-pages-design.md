@@ -45,3 +45,15 @@ Rules: nothing preselected on Contact; brand pages say "supplied by CPH", never 
 ## Step 4: Choose by Need (request: "create more pages")
 
 Buyers search by need ("oli hidrolik", "ban dump truck"). `products/choose/` lists nine needs; eight new pages each show one table (products against sizes, grades or uses). Choosing a column brings its products to the top and shows machines and a WhatsApp message beside it. On phones the columns are chips and only matching products show. Without JavaScript the full table stays readable. Built for review, not deployed.
+
+## Step 5: every remaining page (2026-12-31)
+
+Request: check each page and make it compact and useful like the earlier ones; no new pages.
+
+- Category pages and shop catalogues: dense grid with the chosen product beside it.
+- Product, battery size, pattern, oil and battery family pages: one-view head, then tabs over the existing blocks.
+- Machines, tire sizes, power plant and areas: tighter table, related pages as lines of links.
+- Services: work, deliverables, sample and result in one block; field reports and calculator behind buttons.
+- Guides and chapters: blocks side by side, or tabs.
+- Aspira: table first, one group at a time.
+- Phones: wide tables become entries; service tabs wrap.

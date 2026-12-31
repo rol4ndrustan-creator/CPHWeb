@@ -170,17 +170,10 @@ function knowledgeRow() {
 function retail() {
   const path = 'about/retail/';
   const waLink = wa.link([t('msg.hello'), s('biz.waRt'), '', `- ${s('biz.shopName')}: `, `- ${s('biz.city')}: `, `- ${s('biz.items')}: `, '', pageLine(path)]);
-  const body = h`${C.pageHead({ crumbs: crumb(s('nav.retail'), path), h1: s('biz.rtH1'), lead: s('biz.rtLead'), photo: 'makassar-tire-stacks', actions: C.waBtn(s('biz.rtBtn'), waLink, 'red') })}
+  const body = h`${require('./shared').slimHead(crumb(s('nav.retail'), path), s('biz.rtH1'), s('biz.rtLead'), [], 'makassar-tire-stacks')}
 ${categories()}
-${knowledgeRow()}
-<section class="sec dark grain" id="join"><div class="wrap two">
-  <div><p class="idx rv">02</p><h2 class="h-l rv" style="margin-top:20px">${s('biz.howH')}</h2></div>
-  <div>
-    <ol class="steps">${s('biz.how').map((x) => h`<li class="rv">${L(x)}</li>`)}</ol>
-    <p class="actions rv" style="margin-top:32px">${C.waBtn(s('biz.rtBtn'), waLink, 'red')}<a class="btn btn-line" href="${u('about/network/')}"><span>${s('nav.network')}</span></a></p>
-    <p class="small muted rv" style="margin-top:16px">${s('biz.rtCtaLead')}</p>
-  </div>
-</div></section>`;
+<section class="p3-sec" id="join" aria-labelledby="join-h"><div class="wrap sx-how"><div><h2 id="join-h">${s('biz.howH')}</h2><p>${s('biz.rtCtaLead')}</p><p class="actions">${C.waBtn(s('biz.rtBtn'), waLink, 'wa')}</p></div><ol>${s('biz.how').map((x) => h`<li>${L(x)}</li>`)}</ol></div></section>
+${knowledgeRow()}`;
   return { path, html: page({ title: s('biz.rtTitle'), description: s('biz.rtLead'), path, section: 'partners', body, ctaMsg: waLink, scripts: ['retail.js'] }) };
 }
 

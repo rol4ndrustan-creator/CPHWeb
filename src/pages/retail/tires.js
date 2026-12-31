@@ -132,6 +132,7 @@ const oemTag = (p) => (p.oem ? h`<span class="rt-tag rt-tag-oem" title="${L(X.oe
 
 const ICONS = { tread: 'grid', compound: 'flask', construction: 'cog', sidewall: 'shield' };
 
+const { panes } = require('../shared');
 module.exports = function tires(line, R) {
   const url = (p = '') => ctx.url(lineUrl(line, p));
   const TABS = [['', X.range], ['reading-a-tyre/', X.reading], ['technology/', X.technology]];
@@ -309,7 +310,7 @@ module.exports = function tires(line, R) {
       <h1 class="rise"><small class="rt-brand">${p.brand} · ${L(p.group)}</small> ${p.name}</h1>
       <p class="lede rise rise-d1">${lead}</p>
       <p class="rt-tags rise rise-d1">${statusTag(p)}${oemTag(p)}${p.leaflet && p.leaflet.uses ? p.leaflet.uses.map((u) => h`<span class="rt-tag rt-tag-use">${L(R.USES[u])}</span>`) : ''}</p>
-      <div class="actions rise rise-d2">${C.waBtn(L(X.ask), ask(''), 'wa')}<a class="btn btn-line" href="#p-sizes"><span>${L(X.sizesH)}</span></a></div>
+      <div class="actions rise rise-d2">${C.waBtn(L(X.ask), ask(''), 'wa')}</div>
     </div>
     <div class="rt-phead-tire rise rise-d1">${tireVis(p, true)}</div>
   </div>
@@ -321,8 +322,8 @@ module.exports = function tires(line, R) {
   ${vehicles.length ? h`<div><dt>${L(X.carModels)}</dt><dd class="mono">${vehicles.length}</dd></div>` : ''}
   ${techs.length ? h`<div><dt>${L(X.techH)}</dt><dd class="mono">${techs.length}</dd></div>` : ''}
 </dl></div></div>`;
-    const body = h`
-<section class="sec sec-tight rt" aria-label="${L(X.whatItIs)}"><div class="wrap rt-two">
+    const hasAbout = replaced || (p.concept && p.concept.length > 1) || prose.length || (p.oe && p.oe.length) || p.oem || claims.length || techs.length || (p.sellingPoints && p.sellingPoints.length) || (off && off.description && !p.pattern && ctx.lang === 'en') || (p.status === 'legacy' && !p.concept);
+    const about = hasAbout ? h`<section class="sec sec-tight rt" aria-label="${L(X.whatItIs)}"><div class="wrap rt-two">
   <div>
     ${replaced ? h`<p class="rt-replace">${L(X.replaced)}: ${plink(replaced)} <span>(${f(X.replacedSizes, { n: replaced.sizes.filter((x) => p.sizes.some((y) => y.key === x.key)).length })})</span></p>` : ''}
     ${p.concept && p.concept.length > 1 ? h`<ul class="rt-list rt-concept">${p.concept.slice(1).map((c) => h`<li>${L(c)}</li>`)}</ul>` : ''}
@@ -337,13 +338,12 @@ module.exports = function tires(line, R) {
     ${techs.length ? h`<h2 class="rt-h3">${L(X.techH)}</h2><ul class="rt-techchips">${techs.map((x) => h`<li><a href="${url('technology/')}#${x.id}"><strong>${L(x.name)}</strong><span>${L(x.notice)}</span></a></li>`)}</ul>` : ''}
     ${p.sellingPoints && p.sellingPoints.length ? h`<h2 class="rt-h3">${L(X.whoH)}</h2><ul class="rt-list">${p.sellingPoints.map((c) => h`<li>${L(c)}</li>`)}</ul>` : ''}
   </div>
-</div></section>
-${leafSection(p)}
-${p.sheets.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-sheet"><div class="wrap">
+</div></section>` : '';
+    const pages = p.sheets.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-sheet"><div class="wrap">
   <div class="rt-head"><h2 id="p-sheet">${L(X.sheetH)}</h2><p>${L(p.sheets.length > 1 || p.segment === 'moto' ? X.sheetLeadShared : X.sheetLead)}</p></div>
   ${sheets(p.sheets, X.sheetH)}
-</div></section>` : ''}
-<section class="sec sec-tight rt rt-band" id="p-sizes" aria-labelledby="p-sizes-h"><div class="wrap">
+</div></section>` : '';
+    const sizes = h`<section class="sec sec-tight rt rt-band" id="p-sizes" aria-labelledby="p-sizes-h"><div class="wrap">
   <div class="rt-head"><h2 id="p-sizes-h">${L(X.sizesH)}</h2><p>${f(X.sizesN, { n: p.sizes.length })}. ${L(X.sizesChipsLead)} ${L(TX.notPromise)}</p></div>
   <ul class="rt-chips">${chips}</ul>
   <details class="rt-more"><summary>${L(X.fullTable)}</summary>
@@ -354,12 +354,13 @@ ${p.sheets.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-sheet
     </table></div>
     ${p.catSizes ? h`<h3 class="rt-h3">${L(X.catSizesH)}</h3><ul class="mono rt-catsizes">${p.catSizes.map((c) => h`<li>${catLoc(c)}</li>`)}</ul><p class="rt-note">${L(p.segment === 'moto' ? X.motoKey : X.truckKey)} <a href="${url('reading-a-tyre/')}">${L(X.reading)}</a></p>` : ''}
   </details>
-</div></section>
-${vehicles.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-fit"><div class="wrap">
+</div></section>`;
+    const fits = vehicles.length ? h`<section class="sec sec-tight rt" aria-labelledby="p-fit"><div class="wrap">
   <div class="rt-head"><h2 id="p-fit">${L(X.fitH)}</h2><p>${f(X.fitLead, { n: vehicles.length, m: makes.length })}</p></div>
   <div class="rt-fitgrid">${makes.map((b) => h`<div><h3>${b}</h3><ul>${vehicles.filter((v) => v.brand === b).map((v) => h`<li>${v.model} <span class="rt-muted">${v.year}</span> <span class="mono rt-fitsize">${v.sizes.join(', ')}</span></li>`)}</ul></div>`)}</div>
-</div></section>` : ''}
-<section class="sec sec-tight rt" aria-label="${L(TX.sources)}"><div class="wrap rt-foot">
+</div></section>` : '';
+    const body = h`<section class="p3-sec rt"><div class="wrap">${panes([['pn-sizes', L(X.sizesH), sizes], ['pn-about', L(X.whatItIs), about], ['pn-leaf', L(X.leafH), leafSection(p)], ['pn-sheet', L(X.sheetH), pages], ['pn-fit', L(X.fitH), fits]])}</div></section>
+<section class="rt-end" aria-label="${L(TX.sources)}"><div class="wrap rt-foot">
   <p class="rt-note">${srcLine} ${off ? h`${L(X.offLink)} <a href="${off.url}" target="_blank" rel="noopener">${off.name}</a>.` : L(X.noOff)} ${p.tire ? L(X.photo) : ''}</p>
   <p><a class="link" href="${url()}#${p.segment}">${f(X.allSeg, { x: String(L(p.segmentInfo.name)).replace(/^(?!4x4)[A-Z](?=[a-z])/, (c) => c.toLowerCase()) })}${C.icon('arrow')}</a></p>
 </div></section>`;
