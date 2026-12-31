@@ -161,7 +161,7 @@ test.describe('navigation', () => {
     }
     await page.goto('id/services/tires/#tool'); await expect(page.locator('#tool .calc')).toBeVisible();
     await page.goto('id/services/tires/#cost-analysis'); await expect(page.locator('#cost-analysis')).toBeVisible();
-    await page.goto('id/industries/mining-construction/'); await expect(page.locator('#tool .calc')).toBeHidden(); await page.locator('#tool summary').click(); await expect(page.locator('#tool .calc')).toBeVisible();
+    await page.goto('id/industries/mining-construction/'); await expect(page.locator('#tool .calc')).toBeHidden(); await page.locator('[aria-controls="tool"]').click(); await expect(page.locator('#tool .calc')).toBeVisible();
   });
 
   test('mobile menu on a shop page does not open the catalogue viewer; thumbnails still do', async ({ page }) => {
@@ -340,7 +340,7 @@ test.describe('integrity', () => {
   test('reduced motion: content is visible without animation', async ({ browser, baseURL }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', baseURL });
     const page = await ctx.newPage();
-    await page.goto('en/about/history/');
+    await page.goto('en/about/');
     const hidden = await page.locator('.rv').evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length);
     expect(hidden).toBe(0);
     await ctx.close();
@@ -504,7 +504,7 @@ test.describe('Industry stage', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('id/industries/mining-construction/#mining');
     const st = page.locator('#mining .stage'); await st.scrollIntoViewIfNeeded();
-    await expect(st.locator('[data-scene]:visible .mp-row a')).not.toHaveCount(0);
+    await expect(st.locator('[data-scene]:visible .sg-dot')).not.toHaveCount(0);
     await st.locator('[data-st="1"]').click();
     await expect(st.locator('[data-st="1"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(st.locator('.st-view.is-drawn')).toBeVisible({ timeout: 15000 });
@@ -518,7 +518,7 @@ test.describe('Industry stage', () => {
     for (const g of ['mining-construction', 'plants-power', 'transport-plantation']) {
       await page.goto(`id/industries/${g}/`);
       const covered = await page.evaluate(() => { const out = []; document.querySelectorAll('[data-ind-tabs] [role=tab]').forEach((t) => { t.click(); const st = document.querySelector('.ind-panel:not([hidden]) .stage');
-        st.querySelectorAll('[data-st]').forEach((b) => { b.click(); st.querySelectorAll('button, a, input').forEach((x) => { if (!x.checkVisibility()) return; x.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); const q = x.getClientRects()[0]; const e = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); if (e && e !== x && !x.contains(e) && !e.closest('[data-fab]')) out.push(`${t.textContent.trim()} / ${b.textContent}: ${x.textContent.trim().slice(0, 30)}`); }); }); }); return out; });
+        st.querySelectorAll('[data-st]').forEach((b) => { b.click(); st.querySelectorAll('button, a, input').forEach((x) => { if (!x.checkVisibility({ visibilityProperty: true })) return; x.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); const q = x.getClientRects()[0]; const e = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); if (e && e !== x && !x.contains(e) && !e.closest('[data-fab]')) out.push(`${t.textContent.trim()} / ${b.textContent}: ${x.textContent.trim().slice(0, 30)}`); }); }); }); return out; });
       expect(covered, g).toEqual([]);
     }
   });
@@ -557,5 +557,38 @@ test.describe('Search titles and language clean-up', () => {
     await page.goto('en/about/retail/hankook-laufenn/laufenn-g-fit-as/');
     await expect(page.locator('.pd2-bars')).toContainText('Tread life');
     await expect(page.locator('main')).not.toContainText(/Umur pemakaian|Kebisingan|1 sizes/);
+  });
+});
+
+test.describe('compact pages, step 2', () => {
+  test('company page: a year changes the photo and story in place; the old history address forwards here', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('id/about/history/'); await page.waitForURL(/about\/#history$/);
+    await expect(page.locator('.hy-p.on .hy-n')).toHaveText('2026');
+    const h = await page.locator('.hy').evaluate((e) => e.offsetHeight);
+    await page.locator('[data-y="1972"]').click();
+    await expect(page.locator('#y-1972')).toBeVisible(); await expect(page.locator('#y-2026')).toBeHidden();
+    await expect(page.locator('[data-y="1972"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.locator('.hy').evaluate((e) => e.offsetHeight)).toBe(h);
+    expect(errors).toEqual([]);
+  });
+  test('awards: large photo changes on its own, stops on a pick, filter keeps one brand', async ({ page, browser, baseURL }) => {
+    await page.goto('en/about/awards/'); const big = page.locator('[data-big]'); await page.locator('.aw-big').scrollIntoViewIfNeeded(); await page.mouse.move(2, 2);
+    const first = await big.getAttribute('src'); await expect(big).not.toHaveAttribute('src', first, { timeout: 9000 });
+    const pick = page.locator('.aw-ph a').nth(9); await pick.click(); await expect(big).toHaveAttribute('src', new URL(await pick.evaluate((a) => a.href)).href);
+    await page.mouse.move(2, 2); await page.waitForTimeout(4500); await expect(pick).toHaveAttribute('aria-current', 'true');
+    await page.locator('[data-f="0"]').click(); await expect(page.locator('.aw-cards > .aw-card:visible')).toHaveCount(1); await expect(page.locator('.aw-cards > .aw-card:visible li:visible')).toHaveCount(27);
+    await page.locator('[data-f="4"]').click(); await expect(page.locator('.aw-w')).toBeHidden();
+    await page.locator('[data-f="all"]').click(); await expect(page.locator('.aw-w')).toBeVisible(); await expect(page.locator('.aw-cards > .aw-card:visible')).toHaveCount(5);
+    const c = await browser.newContext({ reducedMotion: 'reduce', baseURL }); const q = await c.newPage(); await q.goto('en/about/awards/'); await expect(q.locator('[data-aw-pause]')).toBeHidden(); await c.close();
+  });
+  for (const w of [390, 1440]) test(`industries: a part shows its product, buttons follow the industry at ${w}px`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 800 }); await page.goto('id/industries/mining-construction/#mining');
+    const sc = page.locator('#mining [data-scene]').first(); const btn = (n) => sc.locator(`${w < 960 ? '.sg-chips button' : '.sg-dot'}[data-pt="${n}"]`);
+    await expect(sc.locator('.pp:visible')).toHaveCount(1); await expect(sc.locator('.pp:visible')).toContainText('Maxam MS405');
+    for (const n of [1, 2, 3]) { await btn(n).click(); await expect(btn(n)).toHaveAttribute('aria-pressed', 'true'); const p = page.locator(`#sp-mining-0-${n}`); await expect(p).toBeVisible(); expect(await p.locator('.btn-wa').getAttribute('href')).toContain(WA); }
+    await expect(sc.locator('.pp:visible')).toHaveCount(1);
+    await expect(page.locator('[aria-controls="cond-mining"]')).toBeVisible(); await page.locator('#tab-construction').click();
+    await expect(page.locator('[aria-controls="cond-mining"]')).toBeHidden(); await page.locator('[aria-controls="cond-construction"]').click(); await expect(page.locator('#cond-construction')).toBeVisible();
   });
 });

@@ -95,7 +95,7 @@
   var saver = (navigator.connection || {}).saveData;
   // A 3D model as a row of frames: sweeps once when it appears, then follows the slider or a drag.
   function turner(box) {
-    var view = $('.st-view', box), cv = $('canvas', box), g = cv.getContext('2d'), inp = $('[data-turn-in]', box), dots = $$('.st-dot', box).map(function (x) { return [x, JSON.parse(x.getAttribute('data-at'))]; });
+    var view = $('.st-view', box), cv = $('canvas', box), g = cv.getContext('2d'), inp = $('[data-turn-in]', box), dots = $$('[data-at]', box).map(function (x) { return [x, JSON.parse(x.getAttribute('data-at'))]; });
     var small = w.innerWidth < 760, n = +box.getAttribute(small ? 'data-nm' : 'data-nd'), dir = box.getAttribute('data-src') + (small ? 'm/' : 'd/'), im = null, raf = 0, last = -1, got = 0;
     function draw(p) {
       if (!im) return; var i = Math.round(p * (n - 1)), x = im[i]; if (!x || !x.complete || !x.naturalWidth || i === last) return; last = i;
@@ -107,7 +107,7 @@
     function load(then) { if (im) { if (got >= n) then(); return; } if (!n) return; im = []; for (var i = 0; i < n; i++) { im[i] = new Image(); im[i].onload = im[i].onerror = function () { if (++got === n) then(); }; im[i].src = dir + (i < 10 ? '0' : '') + i + '.webp'; } }
     var halt = function () { cancelAnimationFrame(raf); };
     inp.addEventListener('input', function () { halt(); load(function () { draw(inp.value / 100); }); draw(inp.value / 100); });
-    var x0 = null, p0 = 0; view.addEventListener('pointerdown', function (e) { halt(); load(function () {}); x0 = e.clientX; p0 = inp.value / 100; if (view.setPointerCapture) view.setPointerCapture(e.pointerId); });
+    var x0 = null, p0 = 0; view.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; halt(); load(function () {}); x0 = e.clientX; p0 = inp.value / 100; if (view.setPointerCapture) view.setPointerCapture(e.pointerId); });
     view.addEventListener('pointermove', function (e) { if (x0 !== null) set(p0 + (e.clientX - x0) / view.clientWidth); }); ['pointerup', 'pointercancel'].forEach(function (k) { view.addEventListener(k, function () { x0 = null; }); });
     return { go: function () { if (!reduce && !saver) load(sweep); }, stop: halt };
   }
@@ -121,6 +121,7 @@
     }
     function hold() { auto = false; clearTimeout(timer); mark(); }
     function mark() { pause.classList.toggle('is-off', !auto); pause.setAttribute('aria-label', pause.getAttribute(auto ? 'data-stop' : 'data-play')); }
+    sc.forEach(function (x) { $$('[data-pt]', x).forEach(function (b) { b.addEventListener('click', function () { var n = b.getAttribute('data-pt'); $$('[data-pt]', x).forEach(function (y) { y.setAttribute('aria-pressed', y.getAttribute('data-pt') === n); }); $$('.pp', x).forEach(function (y) { y.classList.toggle('on', y.id === b.getAttribute('aria-controls')); }); }); }); });
     pause.hidden = reduce || sc.length < 2; mark();
     pause.addEventListener('click', function () { auto = !auto; mark(); next(); });
     btn.forEach(function (b, k) { b.addEventListener('click', function () { hold(); show(k); }); });

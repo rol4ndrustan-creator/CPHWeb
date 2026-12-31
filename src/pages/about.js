@@ -1,4 +1,4 @@
-// About: overview, history, network and facilities, customers.
+// About: overview with history, network and facilities, customers.
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
 const { L, t, s } = require('../lib/i18n');
@@ -19,104 +19,56 @@ const crumb = (label, href) => [{ label: s('nav.about'), href: 'about/' }, ...(h
 
 
 const rec = company.recognition;
-const awardList = rec.items.flatMap((r) => r.awards);
-const awardYears = awardList.map((a) => a.y);
-const awardStats = () => h`<div class="award-stats rv">
-  <div class="aw-key">${C.icon('trophy')}<b>${awardList.length}</b><span>${s('about.awStat1')}</span></div>
-  <div><b>${rec.items.length}</b><span>${s('about.awStat2')}</span></div>
-  <div><b>${Math.min(...awardYears)}–${Math.max(...awardYears)}</b><span>${s('about.awStat3')}</span></div>
-  <div><b>MURI</b><span>${L(rec.muri)}</span></div>
+const TL = require('../../data/i18n/site.json').about.tl;
+const awardCount = rec.items.reduce((n, r) => n + r.awards.length, 0);
+const figures = (list) => h`<ul class="nx-k">${list.map(([n, l, href]) => h`<li>${href ? h`<a href="${u(href)}"><b>${n}</b><span>${l}</span></a>` : h`<b>${n}</b><span>${l}</span>`}</li>`)}</ul>`;
+const head = (cr, h1, lead, figs) => h`<header class="ph nx-ph"><div class="wrap">
+  ${C.crumbs(cr)}
+  <div class="nx-hd"><div><h1>${h1}</h1><p class="lede">${lead}</p></div>${figures(figs)}</div>
+</div></header>`;
+
+// Company history on one timeline: a year changes the photo and the story in place (data-hy in site.js).
+function timeline() {
+  const years = company.timeline; const last = years[years.length - 1].year;
+  return h`<div class="hy" id="history" data-hy>
+  <h2 class="sr-only">${s('nav.history')}</h2>
+  <div class="hy-ps">${years.map((e) => { const x = TL[e.year]; const cap = x.own ? L(x.cap) : `${L(x.cap)} (${s('about.tlNow')})`; return h`<article class="hy-p${e.year === last ? ' on' : ''}${x.img.startsWith('awards/') ? ' hy-aw' : ''}" id="y-${e.year}">
+    <figure>${C.img(x.img, L(x.cap), { sizes: '(max-width: 960px) 100vw, 64vw' })}<figcaption>${cap}</figcaption></figure>
+    <div class="hy-t"><p class="hy-n">${e.year}</p><h3>${L(x.h)}</h3><p>${L(x.p || e.text)}</p>${e.year === last ? h`<p><a class="link" href="${u('about/network/')}">${s('about.hx3Link')}${C.icon('arrow')}</a></p>` : ''}</div>
+  </article>`; })}</div>
+  <ul class="hy-y" aria-label="${s('about.tlPick')}">${years.map((e) => h`<li><button type="button" data-y="${e.year}" aria-controls="y-${e.year}" aria-pressed="${String(e.year === last)}"><b>${e.year}</b><span>${L(TL[e.year].l)}</span></button></li>`)}</ul>
 </div>`;
-const awardsShort = () => h`${awardStats()}<p class="rv" style="margin-top:28px"><a class="link" href="${u('about/awards/')}">${s('about.awAll')}${C.icon('arrow')}</a></p>`;
-// Newest three per brand; older ones open on tap.
-const awardRows = (r) => {
-  const all = [...r.awards].sort((a, b) => b.y - a.y);
-  const ul = (list) => h`<ul>${list.map((a) => h`<li><span>${a.y}</span>${a.t}</li>`)}</ul>`;
-  return all.length > 4 ? h`${ul(all.slice(0, 3))}<details class="more"><summary>${s('about.awOlder', { n: all.length - 3 })}${C.icon('chev')}</summary>${ul(all.slice(3))}</details>` : ul(all);
-};
-function awards() {
-  const card = (r) => h`<div class="rv aw-card" style="--aw:${r.color};--aw-ink:${r.ink}"><h3>${r.logo ? h`<span class="aw-logo">${C.img(r.logo, '', { sizes: '120px' })}</span>` : h`<span class="aw-logo aw-ic">${C.icon('trophy')}</span>`}<span class="aw-by">${r.by}</span><small>${r.awards.length}</small></h3>${awardRows(r)}</div>`;
-  const main = rec.items.filter((r) => r.awards.length > 2), rest = rec.items.filter((r) => r.awards.length <= 2);
-  return h`<div id="awards">${awardStats()}<div class="awards">${main.map(card)}</div>
-  <details class="more aw-rest"><summary>${s('about.awOthers', { n: rest.length })}${C.icon('chev')}</summary><div class="awards">${rest.map(card)}</div></details>
-  ${require('../lib/trophies').gallery()}</div>`;
 }
 
+const OFFER_PIC = ['palu-tire-handling', 'kendari-drum-hall', 'jakarta-racking-pallets', 'field/tyre-tread-depth'];
 function overview() {
   const path = 'about/';
-  const body = h`${C.pageHead({ crumbs: crumb(), h1: s('about.h1'), lead: s('about.lead'), photo: 'makassar-branch-frontage' })}
+  const yrs = (src) => company.timeline.filter((e) => e.source === src).map((e) => e.year).join(', ');
+  const body = h`${head(crumb(), s('about.h1'), s('about.lead'), [['1972', s('about.kSince')], [branches.length, s('about.kWh'), 'about/network/'], [`${fmt(area)}+`, s('about.kArea')], [awardCount, s('about.kAw'), 'about/awards/']])}
 ${subnav(path)}
-<section class="sec ab-supply" aria-labelledby="ab-supply-h"><div class="wrap ab-sup">
-  <header class="ab-sup-head">
-    <p class="idx rv">${s('about.whatH')}</p>
-    <h2 class="h-l rv" id="ab-supply-h">${s('about.supplyH')}</h2>
-    <p class="lede rv rv-d1">${s('about.supplyLead')}</p>
-  </header>
-  <ol class="ab-offers">${require('../../data/i18n/site.json').about.offers.map((o, i) => h`<li class="rv"><span class="n">0${i + 1}</span><div><h3>${L(o.t)}</h3><p>${L(o.p)}</p></div></li>`)}</ol>
-  <p class="ab-sup-link rv"><a class="link" href="${u('services/')}">${s('about.supplyLink')}${C.icon('arrow')}</a></p>
-  <div class="ab-gal">
-  <figure class="ab-ph ab-ph-main rv-img">${C.img('kendari-drum-hall', L({ en: 'Lubricant drums in the CPH Kendari warehouse hall', id: 'Drum pelumas di gudang CPH Kendari', zh: 'CPH 肯达里仓库内的润滑油桶' }), { sizes: '(max-width: 900px) 100vw, 50vw' })}<figcaption>${s('about.capKendari')}</figcaption></figure>
-  <div class="ab-ph-sup">
-    <figure class="ab-ph rv-img rv-d1">${C.img('palu-tire-handling', L({ en: 'Tire handling at the CPH Palu warehouse', id: 'Penanganan ban di gudang CPH Palu', zh: 'CPH 帕卢仓库的轮胎搬运' }), { sizes: '(max-width: 900px) 50vw, 25vw' })}<figcaption>${s('about.capPalu')}</figcaption></figure>
-    <figure class="ab-ph rv-img rv-d2">${C.img('jakarta-racking-pallets', L({ en: 'Racked pallets in the CPH Jakarta warehouse', id: 'Palet di rak gudang CPH Jakarta', zh: 'CPH 雅加达仓库的托盘货架' }), { sizes: '(max-width: 900px) 50vw, 25vw' })}<figcaption>${s('about.capJakarta')}</figcaption></figure>
-  </div>
-  </div>
-</div></section>
-<section class="sec dark grain" aria-label="${s('about.vmH')}"><div class="wrap folds">
-  ${C.fold(s('about.vmH'), s('about.vmH2'), h`<dl class="ab-vm">
-    <div><dt>${s('about.vision')}</dt><dd>${L(company.vision)}</dd></div>
-    <div><dt>${s('about.mission')}</dt><dd>${L(company.mission)}</dd></div>
-  </dl>`)}
+<section class="sx-sec sx-last ab-sec"><div class="wrap">
+  ${timeline()}
+  <h2 class="sr-only">${s('about.supplyH')}</h2>
+  <ul class="ab-of">${require('../../data/i18n/site.json').about.offers.map((o, i) => h`<li>${C.img(OFFER_PIC[i], '', { sizes: '(max-width: 760px) 110px, 25vw' })}<div><h3>${L(o.t)}</h3><p>${L(o.p)}</p></div></li>`)}</ul>
+  <dl class="ab-vis"><div><dt>${s('about.vision')}</dt><dd>${L(company.vision)}</dd></div><div><dt>${s('about.mission')}</dt><dd>${L(company.mission)}</dd></div></dl>
   ${C.fold(s('about.cwH'), null, require('../lib/catur').block())}
-</div></section>
-<section class="sec"><div class="wrap">
-  <div id="awards"></div>
-  ${C.sectionHead(s('about.recogH'), s('about.awardsLead'), null)}
-  ${awardsShort()}
-</div></section>
-<section class="sec light2"><div class="wrap">
-  ${C.sectionHead(s('about.more'))}
-  <ul class="lp-list ab-more">${[['history', 'about.historyLead'], ['network', 'about.networkLead'], ['customers', 'about.customersLead']].map(([k, lead]) => h`<li><a href="${u(`about/${k}/`)}"><b class="tc">${s('nav.' + k)}</b><span>${s(lead)}</span></a></li>`)}</ul>
+  <p class="small muted hx-src">${s('about.hxSrc', { a: yrs('src-cph-profile-2025v3'), b: yrs('src-cph-profile') })}</p>
 </div></section>`;
   return { path, html: page({ title: s('about.title'), description: s('about.lead'), path, section: 'about', body }) };
 }
 
 function awardsPage() {
-  const path = 'about/awards/';
-  const body = h`${C.pageHead({ crumbs: crumb(s('nav.awards'), path), h1: s('about.recogH'), lead: s('about.recogLead'), photo: 'makassar-branch-frontage' })}
+  const path = 'about/awards/'; const ys = rec.items.flatMap((r) => r.awards.map((a) => a.y));
+  const body = h`${head(crumb(s('nav.awards'), path), s('about.recogH'), s('about.recogLead'), [[awardCount, s('about.kAw')], [rec.items.length, s('about.awK2')], [`${Math.min(...ys)}–${Math.max(...ys)}`, s('about.awK3')], ['MURI', s('about.awK4')]])}
 ${subnav(path)}
-<section class="sec"><div class="wrap"><h2 class="sr-only">${s('nav.awards')}</h2>${awards()}</div></section>`;
+<section class="sx-sec sx-last"><div class="wrap"><h2 class="sr-only">${s('nav.awards')}</h2>${require('../lib/trophies').wall()}</div></section>`;
   return { path, html: page({ title: s('about.recogH'), description: s('about.awardsLead'), path, section: 'about', body }) };
 }
 
-function history() {
-  const path = 'about/history/';
-  const T = Object.fromEntries(company.timeline.map((e) => [e.year, e]));
-  const yrs = (src) => company.timeline.filter((e) => e.source === src).map((e) => e.year).join(', ');
-  const major = ['1993', '1996', '2005'];
-  const brief = ['2011', '2012', '2017', '2018', '2020'];
-  const fig = (img, cap, cls, sizes) => h`<figure class="hx-ph ${cls}">${C.img(img, cap, { sizes })}<figcaption>${cap}</figcaption></figure>`;
-  const body = h`${C.pageHead({ crumbs: crumb(s('nav.history'), path), h1: s('about.historyH1'), lead: s('about.historyIntro'), photo: 'cph-mahaputra-frontage' })}
-${subnav(path)}
-<section class="sec hx" aria-label="${s('nav.history')}"><div class="wrap">
-  <article class="hx-ch hx-1" data-hx>
-    <div class="hx-txt"><p class="hx-yr">1972</p><h2 class="h-l">${s('about.hx1T')}</h2><p class="lede">${s('about.hx1P')}</p></div>
-    ${fig('workshop/pitgo-frontage', s('about.hx1Cap'), 'hx-ph-wide', '(max-width: 900px) 100vw, 50vw')}
-  </article>
-  <article class="hx-ch hx-2" data-hx>
-    <header class="hx-head"><p class="hx-yr">1993–2020</p><h2 class="h-l">${s('about.hx2T')}</h2></header>
-    <dl class="hx-major">${major.map((y) => h`<div><dt>${y}</dt><dd>${L(T[y].text)}</dd></div>`)}</dl>
-    <ul class="hx-brief">${brief.map((y) => h`<li><b>${y}</b><span>${L(T[y].text)}</span></li>`)}</ul>
-    <div class="hx-pics">${fig('kendari-tire-yard', s('about.hx2CapK'), 'hx-ph-k', '(max-width: 900px) 100vw, 40vw')}${fig('palu-office-entrance', s('about.hx2CapP'), 'hx-ph-p', '(max-width: 900px) 100vw, 40vw')}</div>
-  </article>
-  <article class="hx-ch hx-3" data-hx>
-    <div class="hx-txt"><p class="hx-yr">2026</p><h2 class="h-l">${s('about.hx3T')}</h2><p class="lede">${s('about.hx3P')}</p>
-      <p><a class="link" href="${u('about/network/')}">${s('about.hx3Link')}${C.icon('arrow')}</a></p></div>
-    ${fig('morowali-office-exterior', s('about.hx3Cap'), 'hx-ph-tall', '(max-width: 900px) 100vw, 36vw')}
-  </article>
-  <p class="small muted hx-src">${s('about.hxSrc', { a: yrs('src-cph-profile-2025v3'), b: yrs('src-cph-profile') })}</p>
-</div></section>`;
-  return { path, html: page({ title: s('about.historyH1'), description: s('about.historyIntro'), path, section: 'about', body }) };
+// The history now lives on the company page; the old address forwards to it.
+function historyStub() {
+  const to = `${u('about/')}#history`;
+  return { path: 'about/history/', stub: true, html: `<!doctype html><html lang="${ctx.LANGS[ctx.lang].html}"><head><meta charset="utf-8"><title>${s('nav.history')} | CPH</title><meta name="robots" content="noindex"><link rel="canonical" href="${ctx.abs('about/')}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">${s('nav.history')}</a></p></body></html>` };
 }
 
 function network() {
@@ -178,4 +130,4 @@ ${subnav(path)}
   return { path, html: page({ title: s('about.customersH1'), description: s('about.customersIntro'), path, section: 'about', body }) };
 }
 
-module.exports = () => [overview(), history(), network(), customers(), awardsPage()];
+module.exports = () => [overview(), historyStub(), network(), customers(), awardsPage()];

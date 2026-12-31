@@ -239,6 +239,11 @@
       "en": "Language",
       "id": "Bahasa",
       "zh": "语言"
+    },
+    "profile": {
+      "en": "Profile and history",
+      "id": "Profil dan sejarah",
+      "zh": "公司简介与历程"
     }
   },
   "home": {
@@ -944,7 +949,7 @@
       "zh": "轮胎、润滑油和蓄电池品牌方授予 CPH 的荣誉。"
     },
     "awOlder": {
-      "en": "{n} more awards",
+      "en": "{n} more",
       "id": "{n} penghargaan lainnya",
       "zh": "另有 {n} 项荣誉"
     },
@@ -967,6 +972,270 @@
       "en": "CPH locations",
       "id": "Lokasi CPH",
       "zh": "CPH 网点"
+    },
+    "tlNow": {
+      "en": "photo taken recently",
+      "id": "foto saat ini",
+      "zh": "近期照片"
+    },
+    "tlPick": {
+      "en": "Choose a year",
+      "id": "Pilih tahun",
+      "zh": "选择年份"
+    },
+    "kSince": {
+      "en": "founded",
+      "id": "berdiri",
+      "zh": "创立"
+    },
+    "kWh": {
+      "en": "warehouses",
+      "id": "gudang",
+      "zh": "座仓库"
+    },
+    "kArea": {
+      "en": "m² of warehouse space",
+      "id": "m² luas gudang",
+      "zh": "m² 仓储面积"
+    },
+    "kAw": {
+      "en": "awards",
+      "id": "penghargaan",
+      "zh": "项荣誉"
+    },
+    "tl": {
+      "1972": {
+        "l": {
+          "en": "Makassar",
+          "id": "Makassar",
+          "zh": "望加锡"
+        },
+        "h": {
+          "id": "Berawal di Makassar",
+          "en": "Where it began: Makassar",
+          "zh": "起步于望加锡"
+        },
+        "p": {
+          "id": "Perjalanan Catur Putraharmonis dimulai pada 1972 dari Bengkel Mahaputra, sebuah bengkel mobil di Makassar.",
+          "en": "Catur Putraharmonis began in 1972 as Bengkel Mahaputra, a car workshop in Makassar.",
+          "zh": "Catur Putraharmonis 的历程始于 1972 年望加锡的一家汽车修理厂——Mahaputra 汽修厂。"
+        },
+        "img": "workshop/pitgo-frontage",
+        "cap": {
+          "en": "Bengkel Mahaputra, Makassar",
+          "id": "Bengkel Mahaputra, Makassar",
+          "zh": "望加锡 Bengkel Mahaputra 汽修厂"
+        }
+      },
+      "1993": {
+        "l": {
+          "en": "Kendari",
+          "id": "Kendari",
+          "zh": "肯达里"
+        },
+        "h": {
+          "en": "Kendari Branch Opens",
+          "id": "Cabang Kendari Dibuka",
+          "zh": "肯达里分公司开业"
+        },
+        "img": "kendari-tire-yard",
+        "cap": {
+          "id": "Gudang Kendari",
+          "en": "Kendari warehouse",
+          "zh": "肯达里仓库"
+        }
+      },
+      "1996": {
+        "l": {
+          "en": "PT CPH",
+          "id": "PT CPH",
+          "zh": "公司注册"
+        },
+        "h": {
+          "en": "Registered as PT Catur Putraharmonis",
+          "id": "Terdaftar sebagai PT Catur Putraharmonis",
+          "zh": "注册为 PT Catur Putraharmonis"
+        },
+        "img": "makassar-branch-frontage",
+        "cap": {
+          "en": "Makassar head office",
+          "id": "Kantor pusat Makassar",
+          "zh": "望加锡总部"
+        }
+      },
+      "2005": {
+        "l": {
+          "en": "Palu",
+          "id": "Palu",
+          "zh": "帕卢"
+        },
+        "h": {
+          "en": "Palu Branch Opens",
+          "id": "Cabang Palu Dibuka",
+          "zh": "帕卢分公司开业"
+        },
+        "img": "palu-office-entrance",
+        "cap": {
+          "id": "Kantor cabang Palu",
+          "en": "Palu branch office",
+          "zh": "帕卢分公司办公室"
+        }
+      },
+      "2011": {
+        "l": {
+          "en": "MURI record",
+          "id": "Rekor MURI",
+          "zh": "MURI 纪录"
+        },
+        "h": {
+          "en": "MURI Record for the Largest Workshop",
+          "id": "Rekor MURI untuk Bengkel Terluas",
+          "zh": "获 MURI 最大汽修企业纪录"
+        },
+        "img": "workshop/service-yard",
+        "cap": {
+          "en": "Bengkel Mahaputra, Makassar",
+          "id": "Bengkel Mahaputra, Makassar",
+          "zh": "望加锡 Bengkel Mahaputra 汽修厂"
+        }
+      },
+      "2012": {
+        "l": {
+          "en": "3D alignment",
+          "id": "Spooring 3D",
+          "zh": "3D 四轮定位"
+        },
+        "h": {
+          "en": "3D Wheel Alignment for Trucks",
+          "id": "Spooring 3D untuk Truk",
+          "zh": "卡车 3D 四轮定位"
+        },
+        "img": "cph-mahaputra-frontage",
+        "cap": {
+          "en": "Bengkel Mahaputra, Makassar",
+          "id": "Bengkel Mahaputra, Makassar",
+          "zh": "望加锡 Bengkel Mahaputra 汽修厂"
+        }
+      },
+      "2017": {
+        "l": {
+          "en": "Ford RMA",
+          "id": "Ford RMA",
+          "zh": "Ford RMA"
+        },
+        "h": {
+          "en": "Ford RMA Service Partner",
+          "id": "Ford RMA Service Partner",
+          "zh": "Ford RMA 服务合作伙伴"
+        },
+        "img": "workshop/pitgo-frontage",
+        "cap": {
+          "en": "Bengkel Mahaputra, Makassar",
+          "id": "Bengkel Mahaputra, Makassar",
+          "zh": "望加锡 Bengkel Mahaputra 汽修厂"
+        }
+      },
+      "2018": {
+        "l": {
+          "en": "Hyundai",
+          "id": "Hyundai",
+          "zh": "现代"
+        },
+        "h": {
+          "en": "Hyundai Authorized Workshop",
+          "id": "Bengkel Resmi Hyundai",
+          "zh": "现代授权维修站"
+        },
+        "img": "workshop/hertasning-entrance",
+        "cap": {
+          "en": "Bengkel Mahaputra Hertasning, Makassar",
+          "id": "Bengkel Mahaputra Hertasning, Makassar",
+          "zh": "望加锡 Bengkel Mahaputra Hertasning 汽修厂"
+        }
+      },
+      "2020": {
+        "l": {
+          "en": "3 awards",
+          "id": "3 penghargaan",
+          "zh": "3 项荣誉"
+        },
+        "h": {
+          "en": "Three Awards in One Year",
+          "id": "Tiga Penghargaan dalam Satu Tahun",
+          "zh": "一年获三项荣誉"
+        },
+        "img": "awards/mobil-5-lg",
+        "cap": {
+          "en": "One of the 2020 trophies",
+          "id": "Salah satu trofi tahun 2020",
+          "zh": "2020 年奖杯之一"
+        },
+        "own": true
+      },
+      "2026": {
+        "l": {
+          "en": "Morowali",
+          "id": "Morowali",
+          "zh": "莫罗瓦利"
+        },
+        "h": {
+          "id": "Lebih dekat ke pelanggan di Morowali",
+          "en": "Closer to customers in Morowali",
+          "zh": "更贴近莫罗瓦利的客户"
+        },
+        "p": {
+          "id": "Pembukaan cabang dan gudang di Bahomoleo mendekatkan pasokan ban dan pelumas CPH ke pelanggan di kawasan industri Morowali.",
+          "en": "Opening the branch and warehouse at Bahomoleo brings CPH's tire and lubricant supply closer to customers in the Morowali industrial area.",
+          "zh": "在 Bahomoleo 开设分公司和仓库，使 CPH 的轮胎和润滑油供应更贴近莫罗瓦利工业区的客户。"
+        },
+        "img": "morowali-office-exterior",
+        "cap": {
+          "id": "Fasilitas CPH di Bahomoleo, Morowali",
+          "en": "CPH facility at Bahomoleo, Morowali",
+          "zh": "CPH 莫罗瓦利 Bahomoleo 设施"
+        },
+        "own": true
+      }
+    },
+    "awF": {
+      "en": "All",
+      "id": "Semua",
+      "zh": "全部"
+    },
+    "awX": {
+      "en": "Others",
+      "id": "Lainnya",
+      "zh": "其他"
+    },
+    "awFl": {
+      "en": "Filter by brand",
+      "id": "Saring per merek",
+      "zh": "按品牌筛选"
+    },
+    "awPick": {
+      "en": "Click a trophy to see it larger.",
+      "id": "Klik trofi untuk melihatnya lebih besar.",
+      "zh": "点击奖杯查看大图。"
+    },
+    "awFull": {
+      "en": "Open full photo",
+      "id": "Buka foto penuh",
+      "zh": "查看原图"
+    },
+    "awK2": {
+      "en": "award givers",
+      "id": "pemberi penghargaan",
+      "zh": "授奖方"
+    },
+    "awK3": {
+      "en": "years",
+      "id": "rentang tahun",
+      "zh": "年份跨度"
+    },
+    "awK4": {
+      "en": "largest workshop",
+      "id": "bengkel terluas",
+      "zh": "最大汽修企业"
     }
   },
   "common": {
@@ -1504,6 +1773,36 @@
       "en": "Pause slideshow",
       "id": "Hentikan tayangan",
       "zh": "暂停"
+    },
+    "partsL": {
+      "en": "Choose a part",
+      "id": "Pilih bagian unit",
+      "zh": "选择部件"
+    },
+    "ask": {
+      "en": "Ask on WhatsApp",
+      "id": "Tanya via WhatsApp",
+      "zh": "WhatsApp 咨询"
+    },
+    "detail": {
+      "en": "Product details",
+      "id": "Detail produk",
+      "zh": "产品详情"
+    },
+    "seeCat": {
+      "en": "See all",
+      "id": "Lihat semua",
+      "zh": "查看全部"
+    },
+    "moreH": {
+      "en": "More information",
+      "id": "Informasi lain",
+      "zh": "更多信息"
+    },
+    "clickHint": {
+      "en": "Click a part of the machine to see a matching product.",
+      "id": "Klik bagian unit untuk melihat produk yang cocok.",
+      "zh": "点击设备部件，查看匹配产品。"
     }
   },
   "svc": {

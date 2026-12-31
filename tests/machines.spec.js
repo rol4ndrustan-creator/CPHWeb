@@ -75,7 +75,7 @@ test.describe('machine pages', () => {
     const Z = require('../src/lib/sizes'); const MAKES = /\b(Komatsu|Caterpillar|Hitachi|SANY|Volvo|XCMG|Scania|Hino|Isuzu|Fuso|Mercedes|Toyota|Bomag|Zoomlion|Tadano|Epiroc|Sandvik|Sinotruk|Hamm|Dynapac|Mitsubishi|Suzuki|Daihatsu)\b/i;
     for (const lang of LANGS) for (const p of ['machines/', ...M.machines.map((m) => `machines/${m.slug}/`), ...Z.LIST.map((x) => Z.path(x)), 'industries/mining-construction/', 'industries/plants-power/', 'industries/transport-plantation/']) {
       const t = await (await request.get(`${lang}/${p}`)).text(); const main = t.slice(t.indexOf('<main'), t.indexOf('</main>')).replace(/ (src|srcset|data-src)="[^"]*"/g, '').replace(/ESDM[\s\S]*?<\/details>/g, '');
-      const seen = decodeURIComponent(main.replace(/Caterpillar TO-4|Volvo VDS/g, '').replace(/<section class="cs[\s\S]*?<\/section>/g, '').replace(/%(?![0-9A-F]{2})/g, '%25')); const hit = seen.match(MAKES);
+      const seen = decodeURIComponent(main.replace(/<section class="cs[\s\S]*?<\/section>/g, '').replace(/%(?![0-9A-F]{2})/g, '%25')).replace(/Caterpillar TO-4|Volvo VDS/g, ''); const hit = seen.match(MAKES);
       expect(hit && seen.slice(Math.max(0, hit.index - 60), hit.index + 40), `${lang}/${p}`).toBeNull();
     }
   });

@@ -883,25 +883,6 @@
     {
      "system": "grease",
      "point": {
-      "en": "Swing bearing",
-      "id": "Bearing swing",
-      "zh": "回转支承"
-     },
-     "product": "grease/mobilgrease-xhp",
-     "grade": {
-      "en": "XHP 223",
-      "id": "XHP 223",
-      "zh": "XHP 223"
-     },
-     "why": {
-      "en": "Stays in place in the ring",
-      "id": "Tetap menempel di ring",
-      "zh": "在齿圈内不流失"
-     }
-    },
-    {
-     "system": "grease",
-     "point": {
       "en": "Bucket and boom pins",
       "id": "Pin bucket dan boom",
       "zh": "铲斗与动臂销轴"
@@ -916,6 +897,25 @@
       "en": "Moly for the highest loads",
       "id": "Moly untuk beban tertinggi",
       "zh": "重载选用含钼型"
+     }
+    },
+    {
+     "system": "grease",
+     "point": {
+      "en": "Swing bearing",
+      "id": "Bearing swing",
+      "zh": "回转支承"
+     },
+     "product": "grease/mobilgrease-xhp",
+     "grade": {
+      "en": "XHP 223",
+      "id": "XHP 223",
+      "zh": "XHP 223"
+     },
+     "why": {
+      "en": "Stays in place in the ring",
+      "id": "Tetap menempel di ring",
+      "zh": "在齿圈内不流失"
      }
     },
     {
@@ -3600,7 +3600,7 @@
    "drive": [58, 78],
    "grease": [15, 58],
    "battery": [84, 64],
-   "hydraulic": [72, 18]
+   "hydraulic": [55, 26]
   },
   "sany": {
    "engine": [92, 50],

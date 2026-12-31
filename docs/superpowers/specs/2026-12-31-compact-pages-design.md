@@ -17,4 +17,12 @@ Approved by the owner on 2026-12-31 from three sample pictures.
 - Network (`about/network/`): the map is the page. City pin or city button changes the panel; the map zooms to the city. `#fac-<city>` opens that city.
 - Services (`services/`): three group cards, a table of the six benefit proposals (projections, never "results"), steps, then five buttons that each open one block (`#field`, `#act`, `#deliv`, `#pub`, `#calc`).
 
-**Later:** About, Industries, Products, Awards, Bengkel Mahaputra and Resources, each with its own display.
+## Step 2: About, Industries, Awards
+
+Approved by the owner on 2026-12-31 from three sample pictures.
+
+- About (`about/`): one timeline, 1972 to 2026. A year changes the photo and story in place. Then what CPH supplies, vision and mission. History is part of this page; the old address forwards to `about/#history`. Years without an old photo show a photo of today, labelled so.
+- Industries (three pages): the machine is the menu. A numbered part shows the matching product, WhatsApp and detail buttons beside it. The other scenes stay as tabs. Field conditions, package, ExxonMobil results, fleet list and benefits open from one row of buttons that follows the chosen industry.
+- Awards (`about/awards/`): all trophy photos in one wall with a brand filter and a large photo. The large photo changes by itself, pauses on hover, stops when a visitor picks one and stands still under reduced motion. The full list stays, older awards open on tap.
+
+**Later:** Products, Bengkel Mahaputra and Resources, each with its own display.

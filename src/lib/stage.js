@@ -33,24 +33,75 @@ const AT = require('../../data/stage-points.json');
 const DIR = path.join(__dirname, '../assets/img/parts');
 const frames = (k, d) => { const p = `${DIR}/${k}/${d}`; return fs.existsSync(p) ? fs.readdirSync(p).filter((f) => f.endsWith('.webp')).length : 0; };
 
-function three(k) {
-  const x = THREE[k]; const src = k === 'tire' ? 'otr' : k; let n = 0;
-  const rows = x.list.filter(([, , id]) => M.product(id)).map(([pt, cap, id]) => { const p = M.product(id); return { pt, cap: L(cap), p, n: pt ? ++n : 0 }; });
-  return h`<div class="st-3d" data-turn data-src="${ctx.asset(`img/parts/${src}/`)}" data-nd="${frames(src, 'd')}" data-nm="${frames(src, 'm')}">
-    <div class="st-view" style="--ar:${(x.w / x.h).toFixed(3)}">${C.img(`parts/${src}/still`, L(x.alt), { w: x.w, h: x.h, sizes: '(max-width: 960px) 100vw, 55vw' })}<canvas aria-hidden="true" width="${x.w}" height="${x.h}"></canvas>
-      ${rows.filter((r) => r.pt).map((r) => h`<i class="st-dot" data-at="${JSON.stringify(AT[k][r.pt])}" style="left:${AT[k][r.pt][1][0]}%;top:${AT[k][r.pt][1][1]}%" aria-hidden="true">${r.n}</i>`)}</div>
-    <label class="st-turn"><span>${s('ind.turn')}</span><input type="range" min="0" max="100" value="50" data-turn-in></label>
-    <ul class="st-list">${rows.map((r) => h`<li><a href="${C.productUrl(r.p)}">${r.n ? h`<i>${r.n}</i>` : ''}<span class="st-th">${C.productVisual(r.p)}</span><span><small>${r.cap}</small><b>${C.fullName(r.p)}</b></span></a></li>`)}</ul>
-    <p class="st-note">${s('ind.drawn')}${x.more ? h` <a class="link" href="${ctx.url(x.more[0])}">${s(x.more[1])}${C.icon('arrow')}</a>` : ''}</p>
-  </div>`;
+// The machine is the menu: each point is a button, its product shows beside the picture (data-pt in machines.js).
+const wa = require('./wa');
+const { t } = require('./i18n');
+function side(pts, id, on, about, path) {
+  return h`<div class="sg-side">${pts.map((x) => { const p = x.p; const name = p ? C.fullName(p) : x.text;
+    const link = p ? wa.msg.product(p, C.brandName(p.brand), `products/${p.category}/${p.slug}/`) : wa.link([t('msg.hello'), t('msg.general'), `- ${about}: ${x.cap}`, '', `${t('msg.page')}: ${ctx.pub(path)}`]);
+    const f = p ? (L(p.features) || []).slice(0, 3) : [];
+    return h`<article class="pp${x.n === on ? ' on' : ''}" id="${id}-${x.n}">
+      ${p ? h`<div class="pp-pic">${C.productVisual(p)}</div>` : h`<div class="pp-pic pp-none">${C.icon('gauge')}</div>`}
+      <p class="pp-cap">${x.cap}</p><h3>${name}</h3>${p ? h`<p class="pp-lab">${L(p.label)}</p>` : ''}
+      ${f.length ? h`<ul>${f.map((y) => h`<li>${y}</li>`)}</ul>` : ''}
+      <p class="pp-act">${C.waBtn(s('ind.ask'), link, 'wa')}${x.href ? h`<a class="btn btn-line" href="${x.href}"><span>${s('ind.detail')}</span></a>` : ''}</p>
+    </article>`; })}</div>`;
 }
-function photo(slug, key) {
+const chips = (pts, id, on, cls = '') => h`<ul class="sg-chips ${cls}" aria-label="${s('ind.partsL')}">${pts.map((x) => h`<li><button type="button" data-pt="${x.n}" aria-controls="${id}-${x.n}" aria-pressed="${String(x.n === on)}"><i>${x.n}</i>${x.cap}</button></li>`)}</ul>`;
+// Side of each label (right or left of its point) so that labels cover neither each other nor another point.
+const TIRE = T('Ban', 'Tire', '轮胎');
+function sides(pts, w, h) {
+  // Pixel boxes on a picture of w x h: each label may sit right or left of its point, level with it or a little above or below.
+  const len = (x) => 20 + [...x.cap].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 13 : 7), 0);
+  const px = pts.map((x) => [x.at[0] / 100 * w, x.at[1] / 100 * h]);
+  const states = [0, -22, 22].flatMap((dy) => [[0, dy], [1, dy]]);
+  const box = (i, [l, dy]) => { const [a, y] = px[i]; const n = len(pts[i]); return l ? [a - 22 - n, a - 20, y + dy - 13, y + dy + 13] : [a + 20, a + 22 + n, y + dy - 13, y + dy + 13]; };
+  const hit = (p, q) => Math.max(0, Math.min(p[1], q[1]) - Math.max(p[0], q[0])) * Math.max(0, Math.min(p[3], q[3]) - Math.max(p[2], q[2]));
+  const cur = pts.map(() => states[0]);
+  const cost = (i, st) => { const b = box(i, st); let c = st[0] * 4 + (st[1] ? 60 : 0) + (Math.max(0, b[1] - w - 60) + Math.max(0, -60 - b[0])) * 50;
+    px.forEach(([a, y], j) => { if (j !== i) c += 2 * hit(b, [a - 15, a + 15, y - 15, y + 15]) + 2 * hit(b, box(j, cur[j])); }); return c; };
+  for (let r = 0; r < 6; r++) pts.forEach((x, i) => { cur[i] = states.reduce((m, st) => (cost(i, st) < cost(i, m) ? st : m), cur[i]); });
+  return pts.map((x, i) => ({ ...x, left: cur[i][0], dy: cur[i][1] }));
+}
+// On phones close points are pushed apart until their numbers no longer cover each other (offsets in px).
+function spread(pts, ar) {
+  const w = Math.min(326, 230 * ar); const h = w / ar; const MIN = 24;
+  const q = pts.map((x) => [x.at[0] / 100 * w, x.at[1] / 100 * h]);
+  for (let r = 0; r < 60; r++) for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) {
+    const dx = q[j][0] - q[i][0]; const dy = q[j][1] - q[i][1]; const d = Math.hypot(dx, dy) || 0.01; if (d >= MIN) continue;
+    const k = (MIN - d) / d / 2; q[i][0] -= dx * k; q[i][1] -= dy * k; q[j][0] += dx * k; q[j][1] += dy * k;
+  }
+  return pts.map((x, i) => ({ ...x, mx: Math.round(q[i][0] - x.at[0] / 100 * w), my: Math.round(q[i][1] - x.at[1] / 100 * h) }));
+}
+const dot = (x, id, on, at, attr = '') => h`<button type="button" class="sg-dot${x.left ? ' l' : ''}" data-pt="${x.n}" aria-controls="${id}-${x.n}" aria-pressed="${String(x.n === on)}" style="left:${at[0]}%;top:${at[1]}%${x.mx || x.my ? `;--mx:${x.mx}px;--my:${x.my}px` : ''}"${attr}><i>${x.n}</i><span${x.dy ? raw(` style="margin-top:${x.dy}px"`) : ''}>${x.cap}</span></button>`;
+
+function three(k, id, path) {
+  const x = THREE[k]; const src = k === 'tire' ? 'otr' : k;
+  const pts = x.list.filter(([, , pid]) => M.product(pid)).map(([pt, cap, pid], i) => { const p = M.product(pid); return { n: i + 1, pt, at: pt ? AT[k][pt][1] : null, cap: L(cap), p, href: C.productUrl(p) }; });
+  return h`<div class="sg-l"><div class="st-3d" data-turn data-src="${ctx.asset(`img/parts/${src}/`)}" data-nd="${frames(src, 'd')}" data-nm="${frames(src, 'm')}">
+    <div class="st-view" style="--ar:${(x.w / x.h).toFixed(3)}">${C.img(`parts/${src}/still`, L(x.alt), { w: x.w, h: x.h, sizes: '(max-width: 960px) 100vw, 55vw' })}<canvas aria-hidden="true" width="${x.w}" height="${x.h}"></canvas>
+      ${sides(pts.filter((r) => r.pt), 300 * x.w / x.h, 300).map((r) => dot(r, id, 1, r.at, raw(` data-at="${JSON.stringify(AT[k][r.pt])}"`)))}</div>
+    <label class="st-turn"><span>${s('ind.turn')}</span><input type="range" min="0" max="100" value="50" data-turn-in></label></div>
+    ${chips(pts, id, 1, 'all')}
+    <p class="st-note">${s('ind.drawn')}${x.more ? h` <a class="link" href="${ctx.url(x.more[0])}">${s(x.more[1])}${C.icon('arrow')}</a>` : ''}</p></div>
+  ${side(pts, id, 1, L(x.name), path)}`;
+}
+function photo(slug, key, id, path) {
   const m = M.bySlug(slug); const known = m.known.find((x) => (key ? x.key === key : x.photo)) || null;
   const model = known ? { ...known, name: L(m.name) } : m.models[0] || null;
-  return h`${V.photo(m, model, { thumbs: true, sizes: '(max-width: 960px) 100vw, 50vw' })}<p class="st-note"><a class="link" href="${ctx.url(`machines/${m.slug}/`)}">${s('ind.allFor', { n: L(m.name) })}${C.icon('arrow')}</a></p>`;
+  const pic = M.picOf(m, model); const name = pic.drawn ? L(pic.name) : L(m.name);
+  const pts = Object.entries(M.labelsOf(pic.photo)).map(([sys, at]) => ({ sys, at, ...V.labelFor(m, model, sys) })).filter((x) => x.cap).sort((a, b) => a.at[0] - b.at[0]).map((x, i) => ({ ...x, n: i + 1, cap: x.sys === 'tire' ? `${L(TIRE)} ${x.cap}` : x.cap }));
+  const on = (pts.find((x) => x.sys === 'tire' && x.p) || pts.find((x) => x.p) || pts[0]).n;
+  const [cx, cy, cw, ch, iw, ih] = M.DATA.crop[pic.photo]; const pct = (v) => `${(v * 100).toFixed(2)}%`;
+  return h`<div class="sg-l"><div class="sg-pic" style="--ar:${(cw / ch).toFixed(3)}">
+      <span class="sg-cr" style="left:${pct(-cx / cw)};top:${pct(-cy / ch)};width:${pct(iw / cw)};height:${pct(ih / ch)}">${C.img(`vehicles/${pic.photo}`, name, { sizes: '(max-width: 960px) 100vw, 60vw', w: 960, h: 600 })}</span>
+      ${spread(sides(pts, 360 * cw / ch, 360), cw / ch).map((x) => dot(x, id, on, x.at))}</div>
+    ${chips(pts, id, on)}
+    <p class="st-note">${pic.drawn ? h`${name}. ` : ''}<a class="link" href="${ctx.url(`machines/${m.slug}/`)}">${s('ind.allFor', { n: L(m.name) })}${C.icon('arrow')}</a></p></div>
+  ${side(pts, id, on, L(m.name), path)}`;
 }
-function stage(slug) {
-  const list = SCENES[slug].map((x) => { const [kind, a, b] = x.split(':'); return { kind, name: kind === 'three' ? L(THREE[a].name) : L(M.bySlug(a).short || M.bySlug(a).name), body: kind === 'three' ? three(a) : photo(a, b) }; });
+function stage(slug, path) {
+  const list = SCENES[slug].map((x, k) => { const [kind, a, b] = x.split(':'); const id = `sp-${slug}-${k}`; return { name: kind === 'three' ? L(THREE[a].name) : L(M.bySlug(a).short || M.bySlug(a).name), body: kind === 'three' ? three(a, id, path) : photo(a, b, id, path) }; });
   return h`<div class="stage" data-ind-stage>
   <div class="st-bar"><div class="st-tabs" role="group" aria-label="${s('ind.stageL')}">${list.map((x, k) => h`<button type="button" data-st="${k}" aria-pressed="${k ? 'false' : 'true'}">${x.name}</button>`)}</div><button class="st-pause" type="button" data-st-pause hidden data-play="${s('ind.play')}" data-stop="${s('ind.pause')}" aria-label="${s('ind.pause')}"><span aria-hidden="true"></span></button></div>
   ${list.map((x, k) => h`<div class="st-scene" data-scene${k ? raw(' hidden') : ''}>${x.body}</div>`)}

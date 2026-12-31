@@ -38,7 +38,7 @@ const NAV = [
 const navLabel = (n) => s('nav.' + (n.label || n.key));
 const SB = require('./searchbox');
 const SUB = {
-  about: () => [['about/', s('nav.overview')], ['about/history/', s('nav.history')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')]],
+  about: () => [['about/', s('nav.profile')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')]],
   tools: () => [['machines/', s('nav.findMachine')], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : []), ['resources/inside-the-tire/', s('nav.inside')]],
 };
 
