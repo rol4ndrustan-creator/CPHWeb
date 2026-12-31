@@ -2579,7 +2579,11 @@
     "宽平接地面提升稳定性并均匀磨耗"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ms305.webp",
+   "source": "src-owner-product-photos",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "otr",
@@ -3381,7 +3385,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/dm06.webp",
+   "source": "src-owner-product-photos",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -3434,7 +3442,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/ah31.webp",
+   "source": "src-owner-product-photos",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbr",
@@ -4003,7 +4015,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/dunlop-dr2.webp",
+   "source": "src-owner-product-photos",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbb",
@@ -4056,7 +4072,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/dunlop-rm9.webp",
+   "source": "src-owner-product-photos",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbb",
@@ -4109,7 +4129,11 @@
    "id": [],
    "zh": []
   },
-  "image": null,
+  "image": {
+   "src": "products/tires/dunlop-le.webp",
+   "source": "src-owner-product-photos",
+   "alt": null
+  },
   "tds": null,
   "facets": {
    "construction": "tbb",
@@ -5146,7 +5170,11 @@
     "按 CEC L-109-14 以棕榈 B100 测试生物柴油兼容性"
    ]
   },
-  "image": null,
+  "image": {
+   "src": "products/lubricants/mobil-delvac-modern-15w-40-super-fleet.webp",
+   "source": "src-owner-product-photos",
+   "alt": null
+  },
   "tds": "src-pds-mobil-delvac-modern-15w-40-super-fleet",
   "facets": {
    "type": "engine",

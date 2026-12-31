@@ -1436,5 +1436,23 @@
    "id": "Lembar data produk ExxonMobil",
    "zh": "埃克森美孚产品数据表"
   }
+ },
+ {
+  "id": "src-owner-product-photos",
+  "title": "Product pictures supplied by the owner for MS305, DM06, AH31, DR2, RM9, LE and Mobil Delvac Modern 15W-40 Super Fleet",
+  "manufacturer": "Maxam, Hankook, Dunlop, Mobil",
+  "url": null,
+  "type": "photograph",
+  "covers": "Product pictures only, no specifications",
+  "accessed": "2026-12-31",
+  "version": null,
+  "status": "primary-internal",
+  "public": false,
+  "label": {
+   "en": "Product picture",
+   "id": "Foto produk",
+   "zh": "产品图片"
+  },
+  "note": "Manufacturer pictures; permission to be confirmed. The Super Fleet drum label is from the Indian market and says API CI-4 PLUS; the published API grade stays with the Indonesian source."
  }
 ]
