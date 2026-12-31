@@ -44,6 +44,7 @@ const P = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   camera: '<path d="M4 7.5h3.5L9 5h6l1.5 2.5H20v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  news: '<path d="M4 5h13v14H6a2 2 0 01-2-2z"/><path d="M17 9h3v8a2 2 0 01-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
   tyre: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
   wash: '<path d="M7 3s-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6zM17 9s-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6zM6 21h12"/>',

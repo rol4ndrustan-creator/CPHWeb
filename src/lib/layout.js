@@ -70,6 +70,8 @@ const langSwitch = (path) => h`<ul class="lang" aria-label="Language">
 // Header: one small button with the current language; the other languages open below it.
 const langMenu = (path) => h`<details class="lang-m" data-lang-m><summary aria-label="${s('nav.lang')}: ${t('lang.short')}">${t('lang.short')}${C.icon('chev')}</summary>${langSwitch(path)}</details>`;
 
+// What's New sits right under Home in the phone menu (Roland, 2026-12-31); the laptop menu keeps its five headings.
+const isNews = (path) => path.startsWith('whats-new/');
 const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')}</a>
 <header class="hdr" data-hdr>
   <div class="wrap hdr-in">
@@ -94,7 +96,8 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
 <div class="sheet" id="sheet" data-sheet>
   <ul class="sheet-list">
     <li${section === 'home' ? raw(' class="cur"') : ''}><a href="${u('')}">${C.icon('home', 'lead')}<span>${s('nav.home')}</span></a></li>
-    ${NAV.map((n) => { const cur = n.key === section || (n.match || []).includes(section) ? raw(' class="cur"') : ''; const name = h`${C.icon(n.icon, 'lead')}<span>${navLabel(n)}</span>`; const ctl = raw(` type="button" data-sheet-t aria-expanded="false" aria-controls="sub-${n.key}"`);
+    <li${isNews(path) ? raw(' class="cur"') : ''}><a href="${u('whats-new/')}">${C.icon('news', 'lead')}<span>${s('nav.news')}</span></a></li>
+    ${NAV.map((n) => { const cur = !isNews(path) && (n.key === section || (n.match || []).includes(section)) ? raw(' class="cur"') : ''; const name = h`${C.icon(n.icon, 'lead')}<span>${navLabel(n)}</span>`; const ctl = raw(` type="button" data-sheet-t aria-expanded="false" aria-controls="sub-${n.key}"`);
       // The name opens the page, the plus opens the list; shops and workshop share a heading but no page, so there the whole row opens the list.
       return h`<li${cur}>${!MENU[n.key] ? h`<a href="${u(n.href)}">${name}</a>` : h`<div class="sheet-row">${n.key === 'partners' ? h`<button class="sheet-n"${ctl}>${name}${C.icon('plus', 'tog')}</button>` : h`<a href="${u(n.href)}">${name}</a><button class="sheet-t"${ctl} aria-label="${navLabel(n)}: ${s('nav.menu')}">${C.icon('plus', 'tog')}</button>`}</div><div class="sheet-sub" id="sub-${n.key}" hidden>${menuList(n.key)}</div>`}</li>`; })}
   </ul>
