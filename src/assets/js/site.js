@@ -62,6 +62,8 @@ window.CPHpub = function (href) {
   var burger = $('[data-burger]');
   function toggleMenu(v) { body.classList.toggle('menu-open', v); burger.setAttribute('aria-expanded', v ? 'true' : 'false'); if (lenis) { if (v) lenis.stop(); else lenis.start(); } if (!v) burger.focus(); }
   if (burger) burger.addEventListener('click', function () { toggleMenu(!body.classList.contains('menu-open')); });
+  var sheetT = $$('[data-sheet-t]');
+  sheetT.forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('aria-expanded') !== 'true'; sheetT.forEach(function (o) { var on = v && o === b; o.setAttribute('aria-expanded', on); d.getElementById(o.getAttribute('aria-controls')).hidden = !on; }); }); });
   $$('.sheet a').forEach(function (a) { a.addEventListener('click', function () { body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); if (lenis) lenis.start(); }); });
 
   /* ---------- Folded blocks: a link to one, or to something inside it, opens it ---------- */

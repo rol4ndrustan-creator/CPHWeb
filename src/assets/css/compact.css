@@ -364,3 +364,9 @@ body:has(.bw, .bw-locs) [data-fab] { display: none; }
 .ih-sec .grp-card { overflow: hidden; } .ih-sec .grp-card .ig-pic { margin-top: -16px; } @media (min-width: 760px) { .ih-sec .grp-card .ig-pic { margin: -20px -22px 0; } }
 @media (max-width: 599px) { .lp:has(+ section .dw-stage) .lp-pics { display: none; } }
 @media (min-width: 700px) and (max-width: 999px) { .fg-c { grid-template-columns: 1fr; } .ih-sec .grp-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* Phone menu: the name is a link, the plus opens the list */
+.sheet-row { display: flex; align-items: stretch; } .sheet-row > a, .sheet-n { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0; background: none; border: 0; color: #fff; text-align: left; text-decoration: none; font: 600 1.125rem/1.2 var(--f-display); cursor: pointer; }
+.sheet-t { flex: none; width: 56px; display: grid; place-items: center end; padding: 0; background: none; border: 0; border-left: 1px solid var(--line-d); color: #fff; cursor: pointer; } .sheet-row .tog { transition: transform .3s; } .sheet-row [aria-expanded="true"] .tog { transform: rotate(45deg); }
+.sheet-list .cur .sheet-row { box-shadow: inset 3px 0 var(--red); padding-left: 12px; } .sheet-sub[hidden] { display: none; } .sheet button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .sheet-row .tog { transition: none; } }

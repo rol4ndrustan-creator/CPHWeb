@@ -113,8 +113,8 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
     await page.locator('[data-burger]').click();
     await expect(sheet).toBeVisible();
-    await sheet.locator('summary').nth(1).click();
-    await expect(sheet.getByRole('link', { name: 'Tires' })).toBeVisible();
+    await sheet.locator('[aria-controls="sub-industries"]').click();
+    await expect(sheet.locator('#sub-industries a').first()).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
   });
@@ -130,7 +130,11 @@ test.describe('navigation', () => {
     expect((await page.locator('.nav-link').allInnerTexts()).map((x) => x.trim())).toEqual(HEADS);
     await expect(page.locator('.nav-link[aria-current]')).toHaveText('Toko & Bengkel');
     for (const n of await page.locator('.mega').evaluateAll((l) => l.map((m) => m.querySelectorAll('a').length))) expect(n).toBeLessThanOrEqual(7);
-    await expect(page.locator('#mega-products a[href$="/products/choose/"]')).toHaveCount(1);
+    // The heading opens the page, so no list repeats it (Roland, 2026-12-31); About is a plain link.
+    expect(await page.locator('.mega').evaluateAll((l) => l.map((m) => [...m.querySelectorAll('a')].map((a) => a.textContent.trim())))).toEqual([['Pilih menurut kebutuhan', 'Cari per unit'], ['Tambang, konstruksi dan alat berat', 'Smelter, pabrik dan pembangkit', 'Transportasi, pelabuhan dan perkebunan'], ['Manajemen ban dan biaya per km', 'Program pelumasan terpadu', 'Inspeksi, studi pabrik dan pelatihan'], ['Semua produk toko', 'Cari per mobil', 'Bengkel Mahaputra']]);
+    for (const [i, re] of [[0, /id\/about\/$/], [1, /id\/products\/$/], [2, /id\/industries\/$/], [3, /id\/services\/$/]]) { await page.goto('id/contact/'); await page.locator('.nav-link').nth(i).click(); await expect(page).toHaveURL(re); }
+    // What left the menu stays one click away on the page itself.
+    for (const [p, list] of [['about/', ['about/network/', 'about/customers/', 'about/awards/']], ['products/', ['products/tires/', 'products/lubricants/', 'products/grease/', 'products/batteries/']], ['about/workshop/', ['about/workshop/locations/', 'about/workshop/booking/']]]) { await page.goto(`id/${p}`); for (const x of list) expect(await page.locator(`main a[href*="/id/${x}"]`).count(), x).toBeGreaterThan(0); }
     // The last drop-down stays on screen; every menu link opens.
     await page.setViewportSize({ width: 1240, height: 900 }); await page.locator('.nav-item').last().hover(); await expect(page.locator('#mega-partners')).toBeVisible();
     // Really on screen, not only "visible" to the browser: the last link is what a pointer would hit.
@@ -139,11 +143,12 @@ test.describe('navigation', () => {
     for (const href of await page.locator('.mega a').evaluateAll((l) => l.map((a) => a.href.split('#')[0]))) expect((await page.request.get(href)).status(), href).toBe(200);
     await page.setViewportSize({ width: 390, height: 700 }); await page.locator('[data-burger]').click();
     expect((await page.locator('.sheet-list > li').allInnerTexts()).map((x) => x.trim())).toEqual(['Beranda', ...HEADS]);
-    // One section open at a time; the locations link opens the locations page.
-    await page.locator('.sheet summary').nth(2).click(); await page.locator('.sheet summary').nth(4).click();
-    await expect(page.locator('.sheet details[open]')).toHaveCount(1);
-    await page.locator('.sheet a[href$="/about/workshop/locations/"]').click();
-    await expect(page).toHaveURL(/about\/workshop\/locations\//); await expect(page.locator('#sheet')).toBeHidden(); await expect(page.locator('.bw-loc')).toHaveCount(5);
+    // One section open at a time; the workshop link and a heading open their pages.
+    await page.locator('[aria-controls="sub-services"]').click(); await page.locator('[aria-controls="sub-partners"]').click();
+    await expect(page.locator('.sheet-sub:visible')).toHaveCount(1);
+    await page.locator('.sheet a[href$="/about/workshop/"]').click();
+    await expect(page).toHaveURL(/about\/workshop\/$/); await expect(page.locator('#sheet')).toBeHidden();
+    await page.locator('[data-burger]').click(); await page.locator('.sheet-row > a').first().click(); await expect(page).toHaveURL(/id\/products\/$/);
   });
 
   test('the language button lists three languages, switches, and closes with Escape', async ({ page }) => {
@@ -171,7 +176,7 @@ test.describe('navigation', () => {
     const sheet = page.locator('#sheet');
     await page.locator('[data-burger]').click();
     await expect(sheet).toBeVisible();
-    await sheet.locator('summary').nth(1).click();
+    await sheet.locator('[aria-controls="sub-products"]').click();
     await expect(page.locator('dialog.sv[open]')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();

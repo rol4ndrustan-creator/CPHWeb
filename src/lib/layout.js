@@ -45,19 +45,15 @@ const SUB = {
 const FINDER = () => require('../pages/retail').hasFinder();
 
 // One short list per heading, shared by the desktop drop-down and the phone menu:
-// groups of [heading or null, [[href, label, icon]]]. Keep each list to about six links.
-const CAT_IC = { tires: 'tyre', lubricants: 'drop', grease: 'cog', batteries: 'battery' };
+// groups of [heading or null, [[href, label, icon]]]. The heading itself is a link, so a list never repeats its page;
+// a heading without a list (About) is a plain link.
 const MENU = {
-  about: () => [[null, SUB.about()]],
-  products: () => [[null, [...categories.map((c) => [`products/${c.slug}/`, L(c.name), CAT_IC[c.slug]]), ['products/', s('nav.allProducts'), 'grid'], ['products/choose/', s('nav.chooseNeed'), 'check'], ['machines/', s('nav.findMachine'), 'truck']]]],
-  industries: () => [[null, [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name), g.icon]), ['industries/', s('nav.allIndustries'), 'grid']]]],
-  services: () => [[null, [...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name), g.icon]), ['services/', s('nav.allServices'), 'grid']]]],
-  partners: () => [
-    [s('nav.partners'), [['about/retail/', s('nav.shopHub'), 'box'], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort'), 'search']] : [])]],
-    [s('nav.workshop'), [['about/workshop/', s('nav.wsAll'), 'wrench'], ['about/workshop/locations/', s('nav.wsLoc'), 'pin'], ['about/workshop/booking/', s('nav.wsBook'), 'clipboard']]],
-  ],
+  products: () => [[null, [['products/choose/', s('nav.chooseNeed'), 'check'], ['machines/', s('nav.findMachine'), 'truck']]]],
+  industries: () => [[null, IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name), g.icon])]],
+  services: () => [[null, SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name), g.icon])]],
+  partners: () => [[null, [['about/retail/', s('nav.shopHub'), 'box'], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort'), 'search']] : []), ['about/workshop/', s('nav.workshop'), 'wrench']]]],
 };
-const menuList = (key) => MENU[key]().map(([head, items]) => h`<div>${head ? h`<p class="menu-h">${head}</p>` : ''}<ul${items.some((x) => x[1].length > 24) ? raw(' class="one"') : ''}>${items.map(([href, label, ic]) => h`<li><a href="${u(href)}">${ic ? C.icon(ic) : ''}<span>${label}</span></a></li>`)}</ul></div>`);
+const menuList = (key) => MENU[key]().map(([head, items]) => h`<div>${head ? h`<p class="menu-h">${head}</p>` : ''}<ul${raw(' class="one"')}>${items.map(([href, label, ic]) => h`<li><a href="${u(href)}">${ic ? C.icon(ic) : ''}<span>${label}</span></a></li>`)}</ul></div>`);
 
 // Breadcrumb data for search engines, read from the breadcrumb on the page unless the page gives its own.
 const crumbLd = (body, path, own) => {
@@ -80,9 +76,9 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
     <a class="logo" href="${u('')}" aria-label="PT Catur Putraharmonis, ${s('nav.home')}"><img src="${ctx.asset('img/cph-logo.webp')}" alt="PT Catur Putraharmonis" width="380" height="223"><span class="logo-t" aria-hidden="true"><b>PT Catur Putraharmonis</b><small>${s('nav.since')}</small></span></a>
     <nav class="nav" aria-label="Main">
       <ul class="nav-list">
-        ${NAV.map((n) => h`<li class="nav-item" data-mega>
-          <a class="nav-link" href="${u(n.href)}"${n.key === section || (n.match || []).includes(section) ? raw(' aria-current="page"') : ''}${raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`)}>${navLabel(n)}${C.icon('chev')}</a>
-          <div class="mega" id="mega-${n.key}">${menuList(n.key)}</div>
+        ${NAV.map((n) => h`<li class="nav-item"${MENU[n.key] ? raw(' data-mega') : ''}>
+          <a class="nav-link" href="${u(n.href)}"${n.key === section || (n.match || []).includes(section) ? raw(' aria-current="page"') : ''}${MENU[n.key] ? raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`) : ''}>${navLabel(n)}${MENU[n.key] ? C.icon('chev') : ''}</a>
+          ${MENU[n.key] ? h`<div class="mega" id="mega-${n.key}">${menuList(n.key)}</div>` : ''}
         </li>`)}
       </ul>
     </nav>
@@ -98,7 +94,9 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
 <div class="sheet" id="sheet" data-sheet>
   <ul class="sheet-list">
     <li${section === 'home' ? raw(' class="cur"') : ''}><a href="${u('')}">${C.icon('home', 'lead')}<span>${s('nav.home')}</span></a></li>
-    ${NAV.map((n) => { const cur = n.key === section || (n.match || []).includes(section) ? raw(' class="cur"') : ''; return h`<li${cur}><details name="sheet"><summary>${C.icon(n.icon, 'lead')}<span>${navLabel(n)}</span>${C.icon('plus', 'tog')}</summary><div class="sheet-sub">${menuList(n.key)}</div></details></li>`; })}
+    ${NAV.map((n) => { const cur = n.key === section || (n.match || []).includes(section) ? raw(' class="cur"') : ''; const name = h`${C.icon(n.icon, 'lead')}<span>${navLabel(n)}</span>`; const ctl = raw(` type="button" data-sheet-t aria-expanded="false" aria-controls="sub-${n.key}"`);
+      // The name opens the page, the plus opens the list; shops and workshop share a heading but no page, so there the whole row opens the list.
+      return h`<li${cur}>${!MENU[n.key] ? h`<a href="${u(n.href)}">${name}</a>` : h`<div class="sheet-row">${n.key === 'partners' ? h`<button class="sheet-n"${ctl}>${name}${C.icon('plus', 'tog')}</button>` : h`<a href="${u(n.href)}">${name}</a><button class="sheet-t"${ctl} aria-label="${navLabel(n)}: ${s('nav.menu')}">${C.icon('plus', 'tog')}</button>`}</div><div class="sheet-sub" id="sub-${n.key}" hidden>${menuList(n.key)}</div>`}</li>`; })}
   </ul>
   <div class="sheet-foot">${C.waBtn(`${s('nav.talk')} · ${wa.display}`, wa.msg.general(path))}</div>
 </div>`;

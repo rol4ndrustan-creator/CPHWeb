@@ -93,6 +93,7 @@ function allBrowser(items) {
     <p class="actions"><button type="button" class="btn btn-line" data-clear><span>${t('btn.clear')}</span></button>${C.waBtn(t('wa.availability'), wa.link([t('msg.hello'), t('msg.availability'), '', `${t('msg.page')}: ${ctx.pub('products/')}`]), 'wa')}</p>
   </div>
   <p class="px-foot small"><a href="${ctx.url(require('./choose').ROOT)}"><b>${L(require('./choose').X.h1)}</b></a> ${require('./choose').NEEDS.map((n) => h`<a href="${ctx.url(require('./choose').pathOf(n))}">${L(n.h1)}</a>`)}</p>
+  ${linkLine(s('nav.products'), [...categories.map((x) => [ctx.url(`products/${x.slug}/`), L(x.name)]), [ctx.url('machines/'), s('nav.findMachine')]])}
   <p class="px-foot small"><b>${L(PX.brandPages)}:</b> ${B.SLUGS.map((b) => h`<a href="${ctx.url(B.pathOf(b))}">${C.brandName(b)}</a>`)}<span class="muted">${t('catalog.notStock')}</span></p>
 </div></section>`;
 }
