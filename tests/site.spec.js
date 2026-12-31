@@ -119,24 +119,24 @@ test.describe('navigation', () => {
     await expect(sheet).toBeHidden();
   });
 
-  test('five short menus, one language button, and the header fits', async ({ page }) => {
+  test('five short menus and the news link, one language button, and the header fits', async ({ page }) => {
     const HEADS = ['Tentang CPH', 'Produk', 'Industri', 'Layanan', 'Toko & Bengkel'];
     for (const lang of ['id', 'en', 'zh-cn']) for (const width of [1240, 1366, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 }); await page.goto(`${lang}/about/workshop/`);
-      const r = await page.evaluate(() => { const q = (x) => document.querySelector(x).getBoundingClientRect(); return { logo: q('.hdr .logo').right, l: q('.nav-list').left, r: q('.nav-list').right, act: q('.hdr-act').left, end: q('.hdr-act').right, w: q('.hdr-in').right }; });
-      expect(r.logo, `${lang} ${width}`).toBeLessThanOrEqual(r.l); expect(r.r, `${lang} ${width}`).toBeLessThanOrEqual(r.act); expect(r.end, `${lang} ${width}`).toBeLessThanOrEqual(r.w + 1);
+      const r = await page.evaluate(() => { const q = (x) => document.querySelector(x).getBoundingClientRect(); return { hit: [...document.querySelectorAll('.nav-link')].filter((e, i, a) => i && e.getBoundingClientRect().left < a[i - 1].getBoundingClientRect().right).length, logo: q('.hdr .logo').right, l: q('.nav-list').left, r: q('.nav-list').right, act: q('.hdr-act').left, end: q('.hdr-act').right, w: q('.hdr-in').right }; });
+      expect(r.hit, `${lang} ${width}`).toBe(0); expect(r.logo, `${lang} ${width}`).toBeLessThanOrEqual(r.l); expect(r.r, `${lang} ${width}`).toBeLessThanOrEqual(r.act); expect(r.end, `${lang} ${width}`).toBeLessThanOrEqual(r.w + 1);
     }
     await page.goto('id/about/workshop/');
-    expect((await page.locator('.nav-link').allInnerTexts()).map((x) => x.trim())).toEqual(HEADS);
+    expect((await page.locator('.nav-link').allInnerTexts()).map((x) => x.trim())).toEqual([...HEADS, 'Kabar terbaru']);
     await expect(page.locator('.nav-link[aria-current]')).toHaveText('Toko & Bengkel');
     for (const n of await page.locator('.mega').evaluateAll((l) => l.map((m) => m.querySelectorAll('a').length))) expect(n).toBeLessThanOrEqual(7);
     // The heading opens the page, so no list repeats it (Roland, 2026-12-31); About is a plain link.
     expect(await page.locator('.mega').evaluateAll((l) => l.map((m) => [...m.querySelectorAll('a')].map((a) => a.textContent.trim())))).toEqual([['Pilih menurut kebutuhan', 'Cari per unit'], ['Tambang, konstruksi dan alat berat', 'Smelter, pabrik dan pembangkit', 'Transportasi, pelabuhan dan perkebunan'], ['Manajemen ban dan biaya per km', 'Program pelumasan terpadu', 'Inspeksi, studi pabrik dan pelatihan'], ['Semua produk toko', 'Cari per mobil', 'Bengkel Mahaputra']]);
-    for (const [i, re] of [[0, /id\/about\/$/], [1, /id\/products\/$/], [2, /id\/industries\/$/], [3, /id\/services\/$/]]) { await page.goto('id/contact/'); await page.locator('.nav-link').nth(i).click(); await expect(page).toHaveURL(re); }
+    for (const [i, re] of [[0, /id\/about\/$/], [1, /id\/products\/$/], [2, /id\/industries\/$/], [3, /id\/services\/$/], [5, /id\/whats-new\/$/]]) { await page.goto('id/contact/'); await page.locator('.nav-link').nth(i).click(); await expect(page).toHaveURL(re); }
     // What left the menu stays one click away on the page itself.
     for (const [p, list] of [['about/', ['about/network/', 'about/customers/', 'about/awards/']], ['products/', ['products/tires/', 'products/lubricants/', 'products/grease/', 'products/batteries/']], ['about/workshop/', ['about/workshop/locations/', 'about/workshop/booking/']]]) { await page.goto(`id/${p}`); for (const x of list) expect(await page.locator(`main a[href*="/id/${x}"]`).count(), x).toBeGreaterThan(0); }
     // The last drop-down stays on screen; every menu link opens.
-    await page.setViewportSize({ width: 1240, height: 900 }); await page.locator('.nav-item').last().hover(); await expect(page.locator('#mega-partners')).toBeVisible();
+    await page.setViewportSize({ width: 1240, height: 900 }); await page.locator('.nav-item[data-mega]').last().hover(); await expect(page.locator('#mega-partners')).toBeVisible();
     // Really on screen, not only "visible" to the browser: the last link is what a pointer would hit.
     await expect.poll(() => page.locator('#mega-partners a').last().evaluate((x) => { const r = x.getBoundingClientRect(); return x.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
     expect(await page.locator('#mega-partners').evaluate((e) => e.getBoundingClientRect().right)).toBeLessThanOrEqual(1240);

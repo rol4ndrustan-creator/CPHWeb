@@ -70,7 +70,7 @@ const langSwitch = (path) => h`<ul class="lang" aria-label="Language">
 // Header: one small button with the current language; the other languages open below it.
 const langMenu = (path) => h`<details class="lang-m" data-lang-m><summary aria-label="${s('nav.lang')}: ${t('lang.short')}">${t('lang.short')}${C.icon('chev')}</summary>${langSwitch(path)}</details>`;
 
-// What's New is the last line of the phone menu, under Shops & Workshop (Roland, 2026-12-31); the laptop menu keeps its five headings.
+// What's New is the last item of the phone and laptop menus, after Shops & Workshop (Roland, 2026-12-31).
 const isNews = (path) => path.startsWith('whats-new/');
 const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')}</a>
 <header class="hdr" data-hdr>
@@ -79,9 +79,10 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
     <nav class="nav" aria-label="Main">
       <ul class="nav-list">
         ${NAV.map((n) => h`<li class="nav-item"${MENU[n.key] ? raw(' data-mega') : ''}>
-          <a class="nav-link" href="${u(n.href)}"${n.key === section || (n.match || []).includes(section) ? raw(' aria-current="page"') : ''}${MENU[n.key] ? raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`) : ''}>${navLabel(n)}${MENU[n.key] ? C.icon('chev') : ''}</a>
+          <a class="nav-link" href="${u(n.href)}"${!isNews(path) && (n.key === section || (n.match || []).includes(section)) ? raw(' aria-current="page"') : ''}${MENU[n.key] ? raw(` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${n.key}"`) : ''}>${navLabel(n)}${MENU[n.key] ? C.icon('chev') : ''}</a>
           ${MENU[n.key] ? h`<div class="mega" id="mega-${n.key}">${menuList(n.key)}</div>` : ''}
         </li>`)}
+        <li class="nav-item"><a class="nav-link" href="${u('whats-new/')}"${isNews(path) ? raw(' aria-current="page"') : ''}>${s('nav.news')}</a></li>
       </ul>
     </nav>
     <div class="hdr-act">
