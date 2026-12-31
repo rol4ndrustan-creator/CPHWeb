@@ -1,5 +1,6 @@
 // Catalogue filters: search, checkbox facets, URL state (?q=&brand=a,b), live count,
-// empty state and a slide-in drawer on small screens. Without JS every product is listed.
+// empty state, a slide-in drawer on small screens and paging (first PAGE matches, then
+// "show more"). Without JS every product is listed.
 (function () {
   'use strict';
   var root = document.querySelector('[data-catalog]');
@@ -16,21 +17,39 @@
   var drawer = root.querySelector('[data-filters]');
   var opener = root.querySelector('[data-filters-open]');
   var boxes = $$('[data-filters] input[type=checkbox]');
+  // Paging: long grids show PAGE cards, then a button adds PAGE more. Filters and search reset it.
+  var cols = (getComputedStyle(grid).gridTemplateColumns || '').split(' ').filter(Boolean).length || 4;
+  var PAGE = Math.max(12, Math.min(24, cols * 3)), limit = PAGE;
+  var LBL = { id: 'Tampilkan {n} lagi', en: 'Show {n} more', zh: '再显示 {n} 个' }[(document.documentElement.lang || 'id').slice(0, 2)] || 'Show {n} more';
+  var more = null;
+  if (cards.length > Math.max(24, PAGE + 8)) {
+    more = document.createElement('p'); more.className = 'pg-more';
+    more.innerHTML = '<button type="button" class="btn btn-line"><span></span></button>';
+    grid.parentNode.insertBefore(more, grid.nextSibling);
+    more.querySelector('button').addEventListener('click', function () {
+      var first = cards.filter(function (c) { return c._ok && c.hidden; })[0];
+      limit += PAGE; apply(false, true);
+      if (first) { var a = first.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+    });
+  }
 
   function selected() {
     var sel = {};
     boxes.forEach(function (i) { if (i.checked) (sel[i.name] = sel[i.name] || []).push(i.value); });
     return sel;
   }
-  function apply(push) {
+  function apply(push, keep) {
+    if (!keep) limit = PAGE;
     var sel = selected(); var keys = Object.keys(sel);
     var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var n = 0;
     cards.forEach(function (c) {
       var ok = keys.every(function (k) { var have = c._f[k] || []; return sel[k].some(function (v) { return have.indexOf(v) > -1; }); })
         && terms.every(function (w) { return c._t.indexOf(w) > -1; });
-      c.hidden = !ok; if (ok) n++;
+      c._ok = ok; if (ok) n++;
+      c.hidden = !ok || (more && n > limit);
     });
+    if (more) { var left = n - Math.min(n, limit); more.hidden = left <= 0; more.querySelector('span').textContent = LBL.replace('{n}', Math.min(left, PAGE)); }
     countEl.textContent = (keys.length || terms.length) ? tpl.replace('{n}', n) : '';
     empty.hidden = n > 0; grid.hidden = n === 0;
     var nSel = keys.reduce(function (a, k) { return a + sel[k].length; }, 0);

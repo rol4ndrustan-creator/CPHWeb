@@ -17,17 +17,19 @@ const tile = (p, i, hidden = false) => h`<li class="tr-tile"${hidden ? raw(' ari
 
 const gallery = () => h`<div class="tr-gal" id="trophies">
   <div class="tr-head"><h3 class="h-m">${s('about.trophyH')}</h3><p class="muted">${s('about.trophyLead')}</p></div>
-  <ul class="tr-grid">${PHOTOS.map((p, i) => tile(p, i))}</ul>
+  <ul class="tr-grid">${PHOTOS.slice(0, 12).map((p, i) => tile(p, i))}</ul>
+  <details class="tr-all"><summary>${s('about.trophyAll', { n: PHOTOS.length })}</summary><ul class="tr-grid">${PHOTOS.slice(12).map((p, i) => tile(p, i + 12))}</ul></details>
 </div>`;
 
-const strip = () => {
+const strip = (extra = '') => {
   const list = PHOTOS.slice(0, 14);
   return h`<section class="sec tr-sec" aria-labelledby="tr-h"><div class="wrap tr-top">
-  <div><p class="idx rv">${s('home.awK')}</p><h2 class="h-l rv" id="tr-h">${s('home.awH')}</h2></div>
+  <div><p class="idx rv">03 · ${s('home.awK')}</p><h2 class="h-l rv" id="tr-h">${s('home.awH')}</h2></div>
   <div class="tr-stat rv"><b>${AWARDS.length}</b><span>${s('about.awStat1')}</span><p>${s('home.awLead', { a: Math.min(...YEARS), b: Math.max(...YEARS) })}</p>
   <a class="link" href="${ctx.url('about/')}#awards">${s('about.awAll')}${C.icon('arrow')}</a></div>
 </div>
 <div class="tr-track"><ul class="tr-row">${list.map((p, i) => tile(p, i))}${list.map((p, i) => tile(p, i, true))}</ul></div>
+${extra}
 </section>`;
 };
 

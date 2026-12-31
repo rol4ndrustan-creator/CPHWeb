@@ -75,7 +75,7 @@ function chapters() {
     return out.map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
   };
   return h`<section class="sec dark" aria-labelledby="prod-h"><div class="wrap">
-  ${C.sectionHead(s('home.productsH'), s('home.productsLead'), { href: u('products/'), label: s('nav.allProducts') }, '02 · ' + s('nav.products'))}
+  ${C.sectionHead(s('home.productsH'), s('home.productsLead'), { href: u('products/'), label: s('nav.allProducts') }, '01 · ' + s('nav.products'))}
   <div class="ptabs" role="tablist" aria-label="${s('nav.products')}" data-ptabs>${categories.map((c, i) => h`<button type="button" class="ptab" role="tab" id="pt-${c.slug}" aria-controls="pp-${c.slug}" aria-selected="${i ? 'false' : 'true'}"${i ? raw(' tabindex="-1"') : ''}><img src="${catImg(c.slug)}" alt="" loading="lazy"><span><strong${i === 0 ? raw(' id="prod-h"') : ''}>${L(c.name)}</strong></span></button>`)}</div>
   ${categories.map((c, i) => h`<div class="ppanel" role="tabpanel" id="pp-${c.slug}" aria-labelledby="pt-${c.slug}">
     <div class="ppanel-head"><p>${blurbs[c.slug]}</p><p class="ppanel-meta"><span>${brandsOf(c.slug).join(' · ')}</span>${C.btn(s('home.viewRange'), u(`products/${c.slug}/`), 'line', 'arrow')}</p></div>
@@ -84,44 +84,37 @@ function chapters() {
 </div></section>`;
 }
 
-function industriesSwitch() {
+// Industries and technical services in one band: two scannable columns, each row links on.
+function fieldBand() {
   const G = IG.GROUPS.map((g) => ({ g, list: g.industries.map((x) => industries.find((y) => y.slug === x)) }));
-  return h`<section class="sec" aria-labelledby="ind-h"><div class="wrap">
-  ${C.sectionHead(s('home.industriesH'), s('home.industriesLead'), null, '03 · ' + s('nav.industries'), 'ind-h')}
-  <div class="ind-switch" data-ind>
-    <ul class="ind-list ind-list-g">${G.map(({ g, list }, n) => h`<li><a href="${u(`industries/${g.slug}/`)}" data-ind-key="${n}"${n === 0 ? raw(' class="on"') : ''}><strong class="tc">${L(g.name)}</strong><small>${list.map((i) => L(i.name)).join(' · ')}</small>${C.icon('arrow')}</a></li>`)}</ul>
-    <div class="ind-stage" data-grow aria-hidden="true">${G.map(({ g, list }, n) => h`<figure class="${n === 0 ? 'on' : ''}" data-ind-fig="${n}">${C.img((list.map((i) => C.stock(`ind-${i.slug}`)).find(Boolean) || { src: list[0].photo }).src, '')}<figcaption><b class="tc">${L(g.toolH)}</b><p>${L(g.lead)}</p></figcaption></figure>`)}</div>
+  return h`<section class="sec graphite grain fb-sec" aria-labelledby="fb-h"><div class="wrap">
+  ${C.sectionHead(s('home.fieldH'), s('home.fieldLead'), null, '02 · ' + s('nav.indsvc'), 'fb-h')}
+  <div class="fb">
+    <div class="fb-col"><h3 class="fb-k">${s('nav.industries')}</h3>
+      <ul class="fb-list">${G.map(({ g, list }) => h`<li><a href="${u(`industries/${g.slug}/`)}"><span class="fb-ph">${C.img((list.map((i) => C.stock(`ind-${i.slug}`)).find(Boolean) || { src: list[0].photo }).src, '', { sizes: '96px' })}</span><span><strong class="tc">${L(g.name)}</strong><small>${list.map((i) => L(i.name)).join(' · ')}</small></span>${C.icon('arrow')}</a></li>`)}</ul>
+      <p class="fb-more"><a class="link" href="${u('industries/')}">${s('nav.industries')}${C.icon('arrow')}</a></p></div>
+    <div class="fb-col"><h3 class="fb-k">${s('nav.services')}</h3>
+      <ul class="fb-list">${SG.GROUPS.map((g, n) => h`<li><a href="${u(`services/${g.slug}/`)}"><span class="fb-n">0${n + 1}</span><span><strong class="tc">${L(g.name)}</strong><small>${g.services.map((x) => L(services.find((y) => y.slug === x).name)).join(' · ')}</small></span>${C.icon('arrow')}</a></li>`)}</ul>
+      <p class="fb-more"><a class="link" href="${u('services/')}">${s('nav.allServices')}${C.icon('arrow')}</a></p></div>
   </div>
 </div></section>`;
 }
 
-function support() {
-  return h`<section class="sec graphite grain" aria-labelledby="sup-h"><div class="wrap support support-g">
-  <div>
-    <p class="idx rv">04 · ${s('nav.services')}</p>
-    <h2 id="sup-h" class="h-l rv" style="margin:20px 0 24px;max-width:15ch">${s('home.supportH')}</h2>
-    <p class="lede rv rv-d1">${s('home.supportLead')}</p>
-    <p style="margin-top:32px" class="rv"><a class="link" href="${u('services/')}">${s('nav.allServices')}${C.icon('arrow')}</a></p>
-  </div>
-  <ol class="svc-groups">${SG.GROUPS.map((g, n) => h`<li class="rv rv-d${n + 1}"><a href="${u(`services/${g.slug}/`)}">
-    <span class="n">0${n + 1}</span>
-    <span><strong class="tc">${L(g.name)}</strong><small>${g.services.map((x) => L(services.find((y) => y.slug === x).name)).join(' · ')}</small><em>${C.icon(g.tool === 'request' ? 'chat' : 'gauge')}${g.tool === 'request' ? s('svc.reqBtn') : s('svc.toolBtn')}</em></span>
-    ${C.icon('arrow')}</a></li>`)}</ol>
-</div></section>`;
-}
-
-function brandWall() {
-  const order = ['mobil', 'westlake', 'maxam', 'hankook', 'dunlop', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'mrf', 'apollo', 'exxonmobil'];
-  const list = order.map((slug) => brands.find((b) => b.slug === slug) || (slug === 'exxonmobil' ? null : null)).filter(Boolean);
-  return h`<section class="sec white" aria-labelledby="br-h"><div class="wrap">
-  ${C.sectionHead(s('home.brandsH'), s('home.brandsLead'), null, '05 · ' + s('home.brandsH'), 'br-h')}
-  <ul class="brand-wall rv">${list.map((b) => h`<li><small>${b.categories.map((c) => L(categories.find((x) => x.slug === c).name)).join(' / ')}</small>${b.logo ? C.img(b.logo, b.name) : h`<span class="wm">${b.name}</span>`}</li>`)}</ul>
-</div></section>`;
+// Brand logos and customer logos, appended to the awards band so all proof sits in one place.
+function proofRows() {
+  const order = ['mobil', 'westlake', 'maxam', 'hankook', 'dunlop', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'mrf', 'apollo'];
+  const list = order.map((slug) => brands.find((b) => b.slug === slug)).filter((b) => b && b.logo);
+  const all = clients.groups.flatMap((g) => g.items);
+  return h`<div class="wrap pr">
+  <div class="pr-row"><h3 class="pr-k">${s('home.brandsH')}</h3><ul class="pr-brands">${list.map((b) => h`<li>${C.img(b.logo, b.name, { sizes: '120px' })}</li>`)}</ul></div>
+  <div class="pr-row"><h3 class="pr-k">${s('home.clientsH')}</h3><div class="marquee pr-cl"><div class="marquee-row">${[...all, ...all].map((c, i) => h`<span${i >= all.length ? raw(' aria-hidden="true"') : ''}>${C.img(c.logo, i >= all.length ? '' : c.name)}</span>`)}</div></div>
+    <p class="pr-note"><a class="link" href="${u('about/customers/')}">${s('home.clientsLink')}${C.icon('arrow')}</a> <span>${s('common.logoNote')}</span></p></div>
+</div>`;
 }
 
 function network() {
   return h`<section class="sec dark" aria-labelledby="net-h"><div class="wrap">
-  ${C.sectionHead(s('home.networkH'), s('home.networkLead'), { href: u('about/network/'), label: s('nav.network') }, '06 · ' + s('nav.network'), 'net-h')}
+  ${C.sectionHead(s('home.networkH'), s('home.networkLead'), { href: u('about/network/'), label: s('nav.network') }, '04 · ' + s('nav.network'), 'net-h')}
   <div class="net" data-net>
     ${networkMap(branches, { id: 'home-map' })}
     <ul class="branch-list">${branches.map((b) => h`<li><button type="button" data-branch="${b.slug}">${C.img(b.photos[0].src.replace('.webp', ''), '', { sizes: '80px' })}<span><strong>${b.city}</strong><span>${L(b.role)}</span></span><b>${b.area.value ? `${fmt(b.area.value)} m²` : ''}</b></button></li>`)}</ul>
@@ -129,22 +122,11 @@ function network() {
 </div></section>`;
 }
 
-function clientWall() {
-  const all = clients.groups.flatMap((g) => g.items);
-  const half = Math.ceil(all.length / 2);
-  const row = (items, rev) => h`<div class="marquee"><div class="marquee-row${rev ? ' rev' : ''}">${[...items, ...items].map((c, i) => h`<span${i >= items.length ? raw(' aria-hidden="true"') : ''}>${C.img(c.logo, i >= items.length ? '' : c.name)}</span>`)}</div></div>`;
-  return h`<section class="sec light2" aria-labelledby="cl-h">
-  <div class="wrap">${C.sectionHead(s('home.clientsH'), s('home.clientsLead'), { href: u('about/customers/'), label: s('home.clientsLink') }, '07 · ' + s('nav.customers'), 'cl-h')}</div>
-  ${row(all.slice(0, half), false)}${row(all.slice(half), true)}
-  <div class="wrap"><p class="small muted" style="margin-top:20px">${s('common.logoNote')}</p></div>
-</section>`;
-}
-
 module.exports = () => [{
   path: '',
   html: page({
     title: s('home.title'), description: s('home.desc'), path: '', section: 'home', hero: true,
-    body: h`${hero()}${story()}${chapters()}${industriesSwitch()}${support()}${require('../lib/trophies').strip()}${brandWall()}${network()}${clientWall()}`,
+    body: h`${hero()}${chapters()}${fieldBand()}${require('../lib/trophies').strip(proofRows())}${network()}`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

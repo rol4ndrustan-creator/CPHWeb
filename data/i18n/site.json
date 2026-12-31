@@ -351,6 +351,16 @@
    "id": "Diakui mitra merek",
    "en": "Recognised by our brand partners",
    "zh": "品牌合作伙伴认可"
+  },
+  "fieldH": {
+   "id": "Industri dan Layanan Teknis",
+   "en": "Industries and Technical Services",
+   "zh": "服务行业与技术服务"
+  },
+  "fieldLead": {
+   "id": "Tiga kelompok industri dengan kebutuhan berbeda, dan tim teknis yang turun ke site untuk ban dan pelumasnya.",
+   "en": "Three industry groups with different needs, and a technical team that works on site on their tyres and lubricants.",
+   "zh": "三大行业群体各有不同需求，我们的技术团队到现场为其轮胎和润滑油提供支持。"
   }
  },
  "about": {
@@ -797,6 +807,21 @@
     "en": "Cost per km",
     "zh": "每公里成本"
    }
+  },
+  "awMore": {
+   "id": "+{n} lainnya",
+   "en": "+{n} more",
+   "zh": "另外 {n} 项"
+  },
+  "trophyAll": {
+   "id": "Lihat semua {n} foto",
+   "en": "See all {n} photos",
+   "zh": "查看全部 {n} 张照片"
+  },
+  "awOthers": {
+   "id": "Mitra dan lembaga lain",
+   "en": "Other partners and institutions",
+   "zh": "其他合作方与机构"
   }
  },
  "common": {
