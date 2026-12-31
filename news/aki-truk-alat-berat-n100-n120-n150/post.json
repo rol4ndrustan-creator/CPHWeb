@@ -1,0 +1,93 @@
+{
+  "status": "published",
+  "date": "2026-12-31",
+  "category": "guide",
+  "place": "",
+  "title": {
+    "id": "Aki Truk dan Alat Berat: N100, N120 dan N150",
+    "en": "Truck and Heavy Equipment Batteries: N100, N120 and N150",
+    "zh": "卡车与工程机械蓄电池：N100、N120 与 N150"
+  },
+  "summary": {
+    "id": "N100 berkapasitas 100 Ah, N120 120 Ah dan N150 150 Ah, semuanya 12 volt. Lihat ukuran, CCA, volume accu zuur dan cara memilih yang benar.",
+    "en": "N100 is 100 Ah, N120 is 120 Ah and N150 is 150 Ah, all 12 volts. See the sizes, CCA, acid volume and how to choose the right one.",
+    "zh": "N100 为100 Ah，N120 为120 Ah，N150 为150 Ah，均为12伏。查看尺寸、CCA、电解液容量和选择方法。"
+  },
+  "body": {
+    "id": "Angka pada kode N menunjukkan kapasitasnya. N100 berarti 100 Ah, N120 berarti 120 Ah, dan N150 berarti 150 Ah. Ketiganya aki 12 volt.\n\n## Perbandingan ukuran\n| | N100 | N120 | N150 |\n| Kode JIS | 95E41R | 115F51 | 145G51 |\n| Kapasitas | 100 Ah | 120 Ah | 150 Ah |\n| Panjang × lebar × tinggi | 410 × 176 × 213 mm | 505 × 182 × 213 mm | 508 × 222 × 213 mm |\n| CCA, Incoe Premium | 537 | 669 | 791 |\n| CCA, Incoe MF | 600 | 815 | 980 |\n| Berat, Incoe MF | 25 kg | 31,4 kg | 38 kg |\n| Accu zuur, GS Astra konvensional | 7,8 liter | 9,9 liter | 12 liter |\n\nSeri lain dengan kode yang sama bisa memiliki CCA dan berat berbeda. Tinggi di tabel belum termasuk kepala aki.\n\n## Aki truk 12 volt atau 24 volt?\nSetiap aki tetap 12 volt. Banyak truk besar dan alat berat memakai sistem 24 volt, yaitu dua aki 12 volt yang disambung seri. Cek label unit sebelum memasang, dan ganti kedua aki sekaligus dengan tipe yang sama.\n\n## Memilih pengganti\n- Cocokkan kode, panjang, lebar dan tinggi dengan dudukan aki\n- Cocokkan posisi kutub positif dan negatif\n- Pilih CCA yang sama atau lebih besar daripada aki lama\n- Pilih aki basah kalau perawatan rutin tersedia, atau MF kalau unit sulit dijangkau\n\n## Kapan aki perlu diperiksa\nStarter yang berat pada pagi hari adalah tanda awal. Periksa dulu kepala aki yang berjamur, kabel yang longgar dan pengisian alternator. Aki baru pun akan cepat lemah kalau pengisiannya bermasalah.\n\nPakai kacamata dan sarung tangan saat menangani accu zuur, dan jauhkan dari api. Serahkan aki bekas ke pengumpul resmi.",
+    "en": "The number in an N code shows the capacity. N100 means 100 Ah, N120 means 120 Ah and N150 means 150 Ah. All three are 12-volt batteries.\n\n## Sizes compared\n| | N100 | N120 | N150 |\n| JIS code | 95E41R | 115F51 | 145G51 |\n| Capacity | 100 Ah | 120 Ah | 150 Ah |\n| Length × width × height | 410 × 176 × 213 mm | 505 × 182 × 213 mm | 508 × 222 × 213 mm |\n| CCA, Incoe Premium | 537 | 669 | 791 |\n| CCA, Incoe MF | 600 | 815 | 980 |\n| Weight, Incoe MF | 25 kg | 31.4 kg | 38 kg |\n| Acid, GS Astra conventional | 7.8 litres | 9.9 litres | 12 litres |\n\nOther series with the same code can have a different CCA and weight. The height excludes the terminals.\n\n## 12 or 24 volts?\nEach battery is 12 volts. Many large trucks and heavy machines use a 24-volt system: two 12-volt batteries connected in series. Check the unit's label before fitting, and replace both batteries together with the same type.\n\n## Choosing a replacement\n- Match the code, length, width and height to the battery tray\n- Match the position of the positive and negative terminals\n- Choose the same CCA as the old battery, or higher\n- Choose a wet battery where regular care is available, or MF where the unit is hard to reach\n\n## When to check the battery\nSlow cranking in the morning is an early sign. First check for corroded terminals, loose cables and poor alternator charging. Even a new battery weakens quickly if the charging is faulty.\n\nWear goggles and gloves when handling battery acid, and keep it away from flames. Hand used batteries to a licensed collector.",
+    "zh": "N 型号中的数字表示容量：N100 为100 Ah，N120 为120 Ah，N150 为150 Ah，均为12伏蓄电池。\n\n## 规格对比\n| | N100 | N120 | N150 |\n| JIS 型号 | 95E41R | 115F51 | 145G51 |\n| 容量 | 100 Ah | 120 Ah | 150 Ah |\n| 长 × 宽 × 高 | 410 × 176 × 213 mm | 505 × 182 × 213 mm | 508 × 222 × 213 mm |\n| CCA，Incoe Premium | 537 | 669 | 791 |\n| CCA，Incoe MF | 600 | 815 | 980 |\n| 重量，Incoe MF | 25 kg | 31.4 kg | 38 kg |\n| 电解液，GS Astra 传统型 | 7.8升 | 9.9升 | 12升 |\n\n相同型号的其他系列，CCA 和重量可能不同。表中高度不含端子。\n\n## 12伏还是24伏？\n每只蓄电池都是12伏。许多大型卡车和工程机械采用24伏系统，即两只12伏蓄电池串联。安装前请查看设备标签，并用同一型号同时更换两只。\n\n## 如何选择替换品\n- 型号、长、宽、高与蓄电池托架匹配\n- 正负极位置一致\n- CCA 不低于旧蓄电池\n- 能定期保养时可选加液式，设备不易接近时可选免维护（MF）\n\n## 什么时候需要检查\n早晨启动无力是早期信号。请先检查端子腐蚀、线缆松动和发电机充电情况。如果充电有问题，新蓄电池也会很快亏电。\n\n处理电解液时请佩戴护目镜和手套，并远离火源。废旧蓄电池应交给有资质的回收单位。"
+  },
+  "photos": [
+    {
+      "f": "p-1.jpg",
+      "s": "p-1-s.jpg",
+      "w": 1600,
+      "h": 900,
+      "alt": {
+        "id": "Aki Incoe untuk kendaraan berat",
+        "en": "Incoe heavy-duty batteries",
+        "zh": "Incoe 重型蓄电池"
+      }
+    }
+  ],
+  "ask": {
+    "id": "Saya mencari aki truk atau alat berat. Kode aki lama, tipe unit dan jumlah:",
+    "en": "I am looking for truck or heavy equipment batteries. Old battery code, unit model and quantity:",
+    "zh": "我在寻找卡车或工程机械蓄电池。旧蓄电池型号、设备型号和数量："
+  },
+  "links": [
+    {
+      "p": "products/batteries/95e41/",
+      "t": {
+        "id": "Aki N100 (95E41)",
+        "en": "N100 batteries (95E41)",
+        "zh": "N100 蓄电池（95E41）"
+      }
+    },
+    {
+      "p": "products/batteries/115f51/",
+      "t": {
+        "id": "Aki N120 (115F51)",
+        "en": "N120 batteries (115F51)",
+        "zh": "N120 蓄电池（115F51）"
+      }
+    },
+    {
+      "p": "products/batteries/145g51/",
+      "t": {
+        "id": "Aki N150 (145G51)",
+        "en": "N150 batteries (145G51)",
+        "zh": "N150 蓄电池（145G51）"
+      }
+    },
+    {
+      "p": "about/retail/battery-guide/",
+      "t": {
+        "id": "Panduan aki",
+        "en": "Battery guide",
+        "zh": "蓄电池指南"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "t": {
+        "id": "Katalog GS Astra 2020",
+        "en": "GS Astra catalogue 2020",
+        "zh": "GS Astra 2020年产品目录"
+      },
+      "u": "https://aki.gs-astra.com"
+    },
+    {
+      "t": {
+        "id": "Katalog Incoe 2019",
+        "en": "Incoe catalogue 2019",
+        "zh": "Incoe 2019年产品目录"
+      },
+      "u": "https://www.aki.incoe-astra.com"
+    }
+  ],
+  "created": "2026-12-31T15:32:00.000Z",
+  "updated": "2026-12-31T15:32:00.000Z"
+}

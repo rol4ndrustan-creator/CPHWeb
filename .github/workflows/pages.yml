@@ -30,6 +30,11 @@ jobs:
       - name: Read the commit to publish
         id: src
         run: echo "sha=$(tr -d '[:space:]' < deploy/DEPLOY_SOURCE)" >> "$GITHUB_OUTPUT"
+      # What's New posts, written here by the admin page. Kept aside because the next checkout clears the folder.
+      - name: Keep the news posts
+        run: |
+          mkdir -p "$RUNNER_TEMP/news"
+          if [ -d deploy/news ]; then cp -r deploy/news/. "$RUNNER_TEMP/news/"; fi
       - name: Check out the redesign
         uses: actions/checkout@v4
         with:
@@ -45,6 +50,7 @@ jobs:
         env:
           BASE: /${{ github.event.repository.name }}/
           INDEX: "1"
+          NEWS_DIR: ${{ runner.temp }}/news
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
