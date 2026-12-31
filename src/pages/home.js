@@ -86,7 +86,7 @@ module.exports = () => [{
   path: '',
   html: page({
     title: s('home.title'), description: s('home.desc'), path: '', section: 'home',
-    body: h`<div class="hm"><div class="wrap">${hero()}${story()}${range()}${brandTile()}${awards()}${network()}${customers()}${listTile('ind-h', s('nav.industries'), 'industries/', IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]))}${listTile('svc-h', s('nav.services'), 'services/', SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]))}</div></div>`,
+    body: h`<div class="hm"><div class="wrap">${hero()}${story()}${range()}${brandTile()}${awards()}${network()}${customers()}${listTile('ind-h', s('nav.industries'), 'industries/', IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]).concat([['products/lubricants/power-plant/', s('pw.name')]]))}${listTile('svc-h', s('nav.services'), 'services/', SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]).concat([['about/workshop/', s('nav.workshop')]]))}</div></div>`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

@@ -1,5 +1,5 @@
 // The stage on each industry tab: real machines with our products on them, or a 3D model that turns.
-// Scenes per industry: 'photo:<machine slug>:<model key>' or 'three:<model>'. 3D frames: tools/plant/plant.py and tools/parts.
+// Scenes per industry: 'photo:<machine slug>:<model key>' or 'three:<model>'. 3D frames: tools/plant/plant.py. No 3D tires (owner, 2026-12-31).
 const fs = require('fs'); const path = require('path');
 const { h, raw } = require('./html');
 const ctx = require('./ctx');
@@ -10,14 +10,14 @@ const V = require('./machineview');
 const T = (id, en, zh) => ({ id, en, zh });
 
 const SCENES = {
-  mining: ['photo:wheel-loader', 'three:tire', 'photo:mining-tipper', 'photo:excavator'],
-  construction: ['photo:vibratory-roller', 'photo:motor-grader', 'photo:excavator:caterpillar-320', 'three:tire'],
+  mining: ['photo:wheel-loader', 'photo:mining-tipper', 'photo:excavator'],
+  construction: ['photo:vibratory-roller', 'photo:motor-grader', 'photo:excavator:caterpillar-320'],
   rental: ['photo:mobile-crane', 'photo:car-suv:toyota-hilux', 'photo:excavator:hitachi-zaxis-200'],
   smelters: ['photo:nickel-smelter', 'three:gearbox', 'photo:wheel-loader'],
   manufacturing: ['three:gearbox', 'photo:cargo-truck'],
   power: ['three:turbine', 'three:gearbox'],
   logistics: ['photo:cargo-truck', 'photo:light-truck:fuso-canter-fe-74-fe-shdx', 'photo:intercity-bus'],
-  ports: ['photo:mobile-crane', 'photo:wheel-loader', 'three:tire'],
+  ports: ['photo:mobile-crane', 'photo:wheel-loader'],
   plantation: ['photo:mining-tipper:ud-quester-cwe-280', 'photo:light-truck', 'photo:motor-grader'],
 };
 // at: position of the point on the first, middle and last frame, in % of the picture.
@@ -26,8 +26,6 @@ const THREE = {
     list: [['bearing', T('Bearing turbin uap dan air', 'Steam and hydro turbine bearings', '汽轮机和水轮机轴承'), 'lubricants/mobil-dte-named'], ['oil', T('Sistem sirkulasi oli', 'Circulating oil system', '循环油系统'), 'lubricants/mobil-dte-700'], [null, T('Turbin gas', 'Gas turbine', '燃气轮机'), 'lubricants/mobil-shc-800'], [null, T('Mesin gas (PLTMG)', 'Gas engine', '燃气发动机'), 'lubricants/mobil-pegasus-1107'], [null, T('Genset diesel (PLTD)', 'Diesel genset', '柴油发电机组'), 'lubricants/mobil-delvac-modern-15w-40-super-defense'], [null, T('Kompresor udara', 'Air compressor', '空压机'), 'lubricants/mobil-rarus-shc-1020']] },
   gearbox: { w: 900, h: 576, ic: 'cog', name: T('Gearbox 3D', '3D gearbox', '3D 齿轮箱'), alt: T('Motor listrik dan gearbox dengan tutup atas dibuka', 'Electric motor and gearbox with the top cover removed', '电动机与打开上盖的齿轮箱'),
     list: [['gear', T('Roda gigi tertutup', 'Enclosed gears', '闭式齿轮'), 'lubricants/mobilgear-600-xp'], ['bearing', T('Gearbox beban berat', 'Heavily loaded gearbox', '重载齿轮箱'), 'lubricants/mobil-shc-gear'], ['motor', T('Bearing motor listrik', 'Electric motor bearings', '电机轴承'), 'grease/mobil-polyrex-em'], [null, T('Sistem hidrolik', 'Hydraulic system', '液压系统'), 'lubricants/mobil-dte-20-ultra'], [null, T('Bearing umum pabrik', 'General plant bearings', '工厂通用轴承'), 'grease/mobilith-shc'], [null, T('Kompresor udara', 'Air compressor', '空压机'), 'lubricants/mobil-rarus-shc-1020']] },
-  tire: { w: 760, h: 684, ic: 'gauge', name: T('Ban OTR 3D', '3D OTR tire', '3D 工程轮胎'), alt: T('Ban alat berat dengan tapak dalam', 'Earthmover tire with a deep tread', '深花纹工程机械轮胎'), more: ['products/tires/', 'ind.seeAll'],
-    list: M.PRODUCTS.filter((p) => p.category === 'tires' && p.publish === 'live' && (p.sizes || []).some((z) => /(17\.5|20\.5|23\.5|26\.5|29\.5)R25/.test(z))).slice(0, 3).map((p) => [null, T((p.sizes || []).filter((z) => /R25/.test(z)).slice(0, 2).join(' · '), (p.sizes || []).filter((z) => /R25/.test(z)).slice(0, 2).join(' · '), (p.sizes || []).filter((z) => /R25/.test(z)).slice(0, 2).join(' · ')), p.id]) },
 };
 const AT = require('../../data/stage-points.json');
 const DIR = path.join(__dirname, '../assets/img/parts');
@@ -76,7 +74,7 @@ function spread(pts, ar) {
 const dot = (x, id, on, at, attr = '') => h`<button type="button" class="sg-dot${x.left ? ' l' : ''}" data-pt="${x.n}" aria-controls="${id}-${x.n}" aria-pressed="${String(x.n === on)}" style="left:${at[0]}%;top:${at[1]}%${x.mx || x.my ? `;--mx:${x.mx}px;--my:${x.my}px` : ''}"${attr}><i>${x.n}</i><span${x.dy ? raw(` style="margin-top:${x.dy}px"`) : ''}>${x.cap}</span></button>`;
 
 function three(k, id, path) {
-  const x = THREE[k]; const src = k === 'tire' ? 'otr' : k;
+  const x = THREE[k]; const src = k;
   const pts = x.list.filter(([, , pid]) => M.product(pid)).map(([pt, cap, pid], i) => { const p = M.product(pid); return { n: i + 1, pt, at: pt ? AT[k][pt][1] : null, cap: L(cap), p, href: C.productUrl(p) }; });
   return h`<div class="sg-l"><div class="st-3d" data-turn data-src="${ctx.asset(`img/parts/${src}/`)}" data-nd="${frames(src, 'd')}" data-nm="${frames(src, 'm')}">
     <div class="st-view" style="--ar:${(x.w / x.h).toFixed(3)}">${C.img(`parts/${src}/still`, L(x.alt), { w: x.w, h: x.h, sizes: '(max-width: 960px) 100vw, 55vw' })}<canvas aria-hidden="true" width="${x.w}" height="${x.h}"></canvas>

@@ -115,6 +115,76 @@
    "en": "Mobilube HD 80W-90 Oil for Shops and Workshops",
    "id": "Oli Mobilube HD 80W-90 untuk Toko dan Bengkel",
    "zh": "Mobilube HD 80W-90 齿轮油（门店与维修厂）"
+  },
+  "about/retail/find-by-car/": {
+   "en": "Tire Size, Oil and Battery by Car",
+   "id": "Ukuran Ban, Oli dan Aki Menurut Mobil",
+   "zh": "按车型查找轮胎、机油和蓄电池"
+  },
+  "about/retail/dunlop-falken/": {
+   "en": "Dunlop and Falken Car Tires in Makassar",
+   "id": "Ban Mobil dan Motor Dunlop, Falken di Makassar",
+   "zh": "望加锡邓禄普、飞劲轮胎"
+  },
+  "about/retail/hankook-laufenn/": {
+   "en": "Hankook and Laufenn Car Tires in Makassar",
+   "id": "Ban Mobil Hankook dan Laufenn di Makassar",
+   "zh": "望加锡韩泰、Laufenn 轮胎"
+  },
+  "about/retail/michelin/": {
+   "en": "Michelin Motorcycle and Van Tires in Makassar",
+   "id": "Ban Motor dan Van Michelin di Makassar",
+   "zh": "望加锡米其林摩托车及厢式车轮胎"
+  },
+  "about/retail/mobil-1/": {
+   "en": "Mobil 1, Mobil Super and Delvac Oil in Makassar",
+   "id": "Oli Mobil 1, Mobil Super dan Delvac di Makassar",
+   "zh": "望加锡美孚1号、美孚速霸及 Delvac 机油"
+  },
+  "about/retail/gs-astra/": {
+   "en": "GS Astra Car and Motorcycle Batteries in Makassar",
+   "id": "Aki Mobil dan Motor GS Astra di Makassar",
+   "zh": "望加锡 GS Astra 汽车及摩托车蓄电池"
+  },
+  "about/retail/incoe/": {
+   "en": "Incoe Car Batteries in Makassar",
+   "id": "Aki Mobil Incoe di Makassar",
+   "zh": "望加锡 Incoe 汽车蓄电池"
+  },
+  "about/retail/aspira/": {
+   "en": "Aspira Car Parts in Makassar",
+   "id": "Suku Cadang Mobil Aspira di Makassar",
+   "zh": "望加锡 Aspira 汽车配件"
+  },
+  "about/retail/battery-guide/": {
+   "en": "How to Read a Battery Code and Choose the Size",
+   "id": "Cara Membaca Kode Aki dan Memilih Ukurannya",
+   "zh": "如何看懂蓄电池型号并选择尺寸"
+  },
+  "resources/tyres/": {
+   "en": "How to Read a Tire Code and Choose the Size",
+   "id": "Cara Membaca Kode Ban dan Memilih Ukuran",
+   "zh": "如何看懂轮胎代码并选择尺寸"
+  },
+  "resources/oil/": {
+   "en": "What SAE and API on Oil Mean, and How to Choose",
+   "id": "Arti Kode Oli SAE dan API, dan Cara Memilihnya",
+   "zh": "SAE 与 API 机油代码含义及选择方法"
+  },
+  "resources/battery/": {
+   "en": "Car Batteries: Code, Size and Care",
+   "id": "Aki Mobil: Kode, Ukuran dan Perawatan",
+   "zh": "汽车蓄电池：型号、尺寸与保养"
+  },
+  "resources/parts/": {
+   "en": "Choosing Car Parts by Part Number",
+   "id": "Memilih Suku Cadang Mobil dari Nomor Part",
+   "zh": "按零件号选择汽车配件"
+  },
+  "machines/": {
+   "en": "Tires and Oil by Machine: Trucks and Heavy Equipment",
+   "id": "Ban dan Oli Alat Berat dan Truk Menurut Unit",
+   "zh": "按设备选择轮胎和润滑油"
   }
  },
  "descriptions": {

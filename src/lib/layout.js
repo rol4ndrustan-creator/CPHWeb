@@ -39,7 +39,7 @@ const navLabel = (n) => s('nav.' + (n.label || n.key));
 const SB = require('./searchbox');
 const SUB = {
   about: () => [['about/', s('nav.profile')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')]],
-  tools: () => [['machines/', s('nav.findMachine')], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : []), ['resources/inside-the-tire/', s('nav.inside')]],
+  tools: () => [['machines/', s('nav.findMachine')], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort')]] : [])],
 };
 
 const FINDER = () => require('../pages/retail').hasFinder();
@@ -49,15 +49,23 @@ const FINDER = () => require('../pages/retail').hasFinder();
 const CAT_IC = { tires: 'tyre', lubricants: 'drop', grease: 'cog', batteries: 'battery' };
 const MENU = {
   about: () => [[null, SUB.about()]],
-  products: () => [[null, [...categories.map((c) => [`products/${c.slug}/`, L(c.name), CAT_IC[c.slug]]), ['products/', s('nav.allProducts'), 'grid'], ['machines/', s('nav.findMachine'), 'truck']]]],
+  products: () => [[null, [...categories.map((c) => [`products/${c.slug}/`, L(c.name), CAT_IC[c.slug]]), ['products/', s('nav.allProducts'), 'grid'], ['products/choose/', s('nav.chooseNeed'), 'check'], ['machines/', s('nav.findMachine'), 'truck']]]],
   industries: () => [[null, [...IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name), g.icon]), ['industries/', s('nav.allIndustries'), 'grid']]]],
   services: () => [[null, [...SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name), g.icon]), ['services/', s('nav.allServices'), 'grid']]]],
   partners: () => [
     [s('nav.partners'), [['about/retail/', s('nav.shopHub'), 'box'], ...(FINDER() ? [['about/retail/find-by-car/', s('nav.findCarShort'), 'search']] : [])]],
-    [s('nav.workshop'), [['about/workshop/', s('nav.wsAll'), 'wrench'], ['about/workshop/#lokasi', s('nav.wsLoc'), 'pin'], ['about/workshop/#booking', s('nav.wsBook'), 'clipboard']]],
+    [s('nav.workshop'), [['about/workshop/', s('nav.wsAll'), 'wrench'], ['about/workshop/locations/', s('nav.wsLoc'), 'pin'], ['about/workshop/booking/', s('nav.wsBook'), 'clipboard']]],
   ],
 };
 const menuList = (key) => MENU[key]().map(([head, items]) => h`<div>${head ? h`<p class="menu-h">${head}</p>` : ''}<ul${items.some((x) => x[1].length > 24) ? raw(' class="one"') : ''}>${items.map(([href, label, ic]) => h`<li><a href="${u(href)}">${ic ? C.icon(ic) : ''}<span>${label}</span></a></li>`)}</ul></div>`);
+
+// Breadcrumb data for search engines, read from the breadcrumb on the page unless the page gives its own.
+const crumbLd = (body, path, own) => {
+  const m = !own.some((x) => x['@type'] === 'BreadcrumbList') && body.match(/<nav class="crumbs"[\s\S]*?<\/nav>/); if (!m) return [];
+  const text = (x) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+  const list = [...m[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(([, x]) => [text(x), (x.match(/href="([^"#]*)/) || [])[1]]);
+  return [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: href ? ctx.site + href : ctx.abs(path) })) }];
+};
 
 const langSwitch = (path) => h`<ul class="lang" aria-label="Language">
   ${Object.keys(ctx.LANGS).map((l) => h`<li><a href="${ctx.url(path, l)}" hreflang="${ctx.LANGS[l].html}" lang="${ctx.LANGS[l].html}" data-lang-link${l === ctx.lang ? raw(' aria-current="true"') : ''}>${t('lang.short', {}, l)}</a></li>`)}
@@ -154,7 +162,7 @@ ${ctx.lang === 'zh' ? `<link rel="preconnect" href="https://fonts.gstatic.com" c
 <link rel="stylesheet" href="${vAsset('css/compact.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/json" id="search-cfg">${JSON.stringify(SB.cfg()).replace(/</g, '\\u003c')}</script>
-<script type="application/ld+json">${JSON.stringify([org, ...jsonld]).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify([org, ...jsonld, ...crumbLd(String(body), path, jsonld)]).replace(/</g, '\\u003c')}</script>
 </head>
 <body data-lang="${ctx.lang}" data-base="${ctx.base}" data-pub="${ctx.pubBase()}" data-lang-path="${ctx.LANGS[ctx.lang].path}"${hero ? ' data-hero' : ''}${bundle ? ` data-bundle="${ctx.asset(`data/${ctx.lang}.json`)}"` : ''}>
 ${header(section, path)}

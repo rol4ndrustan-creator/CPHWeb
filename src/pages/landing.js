@@ -94,6 +94,7 @@ function areaPage(slug) {
   ${linkLine(s('ar.machinesH'), ms.map((m) => [u(`machines/${m.slug}/`), L(m.name)]))}
   ${linkLine(s('ar.sizesH'), sizes.map((x) => [SZ.href(x), x]))}
   ${linkLine(s('nav.industries'), A.industries.map((x) => [IG.href(x), L(industries.find((i) => i.slug === x).name)]))}
+  ${slug === 'makassar' ? require('./shared').workshopLine() : ''}
   ${linkLine(s('ar.otherH'), Object.keys(AREAS).filter((k) => k !== slug).map((k) => [u(`areas/${k}/`), cityOf(branches.find((x) => x.slug === k))]))}
 </div></section>` }) };
 }

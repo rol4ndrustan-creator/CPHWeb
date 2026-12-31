@@ -86,6 +86,10 @@ const panes = (items, label = '') => {
 };
 // One line of plain links with its label in front.
 const linkLine = (label, links) => (links.length ? h`<p class="px-foot small"><b>${label}:</b> ${links.map(([href, text]) => h`<a href="${href}">${text}</a>`)}</p>` : '');
+// For drivers in Makassar: the workshops that fit what the page sells.
+const workshopLine = () => linkLine(L({ en: 'In Makassar? Have it fitted at Bengkel Mahaputra', id: 'Di Makassar? Pasang di Bengkel Mahaputra', zh: '在望加锡？可到 Mahaputra 汽修厂安装' }), [['about/workshop/', s('nav.wsAll')], ['about/workshop/locations/', s('nav.wsLoc')], ['about/workshop/booking/', s('nav.wsBook')]].map(([a, b]) => [ctx.url(a), b]));
+// Old address that forwards to another page.
+const stub = (path, to, name) => ({ path, stub: true, html: `<!doctype html><html lang="${ctx.LANGS[ctx.lang].html}"><head><meta charset="utf-8"><title>${name} | CPH</title><meta name="robots" content="noindex"><link rel="canonical" href="${ctx.site}${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">${name}</a></p></body></html>` });
 // Small picture tiles in one row: [href, picture, title, note].
 const minis = (title, list) => (list.length ? h`<div class="mn"><h2>${title}</h2><ul>${list.map(([href, pic, name, note]) => h`<li><a href="${href}"><span class="mn-i">${pic}</span><span><b>${name}</b>${note ? h`<small>${note}</small>` : ''}</span></a></li>`)}</ul></div>` : '');
 
@@ -122,4 +126,4 @@ const stack = (html) => raw(String(html).replace(/<table class="([^"]*\b(?:dtab-
   const rows = inner.replace(/(<tbody[^>]*>)([\s\S]*?)(<\/tbody>)/g, (x, a, body, z) => a + body.replace(/<tr\b[\s\S]*?<\/tr>/g, (tr) => { let k = 0; return tr.replace(/<(td|th)\b/g, (c) => `${c} data-l="${head[k++] || ''}"`); }) + z);
   return `<table class="${cls} stk"${rest}>${rows}</table>`;
 }));
-module.exports = { stack, panes, linkLine, minis, pxCatalog, networkMap, EQ_CATS, SERVED, subnav, partnersSubnav, figures, slimHead, moreRow };
+module.exports = { workshopLine, stub, stack, panes, linkLine, minis, pxCatalog, networkMap, EQ_CATS, SERVED, subnav, partnersSubnav, figures, slimHead, moreRow };

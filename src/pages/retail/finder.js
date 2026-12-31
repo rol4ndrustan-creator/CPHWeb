@@ -336,7 +336,7 @@ function findPage() {
   </div>
 </header>`;
   const body = h`${hero}
-<section class="sec sec-tight rt fd-sec" aria-label="${L(F.h1)}"><div class="wrap">${searchTabs(path)}${table()}</div></section>
+<section class="sec sec-tight rt fd-sec" aria-label="${L(F.h1)}"><div class="wrap">${searchTabs(path)}${table()}${require('../shared').workshopLine()}</div></section>
 ${sourceList(['src-mobil-4w-2026', 'src-dunlop-website'])}`;
   return { path, html: page({ title: L(F.h1), description: L(F.lead), path, section: 'partners', body, ctaMsg: wa.link([t('msg.hello'), L(F.askLine), '', pageLine(path)]), scripts: ['retail.js'] }) };
 }

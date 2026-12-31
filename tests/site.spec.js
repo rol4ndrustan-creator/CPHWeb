@@ -129,7 +129,8 @@ test.describe('navigation', () => {
     await page.goto('id/about/workshop/');
     expect((await page.locator('.nav-link').allInnerTexts()).map((x) => x.trim())).toEqual(HEADS);
     await expect(page.locator('.nav-link[aria-current]')).toHaveText('Toko & Bengkel');
-    for (const n of await page.locator('.mega').evaluateAll((l) => l.map((m) => m.querySelectorAll('a').length))) expect(n).toBeLessThanOrEqual(6);
+    for (const n of await page.locator('.mega').evaluateAll((l) => l.map((m) => m.querySelectorAll('a').length))) expect(n).toBeLessThanOrEqual(7);
+    await expect(page.locator('#mega-products a[href$="/products/choose/"]')).toHaveCount(1);
     // The last drop-down stays on screen; every menu link opens.
     await page.setViewportSize({ width: 1240, height: 900 }); await page.locator('.nav-item').last().hover(); await expect(page.locator('#mega-partners')).toBeVisible();
     // Really on screen, not only "visible" to the browser: the last link is what a pointer would hit.
@@ -138,11 +139,11 @@ test.describe('navigation', () => {
     for (const href of await page.locator('.mega a').evaluateAll((l) => l.map((a) => a.href.split('#')[0]))) expect((await page.request.get(href)).status(), href).toBe(200);
     await page.setViewportSize({ width: 390, height: 700 }); await page.locator('[data-burger]').click();
     expect((await page.locator('.sheet-list > li').allInnerTexts()).map((x) => x.trim())).toEqual(['Beranda', ...HEADS]);
-    // One section open at a time; a workshop link closes the menu and lands on the branches.
+    // One section open at a time; the locations link opens the locations page.
     await page.locator('.sheet summary').nth(2).click(); await page.locator('.sheet summary').nth(4).click();
     await expect(page.locator('.sheet details[open]')).toHaveCount(1);
-    await page.locator('.sheet a[href$="#lokasi"]').click();
-    await expect(page.locator('#sheet')).toBeHidden(); await expect(page.locator('#lokasi')).toBeInViewport();
+    await page.locator('.sheet a[href$="/about/workshop/locations/"]').click();
+    await expect(page).toHaveURL(/about\/workshop\/locations\//); await expect(page.locator('#sheet')).toBeHidden(); await expect(page.locator('.bw-loc')).toHaveCount(5);
   });
 
   test('the language button lists three languages, switches, and closes with Escape', async ({ page }) => {
@@ -278,7 +279,7 @@ test.describe('WhatsApp', () => {
   });
 
   test('workshop page: each branch has its own WhatsApp and the planner opens the chosen branch', async ({ page }) => {
-    await page.goto('id/about/workshop/');
+    await page.goto('id/about/workshop/booking/');
     const nums = await page.locator('.ws-loc a[href*="wa.me"]').evaluateAll((a) => a.map((x) => new URL(x.href).pathname));
     expect(nums.length).toBe(5);
     expect(new Set(nums).size).toBe(5);
@@ -292,6 +293,25 @@ test.describe('WhatsApp', () => {
     const u = new URL(await page.evaluate(() => window.__u));
     expect(u.pathname).toBe('/6281524422887');
     expect(u.searchParams.get('text')).toContain('Mahaputra Bandara');
+  });
+
+  test('workshop: about, locations and booking are three pages with their own content', async ({ page }) => {
+    for (const lang of ['id', 'en', 'zh-cn']) {
+      await page.goto(`${lang}/about/workshop/`);
+      expect(await page.locator('.bw-svc li').count()).toBeGreaterThanOrEqual(18); await expect(page.locator('.bw-svc li').last()).toBeVisible();
+      await expect(page.locator('.bw-story ol li')).toHaveCount(5); await expect(page.locator('.bw-why li')).toHaveCount(6); await expect(page.locator('[data-ws-plan]')).toHaveCount(0);
+      await page.goto(`${lang}/about/workshop/locations/`); await expect(page.locator('.bw-loc')).toHaveCount(5);
+      const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText()); expect(ld.filter((x) => x['@type'] === 'AutoRepair').length).toBe(5); expect(ld.filter((x) => x['@type'] === 'BreadcrumbList').length).toBe(1);
+    }
+    await page.goto('id/about/workshop/locations/'); await page.locator('#ws-hertasning a[href*="?ws="]').click();
+    await expect(page.locator('[data-ws-plan] [data-preview]')).toContainText('Mahaputra Hertasning');
+    await page.goto('id/about/workshop/'); await page.locator('.bw-svc a[href*="svc=2"]').click();
+    await expect(page.locator('[data-ws-plan] [data-preview]')).toContainText('Ganti oli');
+  });
+
+  test('no 3D tires: the stages have none and the old page forwards to the tire guide', async ({ page }) => {
+    for (const g of ['mining-construction', 'transport-plantation']) { await page.goto(`id/industries/${g}/`); await expect(page.locator('.stage [data-turn]')).toHaveCount(0); }
+    await page.goto('id/resources/inside-the-tire/'); await expect(page).toHaveURL(/resources\/tyres\//);
   });
 
   test('product message carries brand, model and page URL in the page language', async ({ page }) => {
@@ -506,8 +526,8 @@ test.describe('knowledge and search tabs', () => {
 test.describe('Industry stage', () => {
   test('shows machines with products, switches scenes and turns the 3D model', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('id/industries/mining-construction/#mining');
-    const st = page.locator('#mining .stage'); await st.scrollIntoViewIfNeeded();
+    await page.goto('id/industries/plants-power/#smelters');
+    const st = page.locator('#smelters .stage'); await st.scrollIntoViewIfNeeded();
     await expect(st.locator('[data-scene]:visible .sg-dot')).not.toHaveCount(0);
     await st.locator('[data-st="1"]').click();
     await expect(st.locator('[data-st="1"]')).toHaveAttribute('aria-pressed', 'true');

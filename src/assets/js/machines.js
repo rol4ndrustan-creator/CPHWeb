@@ -81,16 +81,6 @@
     var want = new URLSearchParams(location.search).get('size'), hit = btns.filter(function (b) { return b.getAttribute('data-model') === want; })[0]; if (hit) pick(hit, false);
   });
 
-  /* ---------- Part sequence: pre-rendered frames follow the scroll ---------- */
-  $$('[data-part]').forEach(function (sec) {
-    var c = navigator.connection || {}, steps = $$('[data-step]', sec); if (reduce || c.saveData || /2g/.test(c.effectiveType || '') || !('IntersectionObserver' in w)) return;
-    var cv = $('canvas', sec), g = cv.getContext('2d'), small = w.innerWidth < 760, n = +sec.getAttribute(small ? 'data-nm' : 'data-nd'), dir = sec.getAttribute('data-src') + (small ? 'm/' : 'd/'), im = [], last = -1, ready = false;
-    sec.classList.add('is-live');
-    function draw(i) { while (i > 0 && !(im[i] && im[i].complete && im[i].naturalWidth)) i--; var x = im[i]; if (!x || !x.complete || !x.naturalWidth || i === last) return; last = i; if (cv.width !== x.naturalWidth) { cv.width = x.naturalWidth; cv.height = x.naturalHeight; } g.clearRect(0, 0, cv.width, cv.height); g.drawImage(x, 0, 0); if (!ready) { ready = true; sec.classList.add('is-drawn'); } }
-    function at() { var r = sec.getBoundingClientRect(), run = r.height - w.innerHeight, p = Math.max(0, Math.min(1, -r.top / run)); var t = Math.min(1, p * 1.12); draw(Math.round(t * (n - 1))); var s = t < .06 ? 0 : t < .4 ? (t < .2 ? 0 : 1) : t < .68 ? 1 : t < .84 ? 2 : 3; steps.forEach(function (x, i) { x.classList.toggle('on', i === s); x.classList.toggle('past', i < s); }); }
-    new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); for (var i = 0; i < n; i++) { im[i] = new Image(); im[i].onload = at; im[i].src = dir + (i < 10 ? '0' : '') + i + '.webp'; } w.addEventListener('scroll', at, { passive: true }); at(); }, { rootMargin: '60% 0px' }).observe(sec);
-  });
-
   /* ---------- Industry stage: scenes change on their own until the visitor takes over ---------- */
   var saver = (navigator.connection || {}).saveData;
   // A 3D model as a row of frames: sweeps once when it appears, then follows the slider or a drag.

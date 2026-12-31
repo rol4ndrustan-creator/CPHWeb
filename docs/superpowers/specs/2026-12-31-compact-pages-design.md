@@ -57,3 +57,10 @@ Request: check each page and make it compact and useful like the earlier ones; n
 - Guides and chapters: blocks side by side, or tabs.
 - Aspira: table first, one group at a time.
 - Phones: wide tables become entries; service tabs wrap.
+
+## Corrections after going live (Roland, 2026-12-31)
+
+- The workshop page had become a booking form and lost what the workshops do. Now three pages: about and services, five locations, booking. Compact never means that information disappears from view.
+- Products menu gains "Pilih menurut kebutuhan".
+- 3D tires removed from the industry stages; the 3D tire page forwards to the tire guide.
+- Search: titles for shop lines and guides (`data/seo.json`), breadcrumb data on every page with a breadcrumb, address data for the five workshops, links from related pages to the workshops, power plant oil linked from the homepage.

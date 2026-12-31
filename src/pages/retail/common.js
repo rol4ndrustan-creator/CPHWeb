@@ -105,6 +105,7 @@ const lineCatalog = ({ line, path, h1, lead, tabsList, facets, items, ask, extra
 </header>`;
   const body = h`${require('../shared').pxCatalog({ facets: catFacets(facets, items), cards: items.map(catCard), search: searchPh ? L(searchPh) : t('catalog.search'), ask, note: L(TX.notPromise) })}
 ${extra}
+<div class="wrap ws-line-w">${require('../shared').workshopLine()}</div>
 ${sourcesHtml}`;
   return linePage({ line, path, title: typeof h1 === 'string' ? h1 : L(line.name), description: String(lead).replace(/<[^>]+>/g, ''), headHtml: head, tabsHtml: tabs(line, tabsList, ''), body, ctaMsg: ask, waFab: ask, scripts: ['catalog.js', 'retail.js'] });
 };

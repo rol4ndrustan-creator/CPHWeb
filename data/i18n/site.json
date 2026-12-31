@@ -195,11 +195,6 @@
       "id": "Cari per unit",
       "zh": "按设备查找"
     },
-    "inside": {
-      "en": "Inside the tire (3D)",
-      "id": "Di dalam ban (3D)",
-      "zh": "轮胎内部（3D）"
-    },
     "guidesDocs": {
       "en": "Guides & data sheets",
       "id": "Panduan & data sheet",
@@ -244,6 +239,11 @@
       "en": "Profile and history",
       "id": "Profil dan sejarah",
       "zh": "公司简介与历程"
+    },
+    "chooseNeed": {
+      "en": "Choose by need",
+      "id": "Pilih menurut kebutuhan",
+      "zh": "按需求选择"
     }
   },
   "home": {
@@ -442,25 +442,10 @@
       "id": "Kami memasok tambang, smelter dan armada transportasi dari lima gudang, dengan tim teknis sendiri.",
       "zh": "我们以五座仓库和自有技术团队，为矿山、冶炼厂和运输车队供货。"
     },
-    "partH": {
-      "en": "Inside the Tire",
-      "id": "Di Dalam Ban",
-      "zh": "轮胎内部"
-    },
-    "partLead": {
-      "en": "What you pay for in a 29.5R25 loader tire, layer by layer.",
-      "id": "Apa yang Anda beli pada ban loader 29.5R25, lapis demi lapis.",
-      "zh": "逐层了解一条 29.5R25 装载机轮胎的构造。"
-    },
     "partNote": {
       "en": "3D illustration, not a specific product.",
       "id": "Ilustrasi 3D, bukan produk tertentu.",
       "zh": "3D 示意图，非特定产品。"
-    },
-    "partBtn": {
-      "en": "See tires for loaders",
-      "id": "Lihat ban untuk loader",
-      "zh": "查看装载机轮胎"
     },
     "proofH": {
       "en": "Who Buys From Us, and Who Backs Us",
@@ -3117,56 +3102,6 @@
       "zh": "根据 GAIKINDO 销售数据、望加锡经销网络及苏拉威西镍矿区设备整理。图片来源见图片版权页。"
     }
   },
-  "part": [
-    {
-      "t": {
-        "en": "Tread",
-        "id": "Tapak",
-        "zh": "胎面"
-      },
-      "p": {
-        "en": "Thick rubber lugs take the cuts and the wear. E4/L4 marks a deep tread for rock.",
-        "id": "Lug karet tebal menahan sayatan dan aus. E4/L4 berarti tapak dalam untuk batuan.",
-        "zh": "厚实的胶块承受割伤和磨耗。E4/L4 表示适用于岩石路面的加深花纹。"
-      }
-    },
-    {
-      "t": {
-        "en": "Steel belts",
-        "id": "Sabuk baja",
-        "zh": "钢丝带束层"
-      },
-      "p": {
-        "en": "Crossed steel cords hold the tread flat and slow down punctures.",
-        "id": "Kawat baja bersilang menjaga tapak tetap rata dan menahan tusukan.",
-        "zh": "交叉排列的钢丝帘线使胎面保持平整，并减缓刺穿。"
-      }
-    },
-    {
-      "t": {
-        "en": "Casing",
-        "id": "Karkas",
-        "zh": "胎体"
-      },
-      "p": {
-        "en": "Radial steel cords run from bead to bead and carry the load.",
-        "id": "Kawat baja radial membentang dari bead ke bead dan memikul beban.",
-        "zh": "子午线钢丝帘线从一侧胎圈延伸至另一侧，承受载荷。"
-      }
-    },
-    {
-      "t": {
-        "en": "Liner and bead",
-        "id": "Liner dan bead",
-        "zh": "气密层与胎圈"
-      },
-      "p": {
-        "en": "The liner holds the air. Wound steel wire locks the tire to the rim.",
-        "id": "Liner menahan udara. Lilitan kawat baja mengunci ban ke pelek.",
-        "zh": "气密层保持气压，缠绕钢丝将轮胎固定在轮辋上。"
-      }
-    }
-  ],
   "mc": {
     "remark": {
       "en": "Suggestion only. Check the equipment manual before ordering. CPH is not responsible for selections made from this page.",
@@ -3394,20 +3329,6 @@
         "en": "Pick your machine and see the tires, oils and grease for each point.",
         "id": "Pilih unit Anda, lihat ban, oli dan gemuk untuk tiap titik.",
         "zh": "选择设备，查看各部位适用的轮胎、油品和润滑脂。"
-      }
-    },
-    {
-      "img": "parts/tire/still",
-      "href": "resources/inside-the-tire/",
-      "t": {
-        "en": "Inside the Tire",
-        "id": "Di Dalam Ban",
-        "zh": "轮胎内部"
-      },
-      "p": {
-        "en": "Open a 29.5R25 loader tire in 3D, layer by layer.",
-        "id": "Buka ban loader 29.5R25 dalam 3D, lapis demi lapis.",
-        "zh": "以 3D 方式逐层查看 29.5R25 装载机轮胎。"
       }
     },
     {

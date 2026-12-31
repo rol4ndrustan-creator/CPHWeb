@@ -18,6 +18,10 @@
     if (svc.some(function (x) { return x.hasAttribute('data-tyre'); })) lines.push('', d.tyre);
     return lines.join('\n');
   }
+  // Links from the service list and the locations page choose for the visitor: ?svc=2, ?ws=bandara.
+  var q = new URLSearchParams(location.search), all = f.querySelectorAll('[name=svc]');
+  (q.get('svc') || '').split(',').forEach(function (n) { if (/^\d+$/.test(n) && all[n]) all[n].checked = true; });
+  Array.prototype.forEach.call(f.querySelectorAll('[data-key]'), function (x) { if (x.dataset.key === q.get('ws')) x.querySelector('[name=branch]').checked = true; });
   function draw() { out.textContent = text(); if (picked().length) err.hidden = true; }
   f.addEventListener('input', draw); f.addEventListener('change', draw); draw();
   f.addEventListener('submit', function (e) {
