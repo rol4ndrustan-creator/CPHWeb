@@ -210,58 +210,54 @@ function industryStub(i) {
 function servicesHub() {
   const path = 'services/';
   const S = PG.solutions;
-  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: path }], h1: s('svc.h1'), lead: s('svc.lead'), photo: 'kendari-drum-hall' })}
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('svc.hubIdx'), null, null, '01')}
-  <div class="grp-cards">${GROUPS.map((g, n) => h`<a class="grp-card rv rv-d${n + 1}" href="${u(`services/${g.slug}/`)}">
-    <span class="ch-ic">${C.icon(g.icon)}</span>
-    <h2>${L(g.name)}</h2>
-    <p>${L(g.lead)}</p>
-    <ul>${g.services.map((x) => h`<li>${C.icon('check')}<span>${L(services.find((y) => y.slug === x).name)}</span></li>`)}</ul>
-    <span class="grp-tool">${C.icon(g.tool === 'request' ? 'chat' : 'gauge')}${g.tool === 'request' ? s('svc.reqBtn') : s('svc.toolBtn')}</span>
-    <span class="link">${s('common.learnMore')}${C.icon('arrow')}</span>
-  </a>`)}</div>
-</div></section>
-<section class="sec sec-tight" id="field"><div class="wrap">
-  ${C.fold(s('fr.h'), s('fr.lead'), require('../lib/field').fieldReports())}
-</div></section>
-<section class="sec sec-tight" id="act"><div class="wrap">
-  ${C.fold(s('svc.actH'), s('svc.actLead'), h`<ul class="svc-act">${services.map((x, n) => { const g = GROUPS.find((gg) => gg.services.includes(x.slug)); return h`<li >
+  const PIC = { tires: 'field/tyre-tread-depth', lubrication: 'field/hydro-oil-sample', 'site-support': 'field/hydro-temp-gun' };
+  const rows = Object.entries(REAL).filter(([, r]) => r.proof.money).map(([slug, r]) => ({ slug, pf: r.proof, g: GROUPS.find((gg) => gg.services.includes(slug)) })).sort((x, y) => y.pf.money - x.pf.money);
+  const rp = (m) => { const v = money(m); return `${v.pre}${num(v.v, v.d)}${v.suf}`; };
+  const first1 = 'lubricant-analysis';
+  const unit = (c) => (L(c.u) ? ` ${L(c.u)}` : '');
+  const more = [
+    ['field', s('fr.h'), s('fr.lead'), () => require('../lib/field').fieldReports()],
+    ['act', s('svc.actH'), s('svc.actLead'), () => h`<ul class="svc-act">${services.map((x) => { const g = GROUPS.find((gg) => gg.services.includes(x.slug)); return h`<li>
     <a href="${u(`services/${g.slug}/`)}#${x.slug}">
       <span class="ch-ic">${C.icon(svcIcon[x.slug] || 'wrench')}</span>
       <h3>${L(x.name)}</h3>
       <dl><div><dt>${s('svc.weDo')}</dt><dd>${first(x.expect)}</dd></div><div><dt>${s('svc.youGet')}</dt><dd>${first(x.outputs)}</dd></div></dl>
-    </a></li>`; })}</ul>`)}
-</div></section>
-<section class="sec sec-tight"><div class="wrap">
-  ${C.fold(s('svc.delivH'), s('svc.delivLead'), h`<div class="svc-deliv">${['tire-management', 'lubricant-analysis', 'cost-analysis', 'training'].map((slug) => { const x = services.find((y) => y.slug === slug); const g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="svc-deliv-i rv" href="${u(`services/${g.slug}/`)}#${slug}">
+    </a></li>`; })}</ul>`],
+    ['deliv', s('svc.delivH'), s('svc.delivLead'), () => h`<div class="svc-deliv">${['tire-management', 'lubricant-analysis', 'cost-analysis', 'training'].map((slug) => { const x = services.find((y) => y.slug === slug); const g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="svc-deliv-i" href="${u(`services/${g.slug}/`)}#${slug}">
     <figure class="mock-stage" data-show role="img" aria-label="${s('svc.sample')}: ${L(SHOW[slug].h)}"><div aria-hidden="true">${raw(mocks(slug))}</div></figure>
     <span class="svc-deliv-t"><b>${L(x.name)}</b><span>${all(x.outputs).join(' · ')}</span></span>
   </a>`; })}</div>
-  <p class="small muted" style="margin-top:16px">${s('svc.sampleNote')}</p>`)}
-</div></section>
-<section class="sec" aria-labelledby="save-h"><div class="wrap">
-  ${C.sectionHead(s('svc.saveH'), s('svc.proofNote'), null, '02 · ' + s('svc.proofIdx'), 'save-h')}
-  <div class="est-block">
-    <h3 class="est-h rv">${s('svc.estH')}</h3>
-    <p class="est-lead rv">${s('svc.estLead')}</p>
-    <div class="est-grid">${Object.entries(REAL).filter(([, r]) => r.proof.money).map(([slug, r], k) => { const pf = r.proof, m = money(pf.money), c = pf.cmp, g = GROUPS.find((gg) => gg.services.includes(slug)); return h`<a class="est-i" data-pf href="${u(`services/${g.slug}/`)}#${slug}" style="--i:${k}">
-      <b class="est-n">${countUp(m.v, m.d, m.pre, m.suf)}</b><span class="est-y">${s('svc.pfYear')}</span>
-      <strong>${L(pf.h)}</strong>
-      <span class="est-c">${L(c.l)}: ${num(c.a.v)} → ${num(c.b.v)}${L(c.u) ? ' ' + L(c.u) : ''}</span>
-      <span class="est-go">${L(services.find((y) => y.slug === slug).name)}${C.icon('arrow')}</span>
-    </a>`; })}</div>
+  <p class="small muted" style="margin-top:16px">${s('svc.sampleNote')}</p>`],
+    ['pub', s('svc.pubH'), s('svc.proofNote'), () => h`<h3 class="h-s" style="margin-bottom:14px">${s('svc.saveH')}</h3><ul class="svc-proof">${CASES.map((c) => h`<li><b>${c.stats[0].v}</b><span>${L(c.stats[0].l)}</span><small>${L(c.headline)} · ${c.product}</small></li>`)}</ul>
+  ${require('../lib/cases').caseStudies({ head: false })}`],
+    ['calc', s('svc.calcH'), s('svc.calcLead'), () => h`<p class="actions">${C.btn(s('svc.calcTire'), u('services/tires/') + '#tool', 'red', 'gauge')}${C.btn(s('svc.calcLube'), u('services/lubrication/') + '#tool', 'line', 'drop')}</p>`],
+  ];
+  // Cards, one table of projections with the working beside it, then buttons that each open one block (data-sx, data-mr in site.js).
+  const body = h`${C.pageHead({ crumbs: [{ label: s('nav.services'), href: path }], h1: s('svc.h1'), lead: s('svc.lead') })}
+<section class="sx-sec" aria-label="${s('svc.hubIdx')}"><div class="wrap"><ul class="sx-cards">${GROUPS.map((g) => h`<li><a href="${u(`services/${g.slug}/`)}">
+  ${C.img(PIC[g.slug], '', { sizes: '(max-width: 960px) 110px, 140px' })}
+  <span><b class="tc">${L(g.name)}</b><small>${L(g.lead)}</small><span class="link">${s('common.learnMore')}${C.icon('arrow')}</span></span></a></li>`)}</ul></div></section>
+<section class="sx-sec" aria-labelledby="save-h"><div class="wrap"><div class="sx" data-sx>
+  <div class="sx-l">
+    <h2 id="save-h">${s('svc.tabH')}</h2><p>${s('svc.estLead')}</p>
+    <table><thead><tr><th scope="col">${s('svc.thJob')}</th><th scope="col">${s('svc.thChange')}</th><th scope="col">${s('svc.thFrom')}</th><th scope="col">${s('svc.thYear')}</th></tr></thead>
+    <tbody>${rows.map(({ slug, pf }) => h`<tr data-case="${slug}"${slug === first1 ? raw(' class="on"') : ''}><th scope="row"><button type="button" aria-expanded="${slug === first1}" aria-controls="case-${slug}">${L(pf.h)}</button></th><td>${L(pf.cmp.l)}</td><td><i>${num(pf.cmp.a.v)}</i> → ${num(pf.cmp.b.v)}${unit(pf.cmp)}</td><td>${rp(pf.money)}</td></tr>`)}</tbody></table>
   </div>
-  <div style="margin-top:24px">${C.fold(s('svc.pubH'), null, h`<ul class="svc-proof">${CASES.map((c) => h`<li><b>${c.stats[0].v}</b><span>${L(c.stats[0].l)}</span><small>${L(c.headline)} · ${c.product}</small></li>`)}</ul>
-  ${require('../lib/cases').caseStudies({ head: false })}`)}</div>
-  <div class="svc-calc rv">
-    <div><h3>${s('svc.calcH')}</h3><p>${s('svc.calcLead')}</p></div>
-    <p class="actions">${C.btn(s('svc.calcTire'), u('services/tires/') + '#tool', 'red', 'gauge')}${C.btn(s('svc.calcLube'), u('services/lubrication/') + '#tool', 'line', 'drop')}</p>
-  </div>
-</div></section>
-<section class="sec graphite grain"><div class="wrap two">
-  <div><p class="idx rv">03 · ${s('svc.howH')}</p><h2 class="h-l rv" style="margin:20px 0 24px">${L(S.workflowH)}</h2><p class="lede rv">${L(S.scope)}</p></div>
-  <ol class="steps">${L(S.workflow).map((w) => h`<li class="rv">${w}</li>`)}</ol>
+  <div class="sx-ds">${rows.map(({ slug, pf, g }) => { const c = pf.cmp, max = Math.max(c.a.v, c.b.v); return h`<article class="sx-d${slug === first1 ? ' on' : ''}" id="case-${slug}">
+    <h3>${L(pf.h)}</h3>
+    <p class="sx-n"><b>${rp(pf.money)}</b><span>${s('svc.tabYear')}</span></p>
+    <p class="sx-cl">${L(c.l)}</p>
+    <ul class="sx-bars">${[c.a, c.b].map((x, k) => h`<li${k ? raw(' class="z"') : ''}><span>${L(x.l)}</span><i style="--w:${(x.v / max * 100).toFixed(1)}%"></i><b>${num(x.v)}${unit(c)}</b></li>`)}</ul>
+    <ul class="sx-st">${pf.stats.map((x) => h`<li><b>${num(x.n, x.dec || 0)} ${L(x.u)}</b><span>${L(x.l)}</span></li>`)}</ul>
+    ${pf.note ? h`<p class="sx-src">${L(pf.note)}</p>` : ''}
+    <p class="sx-src">${L(pf.src)}</p>
+    <p><a class="link" href="${u(`services/${g.slug}/`)}#${slug}">${L(services.find((y) => y.slug === slug).name)}${C.icon('arrow')}</a></p>
+  </article>`; })}</div>
+</div></div></section>
+<section class="sx-sec" aria-labelledby="how-h"><div class="wrap sx-how"><div><h2 id="how-h">${L(S.workflowH)}</h2><p>${L(S.scope)}</p></div><ol>${L(S.workflow).map((w) => h`<li>${w}</li>`)}</ol></div></section>
+<section class="sx-sec sx-last" aria-label="${s('svc.moreH')}"><div class="wrap" data-mr>
+  <ul class="mr-b">${more.map(([id, title]) => h`<li><button type="button" aria-expanded="false" aria-controls="${id}"><span class="tc">${title}</span>${C.icon('plus')}</button></li>`)}</ul>
+  ${more.map(([id, title, lead, content]) => h`<div class="mr-p" id="${id}"><h2>${title}</h2><p class="mr-l">${lead}</p>${content()}</div>`)}
 </div></section>`;
   return { path, html: page({ title: s('nav.services'), description: s('svc.lead'), path, section: 'services', body }) };
 }

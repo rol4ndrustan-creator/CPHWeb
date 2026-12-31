@@ -31,22 +31,23 @@ const SERVED = [
 ];
 
 // Network map: Natural Earth coastlines, branch pins, delivery lines from Makassar.
-function networkMap(branches, { id = 'map' } = {}) {
+// `view` sets another crop of the map; `still` gives a picture without controls or caption (home).
+function networkMap(branches, { id = 'map', view = '', still = false } = {}) {
   const { VIEW, X, Y } = geo;
   const hub = branches.find((b) => b.slug === 'makassar');
   const lab = { makassar: [-14, 26, 'end'], kendari: [14, 5, 'start'], palu: [-14, 5, 'end'], morowali: [14, 5, 'start'], jakarta: [0, -18, 'middle'] };
   const cap = { en: 'Branches and warehouses (pins) and markets served by delivery (outlined). Coastlines: Natural Earth.', id: 'Cabang dan gudang (pin) serta wilayah yang dilayani via pengiriman (garis putus). Garis pantai: Natural Earth.', zh: '图钉为分公司及仓库，虚线框为配送覆盖区域。海岸线：Natural Earth。' };
   const curve = (b) => { const x1 = X(hub.lng); const y1 = Y(hub.lat); const x2 = X(b.lng); const y2 = Y(b.lat); const mx = (x1 + x2) / 2; const my = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.18 - 20; return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`; };
   return h`<figure class="map" data-map="${id}">
-  <svg viewBox="0 0 ${VIEW.w} ${VIEW.h}" role="group" aria-labelledby="${id}-cap">
+  <svg viewBox="${view || `0 0 ${VIEW.w} ${VIEW.h}`}"${view ? raw(' preserveAspectRatio="xMidYMid slice"') : ''}${still ? raw(' aria-hidden="true"') : raw(` role="group" aria-labelledby="${id}-cap"`)}>
     ${[106, 110, 114, 118, 122, 126, 130].map((l) => raw(`<line class="grid" x1="${X(l).toFixed(1)}" y1="0" x2="${X(l).toFixed(1)}" y2="${VIEW.h}"/><text class="gt" x="${(X(l) + 4).toFixed(1)}" y="${VIEW.h - 6}">${l}°E</text>`))}
     ${[2, 0, -2, -4, -6, -8].map((l) => raw(`<line class="grid" x1="0" y1="${Y(l).toFixed(1)}" x2="${VIEW.w}" y2="${Y(l).toFixed(1)}"/><text class="gt" x="4" y="${(Y(l) - 4).toFixed(1)}">${l === 0 ? '0°' : `${Math.abs(l)}°${l > 0 ? 'N' : 'S'}`}</text>`))}
     <g>${geo.land().map((p) => raw(`<path class="land${p.home ? ' home' : ''}" d="${p.d}"/>`))}</g>
     ${SERVED.map((m) => raw(`<g><rect class="served" x="${(X(m.lng) - 5).toFixed(1)}" y="${(Y(m.lat) - 5).toFixed(1)}" width="10" height="10" transform="rotate(45 ${X(m.lng).toFixed(1)} ${Y(m.lat).toFixed(1)})"/><text class="served-t" x="${(X(m.lng) + 10).toFixed(1)}" y="${(Y(m.lat) + 3).toFixed(1)}">${m.name}</text></g>`))}
     ${branches.filter((b) => b !== hub).map((b) => raw(`<path class="ln" d="${curve(b)}"/>`))}
-    ${branches.map((b) => { const [dx, dy, an] = lab[b.slug] || [12, 5, 'start']; const x = X(b.lng).toFixed(1); const y = Y(b.lat).toFixed(1); return raw(`<g class="pin${b === hub ? ' hub' : ''}" data-pin="${b.slug}" tabindex="0" role="button" aria-label="${b.city}"><circle class="pulse" cx="${x}" cy="${y}" r="9"/><circle class="dot" cx="${x}" cy="${y}" r="7"/><text x="${(+x + dx).toFixed(1)}" y="${(+y + dy).toFixed(1)}" text-anchor="${an}">${b.city}</text></g>`); })}
+    ${branches.map((b) => { const [dx, dy, an] = lab[b.slug] || [12, 5, 'start']; const x = X(b.lng).toFixed(1); const y = Y(b.lat).toFixed(1); return raw(`<g class="pin${b === hub ? ' hub' : ''}" data-pin="${b.slug}"${still ? '' : ` tabindex="0" role="button" aria-label="${b.city}"`}><circle class="pulse" cx="${x}" cy="${y}" r="9"/><circle class="dot" cx="${x}" cy="${y}" r="7"/><text x="${(+x + dx).toFixed(1)}" y="${(+y + dy).toFixed(1)}" text-anchor="${an}">${b.city}</text></g>`); })}
   </svg>
-  <figcaption id="${id}-cap">${L(cap)}</figcaption>
+  ${still ? '' : h`<figcaption id="${id}-cap">${L(cap)}</figcaption>`}
 </figure>`;
 }
 

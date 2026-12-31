@@ -8,7 +8,7 @@ test.describe('rendering', () => {
       const errors = watchErrors(page);
       await page.goto(`${lang}/`);
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('.hero h1')).toBeVisible();
+      await expect(page.locator('.hm-hero h1')).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('lang', lang === 'zh-cn' ? 'zh-Hans' : lang);
       await page.waitForLoadState('networkidle');
       expect(errors).toEqual([]);
@@ -56,6 +56,42 @@ test.describe('rendering', () => {
     await page.goto('en/about/network/');
     await expect(page.locator('.fac article')).toHaveCount(5);
     expect(await page.locator('.fac').innerText()).not.toMatch(/Ternate/);
+  });
+});
+
+test.describe('compact pages', () => {
+  test('home: logos and awards move by themselves, stop on hover, stand still under reduced motion', async ({ page, browser, baseURL }) => {
+    await page.goto('id/');
+    for (const q of ['.hm-cust .marquee-row', '.hm-aw .tr-row']) {
+      const el = page.locator(q).first(); await el.locator('..').scrollIntoViewIfNeeded(); const x = () => el.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).e);
+      const a = await x(); await page.waitForTimeout(400); expect(await x(), q).not.toBe(a);
+      await el.locator('..').hover(); expect(await el.evaluate((e) => getComputedStyle(e).animationPlayState), q).toBe('paused');
+    }
+    const c = await browser.newContext({ baseURL, reducedMotion: 'reduce' }); const p = await c.newPage(); await p.goto('id/');
+    expect(await p.locator('.hm .marquee-row, .hm .tr-row').evaluateAll((e) => e.filter((x) => x.getAnimations().length).length)).toBe(0); await c.close();
+  });
+
+  test('network: city buttons, pins and links change one panel, and it fits a laptop screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 800 }); await page.goto('en/about/network/');
+    const shown = page.locator('.nx-p:visible'); await expect(shown).toHaveCount(1); await expect(shown).toContainText('Makassar');
+    expect(await page.locator('.nx-tabs').evaluate((e) => e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(800);
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (const k of ['kendari', 'palu', 'morowali', 'jakarta']) { await page.click(`.nx-tabs [data-branch=${k}]`); await expect(shown).toHaveCount(1); await expect(shown).toHaveAttribute('id', `fac-${k}`); expect(Math.abs(await page.evaluate(() => document.documentElement.scrollHeight) - h), k).toBeLessThan(90); }
+    await page.click('.nx-tabs [data-branch=makassar]'); await page.waitForTimeout(900);
+    await page.locator('[data-pin=morowali]').press('Enter'); await expect(shown).toHaveAttribute('id', 'fac-morowali');
+    expect(await shown.locator('a[data-wa]').getAttribute('href')).toContain('Morowali');
+    await page.goto('en/'); await page.click('.hm-net a[href$="#fac-palu"]'); await expect(shown).toHaveAttribute('id', 'fac-palu');
+  });
+
+  test('services: a row shows its working; five buttons each open one block', async ({ page }) => {
+    await page.goto('en/services/'); await expect(page.locator('.sx tbody tr')).toHaveCount(6); await expect(page.locator('.sx')).toContainText('not a measured result');
+    await page.click('[data-case=plant-study] button'); await expect(page.locator('.sx-d:visible')).toHaveCount(1); await expect(page.locator('.sx-d:visible')).toContainText(/electric arc/i);
+    await expect(page.locator('.mr-p:visible')).toHaveCount(0);
+    for (const id of ['field', 'act', 'deliv', 'pub', 'calc']) { await page.click(`[aria-controls=${id}]`); await expect(page.locator('.mr-p:visible')).toHaveCount(1); await expect(page.locator(`#${id}`)).toBeVisible(); }
+    await page.goto('en/services/#pub'); await expect(page.locator('#pub')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto('en/services/'); await expect(page.locator('.sx-d:visible')).toHaveCount(0);
+    await page.click('[data-case=field-support] button'); await expect(page.locator('[data-case=field-support] + .sx-in .sx-d')).toBeVisible();
+    await page.click('[data-case=field-support] button'); await expect(page.locator('.sx-d:visible')).toHaveCount(0);
   });
 });
 

@@ -122,44 +122,39 @@ ${subnav(path)}
 function network() {
   const path = 'about/network/';
   const dir = (b) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(['PT Catur Putraharmonis', ...b.address].join(', '))}`;
-  const body = h`${C.pageHead({ crumbs: crumb(s('nav.network'), path), h1: s('about.networkH1'), lead: s('about.networkIntro'), photo: 'kendari-drum-hall' })}
+  const first = 'makassar';
+  // The map is the page: a pin or a city button changes the panel beside the map (data-nx in site.js).
+  const body = h`<header class="ph nx-ph"><div class="wrap">
+  ${C.crumbs(crumb(s('nav.network'), path))}
+  <div class="nx-hd"><div><h1>${s('about.networkH1')}</h1><p class="lede">${s('about.networkIntro')}</p></div>
+  <ul class="nx-k"><li><b>${branches.length}</b><span>${s('home.f2')}</span></li><li><b>${fmt(area)}+</b><span>${s('home.f3')}</span></li><li><b>${coverage.length}</b><span>${s('about.provinces')}</span></li></ul></div>
+</div></header>
 ${subnav(path)}
-<section class="sec dark"><div class="wrap">
-  <div class="hero-strip" style="margin:0 0 clamp(40px,5vw,72px)">
-    <div><b>${branches.length}</b><span>${s('home.f2')}</span></div>
-    <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
-    <div><b>${coverage.length}</b><span>${s('about.provinces')}</span></div>
-    <div><b>${company.staff.makassar + company.staff.kendari}+</b><span>${s('about.staffNote')}</span></div>
+<section class="nx-sec" aria-label="${s('about.cities')}"><div class="wrap"><div class="nx" data-nx>
+  <div class="nx-map">
+    ${networkMap(branches, { id: 'net-map', view: '300 20 640 369' })}
+    <p class="nx-hint">${s('about.mapHint')}</p>
+    <button type="button" class="nx-west" data-branch="jakarta" aria-pressed="false">${C.icon('arrow')}<span>Jakarta</span></button>
   </div>
-  <div class="net" data-net>
-    ${networkMap(branches, { id: 'net-map' })}
-    <ul class="branch-list">${branches.map((b) => h`<li><button type="button" data-branch="${b.slug}">${C.img(b.photos[0].src.replace('.webp', ''), '', { sizes: '80px' })}<span><strong>${b.city}</strong><span>${L(b.role)}</span></span><b>${b.area.value ? `${fmt(b.area.value)} m²` : ''}</b></button></li>`)}</ul>
-  </div>
-</div></section>
-<section class="sec"><div class="wrap">
-  ${C.sectionHead(s('about.facilities'), null, null, '01')}
-  <div class="fac">${branches.map((b) => h`<article id="fac-${b.slug}" class="rv">
-    <div class="fac-photos${b.photos.length < 3 ? ' two-up' : ''}">${b.photos.slice(0, 3).map((p) => C.img(p.src.replace('.webp', ''), L(p.alt)))}</div>
-    <div class="fac-body">
-      <p class="role">${L(b.role)}</p>
-      <h3>${b.slug === 'jakarta' ? b.city : h`<a href="${u(`areas/${b.slug}/`)}">${b.city}</a>`}</h3>
-      <p class="muted" style="margin:0">${L(b.summary)}</p>
-      <dl>
-        ${b.area.value ? h`<div><dt>${s('about.area')}</dt><dd>${fmt(b.area.value)} m²</dd></div>` : ''}
-        ${company.staff[b.slug] ? h`<div><dt>${s('about.staff')}</dt><dd>${company.staff[b.slug]}</dd></div>` : ''}
-        <div><dt>${s('about.province')}</dt><dd style="font-size:var(--t-l)">${L(b.province)}</dd></div>
-      </dl>
-      <address style="font-style:normal" class="small">${b.address.map((l, i) => h`${i ? raw('<br>') : ''}${l.replace(b.province.en, L(b.province))}`)}</address>
-      <p class="actions" style="margin-top:8px">
-        ${C.waBtn(s('about.contactBranch', { city: b.city }), wa.link([t('msg.hello'), s('about.waBranch', { city: b.city }), '', `${t('msg.page')}: ${ctx.pub(path)}`]), 'red')}
-        <a class="btn btn-line" href="${dir(b)}" target="_blank" rel="noopener">${C.icon('pin')}<span>${s('about.directions')}</span></a>
-      </p>
+  <ul class="nx-tabs">${branches.map((b) => h`<li><button type="button" data-branch="${b.slug}" aria-pressed="${b.slug === first}" aria-controls="fac-${b.slug}"><b>${b.city}</b><span>${L(b.role)}</span></button></li>`)}</ul>
+  <div class="fac nx-panels" aria-live="polite">${branches.map((b) => h`<article id="fac-${b.slug}" class="nx-p${b.slug === first ? ' on' : ''}">
+    <div class="nx-pics${b.photos.length < 3 ? ' two' : ''}">${b.photos.slice(0, 3).map((p) => C.img(p.src.replace('.webp', ''), L(p.alt), { sizes: '(max-width: 960px) 60vw, 300px' }))}</div>
+    <div class="nx-b">
+      <h2>${b.slug === 'jakarta' ? b.city : h`<a href="${u(`areas/${b.slug}/`)}">${b.city}</a>`}</h2>
+      <p class="muted">${L(b.role)} · ${L(b.province)}</p>
+      <div class="nx-f">
+        ${b.area.value ? h`<p><b>${fmt(b.area.value)} m²</b><span>${s('about.area')}</span></p>` : ''}
+        ${company.staff[b.slug] ? h`<p><b>${company.staff[b.slug]}</b><span>${s('about.staff')}</span></p>` : ''}
+        <address>${b.address.map((l, i) => h`${i ? raw('<br>') : ''}${l.replace(b.province.en, L(b.province))}`)}</address>
+      </div>
+      <p>${L(b.summary)}</p>
+      <p class="actions">${C.waBtn(s('about.contactBranch', { city: b.city }), wa.link([t('msg.hello'), s('about.waBranch', { city: b.city }), '', `${t('msg.page')}: ${ctx.pub(path)}`]))}<a class="btn btn-line" href="${dir(b)}" target="_blank" rel="noopener">${C.icon('pin')}<span>${s('about.directions')}</span></a></p>
     </div>
   </article>`)}</div>
-</div></section>
-<section class="sec graphite"><div class="wrap two">
-  <div><p class="idx rv">02</p><h2 class="h-l rv" style="margin:20px 0 24px">${s('about.coverageH')}</h2><p class="lede rv">${s('about.coverageNote')}</p></div>
-  <ul class="cov rv">${coverage.map((c) => h`<li><span>${L(c.name)}</span><small class="${c.branches.length ? 'p' : ''}">${c.branches.length ? `${s('about.physical')} · ${c.branches.map((x) => branches.find((b) => b.slug === x).city).join(', ')}` : s('about.served')}</small></li>`)}</ul>
+</div></div></section>
+<section class="nx-cov" aria-labelledby="cov-h"><div class="wrap">
+  <div><h2 id="cov-h">${s('about.coverageH')}</h2><p>${s('about.coverageNote')}</p></div>
+  <ul>${coverage.map((c) => h`<li${c.branches.length ? raw(' class="y"') : ''}><b>${L(c.name)}</b><span>${c.branches.length ? c.branches.map((x) => branches.find((b) => b.slug === x).city).join(', ') : s('about.served')}</span></li>`)}</ul>
 </div></section>`;
   return { path, html: page({ title: s('about.networkH1'), description: s('about.networkIntro'), path, section: 'about', body }) };
 }

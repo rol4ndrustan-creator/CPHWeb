@@ -110,8 +110,8 @@ test.describe('home', () => {
     await page.goto('en/about/awards/'); expect(await page.locator('#awards .aw-card').count()).toBeGreaterThan(5);
   });
   test('home opens with the company, then what it sells; the tools sit on Resources', async ({ page }) => {
-    await page.goto('en/'); await expect(page.locator('.hero')).toContainText('PT Catur Putraharmonis');
-    const order = await page.locator('main > section').evaluateAll((e) => e.map((x) => x.getAttribute('aria-labelledby')));
+    await page.goto('en/'); await expect(page.locator('.hm-hero')).toContainText('PT Catur Putraharmonis');
+    const order = await page.locator('.hm section').evaluateAll((e) => e.map((x) => x.getAttribute('aria-labelledby')));
     expect(order.slice(0, 2)).toEqual(['hero-h', 'story-h']); expect(await page.locator('[data-part], .tools3, main [data-search]').count()).toBe(0);
     await page.goto('en/resources/');
     const hrefs = await page.locator('.tools3 a').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(3);

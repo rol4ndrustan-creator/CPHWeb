@@ -1,4 +1,4 @@
-// Homepage V3.
+// Homepage: a mosaic of tiles (2026-12-31).
 const { h, raw } = require('../lib/html');
 const ctx = require('../lib/ctx');
 const { L, s } = require('../lib/i18n');
@@ -6,14 +6,13 @@ const C = require('../lib/components');
 const { page, catImg } = require('../lib/layout');
 const { networkMap } = require('./shared');
 const categories = require('../../data/categories.json');
-const industries = require('../../data/industries.json');
 const SG = require('../lib/svcgroups');
 const IG = require('../lib/indgroups');
-const services = require('../../data/services.json');
 const branches = require('../../data/branches.json');
 const brands = require('../../data/brands.json');
 const clients = require('../../data/clients.json');
-const company = require('../../data/company.json');
+const wa = require('../lib/wa');
+const TR = require('../lib/trophies');
 const products = require('../../data/products.json').filter((p) => p.publish === 'live');
 
 const u = (p) => ctx.url(p);
@@ -21,89 +20,73 @@ const area = branches.reduce((a, b) => a + (b.area.value || 0), 0);
 const fmt = (n) => n.toLocaleString(ctx.lang === 'id' ? 'id-ID' : 'en-US');
 const brandsOf = (cat) => [...new Set(products.filter((p) => p.category === cat).map((p) => C.brandName(p.brand)))];
 
-// The company opens the page: its name, its own warehouse, what it sells.
-function hero() {
-  return h`<section class="hero hc" aria-labelledby="hero-h">
-<div class="hc-bg" aria-hidden="true">${C.img('makassar-drum-aisle', '', { eager: true, sizes: '100vw' })}</div>
-<div class="wrap hc-in">
-  <p class="hc-name">PT Catur Putraharmonis</p>
-  <h1 id="hero-h">${s('home.h1')}</h1>
-  <p class="lede">${s('home.lead2')}</p>
-  <div class="actions">${C.btn(s('home.btnProducts'), u('products/'), 'red', 'arrow')}${C.btn(s('nav.about'), u('about/'), 'line')}</div>
-</div>
-<div class="wrap"><div class="hero-strip n4">
-  <div><b>1972</b><span>${s('home.f1')}</span></div>
-  <div><b>${branches.length}</b><span>${s('home.f2')}</span></div>
-  <div><b>${fmt(area)}+</b><span>${s('home.f3')}</span></div>
-  <div><b>${company.recognition.items.reduce((n, r) => n + r.awards.length, 0)}</b><span>${s('home.f4')}</span></div>
-</div></div></section>`;
-}
+// One mosaic: each block is a tile, so the whole offer fits in about two screens.
+// The company comes first: its name over its own warehouse, then its building.
+const hero = () => h`<section class="hm-t hm-hero" aria-labelledby="hero-h">
+  ${C.img('makassar-drum-aisle', '', { eager: true, sizes: '(max-width: 960px) 100vw, 66vw' })}
+  <div class="hm-hero-in">
+    <p class="hm-name">PT Catur Putraharmonis</p>
+    <h1 id="hero-h">${s('home.h1')}</h1>
+    <p class="hm-lead">${s('home.lead2')}</p>
+    <p class="actions">${C.btn(s('home.btnProducts'), u('products/'), 'red', 'arrow')}${C.waBtn('WhatsApp', wa.msg.general(''))}</p>
+  </div>
+</section>`;
 
-function story() {
-  return h`<section class="sec" aria-labelledby="story-h"><div class="wrap who">
-  <figure>${C.img('cph-mahaputra-frontage', s('home.signAlt'), { sizes: '(max-width: 900px) 100vw, 620px' })}</figure>
+const story = () => h`<section class="hm-t hm-story" aria-labelledby="story-h">
+  <figure>${C.img('cph-mahaputra-frontage', s('home.signAlt'), { sizes: '(max-width: 960px) 100vw, 460px' })}</figure>
   <div>
-    <h2 id="story-h" class="h-l">${s('home.storyH')}</h2>
-    <p>${s('home.storyP')}</p>
-    <p style="margin-top:14px"><a class="link" href="${u('about/')}">${s('nav.about')}${C.icon('arrow')}</a></p>
+    <h2 id="story-h">${s('home.storyH')}</h2>
+    <p>${s('home.storyS')}</p>
+    <p><a class="link" href="${u('about/')}">${s('nav.about')}${C.icon('arrow')}</a></p>
+    <ul class="hm-facts"><li><b>1972</b><span>${s('home.f1')}</span></li><li><b>${branches.length}</b><span>${s('home.f2')}</span></li><li><b>${fmt(area)}+</b><span>${s('home.f3')}</span></li></ul>
   </div>
-</div></section>`;
-}
+</section>`;
 
-// Four product groups with their brands, then the brand logos.
-function range() {
-  return h`<section class="sec white" aria-labelledby="prod-h"><div class="wrap">
-  ${C.sectionHead(s('home.productsH'), s('home.productsLead'), { href: u('products/'), label: s('nav.allProducts') }, null, 'prod-h')}
-  <ul class="lp-cats">${categories.map((c) => h`<li><a href="${u(`products/${c.slug}/`)}"><img src="${catImg(c.slug)}" alt="" loading="lazy"><span><b class="tc">${L(c.name)}</b><small>${brandsOf(c.slug).join(', ')}</small></span></a></li>`)}</ul>
-  <h3 class="h-m br-h">${s('home.brandsH')}</h3>
-  ${brandWall()}
-</div></section>`;
-}
+const range = () => h`<section class="hm-range" aria-labelledby="prod-h"><h2 id="prod-h" class="sr-only">${s('home.productsH')}</h2>
+  <ul>${categories.map((c) => h`<li><a class="hm-t hm-cat" href="${u(`products/${c.slug}/`)}"><span><b class="tc">${L(c.name)}</b><small>${brandsOf(c.slug).join(', ')}</small></span><img src="${catImg(c.slug)}" alt="" loading="lazy"></a></li>`)}</ul>
+</section>`;
 
-// Industries and services in one block; their own pages hold the detail.
-function serve() {
-  const col = (title, href, all, rows) => h`<div><h3 class="h-s">${title}</h3><ul class="lp-list">${rows.map(([to, name, small]) => h`<li><a href="${to}"><b class="tc">${name}</b><span>${small}</span></a></li>`)}</ul><p><a class="link" href="${u(href)}">${all}${C.icon('arrow')}</a></p></div>`;
-  return h`<section class="sec" aria-labelledby="serve-h"><div class="wrap">
-  <h2 id="serve-h" class="h-l">${s('home.serveH')}</h2>
-  <div class="lp-two">
-    ${col(s('nav.industries'), 'industries/', s('nav.allIndustries'), IG.GROUPS.map((g) => [u(`industries/${g.slug}/`), L(g.name), g.industries.map((x) => L(industries.find((y) => y.slug === x).name)).join(' · ')]))}
-    ${col(s('nav.services'), 'services/', s('nav.allServices'), SG.GROUPS.map((g) => [u(`services/${g.slug}/`), L(g.name), g.services.map((x) => L(services.find((y) => y.slug === x).name)).join(' · ')]))}
-  </div>
-</div></section>`;
-}
-
-function brandWall() {
-  const order = ['mobil', 'westlake', 'maxam', 'hankook', 'dunlop', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'mrf', 'apollo', 'exxonmobil'];
-  const list = order.map((slug) => brands.find((b) => b.slug === slug) || (slug === 'exxonmobil' ? null : null)).filter(Boolean);
-  return h`<ul class="brand-wall rv">${list.map((b) => h`<li><small>${b.categories.map((c) => L(categories.find((x) => x.slug === c).name)).join(' / ')}</small>${b.logo ? C.img(b.logo, b.name) : h`<span class="wm">${b.name}</span>`}</li>`)}</ul>`;
-}
-
-function network() {
-  return h`<section class="sec dark" aria-labelledby="net-h"><div class="wrap">
-  ${C.sectionHead(s('home.networkH'), s('home.networkLead'), { href: u('about/network/'), label: s('nav.network') }, null, 'net-h')}
-  <div class="net" data-net>
-    ${networkMap(branches, { id: 'home-map' })}
-    <ul class="branch-list">${branches.map((b) => h`<li><button type="button" data-branch="${b.slug}">${C.img(b.photos[0].src.replace('.webp', ''), '', { sizes: '80px' })}<span><strong>${b.city}</strong><span>${L(b.role)}</span></span><b>${b.area.value ? `${fmt(b.area.value)} m²` : ''}</b></button></li>`)}</ul>
-  </div>
-</div></section>`;
-}
-
-function clientWall() {
-  const all = clients.groups.flatMap((g) => g.items);
-  const half = Math.ceil(all.length / 2);
-  const row = (items, rev) => h`<div class="marquee"><div class="marquee-row${rev ? ' rev' : ''}">${[...items, ...items].map((c, i) => h`<span${i >= items.length ? raw(' aria-hidden="true"') : ''}>${C.img(c.logo, i >= items.length ? '' : c.name)}</span>`)}</div></div>`;
-  return h`<section class="sec light2" aria-labelledby="cl-h">
-  <div class="wrap">${C.sectionHead(s('home.clientsH'), s('home.clientsLead'), { href: u('about/customers/'), label: s('home.clientsLink') }, null, 'cl-h')}</div>
-  ${row(all.slice(0, half), false)}${row(all.slice(half), true)}
-  <div class="wrap"><p class="small muted" style="margin-top:20px">${s('common.logoNote')}</p></div>
+function brandTile() {
+  const order = ['mobil', 'westlake', 'maxam', 'hankook', 'dunlop', 'michelin', 'maxima', 'gs-astra', 'incoe', 'champoil', 'mrf', 'apollo'];
+  const list = order.map((slug) => brands.find((b) => b.slug === slug)).filter(Boolean);
+  return h`<section class="hm-t hm-brands" aria-labelledby="br-h"><h2 id="br-h">${s('home.brandsH')}</h2>
+  <ul>${list.map((b) => h`<li>${b.logo ? C.img(b.logo, b.name) : h`<b>${b.name}</b>`}</li>`)}</ul>
 </section>`;
 }
+
+const awards = () => h`<section class="hm-t hm-aw" aria-labelledby="aw-h">
+  <div><h2 id="aw-h"><b>${TR.COUNT}</b> <span>${s('about.awStat1')}</span></h2><p><a class="link" href="${u('about/awards/')}">${s('home.awLink')}${C.icon('arrow')}</a></p></div>
+  ${TR.moving()}
+</section>`;
+
+const network = () => h`<section class="hm-t hm-net" aria-labelledby="net-h">
+  ${networkMap(branches, { id: 'home-map', view: '235 62 560 340', still: true })}
+  <h2 id="net-h">${s('home.networkH')}</h2>
+  <ul>${[...branches].sort((a, b) => (b.area.value || 0) - (a.area.value || 0)).map((b) => h`<li><a href="${u('about/network/')}#fac-${b.slug}"><b>${b.city}</b><span>${b.area.value ? `${fmt(b.area.value)} m²` : ''}</span></a></li>`)}</ul>
+  <p><a class="link" href="${u('about/network/')}">${s('nav.network')}${C.icon('arrow')}</a></p>
+</section>`;
+
+function customers() {
+  const all = clients.groups.flatMap((g) => g.items);
+  const n = Math.ceil(all.length / 3);
+  const row = (items, rev) => h`<div class="marquee"><div class="marquee-row${rev ? ' rev' : ''}">${[...items, ...items].map((c, i) => h`<span${i >= items.length ? raw(' aria-hidden="true"') : ''}>${C.img(c.logo, i >= items.length ? '' : c.name)}</span>`)}</div></div>`;
+  return h`<section class="hm-t hm-cust" aria-labelledby="cl-h">
+  <div class="hm-top"><h2 id="cl-h">${s('home.clientsH')}</h2><a class="link" href="${u('about/customers/')}">${s('home.clientsLink')}${C.icon('arrow')}</a></div>
+  ${[0, 1, 2].map((k) => row(all.slice(k * n, (k + 1) * n), k === 1))}
+  <p class="small muted">${s('common.logoNote')}</p>
+</section>`;
+}
+
+const listTile = (id, title, href, rows) => h`<section class="hm-t hm-list" aria-labelledby="${id}">
+  <h2 id="${id}"><a href="${u(href)}">${title}</a></h2>
+  <ul>${rows.map(([to, name]) => h`<li><a href="${u(to)}"><b class="tc">${name}</b>${C.icon('arrow')}</a></li>`)}</ul>
+</section>`;
 
 module.exports = () => [{
   path: '',
   html: page({
-    title: s('home.title'), description: s('home.desc'), path: '', section: 'home', hero: true,
-    body: h`${hero()}${story()}${range()}${network()}${clientWall()}${require('../lib/trophies').strip()}${serve()}`,
+    title: s('home.title'), description: s('home.desc'), path: '', section: 'home',
+    body: h`<div class="hm"><div class="wrap">${hero()}${story()}${range()}${brandTile()}${awards()}${network()}${customers()}${listTile('ind-h', s('nav.industries'), 'industries/', IG.GROUPS.map((g) => [`industries/${g.slug}/`, L(g.name)]))}${listTile('svc-h', s('nav.services'), 'services/', SG.GROUPS.map((g) => [`services/${g.slug}/`, L(g.name)]))}</div></div>`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PT Catur Putraharmonis', url: ctx.abs(''), inLanguage: ctx.LANGS[ctx.lang].html }],
   }),
 }];

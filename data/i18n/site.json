@@ -486,6 +486,11 @@
       "en": "Who we serve and how we help",
       "id": "Siapa yang kami layani dan cara kami membantu",
       "zh": "我们服务的行业与技术支持"
+    },
+    "storyS": {
+      "en": "Started in 1972 as Bengkel Mahaputra, a car workshop in Makassar. Today we supply mines, nickel smelters and logistics fleets.",
+      "id": "Berawal tahun 1972 sebagai Bengkel Mahaputra, bengkel mobil di Makassar. Kini memasok tambang, smelter nikel dan armada logistik.",
+      "zh": "1972年以望加锡的 Mahaputra 汽修厂起步，如今为矿山、镍冶炼厂和物流车队供货。"
     }
   },
   "about": {
@@ -952,6 +957,16 @@
       "en": "{n} more companies and institutions",
       "id": "{n} perusahaan dan lembaga lainnya",
       "zh": "其他 {n} 家企业与机构"
+    },
+    "mapHint": {
+      "en": "Choose a city to see its warehouse",
+      "id": "Pilih kota untuk melihat gudangnya",
+      "zh": "选择城市，查看当地仓库"
+    },
+    "cities": {
+      "en": "CPH locations",
+      "id": "Lokasi CPH",
+      "zh": "CPH 网点"
     }
   },
   "common": {
@@ -1781,6 +1796,41 @@
       "en": "Results reported by ExxonMobil",
       "id": "Hasil yang dilaporkan ExxonMobil",
       "zh": "埃克森美孚报告的成果"
+    },
+    "tabH": {
+      "en": "Projected savings for our customers",
+      "id": "Proyeksi penghematan untuk pelanggan kami",
+      "zh": "为客户测算的预计节省"
+    },
+    "thJob": {
+      "en": "Work",
+      "id": "Pekerjaan",
+      "zh": "项目"
+    },
+    "thChange": {
+      "en": "What changes",
+      "id": "Yang berubah",
+      "zh": "变化内容"
+    },
+    "thFrom": {
+      "en": "Now → target",
+      "id": "Sekarang → target",
+      "zh": "现在 → 目标"
+    },
+    "thYear": {
+      "en": "Projected per year",
+      "id": "Proyeksi per tahun",
+      "zh": "预计每年"
+    },
+    "tabYear": {
+      "en": "projected per year",
+      "id": "proyeksi per tahun",
+      "zh": "预计每年节省"
+    },
+    "moreH": {
+      "en": "More about our services",
+      "id": "Selengkapnya tentang layanan kami",
+      "zh": "更多服务内容"
     }
   },
   "res": {

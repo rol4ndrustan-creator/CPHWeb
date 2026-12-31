@@ -95,26 +95,11 @@ const header = (section, path) => h`<a class="skip" href="#main">${t('nav.skip')
   <div class="sheet-foot">${C.waBtn(`${s('nav.talk')} · ${wa.display}`, wa.msg.general(path))}</div>
 </div>`;
 
-// Closing contact card on every page: three ways to reach CPH, WhatsApp first.
-const cta = (path, msg) => {
-  const link = msg || wa.msg.general(path);
-  const br = require('../../data/branches.json');
-  const company = require('../../data/company.json');
-  return h`<section class="cta" aria-labelledby="cta-h"><div class="wrap"><div class="cta-card rv">
-  <div class="cta-copy">
-    <p class="idx">${s('nav.contact')}</p>
-    <h2 id="cta-h">${s('home.ctaH')}</h2>
-    <p>${s('home.ctaLead')}</p>
-    <ul class="cta-langs" aria-label="WhatsApp"><li>Bahasa Indonesia</li><li>English</li><li>中文</li></ul>
-  </div>
-  <ul class="cta-routes">
-    <li><a class="route route-wa" href="${link}" target="_blank" rel="noopener" data-wa><span class="route-ic">${C.icon('chat')}</span><span><small>WhatsApp</small><strong>${wa.display}</strong></span>${C.icon('arrow')}</a></li>
-    <li><a class="route" href="mailto:${company.email.value}"><span class="route-ic">${C.icon('mail')}</span><span><small>Email</small><strong>${company.email.value}</strong></span>${C.icon('arrow')}</a></li>
-    <li><a class="route" href="${u('about/network/')}"><span class="route-ic">${C.icon('pin')}</span><span><small>${s('nav.network')}</small><strong>${br.map((b) => b.city).join(' · ')}</strong></span>${C.icon('arrow')}</a></li>
-    <li class="cta-note small">${s('common.waNote')}</li>
-  </ul>
-</div></div></section>`;
-};
+// Closing contact bar on every page: WhatsApp first, then email.
+const cta = (path, msg) => h`<section class="cta" aria-labelledby="cta-h"><div class="wrap">
+  <div><h2 id="cta-h">${s('home.ctaH')}</h2><p>${s('home.ctaLead')}</p></div>
+  <p class="cta-b">${C.waBtn(`WhatsApp ${wa.display}`, msg || wa.msg.general(path), 'wa', ` title="${s('common.waNote')}"`)}<a class="btn btn-line" href="mailto:${company.email.value}">${C.icon('mail')}<span>${company.email.value}</span></a></p>
+</div></section>`;
 
 const footer = (path, fab) => h`<footer class="ftr">
   <div class="wrap">
@@ -130,7 +115,6 @@ const footer = (path, fab) => h`<footer class="ftr">
       <nav aria-label="${s('nav.services')}"><h3>${s('nav.services')}</h3><ul>${SG.GROUPS.map((g) => h`<li><a href="${u(`services/${g.slug}/`)}">${L(g.name)}</a></li>`)}<li><a href="${u('services/')}">${s('nav.allServices')}</a></li></ul></nav>
       <nav class="keep" aria-label="${s('nav.resources')}"><h3>${s('nav.resources')}</h3><ul>${[['resources/', s('nav.productGuides')], ...SUB.tools()].map(([href, label]) => h`<li><a href="${u(href)}">${label}</a></li>`)}</ul></nav>
     </div>
-    <div class="ftr-big" aria-hidden="true"></div>
     <div class="ftr-legal">
       <p style="margin:0">&copy; ${new Date().getFullYear()} PT Catur Putraharmonis. ${t('foot.rights')} ${t('foot.brands')} <a href="${u('resources/photo-credits/')}" style="color:inherit">${s('common.photoCredits')}</a></p>
       ${langSwitch(path)}
@@ -167,6 +151,7 @@ ${Object.keys(ctx.LANGS).map((l) => `<link rel="alternate" hreflang="${ctx.LANGS
 ${ctx.lang === 'zh' ? `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="${zhFont}" rel="stylesheet" media="print" onload="this.media='all'">` : ''}
 <link rel="stylesheet" href="${vAsset('css/site.css')}">
 <link rel="stylesheet" href="${vAsset('css/machines.css')}">
+<link rel="stylesheet" href="${vAsset('css/compact.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/json" id="search-cfg">${JSON.stringify(SB.cfg()).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify([org, ...jsonld]).replace(/</g, '\\u003c')}</script>
