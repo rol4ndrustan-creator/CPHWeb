@@ -142,7 +142,7 @@ test.describe('navigation', () => {
     expect(await page.locator('#mega-partners').evaluate((e) => e.getBoundingClientRect().right)).toBeLessThanOrEqual(1240);
     for (const href of await page.locator('.mega a').evaluateAll((l) => l.map((a) => a.href.split('#')[0]))) expect((await page.request.get(href)).status(), href).toBe(200);
     await page.setViewportSize({ width: 390, height: 700 }); await page.locator('[data-burger]').click();
-    expect((await page.locator('.sheet-list > li').allInnerTexts()).map((x) => x.trim())).toEqual(['Beranda', 'Kabar terbaru', ...HEADS]);
+    expect((await page.locator('.sheet-list > li').allInnerTexts()).map((x) => x.trim())).toEqual(['Beranda', ...HEADS, 'Kabar terbaru']);
     await page.locator('.sheet a[href$="/whats-new/"]').click(); await expect(page).toHaveURL(/id\/whats-new\/$/); await page.locator('[data-burger]').click(); await expect(page.locator('.sheet-list > li.cur')).toHaveText(['Kabar terbaru']); await page.goto('id/'); await page.locator('[data-burger]').click();
     // One section open at a time; the workshop link and a heading open their pages.
     await page.locator('[aria-controls="sub-services"]').click(); await page.locator('[aria-controls="sub-partners"]').click();
