@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var REPO = '/repos/rol4ndrustan-creator/CPHWeb', BRANCH = 'claude/cph-v2', ROOT = 'news/', MAX = 8;
-  var CAT = { event: 'Kegiatan', field: 'Kerja lapangan', award: 'Penghargaan', product: 'Produk', notice: 'Pengumuman' }, LANG = ['id', 'en', 'zh'], KEYS = ['title', 'summary', 'body'];
+  var CAT = { event: 'Kegiatan', field: 'Kerja lapangan', award: 'Penghargaan', product: 'Produk', notice: 'Pengumuman', guide: 'Panduan', industry: 'Info industri' }, LANG = ['id', 'en', 'zh'], KEYS = ['title', 'summary', 'body'];
   var $ = function (id) { return document.getElementById(id); }, esc = newsFmt.esc;
   var token = sessionStorage.getItem('cph-news') || '', posts = [], head = '', cur = null, lang = 'id', dirty = false, busy = false, pollId = 0;
 
@@ -113,6 +113,7 @@
     if (fresh && posts.some(function (y) { return y.slug === slug; })) slug = slug.slice(0, 74) + '-' + Date.now().toString(36).slice(-4);
     var clean = function (o) { var r = {}; LANG.forEach(function (l) { if ((o[l] || '').trim()) r[l] = o[l].trim(); }); return r; };
     var post = { status: status, date: x.date, category: x.category, place: x.place, title: clean(x.title), summary: clean(x.summary), body: clean(x.body), photos: x.photos.map(function (q) { var r = { f: q.f, s: q.s, w: q.w, h: q.h }; if (q.alt) r.alt = q.alt; return r; }), created: x.created || rev, updated: rev };
+    ['links', 'sources', 'ask'].forEach(function (k) { if (x[k]) post[k] = x[k]; });
     lock(true); say('Menyimpan… jangan tutup halaman ini.');
     commit((status === 'draft' ? 'Draft: ' : "What's New: ") + slug, slug, x.sha, function () {
       var out = [];

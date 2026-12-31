@@ -1,0 +1,93 @@
+{
+  "status": "published",
+  "date": "2026-12-31",
+  "category": "guide",
+  "place": "",
+  "title": {
+    "id": "Oli Hidrolik Excavator: Beda ISO 46 dan 68",
+    "en": "Excavator Hydraulic Oil: ISO 46 or 68?",
+    "zh": "挖掘机液压油：ISO 46 与 68 的区别"
+  },
+  "summary": {
+    "id": "ISO 68 lebih kental daripada ISO 46. Pilih menurut buku manual dan suhu kerja unit, karena kekentalan yang salah membuat pompa cepat panas atau aus.",
+    "en": "ISO 68 is thicker than ISO 46. Choose by the manual and the operating temperature, because the wrong viscosity makes the pump overheat or wear.",
+    "zh": "ISO 68 比 ISO 46 更稠。请按使用手册和工作温度选择，黏度不当会使液压泵发热或磨损。"
+  },
+  "body": {
+    "id": "Angka 46 dan 68 adalah kelas kekentalan ISO VG, diukur pada suhu 40 °C. Makin besar angkanya, makin kental olinya. Angka ini bukan ukuran mutu, jadi ISO 68 tidak lebih bagus daripada ISO 46.\n\n## Perbedaan ISO 46 dan ISO 68\n| | ISO VG 46 | ISO VG 68 |\n| Kekentalan pada 40 °C | Sekitar 46 cSt | Sekitar 68 cSt |\n| Aliran saat mesin baru hidup | Lebih cepat | Lebih lambat |\n| Lapisan oli saat suhu tinggi | Lebih tipis | Lebih tebal |\n| Contoh produk | Mobil Nuto H 46, DTE 25 Ultra | Mobil Nuto H 68, DTE 26 Ultra |\n\n## Oli hidrolik excavator SAE berapa?\nOli hidrolik industri memakai kelas ISO VG, bukan SAE. Sebagian pabrikan alat berat memang menulis SAE 10W untuk sistem hidroliknya. Itu jenis oli yang berbeda, jadi jangan ditukar hanya karena kekentalannya terlihat mirip.\n\n## Mana yang dipakai?\nBuka tabel pelumas di buku manual unit dan cocokkan dengan suhu di lokasi kerja. Kalau manual mengizinkan keduanya, suhu yang tinggi dan beban berat biasanya mengarah ke kelas yang lebih kental.\n\n- Oli terlalu encer: kebocoran di dalam pompa naik, tenaga berkurang, komponen cepat aus\n- Oli terlalu kental: aliran lambat saat start, pompa kekurangan oli, energi terbuang menjadi panas\n\n## Pilihan di katalog kami\n- Mobil Nuto H: sistem hidrolik umum\n- Mobil DTE 20 Ultra: sistem yang mudah membentuk endapan\n- Mobil DTE 10 Excel: tekanan dan suhu tinggi, tanpa seng\n\n## Sebelum mengganti atau mencampur\n- Jangan mencampur jenis oli tanpa cek kompatibilitas\n- Bersihkan mulut tangki dan pakai alat tuang khusus oli hidrolik\n- Ganti filter sesuai interval di manual\n- Ambil sampel oli kalau unit cepat panas atau gerakannya melambat\n\nOli yang keruh seperti susu menandakan ada air. Cari sumbernya dulu sebelum mengisi oli baru.",
+    "en": "The numbers 46 and 68 are ISO VG viscosity grades, measured at 40 °C. The higher the number, the thicker the oil. It says nothing about quality, so ISO 68 is not better than ISO 46.\n\n## ISO 46 and ISO 68 compared\n| | ISO VG 46 | ISO VG 68 |\n| Viscosity at 40 °C | About 46 cSt | About 68 cSt |\n| Flow at start-up | Faster | Slower |\n| Oil film at high temperature | Thinner | Thicker |\n| Product examples | Mobil Nuto H 46, DTE 25 Ultra | Mobil Nuto H 68, DTE 26 Ultra |\n\n## Which SAE grade is excavator hydraulic oil?\nIndustrial hydraulic oil uses ISO VG grades, not SAE. Some heavy equipment makers do specify SAE 10W for their hydraulic systems. That is a different type of oil, so do not swap them because the viscosity looks similar.\n\n## Which one should you use?\nOpen the lubricant table in the unit's manual and match it to the temperature on site. Where the manual allows both, high temperatures and heavy loads usually point to the thicker grade.\n\n- Oil too thin: more leakage inside the pump, less power, faster wear\n- Oil too thick: slow flow at start-up, a starved pump and energy lost as heat\n\n## Options in our catalogue\n- Mobil Nuto H: general hydraulic systems\n- Mobil DTE 20 Ultra: systems prone to deposits\n- Mobil DTE 10 Excel: high pressure and temperature, zinc-free\n\n## Before changing or mixing\n- Do not mix oil types without checking compatibility\n- Clean the tank opening and keep pouring equipment for hydraulic oil only\n- Change filters at the interval in the manual\n- Take an oil sample if the unit overheats or moves slowly\n\nOil that looks milky contains water. Find the source before filling with new oil.",
+    "zh": "46 和 68 是 ISO VG 黏度等级，在40 °C下测量。数字越大，油越稠。它不代表质量，因此 ISO 68 并不比 ISO 46 更好。\n\n## ISO 46 与 ISO 68 对比\n| | ISO VG 46 | ISO VG 68 |\n| 40 °C 黏度 | 约46 cSt | 约68 cSt |\n| 启动时流动性 | 较快 | 较慢 |\n| 高温油膜 | 较薄 | 较厚 |\n| 产品示例 | Mobil Nuto H 46、DTE 25 Ultra | Mobil Nuto H 68、DTE 26 Ultra |\n\n## 挖掘机液压油是 SAE 多少？\n工业液压油使用 ISO VG 等级，而不是 SAE。部分工程机械厂家确实为液压系统指定 SAE 10W。那是另一种油品，不能因为黏度看似接近就互换。\n\n## 应该用哪一种？\n请查看设备手册中的润滑油表，并对照现场温度。如果手册允许两种等级，高温和重载通常选择较稠的等级。\n\n- 油太稀：泵内泄漏增加，动力下降，部件磨损加快\n- 油太稠：启动时流动慢，油泵供油不足，能量变成热量\n\n## 我们目录中的选择\n- Mobil Nuto H：一般液压系统\n- Mobil DTE 20 Ultra：易产生沉积物的系统\n- Mobil DTE 10 Excel：高压高温，不含锌\n\n## 更换或混用之前\n- 未确认兼容性时，不要混用不同油品\n- 清洁油箱口，并使用液压油专用加注工具\n- 按手册周期更换滤清器\n- 设备过热或动作变慢时，请取油样检测\n\n油液呈乳白色说明含水。加注新油之前，应先找出水的来源。"
+  },
+  "photos": [
+    {
+      "f": "p-1.jpg",
+      "s": "p-1-s.jpg",
+      "w": 840,
+      "h": 632,
+      "alt": {
+        "id": "Drum pelumas di gudang CPH Kendari",
+        "en": "Lubricant drums in the CPH Kendari warehouse",
+        "zh": "CPH 肯达里仓库内的润滑油桶"
+      }
+    }
+  ],
+  "ask": {
+    "id": "Saya ingin bertanya oli hidrolik untuk excavator. Tipe unit dan oli yang dipakai sekarang:",
+    "en": "I would like to ask about hydraulic oil for an excavator. Unit model and current oil:",
+    "zh": "我想咨询挖掘机液压油。设备型号和目前使用的油品："
+  },
+  "links": [
+    {
+      "p": "products/choose/hydraulic-oil/",
+      "t": {
+        "id": "Oli hidrolik menurut kebutuhan",
+        "en": "Hydraulic oil by need",
+        "zh": "按需求选择液压油"
+      }
+    },
+    {
+      "p": "machines/excavator/",
+      "t": {
+        "id": "Pelumas untuk ekskavator",
+        "en": "Lubricants for excavators",
+        "zh": "挖掘机用润滑油"
+      }
+    },
+    {
+      "p": "services/lubrication/",
+      "t": {
+        "id": "Layanan pelumasan dan analisis oli",
+        "en": "Lubrication services and oil analysis",
+        "zh": "润滑服务与油液分析"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "t": {
+        "id": "Mobil Nuto H Series, lembar data produk",
+        "en": "Mobil Nuto H Series, product data sheet",
+        "zh": "Mobil Nuto H Series，产品数据表"
+      },
+      "u": "https://www.mobil.com/id-id/industrial/pds/gl-xx-nuto-h-series"
+    },
+    {
+      "t": {
+        "id": "Mobil DTE 20 Ultra Series, lembar data produk",
+        "en": "Mobil DTE 20 Ultra Series, product data sheet",
+        "zh": "Mobil DTE 20 Ultra Series，产品数据表"
+      },
+      "u": "https://www.mobil.com/id-id/industrial/pds/gl-xx-mobil-dte-20-ultra-series"
+    },
+    {
+      "t": {
+        "id": "Mobil DTE 10 Excel Series, lembar data produk",
+        "en": "Mobil DTE 10 Excel Series, product data sheet",
+        "zh": "Mobil DTE 10 Excel Series，产品数据表"
+      },
+      "u": "https://www.mobil.com/id-id/industrial/pds/gl-xx-mobil-dte-10-excel-series"
+    }
+  ],
+  "created": "2026-12-31T15:34:00.000Z",
+  "updated": "2026-12-31T15:34:00.000Z"
+}

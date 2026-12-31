@@ -1,0 +1,110 @@
+{
+  "status": "published",
+  "date": "2026-12-31",
+  "category": "guide",
+  "place": "",
+  "title": {
+    "id": "Tekanan Angin Ban Truk: Berapa Psi?",
+    "en": "Truck Tire Pressure: How Many Psi?",
+    "zh": "卡车轮胎胎压：应该是多少 psi？"
+  },
+  "summary": {
+    "id": "Tergantung ukuran, ply rating dan beban. Contoh dari katalog: 7.50-16 14PR 100 psi, 11.00-20 16PR 115 psi, 11.00R20 16PR 120 psi pada beban maksimum.",
+    "en": "It depends on size, ply rating and load. Catalogue examples at maximum load: 7.50-16 14PR 100 psi, 11.00-20 16PR 115 psi, 11.00R20 16PR 120 psi.",
+    "zh": "取决于规格、层级和载重。产品目录中最大载重时的示例：7.50-16 14PR 为100 psi，11.00-20 16PR 为115 psi，11.00R20 16PR 为120 psi。"
+  },
+  "body": {
+    "id": "Tidak ada satu angka psi untuk semua truk. Tekanan yang benar mengikuti ukuran ban, ply rating dan beban sumbu. Angka di bawah adalah tekanan pada beban maksimum, dari data ban yang ada di katalog kami.\n\n## Contoh tekanan pada beban maksimum\n| Ukuran | Konstruksi | Beban per ban tunggal | Tekanan |\n| 7.50-16 14PR | Bias | 1.495 kg | 100 psi |\n| 10.00-20 16PR | Bias | 3.000 kg | 115 psi |\n| 11.00-20 16PR | Bias | 3.265 kg | 115 psi |\n| 10.00R20 16PR | Radial | 3.000 kg | 120 psi |\n| 11.00R20 16PR | Radial | 3.350 kg | 120 psi |\n| 11R22.5 16PR | Radial | 3.000 kg | 120 psi |\n\nData bias dari MRF M77, data radial dari Dunlop. Merek, ply rating dan pola lain bisa berbeda. Angka yang berlaku adalah yang tertulis di dinding ban Anda dan di tabel pabrikannya.\n\n## Truk engkel, tronton dan dump truck\nNama kendaraan tidak menentukan tekanan. Truk ringan enam roda umumnya memakai 7.50-16 atau 7.50R16, sedangkan tronton memakai 10.00 atau 11.00-20 dan versi radialnya. Dump truck tambang sering memakai ban dengan ply rating lebih tinggi, jadi standar tekanannya juga lebih tinggi.\n\n## Cara mengukur yang benar\n- Ukur saat ban dingin, sebelum unit berjalan\n- Jangan membuang angin saat ban panas. Tekanan memang naik ketika ban bekerja\n- Ukur ban ganda bagian dalam. Pakai sambungan pentil kalau sulit dijangkau\n- Jaga selisih antar ban ganda, maksimal 5 psi\n- Periksa sedikitnya seminggu sekali dan sebelum perjalanan jauh\n\n## Kalau angin kurang atau berlebih\nAngin kurang membuat bahu ban cepat habis, ban panas dan solar lebih boros. Angin berlebih membuat bagian tengah cepat habis dan ban lebih mudah pecah saat terbentur. Menambah angin tidak membuat ban boleh membawa muatan di atas batasnya.\n\nKirim foto dinding ban dan muatan per sumbu. Tim kami bantu membaca datanya. Ini saran umum, dan tabel pabrikan ban tetap menjadi acuan.",
+    "en": "No single psi figure suits every truck. The right pressure follows the tire size, ply rating and axle load. The figures below are pressures at maximum load, taken from data for tires in our catalogue.\n\n## Example pressures at maximum load\n| Size | Construction | Load per single tire | Pressure |\n| 7.50-16 14PR | Bias | 1,495 kg | 100 psi |\n| 10.00-20 16PR | Bias | 3,000 kg | 115 psi |\n| 11.00-20 16PR | Bias | 3,265 kg | 115 psi |\n| 10.00R20 16PR | Radial | 3,000 kg | 120 psi |\n| 11.00R20 16PR | Radial | 3,350 kg | 120 psi |\n| 11R22.5 16PR | Radial | 3,000 kg | 120 psi |\n\nBias data is from the MRF M77, radial data from Dunlop. Other brands, ply ratings and patterns can differ. The figure that counts is the one on your tire's sidewall and in its maker's table.\n\n## Light trucks, three-axle trucks and dump trucks\nThe type of vehicle does not set the pressure. Six-wheel light trucks usually run 7.50-16 or 7.50R16, while three-axle trucks run 10.00 or 11.00-20 and their radial versions. Mining dump trucks often use tires with a higher ply rating, so their standard pressure is higher too.\n\n## How to measure it properly\n- Measure while the tires are cold, before the truck moves\n- Do not release air from a hot tire. Pressure rises naturally as it works\n- Measure the inner duals. Use a valve extension if they are hard to reach\n- Keep the difference between duals within 5 psi\n- Check at least once a week and before long trips\n\n## Too little or too much air\nLow pressure wears the shoulders, heats the tire and uses more fuel. High pressure wears the center and makes the tire easier to burst on impact. Adding air does not allow a tire to carry more than its limit.\n\nSend a photo of the sidewall and the load per axle, and our team will help read the data. This is general advice; the tire maker's table is the reference.",
+    "zh": "没有适合所有卡车的统一胎压。正确胎压取决于轮胎规格、层级和轴荷。下表为最大载重时的胎压，数据来自我们目录中的轮胎。\n\n## 最大载重时的胎压示例\n| 规格 | 结构 | 单胎载重 | 胎压 |\n| 7.50-16 14PR | 斜交 | 1,495 kg | 100 psi |\n| 10.00-20 16PR | 斜交 | 3,000 kg | 115 psi |\n| 11.00-20 16PR | 斜交 | 3,265 kg | 115 psi |\n| 10.00R20 16PR | 子午线 | 3,000 kg | 120 psi |\n| 11.00R20 16PR | 子午线 | 3,350 kg | 120 psi |\n| 11R22.5 16PR | 子午线 | 3,000 kg | 120 psi |\n\n斜交胎数据来自 MRF M77，子午线胎数据来自 Dunlop。其他品牌、层级和花纹可能不同。请以您轮胎胎侧标注和厂家载重胎压表为准。\n\n## 轻卡、三轴卡车和自卸车\n车型本身不决定胎压。六轮轻卡通常使用 7.50-16 或 7.50R16，三轴卡车使用 10.00 或 11.00-20 及其子午线规格。矿用自卸车常用层级更高的轮胎，因此标准胎压也更高。\n\n## 正确的测量方法\n- 车辆行驶前、冷胎时测量\n- 热胎时不要放气，工作时胎压升高是正常现象\n- 测量内侧双胎，不易触及时使用气门嘴延长管\n- 双胎之间的胎压差不超过5 psi\n- 每周至少检查一次，长途出车前也要检查\n\n## 胎压过低或过高\n胎压过低会加快胎肩磨损、使轮胎发热并增加油耗。胎压过高会加快中间磨损，受冲击时更容易爆胎。加气并不能让轮胎承载超过限值的重量。\n\n请发送胎侧照片和轴荷，我们的团队协助解读。以上为一般建议，应以轮胎厂家的载重胎压表为准。"
+  },
+  "photos": [
+    {
+      "f": "p-1.jpg",
+      "s": "p-1-s.jpg",
+      "w": 921,
+      "h": 693,
+      "alt": {
+        "id": "Mengukur tekanan angin ban truk",
+        "en": "Measuring truck tire pressure",
+        "zh": "测量卡车轮胎胎压"
+      }
+    },
+    {
+      "f": "p-2.jpg",
+      "s": "p-2-s.jpg",
+      "w": 921,
+      "h": 693,
+      "alt": {
+        "id": "Pentil ban ganda",
+        "en": "Valve on a dual tire",
+        "zh": "双胎气门嘴"
+      }
+    }
+  ],
+  "ask": {
+    "id": "Saya ingin bertanya tekanan angin yang sesuai. Ukuran ban, ply rating dan muatan per sumbu:",
+    "en": "I would like to ask about the right tire pressure. Tire size, ply rating and load per axle:",
+    "zh": "我想咨询合适的胎压。轮胎规格、层级和轴荷："
+  },
+  "links": [
+    {
+      "p": "products/tires/size/7-50-16/",
+      "t": {
+        "id": "Ban 7.50-16",
+        "en": "7.50-16 tires",
+        "zh": "7.50-16 轮胎"
+      }
+    },
+    {
+      "p": "products/tires/size/10-00-20/",
+      "t": {
+        "id": "Ban 10.00-20",
+        "en": "10.00-20 tires",
+        "zh": "10.00-20 轮胎"
+      }
+    },
+    {
+      "p": "products/tires/size/11-00r20/",
+      "t": {
+        "id": "Ban 11.00R20",
+        "en": "11.00R20 tires",
+        "zh": "11.00R20 轮胎"
+      }
+    },
+    {
+      "p": "services/tires/",
+      "t": {
+        "id": "Layanan ban",
+        "en": "Tire services",
+        "zh": "轮胎服务"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "t": {
+        "id": "Data teknis MRF M77 dan katalog Dunlop 2026",
+        "en": "MRF M77 technical data and Dunlop catalogue 2026",
+        "zh": "MRF M77 技术数据与 Dunlop 2026年产品目录"
+      }
+    },
+    {
+      "t": "Hankook, Technical Manual: Maintenance and Care (2023)",
+      "u": "https://www.hankooktire.com/content/dam/hankooktire/local/pdf/tbr-support/technical-manual/product-information/2023_Technical_Manual_Maintenance_and_Care.pdf"
+    },
+    {
+      "t": "Hankook Indonesia: tekanan angin ban kendaraan niaga",
+      "u": "https://www.hankooktire.com/id/id/company/media-list/media-detail.624190.html"
+    },
+    {
+      "t": {
+        "id": "Laporan inspeksi lapangan CPH, Sulawesi Tenggara, Oktober dan November 2026",
+        "en": "CPH field inspection reports, Southeast Sulawesi, October and November 2026",
+        "zh": "CPH 现场检查报告，东南苏拉威西，2026年10月和11月"
+      }
+    }
+  ],
+  "created": "2026-12-31T15:36:00.000Z",
+  "updated": "2026-12-31T15:36:00.000Z"
+}

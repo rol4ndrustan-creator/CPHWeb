@@ -14,7 +14,7 @@
     "zh": "自动测试摘要。"
   },
   "body": {
-    "id": "Paragraf satu.\n\n## Yang kami lakukan\n- Poin satu\n- Poin <script>alert(1)</script>\n\nTautan https://example.com/a.",
+    "id": "Paragraf satu.\n\n## Yang kami lakukan\n- Poin satu\n- Poin <script>alert(1)</script>\n\nTautan https://example.com/a.\n\n| Ukuran | Psi |\n| 7.50-16 | <b>100 |",
     "en": "One paragraph.\n\n## What we did\n- Point one",
     "zh": "一段文字。"
   },
@@ -33,5 +33,26 @@
     }
   ],
   "created": "2026-12-20T00:00:00Z",
-  "updated": "2026-12-20T01:00:00Z"
+  "updated": "2026-12-20T01:00:00Z",
+  "links": [
+    {
+      "p": "products/tires/",
+      "t": {
+        "id": "Semua ban",
+        "en": "All tires",
+        "zh": "全部轮胎"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "t": "Sumber uji",
+      "u": "https://example.com/b"
+    }
+  ],
+  "ask": {
+    "id": "Saya ingin bertanya soal uji.",
+    "en": "I have a test question.",
+    "zh": "我想咨询测试。"
+  }
 }

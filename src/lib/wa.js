@@ -9,6 +9,7 @@ const link = (lines) => `https://wa.me/${NUMBER}?text=${encodeURIComponent(lines
 const pageLine = (path) => `${t('msg.page')}: ${ctx.pub(path)}`;
 const msg = {
   general: (path) => link([t('msg.hello'), t('msg.general'), '', pageLine(path)]),
+  ask: (text, path) => link([t('msg.hello'), text, '', pageLine(path)]),
   product: (p, brandName, path, kind = 'quote') => link([
     t('msg.hello'), kind === 'availability' ? t('msg.availability') : t('msg.product'),
     `- ${p.model.startsWith(brandName) ? p.model : `${brandName} ${p.model}`}`, `- ${L(p.label)}`, `- ${ctx.pub(path)}`, '', t('msg.qty'), t('msg.site'), t('msg.company'),

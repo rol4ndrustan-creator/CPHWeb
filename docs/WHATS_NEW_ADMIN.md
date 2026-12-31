@@ -28,3 +28,5 @@ Kode ini bisa mengubah isi repo `CPHWeb`, bukan hanya kabar. Berikan hanya ke or
 - Build membaca `NEWS_DIR` (`src/lib/news.js`). Kabar yang rusak dilewati dengan peringatan; situs tetap terbit.
 - `tools/deploy/pages.yml` adalah salinan workflow yang mendukung ini. Versi yang berjalan ada di `claude/cph-v2`.
 - Kode: `src/admin/`, `src/pages/news.js`, `src/assets/js/newsfmt.js`. Laporan lapangan (`data/content/field.json`) ikut tampil di daftar dan membuka halaman layanan.
+- Artikel (jenis Panduan dan Info industri) bisa punya `links`, `sources` dan `ask` di `post.json`. Halaman admin tidak menampilkannya, tetapi tetap menyimpannya saat kabar diubah.
+- Tabel di cerita: tulis tiap baris sebagai `| kolom 1 | kolom 2 |`. Baris pertama menjadi judul tabel.

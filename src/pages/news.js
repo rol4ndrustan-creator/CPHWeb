@@ -12,9 +12,10 @@ const wa = require('../lib/wa');
 const T = (en, id, zh) => ({ en, id, zh });
 const X = {
   h1: T("What's New at CPH", 'Kabar Terbaru CPH', 'CPH 最新动态'),
-  lead: T('Events, field work, products and announcements from our teams in Sulawesi.', 'Kegiatan, kerja lapangan, produk dan pengumuman dari tim kami di Sulawesi.', '来自我们苏拉威西团队的活动、现场工作、产品与公告。'),
+  lead: T('Industry news, tire and oil guides, and field work from our teams in Sulawesi.', 'Info industri, panduan ban dan oli, serta kerja lapangan tim kami di Sulawesi.', '行业资讯、轮胎与润滑油指南，以及我们苏拉威西团队的现场工作。'),
   read: T('Read more', 'Baca selengkapnya', '阅读全文'), more: T('Show more', 'Tampilkan lagi', '显示更多'), other: T('Other news', 'Kabar lainnya', '其他动态'),
   all: T('All news', 'Semua kabar', '全部动态'), only: T('This post is available in Indonesian.', '', '本文目前仅提供印尼语版本。'), photo: T('Photo', 'Foto', '照片'),
+  rel: T('Related pages', 'Halaman terkait', '相关页面'), src: T('Sources', 'Sumber', '资料来源'), ask: T('Ask on WhatsApp', 'Tanya lewat WhatsApp', '通过 WhatsApp 咨询'),
 };
 const LIST = 'whats-new/';
 const GROUP = { 'haul-road-tires': 'tires', 'dual-tire-cuts': 'tires', 'mini-hydro': 'site-support' };
@@ -42,6 +43,7 @@ function post(x) {
   const path = `${LIST}${x.slug}/`; const id = N.has(x) ? '' : raw(' lang="id"'); const title = N.pick(x.title);
   const img = (p, big) => h`<a href="${N.src(x, p.f)}" target="_blank" rel="noopener"><img src="${N.src(x, big ? p.f : p.s)}" width="${p.w}" height="${p.h}" alt="${(p.alt && N.pick({ id: '', ...p.alt })) || `${L(X.photo)}: ${title}`}"${raw(big ? ' fetchpriority="high"' : ' loading="lazy"')} decoding="async"></a>`;
   const others = entries().filter((e) => e.slug !== x.slug).slice(0, 4);
+  const ask = x.ask ? wa.msg.ask(N.pick(x.ask), path) : wa.msg.general(path);
   const body = h`${slimHead([{ label: s('nav.news'), href: LIST }, { label: title, href: path }], title, `${L(N.CATS[x.category])} · ${N.date(x.date)}${x.place ? ` · ${x.place}` : ''}`)}
 <section class="p3-sec"><div class="wrap nw-p">
   <article data-rev="${x.updated || ''}"${id}>
@@ -49,13 +51,16 @@ function post(x) {
     ${x.photos.length ? h`<div class="nw-ph n${Math.min(x.photos.length, 4)}">${x.photos.map((p, i) => img(p, !i))}</div>` : ''}
     <p class="nw-lead">${N.pick(x.summary)}</p>
     <div class="nw-b">${raw(fmt.html(N.pick(x.body)))}</div>
+    ${x.ask ? h`<p class="nw-ask"><a class="btn btn-wa" href="${ask}" target="_blank" rel="noopener">${C.icon('chat')}<span>${L(X.ask)}</span></a></p>` : ''}
+    ${x.links && x.links.length ? h`<div class="nw-x"><h2>${L(X.rel)}</h2><ul>${x.links.map((l) => h`<li><a href="${ctx.url(l.p)}">${N.pick(l.t)}</a></li>`)}</ul></div>` : ''}
+    ${x.sources && x.sources.length ? h`<div class="nw-x nw-src"><h2>${L(X.src)}</h2><ul>${x.sources.map((l) => { const t = typeof l.t === 'string' ? l.t : N.pick(l.t); return h`<li>${l.u ? h`<a href="${l.u}" target="_blank" rel="noopener">${t}</a>` : t}</li>`; })}</ul></div>` : ''}
   </article>
   <aside><h2>${L(X.other)}</h2><ul>${others.map((e) => h`<li><a href="${e.href}"><small>${N.date(e.date)}</small><b class="tc"${langOf(e)}>${e.title}</b></a></li>`)}</ul><p><a class="link" href="${ctx.url(LIST)}">${L(X.all)}${C.icon('arrow')}</a></p></aside>
 </div></section>`;
   const photo = x.photos[0] && ctx.site + N.src(x, x.photos[0].f);
   const org = { '@type': 'Organization', name: 'PT Catur Putraharmonis' };
-  const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title, datePublished: x.date, ...(x.updated ? { dateModified: x.updated } : {}), ...(photo ? { image: [photo] } : {}), inLanguage: N.has(x) ? ctx.LANGS[ctx.lang].html : 'id', author: org, publisher: org, mainEntityOfPage: ctx.abs(path) };
-  return { path, html: page({ title, description: N.pick(x.summary), path, section: 'about', body, jsonld: [ld], ogImage: photo || null, ctaMsg: wa.msg.general(path) }) };
+  const ld = { '@context': 'https://schema.org', '@type': x.category === 'guide' ? 'Article' : 'NewsArticle', headline: title, datePublished: x.date, ...(x.updated ? { dateModified: x.updated } : {}), ...(photo ? { image: [photo] } : {}), inLanguage: N.has(x) ? ctx.LANGS[ctx.lang].html : 'id', author: org, publisher: org, mainEntityOfPage: ctx.abs(path) };
+  return { path, html: page({ title, description: N.pick(x.summary), path, section: 'about', body, jsonld: [ld], ogImage: photo || null, ctaMsg: ask }) };
 }
 // Homepage: the three newest in one row.
 const homeRow = () => h`<section class="hm-t hm-news" aria-labelledby="nw-h"><div class="hm-top"><h2 id="nw-h">${s('nav.news')}</h2><a class="link" href="${ctx.url(LIST)}">${L(X.all)}${C.icon('arrow')}</a></div><ul>${entries().slice(0, 3).map((x) => h`<li><a href="${x.href}"><small>${L(N.CATS[x.cat])} · ${N.date(x.date)}</small><b class="tc"${langOf(x)}>${x.title}</b></a></li>`)}</ul></section>`;

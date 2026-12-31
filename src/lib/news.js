@@ -9,6 +9,7 @@ const T = (en, id, zh) => ({ en, id, zh });
 const CATS = {
   event: T('Events', 'Kegiatan', '活动'), field: T('Field work', 'Kerja lapangan', '现场工作'), award: T('Awards', 'Penghargaan', '荣誉'),
   product: T('Products', 'Produk', '产品'), notice: T('Announcements', 'Pengumuman', '公告'),
+  guide: T('Guides', 'Panduan', '指南'), industry: T('Industry news', 'Info industri', '行业资讯'),
 };
 const str = (x) => typeof x === 'string' && x.trim().length > 0;
 const PHOTO = /^[a-z0-9-]+\.jpg$/;
@@ -20,6 +21,10 @@ function check(slug, x) {
   if (!Object.hasOwn(CATS, x.category)) return 'category';
   for (const k of ['title', 'summary', 'body']) if (!x[k] || !str(x[k].id)) return `${k}.id`;
   if (!Array.isArray(x.photos) || !x.photos.every((p) => p && PHOTO.test(p.f) && PHOTO.test(p.s) && p.w > 0 && p.h > 0 && [p.f, p.s].every((f) => { try { return fs.lstatSync(path.join(DIR, slug, f)).isFile(); } catch { return false; } }))) return 'photos';
+  // Optional, written by hand for articles: links to our own pages, named sources and the WhatsApp question.
+  if (x.links && !(Array.isArray(x.links) && x.links.every((l) => l && /^[a-z0-9][a-z0-9/-]*\/(#[a-z0-9-]+)?$/.test(l.p) && l.t && str(l.t.id)))) return 'links';
+  if (x.sources && !(Array.isArray(x.sources) && x.sources.every((l) => l && (str(l.t) || (l.t && str(l.t.id))) && (l.u === undefined || /^https:\/\/[^\s"<>]+$/.test(l.u))))) return 'sources';
+  if (x.ask && !str(x.ask.id)) return 'ask';
   return null;
 }
 let cache;

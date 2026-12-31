@@ -1,0 +1,101 @@
+{
+  "status": "published",
+  "date": "2026-12-31",
+  "category": "guide",
+  "place": "",
+  "title": {
+    "id": "Oli Gardan dan Transmisi Truk: SAE Berapa?",
+    "en": "Truck Axle and Transmission Oil: Which SAE Grade?",
+    "zh": "卡车车桥与变速箱油：选哪个 SAE 等级？"
+  },
+  "summary": {
+    "id": "Gardan truk umumnya memakai SAE 80W-90 atau 85W-140 dengan kelas API GL-5. Transmisi manual belum tentu sama, jadi cek kelas API di buku manual.",
+    "en": "Truck axles generally use SAE 80W-90 or 85W-140 with API GL-5. Manual transmissions may differ, so check the API class in the manual.",
+    "zh": "卡车车桥一般使用 API GL-5 的 SAE 80W-90 或 85W-140。手动变速箱不一定相同，请核对手册中的 API 等级。"
+  },
+  "body": {
+    "id": "Ada dua hal yang harus cocok: kekentalan (SAE) dan kelas mutu (API). Oli dengan SAE yang benar tetapi kelas API yang salah tetap bisa merusak transmisi.\n\n## Panduan singkat\n| Bagian | Yang umum diminta | Contoh di katalog |\n| Gardan dan final drive | SAE 80W-90 atau 85W-140, API GL-5 | Mobilube HD 80W-90, Mobilube HD 85W-140 |\n| Transmisi manual yang meminta GL-5 atau MT-1 | SAE 85W-140 | Mobilube HD 85W-140 |\n| Transmisi manual yang meminta GL-4 | Ikuti manual, jangan diganti GL-5 | Tanyakan ke tim kami |\n| Transmisi otomatis | ATF sesuai persetujuan pabrikan | Mobil Delvac 1 ATF (Allison TES-295) |\n| Transmisi powershift alat berat | Caterpillar TO-4, SAE 10W sampai 60 | Mobiltrans HD |\n\n## Pilih 80W-90 atau 85W-140?\nSAE 85W-140 lebih kental saat panas, sehingga lapisannya lebih tebal pada beban berat dan tanjakan. SAE 80W-90 lebih encer, sehingga hambatannya lebih kecil. Pabrikan sudah menghitung keduanya, jadi ikuti tabel suhu dan beban di manual unit.\n\n## Kenapa GL-4 dan GL-5 tidak boleh ditukar\nGL-5 dibuat untuk roda gigi hypoid di gardan yang bebannya tinggi. Sebagian transmisi manual memiliki synchromesh berbahan kuningan yang meminta GL-4. Oli GL-5 pada transmisi seperti itu dapat membuat perpindahan gigi berat dan mempercepat aus.\n\n## Oli gardan truk berapa liter?\nIsinya berbeda untuk setiap tipe gardan. Pakai angka di manual, lalu periksa lewat lubang pengisian. Pada banyak gardan, oli harus rata dengan bibir lubang saat truk berdiri di tempat datar. Periksa juga lubang napas (breather), karena kalau tersumbat, oli terdorong keluar lewat seal.\n\n## Tanda oli perlu dicek\n- Dengung dari gardan yang berubah menurut kecepatan\n- Rembesan di seal roda atau pinion\n- Oli berwarna seperti susu, tanda ada air\n- Serbuk logam yang banyak di baut magnet\n\nUnit yang sering melewati genangan perlu dicek lebih sering. Kirim tipe unit dan tahunnya, dan kami cocokkan dengan data pabrikan.",
+    "en": "Two things must match: the viscosity (SAE) and the performance class (API). Oil with the right SAE grade but the wrong API class can still damage a transmission.\n\n## Quick guide\n| Part | Usually required | Examples in our catalogue |\n| Axle and final drive | SAE 80W-90 or 85W-140, API GL-5 | Mobilube HD 80W-90, Mobilube HD 85W-140 |\n| Manual transmission calling for GL-5 or MT-1 | SAE 85W-140 | Mobilube HD 85W-140 |\n| Manual transmission calling for GL-4 | Follow the manual, do not use GL-5 instead | Ask our team |\n| Automatic transmission | ATF with the maker's approval | Mobil Delvac 1 ATF (Allison TES-295) |\n| Heavy equipment powershift transmission | Caterpillar TO-4, SAE 10W to 60 | Mobiltrans HD |\n\n## 80W-90 or 85W-140?\nSAE 85W-140 is thicker when hot, so its film is thicker under heavy loads and on climbs. SAE 80W-90 is thinner, so it causes less drag. The maker has already weighed up both, so follow the temperature and load table in the manual.\n\n## Why GL-4 and GL-5 are not interchangeable\nGL-5 is made for the highly loaded hypoid gears in axles. Some manual transmissions have brass synchromesh parts and call for GL-4. GL-5 oil in such a transmission can make shifting heavy and speed up wear.\n\n## How many litres does a truck axle take?\nIt differs for each axle type. Use the figure in the manual, then check through the filler hole. On many axles the oil should be level with the edge of the hole when the truck stands on flat ground. Check the breather too: if it is blocked, oil is pushed out past the seals.\n\n## Signs the oil needs checking\n- A hum from the axle that changes with speed\n- Seepage at the wheel or pinion seals\n- Milky oil, a sign of water\n- A lot of metal powder on the magnetic plug\n\nUnits that often drive through standing water need checking more often. Send the unit model and year, and we will match it with the maker's data.",
+    "zh": "有两项必须匹配：黏度（SAE）和质量等级（API）。即使 SAE 正确，API 等级错误仍可能损坏变速箱。\n\n## 快速指南\n| 部位 | 通常要求 | 目录中的示例 |\n| 车桥与终传动 | SAE 80W-90 或 85W-140，API GL-5 | Mobilube HD 80W-90、Mobilube HD 85W-140 |\n| 要求 GL-5 或 MT-1 的手动变速箱 | SAE 85W-140 | Mobilube HD 85W-140 |\n| 要求 GL-4 的手动变速箱 | 按手册选用，不可用 GL-5 代替 | 请咨询我们的团队 |\n| 自动变速箱 | 获厂家认证的 ATF | Mobil Delvac 1 ATF（Allison TES-295） |\n| 工程机械动力换挡变速箱 | Caterpillar TO-4，SAE 10W 至 60 | Mobiltrans HD |\n\n## 选 80W-90 还是 85W-140？\nSAE 85W-140 高温时更稠，重载和爬坡时油膜更厚。SAE 80W-90 较稀，阻力更小。厂家已经综合考虑，请按手册中的温度和载荷表选择。\n\n## 为什么 GL-4 和 GL-5 不能互换\nGL-5 用于车桥中高负荷的双曲线齿轮。部分手动变速箱装有黄铜同步器，要求使用 GL-4。在这类变速箱中使用 GL-5，可能导致换挡沉重并加快磨损。\n\n## 卡车车桥需要多少升油？\n不同车桥的加注量不同。请以手册为准，再通过加油孔检查。许多车桥要求车辆停在平地时，油面与孔口下沿齐平。还要检查通气孔，堵塞时油会从油封处被压出。\n\n## 需要检查油液的信号\n- 车桥发出随车速变化的嗡嗡声\n- 轮端或主动齿轮油封渗油\n- 油液呈乳白色，说明含水\n- 磁性螺塞上有大量金属粉末\n\n经常涉水的车辆应更频繁地检查。请发送车型和年份，我们对照厂家数据匹配。"
+  },
+  "photos": [
+    {
+      "f": "p-1.jpg",
+      "s": "p-1-s.jpg",
+      "w": 1040,
+      "h": 780,
+      "alt": {
+        "id": "Pelumas Mobil di gudang CPH Palu",
+        "en": "Mobil lubricants in the CPH Palu warehouse",
+        "zh": "CPH 帕卢仓库内的 Mobil 润滑油"
+      }
+    }
+  ],
+  "ask": {
+    "id": "Saya ingin bertanya oli gardan dan transmisi truk. Tipe unit dan tahun:",
+    "en": "I would like to ask about truck axle and transmission oil. Unit model and year:",
+    "zh": "我想咨询卡车车桥油和变速箱油。车型和年份："
+  },
+  "links": [
+    {
+      "p": "products/choose/gear-oil/",
+      "t": {
+        "id": "Oli gardan dan transmisi menurut kebutuhan",
+        "en": "Axle and transmission oil by need",
+        "zh": "按需求选择车桥与变速箱油"
+      }
+    },
+    {
+      "p": "products/choose/diesel-engine-oil/",
+      "t": {
+        "id": "Oli mesin diesel menurut kebutuhan",
+        "en": "Diesel engine oil by need",
+        "zh": "按需求选择柴油机油"
+      }
+    },
+    {
+      "p": "machines/cargo-truck/",
+      "t": {
+        "id": "Ban dan oli untuk truk kargo",
+        "en": "Tires and oil for cargo trucks",
+        "zh": "载货车用轮胎与润滑油"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "t": {
+        "id": "Mobilube HD 80W-90, data produk",
+        "en": "Mobilube HD 80W-90, product data",
+        "zh": "Mobilube HD 80W-90，产品数据"
+      },
+      "u": "https://www.mobil.co.id/id-id/our-products/products/mobilube-hd-80w-90"
+    },
+    {
+      "t": {
+        "id": "Mobilube HD Plus 85W-140, lembar data produk",
+        "en": "Mobilube HD Plus 85W-140, product data sheet",
+        "zh": "Mobilube HD Plus 85W-140，产品数据表"
+      },
+      "u": "https://www.mobil.com/id-id/commercial-vehicle-lube/pds/sp-xx-mobilube-hd-plus-85w-140"
+    },
+    {
+      "t": {
+        "id": "Mobiltrans HD Series, data produk",
+        "en": "Mobiltrans HD Series, product data",
+        "zh": "Mobiltrans HD Series，产品数据"
+      },
+      "u": "https://www.mobil.co.id/id-id/our-products/product-series/mobiltrans-hd-series"
+    },
+    {
+      "t": {
+        "id": "Mobil Delvac 1 ATF, lembar data produk",
+        "en": "Mobil Delvac 1 ATF, product data sheet",
+        "zh": "Mobil Delvac 1 ATF，产品数据表"
+      },
+      "u": "https://www.mobil.com/id-id/commercial-vehicle-lube/pds/gl-xx-mobil-delvac-1-atf"
+    }
+  ],
+  "created": "2026-12-31T15:33:00.000Z",
+  "updated": "2026-12-31T15:33:00.000Z"
+}
