@@ -20,14 +20,37 @@
   },
   "photos": [
     {
-      "f": "p-1.jpg",
-      "s": "p-1-s.jpg",
-      "w": 1600,
-      "h": 900,
+      "f": "c-2.jpg",
+      "s": "c-2-s.jpg",
+      "w": 1280,
+      "h": 848,
       "alt": {
-        "id": "Drum pelumas di gudang CPH Makassar",
-        "en": "Lubricant drums in the CPH Makassar warehouse",
-        "zh": "CPH 望加锡仓库内的润滑油桶"
+        "id": "Nozel solar di SPBU Indonesia",
+        "en": "Diesel nozzle at an Indonesian fuel station",
+        "zh": "印尼加油站的柴油加油枪"
+      },
+      "credit": {
+        "by": "Henri Aja",
+        "u": "https://commons.wikimedia.org/wiki/File:SPBU_Pertamina_2022.jpg",
+        "l": "CC BY-SA 4.0",
+        "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "f": "c-11.jpg",
+      "s": "c-11-s.jpg",
+      "w": 1280,
+      "h": 960,
+      "alt": {
+        "id": "Filter bahan bakar pada kendaraan",
+        "en": "A fuel filter on a vehicle",
+        "zh": "车辆上的燃油滤清器"
+      },
+      "credit": {
+        "by": "Diego Torres Silvestre",
+        "u": "https://commons.wikimedia.org/wiki/File:Just_a_fuel_filter..._(22493933238).jpg",
+        "l": "CC BY 2.0",
+        "lu": "https://creativecommons.org/licenses/by/2.0"
       }
     }
   ],
@@ -81,5 +104,5 @@
     }
   ],
   "created": "2026-12-31T15:38:00.000Z",
-  "updated": "2026-12-31T15:38:00.000Z"
+  "updated": "2027-01-01T07:23:00.000Z"
 }

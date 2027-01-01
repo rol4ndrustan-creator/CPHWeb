@@ -20,14 +20,37 @@
   },
   "photos": [
     {
-      "f": "p-1.jpg",
-      "s": "p-1-s.jpg",
-      "w": 1040,
-      "h": 780,
+      "f": "c-1.jpg",
+      "s": "c-1-s.jpg",
+      "w": 1280,
+      "h": 853,
       "alt": {
-        "id": "Ban truk di gudang CPH Palu",
-        "en": "Truck tires in the CPH Palu warehouse",
-        "zh": "CPH 帕卢仓库内的卡车轮胎"
+        "id": "Truk ringan di pameran otomotif GIIAS 2026",
+        "en": "A light truck at the GIIAS 2026 motor show",
+        "zh": "GIIAS 2026 车展上的轻型卡车"
+      },
+      "credit": {
+        "by": "Sulthan Naufal",
+        "u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Fuso_Canter_FE84G_Euro4_(GIIAS_2026).jpg",
+        "l": "CC BY-SA 4.0",
+        "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "f": "c-8.jpg",
+      "s": "c-8-s.jpg",
+      "w": 1280,
+      "h": 853,
+      "alt": {
+        "id": "Truk ringan di pameran kendaraan niaga GIICOMVEC 2026",
+        "en": "A light truck at the GIICOMVEC 2026 commercial vehicle show",
+        "zh": "GIICOMVEC 2026 商用车展上的轻型卡车"
+      },
+      "credit": {
+        "by": "Sulthan Naufal",
+        "u": "https://commons.wikimedia.org/wiki/File:Hino_300_Dutro_136_MDLR_(GIICOMVEC_2026).jpg",
+        "l": "CC BY-SA 4.0",
+        "lu": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     }
   ],
@@ -84,5 +107,5 @@
     }
   ],
   "created": "2026-12-31T15:39:00.000Z",
-  "updated": "2026-12-31T15:39:00.000Z"
+  "updated": "2027-01-01T07:23:00.000Z"
 }

@@ -20,14 +20,37 @@
   },
   "photos": [
     {
-      "f": "p-1.jpg",
-      "s": "p-1-s.jpg",
-      "w": 840,
-      "h": 632,
+      "f": "c-18.jpg",
+      "s": "c-18-s.jpg",
+      "w": 1280,
+      "h": 853,
       "alt": {
-        "id": "Drum pelumas di gudang CPH Kendari",
-        "en": "Lubricant drums in the CPH Kendari warehouse",
-        "zh": "CPH 肯达里仓库内的润滑油桶"
+        "id": "Excavator mengeruk sungai di Indonesia",
+        "en": "An excavator dredging a river in Indonesia",
+        "zh": "挖掘机在印尼疏浚河道"
+      },
+      "credit": {
+        "by": "Herusutimbul",
+        "u": "https://commons.wikimedia.org/wiki/File:Operator_Alat_Berat.jpg",
+        "l": "CC BY-SA 4.0",
+        "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    {
+      "f": "c-5.jpg",
+      "s": "c-5-s.jpg",
+      "w": 855,
+      "h": 1280,
+      "alt": {
+        "id": "Silinder dan selang hidrolik pada lengan excavator",
+        "en": "Hydraulic cylinder and hoses on an excavator arm",
+        "zh": "挖掘机斗杆上的液压缸与软管"
+      },
+      "credit": {
+        "by": "Shixart1985",
+        "u": "https://commons.wikimedia.org/wiki/File:Close-up_of_the_hydraulic_parts_of_an_excavator.jpg",
+        "l": "CC BY 2.0",
+        "lu": "https://creativecommons.org/licenses/by/2.0"
       }
     }
   ],
@@ -89,5 +112,5 @@
     }
   ],
   "created": "2026-12-31T15:34:00.000Z",
-  "updated": "2026-12-31T15:34:00.000Z"
+  "updated": "2027-01-01T07:23:00.000Z"
 }

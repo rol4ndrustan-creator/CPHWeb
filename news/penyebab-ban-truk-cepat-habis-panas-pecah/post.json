@@ -20,6 +20,22 @@
   },
   "photos": [
     {
+      "f": "c-10.jpg",
+      "s": "c-10-s.jpg",
+      "w": 1280,
+      "h": 960,
+      "alt": {
+        "id": "Dinding ban aus sampai benang karena sangat kurang angin",
+        "en": "Tire sidewall worn down to the cords by severe underinflation",
+        "zh": "严重缺气导致胎侧磨损至帘线"
+      },
+      "credit": {
+        "by": "Christopher Ziemnowicz (CZmarlin)",
+        "u": "https://commons.wikimedia.org/wiki/File:Tire_Severe_Under_Inflation_Wear.jpg",
+        "l": "Public domain"
+      }
+    },
+    {
       "f": "p-1.jpg",
       "s": "p-1-s.jpg",
       "w": 485,
@@ -91,5 +107,5 @@
     }
   ],
   "created": "2026-12-31T15:37:00.000Z",
-  "updated": "2026-12-31T15:37:00.000Z"
+  "updated": "2027-01-01T07:23:00.000Z"
 }
