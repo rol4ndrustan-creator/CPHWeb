@@ -54,7 +54,7 @@ function networkMap(branches, { id = 'map', view = '', still = false } = {}) {
 
 // Sub-navigation for the About section. Links to sibling pages jump to the bar, so switching feels like tabs.
 const subnav = (cur) => h`<nav class="subnav" id="sub" aria-label="${s('nav.about')}"><div class="wrap"><ul>
-  ${[['about/', s('nav.profile')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')], ['whats-new/', s('nav.news')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
+  ${[['about/', s('nav.profile')], ['about/network/', s('nav.network')], ['about/customers/', s('nav.customers')], ['about/awards/', s('nav.awards')]].map(([href, label]) => h`<li><a href="${ctx.url(href)}${href === cur ? '' : '#sub'}"${href === cur ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
 </ul></div></nav>`;
 
 // Sub-navigation for the Partnership section (shops, workshops, brand guides).

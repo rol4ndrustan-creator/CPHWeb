@@ -23,7 +23,13 @@
       "f": "p-1.jpg",
       "s": "p-1-s.jpg",
       "w": 1600,
-      "h": 1067
+      "h": 1067,
+      "credit": {
+        "by": "Pemotret Uji",
+        "u": "https://example.com/foto",
+        "l": "CC BY 4.0",
+        "lu": "https://creativecommons.org/licenses/by/4.0"
+      }
     },
     {
       "f": "p-1.jpg",

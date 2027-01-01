@@ -112,7 +112,7 @@
     var x = cur, fresh = !x.slug, slug = x.slug || slugOf(x), rev = new Date().toISOString();
     if (fresh && posts.some(function (y) { return y.slug === slug; })) slug = slug.slice(0, 74) + '-' + Date.now().toString(36).slice(-4);
     var clean = function (o) { var r = {}; LANG.forEach(function (l) { if ((o[l] || '').trim()) r[l] = o[l].trim(); }); return r; };
-    var post = { status: status, date: x.date, category: x.category, place: x.place, title: clean(x.title), summary: clean(x.summary), body: clean(x.body), photos: x.photos.map(function (q) { var r = { f: q.f, s: q.s, w: q.w, h: q.h }; if (q.alt) r.alt = q.alt; return r; }), created: x.created || rev, updated: rev };
+    var post = { status: status, date: x.date, category: x.category, place: x.place, title: clean(x.title), summary: clean(x.summary), body: clean(x.body), photos: x.photos.map(function (q) { var r = { f: q.f, s: q.s, w: q.w, h: q.h }; if (q.alt) r.alt = q.alt; if (q.credit) r.credit = q.credit; return r; }), created: x.created || rev, updated: rev };
     ['links', 'sources', 'ask'].forEach(function (k) { if (x[k]) post[k] = x[k]; });
     lock(true); say('Menyimpan… jangan tutup halaman ini.');
     commit((status === 'draft' ? 'Draft: ' : "What's New: ") + slug, slug, x.sha, function () {

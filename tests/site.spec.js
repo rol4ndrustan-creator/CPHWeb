@@ -801,7 +801,7 @@ test.describe("What's New", () => {
   test('list: newest first, drafts and broken posts left out, category filter, show more', async ({ page }) => {
     await page.goto('id/whats-new/'); const shown = page.locator('.nw-g > li:visible');
     await expect(shown.first()).toContainText('Contoh Uji Hanya Bahasa Indonesia'); await expect(page.locator('main')).not.toContainText(/draf/i);
-    await expect(page.locator('.nw-g > li')).toHaveCount(9); await expect(page.locator('.nw-m')).toBeHidden();
+    await expect(page.locator('.subnav')).toHaveCount(0); await expect(page.locator('.nw-g > li')).toHaveCount(9); await expect(page.locator('.nw-m')).toBeHidden();
     await page.click('[data-nw-f=field]'); await expect(shown).toHaveCount(7); await page.locator('.nw-g > li:visible a').first().click(); await expect(page.locator('#field-haul-road-tires')).toBeVisible();
     expect((await page.goto('id/whats-new/2026-12-22-draf/')).status()).toBe(404);
   });
@@ -810,6 +810,7 @@ test.describe("What's New", () => {
     await expect(page.locator('.nw-b a')).toHaveAttribute('href', 'https://example.com/a'); expect(await page.locator('.nw-ph img').first().evaluate((i) => i.naturalWidth)).toBe(1600);
     await expect(page.locator('.nw-b td')).toHaveText(['7.50-16', '<b>100']); await expect(page.locator('.nw-x a').first()).toHaveAttribute('href', /\/id\/products\/tires\/$/); await expect(page.locator('.nw-src a')).toHaveAttribute('href', 'https://example.com/b');
     expect(decodeURIComponent(await page.locator('.nw-ask a').getAttribute('href'))).toContain('Saya ingin bertanya soal uji.');
+    await expect(page.locator('.nw-cr a')).toHaveText(['Pemotret Uji', 'CC BY 4.0']);
     await page.goto('en/whats-new/2026-12-20-contoh-uji/'); await expect(page.locator('.nw-b h2')).toHaveText('What We Did');
     await page.goto('en/whats-new/2026-12-21-hanya-indonesia/'); await expect(page.locator('article')).toHaveAttribute('lang', 'id'); await expect(page.locator('article')).toContainText('available in Indonesian');
   });
@@ -859,7 +860,7 @@ test.describe("What's New", () => {
     const p = 'news/2026-12-20-contoh-uji/', files = { [p + 'post.json']: require('fs').readFileSync(`tests/fixtures/${p}post.json`, 'utf8'), [p + 'p-1.jpg']: 'x', [p + 'p-1-s.jpg']: 'x' };
     const st = await gh(page, { files }); await login(page); await expect(page.locator('#posts b')).toHaveText('Contoh uji: pelatihan pelumasan <b>');
     await page.click('[data-ed]'); await page.fill('#title', 'Judul baru'); await page.check('#ok'); await page.click('#pub'); await expect(page.locator('#d-h')).toHaveText('Sedang Diterbitkan'); expect(st.commits[0].tree.tree.map((f) => f.path)).toEqual([p + 'post.json']);
-    const kept = JSON.parse(st.files[p + 'post.json']), was = JSON.parse(require('fs').readFileSync(`tests/fixtures/${p}post.json`, 'utf8')); for (const k of ['links', 'sources', 'ask']) expect(kept[k]).toEqual(was[k]);
+    const kept = JSON.parse(st.files[p + 'post.json']), was = JSON.parse(require('fs').readFileSync(`tests/fixtures/${p}post.json`, 'utf8')); for (const k of ['links', 'sources', 'ask']) expect(kept[k]).toEqual(was[k]); expect(kept.photos[0].credit).toEqual(was.photos[0].credit);
     await page.click('#d-back'); await page.click('[data-ed]'); await page.check('#ok'); const own = st.files; st.files = {}; await page.click('#pub'); await expect(page.locator('#msg')).toContainText('diubah orang lain'); st.files = own;
     page.on('dialog', (d) => d.accept()); await page.click('#back'); await page.click('[data-rm]'); await expect(page.locator('#msg')).toContainText('Terhapus'); expect(st.commits[1].tree.tree).toHaveLength(3); expect(st.commits[1].tree.tree.every((f) => f.sha === null)).toBe(true);
     await page.unroute('https://api.github.com/**'); await gh(page, { deny: true }); await page.click('#out'); await login(page); await expect(page.locator('#msg')).toContainText('Kode akses salah'); await expect(page.locator('#v-login')).toBeVisible();

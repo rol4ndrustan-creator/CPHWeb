@@ -30,3 +30,4 @@ Kode ini bisa mengubah isi repo `CPHWeb`, bukan hanya kabar. Berikan hanya ke or
 - Kode: `src/admin/`, `src/pages/news.js`, `src/assets/js/newsfmt.js`. Laporan lapangan (`data/content/field.json`) ikut tampil di daftar dan membuka halaman layanan.
 - Artikel (jenis Panduan dan Info industri) bisa punya `links`, `sources` dan `ask` di `post.json`. Halaman admin tidak menampilkannya, tetapi tetap menyimpannya saat kabar diubah.
 - Tabel di cerita: tulis tiap baris sebagai `| kolom 1 | kolom 2 |`. Baris pertama menjadi judul tabel.
+- Foto dari luar CPH harus berlisensi bebas dan punya `credit` di `post.json` (`by` pembuat, `u` halaman asal, `l` lisensi, `lu` alamat lisensi). Keterangan itu tampil di bawah foto dan tetap tersimpan saat kabar diubah.

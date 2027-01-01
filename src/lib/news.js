@@ -21,6 +21,7 @@ function check(slug, x) {
   if (!Object.hasOwn(CATS, x.category)) return 'category';
   for (const k of ['title', 'summary', 'body']) if (!x[k] || !str(x[k].id)) return `${k}.id`;
   if (!Array.isArray(x.photos) || !x.photos.every((p) => p && PHOTO.test(p.f) && PHOTO.test(p.s) && p.w > 0 && p.h > 0 && [p.f, p.s].every((f) => { try { return fs.lstatSync(path.join(DIR, slug, f)).isFile(); } catch { return false; } }))) return 'photos';
+  if (!x.photos.every((p) => p.credit === undefined || (p.credit && str(p.credit.by) && str(p.credit.l) && [p.credit.u, p.credit.lu || 'https://x'].every((u) => /^https:\/\/[^\s"<>]+$/.test(u))))) return 'photo credit';
   // Optional, written by hand for articles: links to our own pages, named sources and the WhatsApp question.
   if (x.links && !(Array.isArray(x.links) && x.links.every((l) => l && /^[a-z0-9][a-z0-9/-]*\/(#[a-z0-9-]+)?$/.test(l.p) && l.t && str(l.t.id)))) return 'links';
   if (x.sources && !(Array.isArray(x.sources) && x.sources.every((l) => l && (str(l.t) || (l.t && str(l.t.id))) && (l.u === undefined || /^https:\/\/[^\s"<>]+$/.test(l.u))))) return 'sources';

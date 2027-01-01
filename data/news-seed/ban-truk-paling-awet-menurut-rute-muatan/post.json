@@ -31,14 +31,20 @@
       }
     },
     {
-      "f": "p-2.jpg",
-      "s": "p-2-s.jpg",
-      "w": 900,
-      "h": 1600,
+      "f": "c-6.jpg",
+      "s": "c-6-s.jpg",
+      "w": 1280,
+      "h": 960,
       "alt": {
-        "id": "Ban truk di gudang CPH Makassar",
-        "en": "Truck tires in the CPH Makassar warehouse",
-        "zh": "CPH 望加锡仓库内的卡车轮胎"
+        "id": "Ban truk dengan pola tapak berbeda",
+        "en": "Truck tires with different tread patterns",
+        "zh": "不同花纹的卡车轮胎"
+      },
+      "credit": {
+        "by": "Biso",
+        "u": "https://commons.wikimedia.org/wiki/File:Truck_tires.JPG",
+        "l": "CC BY 3.0",
+        "lu": "https://creativecommons.org/licenses/by/3.0"
       }
     }
   ],
@@ -102,5 +108,5 @@
     }
   ],
   "created": "2026-12-31T15:35:00.000Z",
-  "updated": "2026-12-31T15:35:00.000Z"
+  "updated": "2027-01-01T07:23:00.000Z"
 }

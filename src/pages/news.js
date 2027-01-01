@@ -6,7 +6,7 @@ const { L, s } = require('../lib/i18n');
 const C = require('../lib/components');
 const N = require('../lib/news');
 const { page } = require('../lib/layout');
-const { slimHead, subnav } = require('./shared');
+const { slimHead } = require('./shared');
 const fmt = require('../assets/js/newsfmt');
 const wa = require('../lib/wa');
 const T = (en, id, zh) => ({ en, id, zh });
@@ -14,7 +14,7 @@ const X = {
   h1: T("What's New at CPH", 'Kabar Terbaru CPH', 'CPH 最新动态'),
   lead: T('Industry news, tire and oil guides, and field work from our teams in Sulawesi.', 'Info industri, panduan ban dan oli, serta kerja lapangan tim kami di Sulawesi.', '行业资讯、轮胎与润滑油指南，以及我们苏拉威西团队的现场工作。'),
   read: T('Read more', 'Baca selengkapnya', '阅读全文'), more: T('Show more', 'Tampilkan lagi', '显示更多'), other: T('Other news', 'Kabar lainnya', '其他动态'),
-  all: T('All news', 'Semua kabar', '全部动态'), only: T('This post is available in Indonesian.', '', '本文目前仅提供印尼语版本。'), photo: T('Photo', 'Foto', '照片'),
+  all: T('All news', 'Semua kabar', '全部动态'), only: T('This post is available in Indonesian.', '', '本文目前仅提供印尼语版本。'), photo: T('Photo', 'Foto', '照片'), small: T('reduced in size', 'diperkecil', '已缩小'),
   rel: T('Related pages', 'Halaman terkait', '相关页面'), src: T('Sources', 'Sumber', '资料来源'), ask: T('Ask on WhatsApp', 'Tanya lewat WhatsApp', '通过 WhatsApp 咨询'),
 };
 const LIST = 'whats-new/';
@@ -30,7 +30,6 @@ const card = (x) => h`<li data-cat="${x.cat}"><a class="nw-c" href="${x.href}"><
 function list() {
   const all = entries(); const cats = Object.keys(N.CATS).filter((k) => all.some((x) => x.cat === k));
   const body = h`${slimHead([{ label: s('nav.news'), href: LIST }], L(X.h1), L(X.lead), [], 'makassar-branch-frontage')}
-${subnav(LIST)}
 <section class="p3-sec"><div class="wrap" data-nw="9">
   <h2 class="sr-only">${s('nav.news')}</h2>
   ${cats.length > 1 ? h`<ul class="nw-f"><li><button type="button" data-nw-f="" aria-pressed="true">${L(X.all)}</button></li>${cats.map((k) => h`<li><button type="button" data-nw-f="${k}" aria-pressed="false">${L(N.CATS[k])}</button></li>`)}</ul>` : ''}
@@ -39,6 +38,8 @@ ${subnav(LIST)}
 </div></section>`;
   return { path: LIST, html: page({ title: L(X.h1), description: L(X.lead), path: LIST, section: 'about', body, scripts: ['news.js'] }) };
 }
+// Photos by others carry their maker and licence right under the picture.
+const credit = (x) => { const l = x.photos.filter((p) => p.credit); return l.length ? h`<p class="nw-cr">${x.photos.length > 1 ? '' : `${L(X.photo)}: `}${l.map((p, i) => h`${i ? ' · ' : ''}${x.photos.length > 1 ? `${L(X.photo)} ${x.photos.indexOf(p) + 1}: ` : ''}<a href="${p.credit.u}" target="_blank" rel="noopener">${p.credit.by}</a>, ${p.credit.lu ? h`<a href="${p.credit.lu}" target="_blank" rel="noopener license">${p.credit.l}</a>` : p.credit.l}`)}, Wikimedia Commons (${L(X.small)})</p>` : ''; };
 function post(x) {
   const path = `${LIST}${x.slug}/`; const id = N.has(x) ? '' : raw(' lang="id"'); const title = N.pick(x.title);
   const img = (p, big) => h`<a href="${N.src(x, p.f)}" target="_blank" rel="noopener"><img src="${N.src(x, big ? p.f : p.s)}" width="${p.w}" height="${p.h}" alt="${(p.alt && N.pick({ id: '', ...p.alt })) || `${L(X.photo)}: ${title}`}"${raw(big ? ' fetchpriority="high"' : ' loading="lazy"')} decoding="async"></a>`;
@@ -49,6 +50,7 @@ function post(x) {
   <article data-rev="${x.updated || ''}"${id}>
     ${id && L(X.only) ? h`<p class="small muted" lang="${ctx.LANGS[ctx.lang].html}">${L(X.only)}</p>` : ''}
     ${x.photos.length ? h`<div class="nw-ph n${Math.min(x.photos.length, 4)}">${x.photos.map((p, i) => img(p, !i))}</div>` : ''}
+    ${credit(x)}
     <p class="nw-lead">${N.pick(x.summary)}</p>
     <div class="nw-b">${raw(fmt.html(N.pick(x.body)))}</div>
     ${x.ask ? h`<p class="nw-ask"><a class="btn btn-wa" href="${ask}" target="_blank" rel="noopener">${C.icon('chat')}<span>${L(X.ask)}</span></a></p>` : ''}

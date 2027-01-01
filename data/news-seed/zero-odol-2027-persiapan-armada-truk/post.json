@@ -20,14 +20,20 @@
   },
   "photos": [
     {
-      "f": "p-1.jpg",
-      "s": "p-1-s.jpg",
-      "w": 873,
-      "h": 668,
+      "f": "c-9.jpg",
+      "s": "c-9-s.jpg",
+      "w": 1280,
+      "h": 853,
       "alt": {
-        "id": "Truk di halaman gudang CPH Jakarta",
-        "en": "Trucks in the yard of the CPH Jakarta warehouse",
-        "zh": "CPH 雅加达仓库院内的卡车"
+        "id": "Truk dengan muatan berlebih, foto dari luar Indonesia",
+        "en": "An overloaded truck, photographed outside Indonesia",
+        "zh": "超载卡车，拍摄于印尼境外"
+      },
+      "credit": {
+        "by": "John Hoey",
+        "u": "https://commons.wikimedia.org/wiki/File:Overloaded_Truck_(10522133955).jpg",
+        "l": "CC BY 2.0",
+        "lu": "https://creativecommons.org/licenses/by/2.0"
       }
     }
   ],
@@ -77,5 +83,5 @@
     }
   ],
   "created": "2026-12-31T15:40:00.000Z",
-  "updated": "2026-12-31T15:40:00.000Z"
+  "updated": "2027-01-01T07:23:00.000Z"
 }
