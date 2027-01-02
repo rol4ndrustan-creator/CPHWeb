@@ -59,6 +59,32 @@ test.describe('rendering', () => {
   });
 });
 
+test.describe('homepage and header', () => {
+  test('home: a city changes the photo, the bar moves on by itself, one button pauses all', async ({ page, browser, baseURL }) => {
+    await page.goto('id/'); const on = page.locator('.hm-ct [aria-pressed=true]'); await expect(on).toContainText('Makassar'); await expect(page.locator('.hm-lead')).toContainText('30.300');
+    await page.locator('.hm-ct button').nth(4).click(); await expect(on).toContainText('Palu'); await expect(page.locator('.hm-ph .on img')).toHaveAttribute('src', /palu/);
+    await expect(on).toContainText('Makassar', { timeout: 9000 }); await page.click('[data-hm-pause]'); await expect(page.locator('[data-hm-pause]')).toHaveText('Putar');
+    expect(await page.evaluate(() => document.querySelector('.hm').getAnimations({ subtree: true }).filter((a) => a.playState === 'running' && !(a instanceof CSSTransition)).length)).toBe(0);
+    const c = await browser.newContext({ baseURL, reducedMotion: 'reduce' }); const p = await c.newPage(); await p.goto('id/'); await expect(p.locator('[data-hm-pause]')).toBeHidden(); await p.locator('.hm-ct button').nth(1).click(); await expect(p.locator('.hm-ph .on img')).toHaveAttribute('src', /kendari/); await c.close();
+  });
+  test('home: every tile opens an existing page', async ({ page }) => {
+    await page.goto('en/'); const hrefs = await page.locator('.hm-tl, .hm-cat').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(12); expect(new Set(hrefs).size).toBe(12);
+    for (const x of hrefs) expect((await page.request.get(x)).status(), x).toBe(200);
+  });
+  test('the header is white and the band under it is dark', async ({ page }) => {
+    for (const p of ['', 'about/', 'products/tires/', 'products/tires/ms405/', 'products/batteries/145g51/', 'machines/wheel-loader/', 'resources/tyres/', 'resources/photo-credits/', 'about/retail/battery-guide/', 'whats-new/', 'contact/']) {
+      await page.goto(`id/${p}`);
+      const [hdr, band] = await page.evaluate(() => { const c = (e) => { while (e) { const b = getComputedStyle(e).backgroundColor; if (!/, 0\)$/.test(b)) return b; e = e.parentElement; } return ''; }; const h = document.querySelector('.hdr'); return [getComputedStyle(h).backgroundColor, c(document.elementFromPoint(8, h.getBoundingClientRect().bottom + 8))]; });
+      expect(hdr, p).toBe('rgb(255, 255, 255)'); expect(Math.max(...band.match(/\d+/g).slice(0, 3).map(Number)), `${p} ${band}`).toBeLessThan(70);
+    }
+  });
+  test('words sent before the search is ready are kept', async ({ page }) => { await page.goto('id/machines/?q=29.5r25'); await expect(page.locator('a[data-hit]:visible').first()).toContainText('29.5R25'); });
+  test('service figures never count below zero', async ({ page }) => {
+    await page.addInitScript(() => { const r = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => r((t) => f(t - 400)); window.__low = 0; setInterval(() => document.querySelectorAll('[data-num]').forEach((e) => { if (/^[-\u2212]/.test(e.textContent.trim())) window.__low++; }), 5); });
+    await page.goto('id/services/tires/'); const n = page.locator('[data-pf]').first(); if (await n.count()) await n.evaluate((e) => e.scrollIntoView()); await page.waitForTimeout(900); expect(await page.evaluate(() => window.__low)).toBe(0);
+  });
+});
+
 test.describe('compact pages', () => {
   test('home: logos and awards move by themselves, stop on hover, stand still under reduced motion', async ({ page, browser, baseURL }) => {
     await page.goto('id/');
@@ -80,7 +106,7 @@ test.describe('compact pages', () => {
     await page.click('.nx-tabs [data-branch=makassar]'); await page.waitForTimeout(900);
     await page.locator('[data-pin=morowali]').press('Enter'); await expect(shown).toHaveAttribute('id', 'fac-morowali');
     expect(await shown.locator('a[data-wa]').getAttribute('href')).toContain('Morowali');
-    await page.goto('en/'); await page.click('.hm-net a[href$="#fac-palu"]'); await expect(shown).toHaveAttribute('id', 'fac-palu');
+    await page.goto('en/about/network/#fac-palu'); await expect(shown).toHaveAttribute('id', 'fac-palu');
   });
 
   test('services: a row shows its working; three buttons each open one block', async ({ page }) => {

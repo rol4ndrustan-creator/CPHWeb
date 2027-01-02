@@ -59,8 +59,8 @@
    "tires"
   ],
   "inRoster": true,
-  "status": "pending",
-  "note": "No catalog pages. Confirm product families supplied.",
+  "status": "confirmed",
+  "note": "Owner confirmed on 2027-01-02 that CPH sells this brand. No catalog pages. Confirm product families supplied.",
   "logo": "brands/michelin.webp"
  },
  {
@@ -92,8 +92,8 @@
    "tires"
   ],
   "inRoster": true,
-  "status": "pending",
-  "note": "Off-the-road tyres (per brand logo). No catalog pages.",
+  "status": "confirmed",
+  "note": "Owner confirmed on 2027-01-02 that CPH sells this brand. Off-the-road tyres (per brand logo). No catalog pages.",
   "logo": "brands/maxima.webp"
  },
  {

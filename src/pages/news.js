@@ -65,5 +65,4 @@ function post(x) {
   return { path, html: page({ title, description: N.pick(x.summary), path, section: 'about', body, jsonld: [ld], ogImage: photo || null, ctaMsg: ask }) };
 }
 // Homepage: the three newest in one row.
-const homeRow = () => h`<section class="hm-t hm-news" aria-labelledby="nw-h"><div class="hm-top"><h2 id="nw-h">${s('nav.news')}</h2><a class="link" href="${ctx.url(LIST)}">${L(X.all)}${C.icon('arrow')}</a></div><ul>${entries().slice(0, 3).map((x) => h`<li><a href="${x.href}"><small>${L(N.CATS[x.cat])} · ${N.date(x.date)}</small><b class="tc"${langOf(x)}>${x.title}</b></a></li>`)}</ul></section>`;
-module.exports = Object.assign(() => [list(), ...N.posts().map(post)], { homeRow, entries });
+module.exports = Object.assign(() => [list(), ...N.posts().map(post)], { entries });

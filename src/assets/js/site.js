@@ -826,7 +826,7 @@ window.CPHpub = function (href) {
     if (calm) return;
     card.querySelectorAll('[data-num]').forEach(function (el) {
       var to = +el.getAttribute('data-num'), d = +el.getAttribute('data-dec') || 0, t0 = performance.now(), dur = 1600;
-      (function f(t) { var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, d); if (p < 1) requestAnimationFrame(f); })(t0);
+      (function f(t) { var p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, d); if (p < 1) requestAnimationFrame(f); })(t0);
     });
   };
   if (!('IntersectionObserver' in window)) { cards.forEach(run); return; }
@@ -853,4 +853,17 @@ window.CPHpub = function (href) {
     });
     show(0);
   });
+})();
+
+/* Homepage: one warehouse photo per city. The bar above a city runs 6 s, then the next city follows; one button pauses all movement. */
+(function () {
+  var box = document.querySelector('[data-hm-hero]'); if (!box) return;
+  var pics = [].slice.call(box.querySelectorAll('.hm-ph > div')), btns = [].slice.call(box.querySelectorAll('.hm-ct button')), pause = box.querySelector('[data-hm-pause]'), page = box.closest('[data-hm]');
+  function fill(x) { var t = x.querySelector('template'); if (t) { x.appendChild(t.content.cloneNode(true)); t.remove(); } }
+  function show(i) { fill(pics[i]); pics.forEach(function (x, k) { x.classList.toggle('on', k === i); }); btns.forEach(function (b, k) { b.classList.remove('on'); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); void btns[i].offsetWidth; btns[i].classList.add('on'); }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); b.addEventListener('animationend', function () { show((i + 1) % btns.length); }); });
+  function rest() { pics.forEach(fill); } if (document.readyState === 'complete') rest(); else window.addEventListener('load', rest);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  pause.hidden = false; page.classList.add('is-on');
+  pause.addEventListener('click', function () { var still = page.classList.toggle('is-still'); pause.textContent = pause.getAttribute(still ? 'data-play' : 'data-stop'); });
 })();

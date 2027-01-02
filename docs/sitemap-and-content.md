@@ -64,7 +64,7 @@ The mockup build (`npm run build`) shows pending and proposal items with a yello
 | Origin 1972 as Bengkel Mahaputra, Makassar | confirmed | Profile A/B |
 | Five locations: Makassar HQ, Kendari, Palu, Jakarta, Morowali | confirmed | Profile + owner decision |
 | Morowali 8,000 m² at Bahomoleo | confirmed | Owner decision |
-| Makassar 20,000 m², Kendari 20,000 m², Jakarta 2,000 m² | confirmed (as profile states) | Profile |
+| Makassar 10,000 m², Kendari 10,000 m², Jakarta 2,000 m² | confirmed (as profile states) | Profile |
 | Total warehouse capacity "50,000+ m²" | not shown | Owner to confirm |
 | Staff counts, "40+ awards" | not shown | Owner to confirm |
 | Timeline years other than 1972 | pending | Alignment unreliable in extraction |

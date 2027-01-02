@@ -112,7 +112,7 @@ test.describe('home', () => {
   test('home opens with the company, then what it sells; the tools sit on Resources', async ({ page }) => {
     await page.goto('en/'); await expect(page.locator('.hm-hero')).toContainText('PT Catur Putraharmonis');
     const order = await page.locator('.hm section').evaluateAll((e) => e.map((x) => x.getAttribute('aria-labelledby')));
-    expect(order.slice(0, 2)).toEqual(['hero-h', 'story-h']); expect(await page.locator('[data-part], .tools3, main [data-search]').count()).toBe(0);
+    expect(order.slice(0, 2)).toEqual(['hero-h', 'prod-h']); expect(await page.locator('[data-part], .tools3, main [data-search]').count()).toBe(0);
     await page.goto('en/resources/');
     const hrefs = await page.locator('.lx-a[aria-controls^="tool-"]').evaluateAll((e) => e.map((x) => x.getAttribute('href'))); expect(hrefs.length).toBe(2);
     for (const x of hrefs) expect((await page.request.get(x)).status(), x).toBe(200);

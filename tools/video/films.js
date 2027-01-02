@@ -80,7 +80,7 @@ const FILMS={
     "t": "map",
     "d": 7,
     "h": "Lima gudang,|empat di Sulawesi",
-    "p": "Lebih dari 50.300 m² luas gudang",
+    "p": "Lebih dari 30.300 m² luas gudang",
     "tr": "slab"
    },
    {
@@ -456,7 +456,7 @@ const FILMS={
     "t": "map",
     "d": 7,
     "h": "Lima gudang,|empat di Sulawesi",
-    "p": "Lebih dari 50.300 m² luas gudang",
+    "p": "Lebih dari 30.300 m² luas gudang",
     "tr": "slab"
    },
    {
@@ -993,7 +993,7 @@ const FILMS={
     "t": "map",
     "d": 7,
     "h": "Lima gudang,|empat di Sulawesi",
-    "p": "Lebih dari 50.300 m² luas gudang",
+    "p": "Lebih dari 30.300 m² luas gudang",
     "tr": "slab"
    },
    {

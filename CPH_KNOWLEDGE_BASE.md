@@ -42,8 +42,8 @@ The data files are the system of record; this page summarises them for people.
 
 | Site | Role | Address | Warehouse area |
 |---|---|---|---|
-| Makassar | Head office and warehouse | Jl. Prof. Ir. Sutami No. 12 (Tol), Makassar 90212 | 20,000 m² |
-| Kendari | Branch and warehouse | Jl. Y Wayong No. 9 (Bypass), Kendari 93117 | 20,000 m² |
+| Makassar | Head office and warehouse | Jl. Prof. Ir. Sutami No. 12 (Tol), Makassar 90212 | 10,000 m² |
+| Kendari | Branch and warehouse | Jl. Y Wayong No. 9 (Bypass), Kendari 93117 | 10,000 m² |
 | Palu | Branch and warehouse | Jl. I Gusti Ngurah Rai No. 39C, Tawanjuka, Palu 94116 | Not stated, so not shown |
 | Morowali | Office and warehouse | Jalan Trans Sulawesi, Desa Bahomoleo, Bungku Tengah, Morowali 94973 | 8,000 m² (owner; supersedes 9,000 m² on the profile map) |
 | Jakarta | Branch and warehouse | Jl. Yos Sudarso North No. 14, Rawabadak Utara, Koja, Jakarta Utara 14230 | 2,000 m² |

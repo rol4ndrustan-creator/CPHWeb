@@ -64,3 +64,7 @@ Request: check each page and make it compact and useful like the earlier ones; n
 - Products menu gains "Pilih menurut kebutuhan".
 - 3D tires removed from the industry stages; the 3D tire page forwards to the tire guide.
 - Search: titles for shop lines and guides (`data/seo.json`), breadcrumb data on every page with a breadcrumb, address data for the five workshops, links from related pages to the workshops, power plant oil linked from the homepage.
+
+## Homepage redesign and white header (2027-01-02)
+
+Approved by the owner from a sample; replaces the homepage in step 1. White header and black title band on every page. Homepage: warehouse photo per city, four product groups, industries and technical team as small real photos in one row, brands, customers and awards side by side. Map, news row, story block and workshop tile are not on the homepage; each has its own page. Warehouse sizes corrected by the owner: Makassar and Kendari 10,000 m2 each, 30,300 m2 in total. The two power plant pictures came from the owner; permission to use them is still to be confirmed.

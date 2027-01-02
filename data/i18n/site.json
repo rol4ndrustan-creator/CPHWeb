@@ -323,9 +323,9 @@
       "zh": "发展历程"
     },
     "productsH": {
-      "en": "What we supply",
-      "id": "Yang kami pasok",
-      "zh": "供应产品"
+      "en": "Our products",
+      "id": "Produk kami",
+      "zh": "我们的产品"
     },
     "productsLead": {
       "en": "Tires and lubricants make up most of what we ship. Grease and batteries go to the same fleets and plants.",
@@ -343,9 +343,9 @@
       "zh": "查看产品"
     },
     "industriesH": {
-      "en": "Built around how your site runs",
-      "id": "Disesuaikan dengan cara kerja site Anda",
-      "zh": "按您的现场工况来配置"
+      "en": "Industries we supply",
+      "id": "Industri yang kami pasok",
+      "zh": "我们供货的行业"
     },
     "industriesLead": {
       "en": "Each sector wears tires and oil differently. Pick yours to see the equipment we supply for and what to send with an enquiry.",
@@ -353,9 +353,9 @@
       "zh": "行业不同，轮胎和油品的损耗方式也不同。选择您的行业，查看我们供货的设备类型，以及询价时需要提供的信息。"
     },
     "supportH": {
-      "id": "Tim Teknis yang Turun ke Lokasi Anda",
-      "en": "Technical Support at Your Site",
-      "zh": "技术团队到现场支持"
+      "en": "Technical team on site",
+      "id": "Tim teknis di lokasi",
+      "zh": "现场技术团队"
     },
     "supportLead": {
       "id": "Tim teknis kami bekerja langsung bersama tim maintenance dan purchasing Anda: memantau kondisi ban dan pelumas, menghitung biaya per unit, dan memberi rekomendasi berbasis data. Lingkup kerja disepakati secara tertulis untuk setiap site, bersama penawaran.",
@@ -383,9 +383,9 @@
       "zh": "五座仓库中有四座位于苏拉威西：莫罗瓦利紧邻镍工业园，肯达里和帕卢分别覆盖东南部和中部，望加锡是总部，库存也最多。"
     },
     "clientsH": {
-      "en": "Supplying mines, smelters and fleets",
-      "id": "Memasok tambang, smelter dan armada",
-      "zh": "服务矿山、冶炼厂和物流车队"
+      "en": "Our customers",
+      "id": "Pelanggan kami",
+      "zh": "我们的客户"
     },
     "clientsLead": {
       "en": "From nickel parks in Morowali and Weda Bay to logistics fleets in Makassar. Listed in the CPH company profile.",
@@ -438,14 +438,14 @@
       "zh": "品牌合作伙伴认可"
     },
     "h1": {
-      "en": "Tire and Oil Distributor for Sulawesi and Eastern Indonesia",
-      "id": "Distributor Ban dan Oli untuk Sulawesi dan Indonesia Timur",
-      "zh": "苏拉威西及印尼东部轮胎与润滑油经销商"
+      "en": "Distributor of tires, oil, grease and batteries for mines, plants and fleets",
+      "id": "Distributor ban, oli, gemuk dan aki untuk tambang, pabrik dan armada",
+      "zh": "矿山、工厂与车队的轮胎、润滑油、润滑脂和蓄电池经销商"
     },
     "lead2": {
-      "en": "We supply mines, smelters and transport fleets from five warehouses, with our own technical team.",
-      "id": "Kami memasok tambang, smelter dan armada transportasi dari lima gudang, dengan tim teknis sendiri.",
-      "zh": "我们以五座仓库和自有技术团队，为矿山、冶炼厂和运输车队供货。"
+      "en": "Five warehouses in Sulawesi and Jakarta, {n} m² in total, with a technical team that comes to your site.",
+      "id": "Lima gudang di Sulawesi dan Jakarta, total {n} m², dengan tim teknis yang datang ke lokasi kerja Anda.",
+      "zh": "苏拉威西和雅加达共五座仓库，总面积 {n} 平方米，技术团队可到您的现场。"
     },
     "partNote": {
       "en": "3D illustration, not a specific product.",
@@ -467,25 +467,77 @@
       "id": "Alat Bantu Memilih",
       "zh": "选型工具"
     },
-    "btnProducts": {
-      "en": "See our products",
-      "id": "Lihat produk kami",
-      "zh": "查看产品"
-    },
-    "signAlt": {
-      "en": "CPH building with the PT. Catur Putraharmonis sign, Dunlop and Mobil 1",
-      "id": "Gedung CPH dengan papan nama PT. Catur Putraharmonis, Dunlop dan Mobil 1",
-      "zh": "挂有 PT. Catur Putraharmonis、邓禄普和美孚1号招牌的 CPH 大楼"
-    },
     "serveH": {
       "en": "Who we serve and how we help",
       "id": "Siapa yang kami layani dan cara kami membantu",
       "zh": "我们服务的行业与技术支持"
     },
-    "storyS": {
-      "en": "Started in 1972 as Bengkel Mahaputra, a car workshop in Makassar. Today we supply mines, nickel smelters and logistics fleets.",
-      "id": "Berawal tahun 1972 sebagai Bengkel Mahaputra, bengkel mobil di Makassar. Kini memasok tambang, smelter nikel dan armada logistik.",
-      "zh": "1972年以望加锡的 Mahaputra 汽修厂起步，如今为矿山、镍冶炼厂和物流车队供货。"
+    "name": {
+      "en": "PT Catur Putraharmonis, since 1972",
+      "id": "PT Catur Putraharmonis, sejak 1972",
+      "zh": "PT Catur Putraharmonis，始于1972年"
+    },
+    "allProducts": {
+      "en": "See all products",
+      "id": "Lihat semua produk",
+      "zh": "查看全部产品"
+    },
+    "all": {
+      "en": "All",
+      "id": "Semua",
+      "zh": "全部"
+    },
+    "cat": {
+      "tires": {
+        "en": "Trucks and buses, heavy equipment, 4x4, cars",
+        "id": "Truk dan bus, alat berat, 4x4, mobil",
+        "zh": "卡车与客车、工程机械、越野车、轿车"
+      },
+      "lubricants": {
+        "en": "Engine, hydraulic, gearbox, turbine",
+        "id": "Mesin, hidrolik, gearbox, turbin",
+        "zh": "发动机、液压、齿轮箱、汽轮机"
+      },
+      "grease": {
+        "en": "Heavy equipment, plants, high temperature",
+        "id": "Alat berat, pabrik, suhu tinggi",
+        "zh": "工程机械、工厂、高温工况"
+      },
+      "batteries": {
+        "en": "Trucks, buses, heavy equipment, cars, motorcycles",
+        "id": "Truk, bus, alat berat, mobil, motor",
+        "zh": "卡车、客车、工程机械、轿车、摩托车"
+      }
+    },
+    "analysis": {
+      "en": "Used oil analysis",
+      "id": "Analisis oli bekas",
+      "zh": "在用油分析"
+    },
+    "awN": {
+      "en": "{n} awards",
+      "id": "{n} penghargaan",
+      "zh": "{n} 项荣誉"
+    },
+    "cities": {
+      "en": "Warehouses by city",
+      "id": "Gudang per kota",
+      "zh": "各城市仓库"
+    },
+    "cityAlt": {
+      "en": "CPH site in {city}",
+      "id": "Fasilitas CPH di {city}",
+      "zh": "CPH {city}设施"
+    },
+    "pause": {
+      "en": "Pause",
+      "id": "Jeda",
+      "zh": "暂停"
+    },
+    "play": {
+      "en": "Play",
+      "id": "Putar",
+      "zh": "播放"
     }
   },
   "about": {

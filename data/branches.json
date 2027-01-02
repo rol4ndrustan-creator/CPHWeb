@@ -18,8 +18,9 @@
    "South Sulawesi"
   ],
   "area": {
-   "value": 20000,
-   "status": "confirmed"
+   "value": 10000,
+   "status": "confirmed",
+   "note": "Owner corrected to 10,000 m² on 2027-01-02. Supersedes the 20,000 m² in the profile."
   },
   "lat": -5.14,
   "lng": 119.42,
@@ -83,8 +84,9 @@
    "Southeast Sulawesi"
   ],
   "area": {
-   "value": 20000,
-   "status": "confirmed"
+   "value": 10000,
+   "status": "confirmed",
+   "note": "Owner corrected to 10,000 m² on 2027-01-02. Supersedes the 20,000 m² in the profile."
   },
   "lat": -3.97,
   "lng": 122.51,

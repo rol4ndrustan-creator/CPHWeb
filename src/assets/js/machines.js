@@ -66,6 +66,9 @@
     opener.addEventListener('click', function () { d.body.classList.remove('menu-open'); toggle(panel.hidden); });
     $('[data-search-close]', panel).addEventListener('click', function () { toggle(false); });
     d.addEventListener('keydown', function (e) { if (panel.hidden ? (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(d.activeElement.tagName)) : e.key === 'Escape') { e.preventDefault(); toggle(panel.hidden); } });
+    // Words sent before this script was ready arrive in the address (?q=): open the search with them.
+    var sent = /\/machines\/$/.test(location.pathname) && new URLSearchParams(location.search).get('q');
+    if (sent) { var own = $('main [data-search] input'); if (!own) { toggle(true); own = $('input', panel); } own.value = sent; own.dispatchEvent(new Event('input')); }
   }
 
   /* ---------- Machine page: tire size picker, kept in the address ---------- */
