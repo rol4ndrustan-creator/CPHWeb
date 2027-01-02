@@ -22,16 +22,13 @@ Old addresses keep working: `404.html` redirects `/v2/…`, `/v3/…`, V2 `solut
 
 Requirement: **Settings → Pages → Source** must stay on "GitHub Actions".
 
-## Custom domain (optional)
+## Company domain
 
-To serve from `www.catur-putraharmonis.com`:
+**Option A: upload to the company's hosting (Exabytes, LiteSpeed).** `bash tools/deploy/package.sh [output.zip]` builds the whole site for `https://www.catur-putraharmonis.com` (`SITE`, `BASE=/`, `INDEX=1`, the news from `data/news-seed`, or another folder in `NEWS_DIR`) and packs it with `.htaccess` into one ZIP. Extract it in the web root (`public_html`), after a backup of the old site. Do not touch mailboxes or DNS. Every change needs a new ZIP. The admin page is left out: it publishes to GitHub Pages only.
 
-1. Set the DNS CNAME `www` → `rol4ndrustan-creator.github.io`.
-2. Add the domain under Settings → Pages and turn on "Enforce HTTPS".
-3. In `src/lib/ctx.js`, set `site: 'https://www.catur-putraharmonis.com'`.
-4. Build with `BASE=/`.
+**Option B: point the domain at GitHub Pages.** DNS CNAME `www` to `rol4ndrustan-creator.github.io`, add the domain under Settings, Pages, turn on "Enforce HTTPS", and build in the workflow with `SITE=https://www.catur-putraharmonis.com BASE=/`. Updates and the admin page then publish by themselves. Leave the mail (MX) records alone.
 
-Canonicals, hreflang, the sitemap and structured data all follow.
+With either option, tell search engines about one address only: once the company domain is live, the github.io copy should no longer be indexed.
 
 ## Build locally
 

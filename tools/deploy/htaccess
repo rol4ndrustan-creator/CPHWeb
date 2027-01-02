@@ -1,0 +1,36 @@
+# PT Catur Putraharmonis website (static files)
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^\.well-known/ - [L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.catur-putraharmonis.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^catur-putraharmonis\.com$ [NC]
+RewriteRule ^ https://www.catur-putraharmonis.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^whats-new/?$ /id/whats-new/ [R=301,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType font/woff2 "access plus 30 days"
+ExpiresByType text/css "access plus 1 hour"
+ExpiresByType application/javascript "access plus 1 hour"
+ExpiresByType text/javascript "access plus 1 hour"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
