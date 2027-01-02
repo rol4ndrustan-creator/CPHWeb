@@ -23,6 +23,7 @@ The repo's default branch (`claude/sharp-dijkstra-ago4fe`) is NOT the live sourc
 1. Push the finished commit to `claude/bold-keller-gf3rop` (fast-forward).
 2. On `claude/cph-v2`, write that full commit hash into `DEPLOY_SOURCE`, commit "Deploy <hash>", push.
 3. The "Deploy site to GitHub Pages" workflow builds that commit with `BASE=/CPHWeb/ INDEX=1` and publishes it. Watch the run until `completed success`.
+Company domain on Exabytes: the workflow "Send site to Exabytes" on the same branch sends the same commit over FTPS when `EXABYTES_MODE` there is `live` (now `test`; switch only after a good test and Roland's yes).
 Rollback = write an older hash into `DEPLOY_SOURCE`. Details: `DEPLOYMENT_GUIDE.md`.
 
 ## Stack and commands

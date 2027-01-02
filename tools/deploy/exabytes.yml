@@ -1,0 +1,57 @@
+name: Send site to Exabytes
+
+# Builds the same commit as the GitHub Pages site (DEPLOY_SOURCE) for www.catur-putraharmonis.com and sends the
+# changed files to the company hosting. This file runs from .github/workflows/ on claude/cph-v2.
+# EXABYTES_MODE on that branch decides: "off" does nothing, "test" only connects and counts, "live" sends.
+# Secrets: EXABYTES_FTP_HOST, EXABYTES_FTP_USER, EXABYTES_FTP_PASSWORD.
+on:
+  push:
+    branches: [claude/cph-v2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exabytes
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FTP_HOST: ${{ secrets.EXABYTES_FTP_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the mode and the commit
+        id: src
+        run: |
+          mode="$(tr -d '[:space:]' < EXABYTES_MODE 2>/dev/null || echo off)"
+          if [ "$mode" != off ] && [ -z "$FTP_HOST" ]; then echo "The FTP secrets are not set yet: nothing to do."; mode=off; fi
+          case "$mode" in test|live) ;; *) mode=off ;; esac
+          echo "Mode: $mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "sha=$(tr -d '[:space:]' < DEPLOY_SOURCE)" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/news"
+          if [ -d news ]; then cp -r news/. "$RUNNER_TEMP/news/"; fi
+      - if: steps.src.outputs.mode != 'off'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.src.outputs.sha }}
+      - if: steps.src.outputs.mode != 'off'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.src.outputs.mode != 'off'
+        name: Build for the company domain
+        run: |
+          npm ci --ignore-scripts
+          bash tools/deploy/package.sh "$RUNNER_TEMP/site.zip"
+        env:
+          NEWS_DIR: ${{ runner.temp }}/news
+      - if: steps.src.outputs.mode != 'off'
+        name: Send to the hosting
+        run: python3 tools/deploy/ftp_sync.py --${{ steps.src.outputs.mode }} dist
+        env:
+          FTP_USER: ${{ secrets.EXABYTES_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.EXABYTES_FTP_PASSWORD }}

@@ -24,7 +24,16 @@ Requirement: **Settings → Pages → Source** must stay on "GitHub Actions".
 
 ## Company domain
 
-**Option A: upload to the company's hosting (Exabytes, LiteSpeed).** `bash tools/deploy/package.sh [output.zip]` builds the whole site for `https://www.catur-putraharmonis.com` (`SITE`, `BASE=/`, `INDEX=1`, the news from `data/news-seed`, or another folder in `NEWS_DIR`) and packs it with `.htaccess` into one ZIP. Extract it in the web root (`public_html`), after a backup of the old site. Do not touch mailboxes or DNS. Every change needs a new ZIP. The admin page is left out: it publishes to GitHub Pages only.
+**Option A: upload to the company's hosting (Exabytes, LiteSpeed).** `bash tools/deploy/package.sh [output.zip]` builds the whole site for `https://www.catur-putraharmonis.com` (`SITE`, `BASE=/`, `INDEX=1`, the news from `data/news-seed`, or another folder in `NEWS_DIR`) and packs it with `.htaccess` into one ZIP. Extract it in the web root (`public_html`), after a backup of the old site. Do not touch mailboxes or DNS. Without the automatic updates below, every change needs a new ZIP. The admin page is left out: it publishes to GitHub Pages only.
+
+**Automatic updates to Exabytes.** The workflow "Send site to Exabytes" (`.github/workflows/exabytes.yml` on `claude/cph-v2`, copy in `tools/deploy/exabytes.yml`) runs on every push to that branch, so on each deploy and each admin post. It builds the commit in `DEPLOY_SOURCE` for the company domain and `tools/deploy/ftp_sync.py` sends the changed files over FTPS.
+
+1. Back up the old site and move it out of `public_html`; extract the ZIP there.
+2. In the hosting panel, make an FTP account limited to `public_html`.
+3. In GitHub, Settings, Secrets and variables, Actions, add `EXABYTES_FTP_HOST` (the server name from Exabytes, so the certificate matches), `EXABYTES_FTP_USER` and `EXABYTES_FTP_PASSWORD`. Never in chat or in the repo.
+4. `EXABYTES_MODE` on `claude/cph-v2` is `test` (connects and counts, changes nothing). After a good test and the owner's yes, write `live`. `off` stops it.
+
+The script stops when another website is still in the folder, and it only removes files it sent itself (list in `.cph-files.json` on the server). Other files and mail are not touched. Logs are public, so they show counts only. Rolling back = an older hash in `DEPLOY_SOURCE`, as for GitHub Pages; it must be a commit that has `tools/deploy/ftp_sync.py`.
 
 **Option B: point the domain at GitHub Pages.** DNS CNAME `www` to `rol4ndrustan-creator.github.io`, add the domain under Settings, Pages, turn on "Enforce HTTPS", and build in the workflow with `SITE=https://www.catur-putraharmonis.com BASE=/`. Updates and the admin page then publish by themselves. Leave the mail (MX) records alone.
 

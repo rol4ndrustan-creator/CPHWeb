@@ -5,6 +5,10 @@ ErrorDocument 404 /404.html
 AddType image/webp .webp
 AddType font/woff2 .woff2
 
+<Files ".cph-files.json">
+Require all denied
+</Files>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^\.well-known/ - [L]

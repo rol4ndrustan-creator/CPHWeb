@@ -8,5 +8,6 @@ SITE="${SITE:-https://www.catur-putraharmonis.com}" BASE=/ INDEX=1 NEWS_DIR="${N
 cp tools/deploy/htaccess dist/.htaccess
 rm -rf dist/admin dist/.nojekyll   # the admin page publishes to GitHub Pages only
 if grep -rlq 'github\.io' dist --include='*.html' --include='*.xml' --include='*.txt' --include='*.js'; then echo 'A github.io address is left in the build' >&2; exit 1; fi
+python3 tools/deploy/ftp_sync.py --manifest dist   # lets the first automatic update send only what changed
 rm -f "$out"; (cd dist && zip -qr "$out" .)
 echo "$out"
